@@ -1697,6 +1697,8 @@ unsigned int Workshop_AdjustScrapComponentCount_TESBoundObject(__int64 apBase, _
         __int64 v1045;
         __int64 v1046;
 
+        unsigned int v1048;
+
         unsigned int v1023 = *(unsigned int*)((char*)(v1008) + 20);
         BSCRC32_GenerateCRC_2((void*)&v_lh2, (int)v1023, 0);
         __int64 v1040 = *(__int64*)Workshop_ScrappableItemsMap_pTable;
@@ -1719,7 +1721,7 @@ unsigned int Workshop_AdjustScrapComponentCount_TESBoundObject(__int64 apBase, _
         Lfound:;
         v1053 = false;
         if ((unsigned char)v1022 == 0) goto Ldone;
-        unsigned int v1048 = (unsigned int)(*(unsigned char*)((char*)(v1008) + 26));
+        v1048 = (unsigned int)(*(unsigned char*)((char*)(v1008) + 26));
         if ((unsigned char)v1048 != 43 && (unsigned char)v1048 != 29) goto Ldone;
         LsetTrue:;
         v1053 = true;

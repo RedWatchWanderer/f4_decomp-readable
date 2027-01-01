@@ -703,6 +703,7 @@ void DialoguePackage::SetSceneGenerated(bool abFlag)
     void* value5;
     void* result3;
     void* result4;
+    void* value15;
     Object5* sub;
     long result5;
     void* result6;
@@ -739,7 +740,7 @@ void DialoguePackage::SetSceneGenerated(bool abFlag)
         value10 = value8;
         value11 = (Object4*)value9;
     }
-    void* value15 = value10;
+    value15 = value10;
     if (value11 != 0)
     {
         sub = (Object5*)&value11->m20;
