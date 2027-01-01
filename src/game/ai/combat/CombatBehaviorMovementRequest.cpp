@@ -3493,11 +3493,6 @@ void* CombatBehaviorContextMovementRequest_scalar_deleting_dtor(void* apArg1, in
 
 // @f4 0x1408854c0
 namespace ns_CombatBehaviorMovementRequest_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // Original: CombatBehaviorMovementRequest::scalar deleting destructor. src: reasoned name (the scalar deleting destructor of a heap-allocated holder of one counted reference,
 // written out). Drops the reference, deleting the object when it was the last, and returns the holder's memory to
 // the engine heap when bit 0 of flags is set.
@@ -3508,10 +3503,7 @@ CountedRefHolder* CombatBehaviorMovementRequest_scalar_deleting_dtor(CountedRefH
         object->DeleteThis();
     }
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(holder, false);
+        MemoryManager::Instance().Deallocate(holder, false);
     }
     return holder;
 }
@@ -3602,11 +3594,6 @@ void* CombatMovementRequest_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x140885640
 namespace ns_CombatMovementRequestFollowActor_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // Original: CombatMovementRequestFollowActor::scalar deleting destructor. src: reasoned name. An object that holds a counted reference at +0x18 on top of its base part.
 struct CombatMovementRequestFollowActor {
     char base[0x18];          // 00 (destroyed by the base destructor)
@@ -3625,10 +3612,7 @@ CombatMovementRequestFollowActor* CombatMovementRequestFollowActor_scalar_deleti
     }
     CombatObjectBase_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }

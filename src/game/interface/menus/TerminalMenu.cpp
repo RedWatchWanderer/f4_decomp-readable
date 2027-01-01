@@ -1257,10 +1257,6 @@ bool TerminalMenu_CanHandleWhenDisabled(char* self, char* apEvent)
 namespace ns_TerminalMenu_OnHolotapeActivate {
 class BGSNote;
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer[];
-extern void MemoryManager_UpdateInitState(char* apInstanceBuffer, unsigned int* apuiInitFence) throw();
-extern void* MemoryManager_Allocate(MemoryManager* self, unsigned __int64 aSize, unsigned int auiAlignment, bool abAlignmentRequired) throw();
 extern void BSTArrayBase_ctor(BSTArrayBase* self) throw();
 extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* self) throw();
 
@@ -1323,9 +1319,7 @@ public:
 
     static void* operator new(size_t aSize) throw()
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate(reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer), aSize, 0, false);
+        return MemoryManager::Instance().Allocate(aSize, 0, false);
     }
     static void operator delete(void*) throw() {}
 };

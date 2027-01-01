@@ -373,11 +373,7 @@ struct SaveStorageWrapper   // the members used here
 // src: PC_PDB_2019 0x140d0a800 (declaration types; members are read and written at byte offsets)
 
 extern uint8_t SaveStorageWrapper_vftable[];
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t MemoryManager_Instance_uiinitFence[];
 extern uint8_t* SaveStorageWrapper_dtor_data;
-void MemoryManager_Deallocate(uint8_t*, void*, bool);
-void MemoryManager_UpdateInitState(uint8_t*, uint8_t*);
 void BSStorage_dtor(uint8_t*);
 
 struct Vol_10_uint64_t
@@ -414,20 +410,13 @@ uint64_t SaveStorageWrapper_scalar_deleting_dtor(SaveStorageWrapper* a0, uint32_
     }
     BSStorage_dtor(reinterpret_cast<uint8_t*>(a0));
     if ((uint8_t)((uint8_t)a1 & (uint8_t)0x1) != (uint8_t)0x0) {
-        if (*(uint32_t*)MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, a0, false);
+        MemoryManager::Instance().Deallocate(a0, false);
     }
     return (uint64_t)a0;
 }
 }   // namespace ns_SaveStorageWrapper_scalar_deleting_dtor
 
 // @f4 0x140d0a8c0  VC/Memory:1432
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 void MemoryManager_AutoScrapBuffer_dtor(char*);
 
@@ -438,10 +427,7 @@ void std_unique_ptr_reset_BSStorageDefs(char* self, char* _Ptr)
     if (_Ptr != value1) {
         if (value1 != 0) {
             MemoryManager_AutoScrapBuffer_dtor((value1 + 0x8));
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Instance_cbuffer.Deallocate(value1, false);
+            MemoryManager::Instance().Deallocate(value1, false);
         }
         *reinterpret_cast<char**>(self) = _Ptr;
     }

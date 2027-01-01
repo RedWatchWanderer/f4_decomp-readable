@@ -424,18 +424,10 @@ void LoadedInventoryModel::Update()
 
 // @f4 0x14128a280  game/interface/Inventory3DManager.cpp:227
 namespace ns_Inventory3DManager_dtor {
-class MemoryManager;
 struct Record;
 void ClearEmbeddedList(Record *);
 namespace BSCRC32 { void GenerateCRC(unsigned int &, unsigned __int64, unsigned int); }
 void Inventory3DManager_dtor(uint8_t *self);
-class MemoryManager {
-    friend void Inventory3DManager_dtor(uint8_t *self);
-public:
-    void Deallocate(void *, bool);
-protected:
-    static void UpdateInitState(char *, unsigned int *);
-};
 
 extern uint8_t BSInputEventUser_vftable;
 extern uint8_t Inventory3DManager_vftable;
@@ -443,8 +435,6 @@ extern int nsInventory3DManager_Active3DManagers_uiSize;
 extern int nsInventory3DManager_Active3DManagers_uiFree;
 extern uint8_t * nsInventory3DManager_Active3DManagers_pTerminator;
 extern int64_t nsInventory3DManager_Active3DManagers_pTable;
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
 extern int64_t * BSTSingletonSDMBase_pinstanceS_BSModelDB;
 extern int64_t * BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 extern int64_t * BSTSingletonSDMBase_pinstanceS_BSTextureDB;
@@ -504,10 +494,7 @@ void Inventory3DManager_dtor(uint8_t *self)
     if (oldOriginalExtra != nullptr) {
         if (_InterlockedDecrement((long *)&*oldOriginalExtra) == 0) {
             ClearEmbeddedList((Record *)(oldOriginalExtra));
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-            }
-            ((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Deallocate((void *)(oldOriginalExtra), false);
+            MemoryManager::Instance().Deallocate((void *)(oldOriginalExtra), false);
         }
     }
     uint64_t *oldLoadTask = *(uint64_t * *)&((fields::Inventory3DManager *)self)->spLoadTask_m_pObject;

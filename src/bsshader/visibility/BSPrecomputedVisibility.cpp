@@ -2256,7 +2256,6 @@ extern uint8_t MemoryManager_Instance_uiinitFence[];
 int32_t Umbra_Tome_getObjectCount(uint8_t*);
 uint64_t Umbra_IndexList_ctor_int(uint8_t*, uint8_t*, uint32_t, uint32_t);
 uint8_t* MemoryManager_Allocate(uint8_t*, uint64_t, uint32_t, bool);
-void MemoryManager_Deallocate(uint8_t*, uint8_t*, bool);
 void MemoryManager_UpdateInitState(uint8_t*, uint8_t*);
 void Umbra_IndexList_operator_assign(uint8_t*, uint64_t);
 void Umbra_Query_init_Tome();
@@ -2270,10 +2269,7 @@ void BSPrecomputedVisibility_BackgroundShadowQuery_PrepareForQuery_Umbra_Tome(ui
     int32_t newObjectCount = Umbra_Tome_getObjectCount(apTome);
     if (newObjectCount > (int32_t)*(uint32_t*)(self + 0x19030)) {
         if (*(uint64_t*)(self + 0x19028) != (uint64_t)0) {
-            if (*(uint32_t*)MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, (uint8_t*)*(uint64_t*)(self + 0x19028), true);
+            MemoryManager::Instance().Deallocate((uint8_t*)*(uint64_t*)(self + 0x19028), true);
         }
         if (*(uint32_t*)MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, MemoryManager_Instance_uiinitFence);
@@ -2982,18 +2978,7 @@ extern "C" void BitBuffer_dtor(BitBuffer* self)
 
 // @f4 0x1427b40c0
 namespace ns_BSPrecomputedVisibility_MultiCellVisibilityData_TomeCollectionBuildTask_dtor {
-class MemoryManager;
 void BSPrecomputedVisibility_MultiCellVisibilityData_TomeCollectionBuildTask_dtor(uint8_t *self);
-class MemoryManager {
-    friend void BSPrecomputedVisibility_MultiCellVisibilityData_TomeCollectionBuildTask_dtor(uint8_t *self);
-public:
-    void Deallocate(void *, bool);
-protected:
-    static void UpdateInitState(char *, unsigned int *);
-};
-
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
 
 void BSTArrayBase_dtor(uint8_t *);
 void BSTArrayHeapAllocator_Deallocate(uint8_t *);
@@ -3017,20 +3002,14 @@ void BSPrecomputedVisibility_MultiCellVisibilityData_TomeCollectionBuildTask_dto
     if (w_v1.v != nullptr) {
         if (_InterlockedDecrement((long *)&*w_v1.v) == 0) {
             BSPrecomputedVisibility_TomeCollection_dtor(w_v1.v);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-            }
-            ((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Deallocate((void *)(w_v1.v), false);
+            MemoryManager::Instance().Deallocate((void *)(w_v1.v), false);
         }
     }
     w_v1.v = *(uint8_t **)(self + 0x40);
     if (w_v1.v != nullptr) {
         if (_InterlockedDecrement((long *)&*w_v1.v) == 0) {
             BSPrecomputedVisibility_TomeCollection_dtor(w_v1.v);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-            }
-            ((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Deallocate((void *)(w_v1.v), false);
+            MemoryManager::Instance().Deallocate((void *)(w_v1.v), false);
         }
     }
     IOTask_dtor(self);

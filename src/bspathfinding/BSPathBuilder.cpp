@@ -289,11 +289,7 @@ struct BSPathingRequest
 };
 
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char BSPathBuilder_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_GetThreadScrapHeap(void*);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSPathingLocation_ctor(void*, void*, void*);
 void* BSPathingLocation_operator_assign(void*, void*);
 void* BSPathingLocation_ResolveNavMeshLocation(void*);
@@ -314,11 +310,7 @@ BSPathBuilder::BSPathBuilder(BSTSmartPointer_BSPathingRequest* aspRequest, BSTSm
     {
         _InterlockedIncrement((long*)&aspSolution->pPtr->uiRefCount);
     }
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* threadScrapHeap = MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer);
+    void* threadScrapHeap = MemoryManager::Instance().GetThreadScrapHeap();
     BSPathingRequest* value6 = this->spRequest_pPtr;
     this->bPathUpdate = 0;
     this->pScrapHeap = threadScrapHeap;

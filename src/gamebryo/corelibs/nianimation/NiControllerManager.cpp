@@ -404,12 +404,8 @@ void NiControllerManager::SaveBinary(NiStream& stream)
 
 // @f4 0x141c0c860  gamebryo/corelibs/nianimation/NiControllerManager.cpp:1003
 namespace ns_NiControllerManager_CreateObject {
-extern "C" uint8_t MemoryManager_Instance_cbuffer;
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" void MemoryManager_UpdateInitState(void* mgr, uint32_t* state);
 extern "C" void* NiControllerManager_ctor(void* obj);
 extern "C" __declspec(thread) uint32_t etMemContextS;
-extern "C" void* MemoryManager_Allocate(void* mgr, size_t size, uint32_t align, bool zero);
 
 struct AutoTag {
     uint32_t prev;
@@ -426,20 +422,12 @@ struct AutoTag {
     }
 };
 
-static inline void* GetMemMgr()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return &MemoryManager_Instance_cbuffer;
-}
-
 // Allocates and constructs a 0xc8-byte object under TLS tag 0x74.
 // src: reasoned name
 void* AllocWithTag()
 {
     AutoTag guard(0x74);
-    void* obj = MemoryManager_Allocate(GetMemMgr(), 0xc8, 0, false);
+    void* obj = MemoryManager::Instance().Allocate(0xc8, 0, false);
     if (obj) {
         return NiControllerManager_ctor(obj);
     }

@@ -58,17 +58,6 @@ namespace BSResource { struct ID; }
 
 // @f4 0x1407af6e0  shared/distantterrain/BGSDistantTreeBlock.cpp:712
 namespace ns_BGSBttDB_DBTraits_Destroy {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-
-inline MemoryManager* GetMemoryManager() {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return &MemoryManager_Instance_cbuffer;
-}
-
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
@@ -92,7 +81,7 @@ struct PatrolData {
         BSTArrayHeapAllocator_dtor(&allocator);
     }
 
-    static void operator delete(void* memory) { GetMemoryManager()->Deallocate(memory, false); }
+    static void operator delete(void* memory) { MemoryManager::Instance().Deallocate(memory, false); }
 
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
@@ -1059,12 +1048,6 @@ extern "C" void BGSDistantTreeBlock_CullTrees(BGSDistantTreeBlock* self, bool ab
 // @f4 0x1407b0fd0  shared/distantterrain/BGSDistantTreeBlock.cpp:101
 namespace ns_BGSDistantTreeBlock_AllocateStaticDataForTreeType {
 extern __declspec(thread) unsigned etMemContextS;
-struct MemoryManager {
-  void UpdateInitState(unsigned *);
-  ScrapHeap *GetThreadScrapHeap();
-};
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
 struct MemoryContext {
   unsigned previous;
   explicit MemoryContext(unsigned category) : previous(etMemContextS) {
@@ -1116,9 +1099,7 @@ struct TreeType {
 
 void BGSDistantTreeBlock_AllocateStaticDataForTreeType(TreeType *aType) {
   MemoryContext context(83);
-  if (MemoryManager_Instance_uiinitFence != 2)
-    MemoryManager_Instance_cbuffer.UpdateInitState(&MemoryManager_Instance_uiinitFence);
-  ScrapHeap *heap = MemoryManager_Instance_cbuffer.GetThreadScrapHeap();
+  ScrapHeap *heap = MemoryManager::Instance().GetThreadScrapHeap();
   NiPoint3 *pvertices = static_cast<NiPoint3 *>(heap->Allocate(8 * sizeof(NiPoint3), 8));
   NiPoint2 *ptexcoords = static_cast<NiPoint2 *>(heap->Allocate(8 * sizeof(NiPoint2), 8));
   unsigned short *pindices = static_cast<unsigned short *>(
@@ -1274,11 +1255,7 @@ struct DistantTreeEntry;
 struct BSResource_REntryCache;
 
 extern DistantTreeEntry BSResource_REntryCache_deadbeef_BGSDistantTreeBlock;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 
-void MemoryManager_UpdateInitState(void* manager, uint32_t* initFence);
-void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned);
 void* BSResource_DAP_Allocate(uint32_t size);
 void BSResource_DAP_Deallocate(void* memory);
 void BSResource_EntryBase_ctor_BSResourceEntryDB(DistantTreeEntry* entry, const ID& id);
@@ -1323,9 +1300,7 @@ struct BSTAtomicValue {
 
 inline void* MemoryAllocate(size_t size)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 struct SpinWait {
@@ -1469,10 +1444,6 @@ DistantTreeEntry* BSResource_REntryCache::BSResource_REntryCache_Acquire_BGSDist
 // @f4 0x1407b1b50  bsresource/bsresourceentrycache.h:415
 namespace ns_BSResource_REntryCache_Acquire_lambda_18b081fd {
 extern "C" __declspec(dllimport) void __stdcall Sleep(uint32_t dwMilliseconds);
-
-extern char MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
 
 template <class T>
 class BSTAtomicValue {
@@ -3594,18 +3565,8 @@ BSResource_EntryDBTraits_CArgs* BSResource_EntryDBTraits_CArgs_operator_assign_B
 
 // @f4 0x1407b42a0
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_InstanceData {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_InstanceData(void** self, uint32_t flags) {
@@ -3619,21 +3580,13 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_InstanceData(void** self, uint32
 
 // @f4 0x1407b42f0
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_TreeGroup {
-extern int MemoryManager_Instance_uiinitFence;
-extern uint64_t MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
-void MemoryManager_Deallocate(uint64_t* heap, OwnedObject* object, int mode);
-
 void* BSTScatterTableEntry_scalar_deleting_dtor_TreeGroup(OwnedObject* object, uint32_t flags)
 {
     object->payload = 0;
 
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -3641,22 +3594,14 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_TreeGroup(OwnedObject* object, u
 
 // @f4 0x1407b4340
 namespace ns_BSResource_EntryDB_BGSBttDB_DBTraits_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void BSResource_EntryDB_BGSBttDB_DBTraits_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* BSResource_EntryDB_BGSBttDB_DBTraits_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     BSResource_EntryDB_BGSBttDB_DBTraits_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -3677,12 +3622,8 @@ struct BGSDistantTreeBlock
     unsigned char m50; // +0x50
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void* BSTScatterTableBase_dtor_InstanceData(void*);
 void* BSTScatterTableBase_dtor_TreeGroup(void*, int);
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSTArrayBase_dtor(void*);
 void* BSTArrayHeapAllocator_Deallocate(void*);
 void* BSTArrayHeapAllocator_dtor(void*);
@@ -3700,11 +3641,7 @@ void* BGSDistantTreeBlock_scalar_deleting_dtor(BGSDistantTreeBlock* apArg1, int 
     BSTArrayHeapAllocator_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -3712,10 +3649,6 @@ void* BGSDistantTreeBlock_scalar_deleting_dtor(BGSDistantTreeBlock* apArg1, int 
 
 // @f4 0x1407b4430
 namespace ns_BSResource_EntryDBTraits_CArgs_scalar_deleting_dtor_BGSBttDB {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSFixedString_dtor(void*);
 
 void* BSResource_EntryDBTraits_CArgs_scalar_deleting_dtor_BGSBttDB(void* apArg1, int apArg2)
@@ -3723,11 +3656,7 @@ void* BSResource_EntryDBTraits_CArgs_scalar_deleting_dtor_BGSBttDB(void* apArg1,
     BSFixedString_dtor((char*)apArg1 + 0x10);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -3754,10 +3683,6 @@ struct BSMultiStreamInstanceTriShape
 };
 
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, TreeGroup*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSTArrayBase_dtor(void*);
 void* BSTArrayHeapAllocator_Deallocate(void*, int);
 void* BSTArrayHeapAllocator_dtor(void*);
@@ -3782,11 +3707,7 @@ TreeGroup* BGSDistantTreeBlock_TreeGroup_scalar_deleting_dtor(TreeGroup* apArg1,
     }
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -3794,11 +3715,6 @@ TreeGroup* BGSDistantTreeBlock_TreeGroup_scalar_deleting_dtor(TreeGroup* apArg1,
 
 // @f4 0x1407b4530
 namespace ns_BGSDistantTreeBlock_TreeType_scalar_deleting_dtor {
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" uint8_t MemoryManager_Instance_cbuffer;
-
 typedef void (*FUN_VTABLE_DTOR)(void*);
 
 struct BSTriShape {
@@ -3825,10 +3741,7 @@ extern "C" TreeType* BGSDistantTreeBlock_TreeType_scalar_deleting_dtor(TreeType*
         }
     }
     if ((flags & 1) != 0) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, false);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -4261,12 +4174,7 @@ namespace ns_BSTScatterTableHeapAllocator_Allocate_InstanceData { struct Instanc
 template BSTScatterTableEntry<unsigned int, ns_BSTScatterTableHeapAllocator_Allocate_InstanceData::InstanceData*, BSTScatterTableDefaultKVStorage>* BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, ns_BSTScatterTableHeapAllocator_Allocate_InstanceData::InstanceData*, BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 
 // @f4 0x1407b4c70  bscore/BSTScatterTable.h:1665
-class MemoryManager;
 class ArrayAllocator;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 namespace ns_BSTScatterTableHeapAllocator_1407b4c70 { struct TreeGroup; }   // BGSDistantTreeBlock::TreeGroup
 template BSTScatterTableEntry<unsigned int, ns_BSTScatterTableHeapAllocator_1407b4c70::TreeGroup*, BSTScatterTableDefaultKVStorage>* BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, ns_BSTScatterTableHeapAllocator_1407b4c70::TreeGroup*, BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 
@@ -4671,18 +4579,12 @@ struct BSResource_Entry {
     uint32_t UserFlags;
 };
 
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(char* heap, int* state);
-void* MemoryManager_Allocate(char* heap, size_t size, uint32_t alignment, bool flag);
 void BSResource_EntryBase_ctor_BSResourceEntryDB(BSResource_Entry* object, void* argument);
 
 // Allocates a heap object, initialises its base and clears its trailing fields.
 BSResource_Entry* BSResource_REntryCache_Create_BGSDistantTreeBlock(void* owner, void* arID)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    BSResource_Entry* object = static_cast<BSResource_Entry*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(BSResource_Entry), 0, false));
+    BSResource_Entry* object = static_cast<BSResource_Entry*>(MemoryManager::Instance().Allocate(sizeof(BSResource_Entry), 0, false));
     if (object) {
         BSResource_EntryBase_ctor_BSResourceEntryDB(object, arID);
         object->pNext = 0;

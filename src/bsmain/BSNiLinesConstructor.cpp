@@ -436,10 +436,6 @@ struct NiNode
 };
 
 extern IRendererResourceManager* IRendererResourceManager_pInstance;
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_GetThreadScrapHeap(void*);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* ScrapHeap_Allocate(void*, unsigned __int64, int);
 void* ScrapHeap_Deallocate(void*, void*);
 
@@ -447,11 +443,7 @@ void BSNiLinesConstructor::Flush()
 {
     if (uiVertexCount > 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        void* pscrapheap = MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer);
+        void* pscrapheap = MemoryManager::Instance().GetThreadScrapHeap();
         void* vertices = ScrapHeap_Allocate(pscrapheap, (((unsigned __int64)uiVertexCount) * 3) << 2, 8);
         void* normals = ScrapHeap_Allocate(pscrapheap, ((unsigned __int64)uiVertexCount) << 4, 8);
         void* indices = ScrapHeap_Allocate(pscrapheap, ((unsigned __int64)(uiVertexCount * 2 - 2)) + ((unsigned __int64)(uiVertexCount * 2 - 2)), 8);

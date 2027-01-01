@@ -7716,12 +7716,9 @@ struct Type
 	unsigned __int64 u158;
 };
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
 extern __declspec(thread) Type* CombatBehaviorController_pCurrentThread;
-extern MemoryManager MemoryManager_Instance_cbuffer;
 void BGSLoadGameBuffer_LoadDataEndian(unsigned __int64, void*, unsigned int, unsigned int);
 void AITimer_LoadGame(void*, unsigned __int64);
-void MemoryManager_UpdateInitState(void*, void*);
 unsigned __int64 CombatBehaviorThread_ctor(unsigned __int64, unsigned __int64, Type*);
 void CombatBehaviorThread_Descend_CombatBehaviorTreeNode(unsigned __int64, unsigned __int64);
 void CombatBehaviorThread_Load(unsigned __int64, unsigned __int64);
@@ -7732,11 +7729,7 @@ void CombatBehaviorDynamicSelector_ConditionalChildSelector_LoadGame(CombatBehav
 	BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &apThis->fInterval, 4, 4);
 	AITimer_LoadGame(&apThis->UpdateTimer, apLoadGameBuffer);
 	Type* pcurrentThread = CombatBehaviorController_pCurrentThread;
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	unsigned __int64 r4 = (unsigned __int64)MemoryManager_Instance_cbuffer.Allocate(0x198, 0, false);
+	unsigned __int64 r4 = (unsigned __int64)MemoryManager::Instance().Allocate(0x198, 0, false);
 	unsigned __int64 v1 = r4;
 	if (r4)
 	{

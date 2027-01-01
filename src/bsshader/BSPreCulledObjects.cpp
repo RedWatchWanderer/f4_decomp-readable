@@ -2422,10 +2422,6 @@ template BSTDefaultScatterTable<NiAVObject*, BSTTuple<void (__cdecl*)(void*, boo
 
 // @f4 0x14280c710
 namespace ns_BSTObjectArena_scalar_deleting_dtor_BSPreCulledObjects {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSTObjectArena_dtor_BSPreCulledObjects(void*, int);
 
 void* BSTObjectArena_scalar_deleting_dtor_BSPreCulledObjects(void* apArg1, int apArg2)
@@ -2433,11 +2429,7 @@ void* BSTObjectArena_scalar_deleting_dtor_BSPreCulledObjects(void* apArg1, int a
     BSTObjectArena_dtor_BSPreCulledObjects(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -2445,12 +2437,6 @@ void* BSTObjectArena_scalar_deleting_dtor_BSPreCulledObjects(void* apArg1, int a
 
 // @f4 0x14280c770
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSTTuple_bool {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
 struct BSTScatterTableEntry_unsigned_int_BSTTuple_void_void_bool_void
 {
     uint8_t pad0[0x18];
@@ -2462,11 +2448,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSTTuple_bool(BSTScatterTableEnt
     apObject->pNext = 0;
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apObject, 0);
+        MemoryManager::Instance().Deallocate(apObject, false);
     }
     return apObject;
 }
@@ -2474,12 +2456,6 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSTTuple_bool(BSTScatterTableEnt
 
 // @f4 0x14280c7c0
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_NiAVObject_BSTTuple {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
 struct BSTScatterTableEntry_NiAVObject_ptr_BSTTuple_void_void_bool_void
 {
     uint8_t pad0[0x18];
@@ -2491,11 +2467,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_NiAVObject_BSTTuple(BSTScatterTa
     apObject->pNext = 0;
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apObject, 0);
+        MemoryManager::Instance().Deallocate(apObject, false);
     }
     return apObject;
 }
@@ -2703,7 +2675,6 @@ void BSTObjectArena<BSPreCulledObjects_ObjectRecordItem, BSTObjectArenaScrapAllo
 }   // namespace ns_BSTObjectArena_ClearFront_BSPreCulledObjects
 
 // @f4 0x14280cbd0  bscore/BSTScatterTable.h:1666
-class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
@@ -3106,12 +3077,6 @@ void init_BSPreCulledObjects_IDMapLock()
 
 // @f4 0x142b4b2e0  bsshader/BSPreCulledObjects.cpp:31
 namespace ns_init_BSPreCulledObjects_IDto3Dmap {
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
-
 extern uint32_t BSPreCulledObjects_IDto3Dmap_uiSize;
 extern uint32_t BSPreCulledObjects_IDto3Dmap_uiFree;
 extern uint32_t BSPreCulledObjects_IDto3Dmap_uiLastFree;
@@ -3141,10 +3106,8 @@ void init_BSPreCulledObjects_IDto3Dmap()
     BSPreCulledObjects_IDto3Dmap_uiSize = size;
     BSPreCulledObjects_IDto3Dmap_uiFree = size;
     BSPreCulledObjects_IDto3Dmap_uiLastFree = size;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    void* buffer = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (uint64_t)size * sizeof(Object), 0, false);
+    void* buffer = MemoryManager::Instance().Allocate((uint64_t)size * sizeof(Object), 0, false);
     BSPreCulledObjects_IDto3Dmap_pTable = buffer;
     if (buffer != 0) {
         uint32_t remaining = BSPreCulledObjects_IDto3Dmap_uiSize;

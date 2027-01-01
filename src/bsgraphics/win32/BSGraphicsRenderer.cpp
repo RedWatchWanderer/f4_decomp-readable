@@ -770,29 +770,6 @@ struct IDXGISwapChain : IUnknown {
     virtual long __stdcall SetFullscreenState(int fullscreen, IDXGIOutput* target) = 0;
 };
 
-// The game's heap.  src: PC_PDB_2019 (class name)
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: PC_PDB_2019 0x141b0f450
-    static void UpdateInitState(MemoryManager* manager, uint32_t* state);
-    // MemoryManager::Deallocate  // src: PC_PDB_2019 0x141b0f2e0
-    void Deallocate(void* block, bool aligned);
-};
-
-// The MemoryManager singleton.  src: PC_PDB_2019 (data name cbuffer)
-extern MemoryManager MemoryManager_Instance_cbuffer;
-// Its init state (2 when ready).  src: PC_PDB_2019 (data name uiinitFence)
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
-
-
 namespace BSGraphics {
     class StructuredBuffer;
 }
@@ -808,7 +785,7 @@ public:
     };
 
     ~BSTObjectArena();
-    static void operator delete(void* block) { GetMemoryManager().Deallocate(block, false); }
+    static void operator delete(void* block) { MemoryManager::Instance().Deallocate(block, false); }
 
     // Removes the first page and frees it.  src: reasoned
     void RemoveHeadPage()
@@ -1080,7 +1057,7 @@ void BSGraphics::Renderer::Shutdown()
     }
     Data.pDevice->Release();
     UnregisterClassA(Data.pClassName, Data.hInstance);
-    GetMemoryManager().Deallocate(BSGraphics_pUCodeBuffer, false);
+    MemoryManager::Instance().Deallocate(BSGraphics_pUCodeBuffer, false);
     if (BSGraphics_pPendingStructuredBuffer) {
         BSGraphics_pPendingStructuredBuffer->Clear();
         delete BSGraphics_pPendingStructuredBuffer;
@@ -11211,24 +11188,6 @@ void BSGraphics_Renderer_DestroyShader_DomainShader(void* context, DomainShader*
 
 // @f4 0x141d10be0  bsgraphics/win32/BSGraphicsRenderer.cpp:8037
 namespace ns_BSGraphics_Renderer_CreatePixelShaderFromBuffer {
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    void* Allocate(size_t size, unsigned int alignment, bool aligned);
-
-protected:
-    static void UpdateInitState(char* buffer, unsigned int* fence);
-};
-
 extern ID3D11Device* BSGraphics_pDevice;
 extern float PS_CB_SCRATCH[];
 
@@ -11261,7 +11220,7 @@ PixelShader* Renderer::CreatePixelShaderFromBuffer(const void* apBuffer, size_t 
     PixelShader* pshader = 0;
     if (apBuffer && auiBufferSize) {
         pshader = static_cast<PixelShader*>(
-            MemoryManager::GetSingleton().Allocate(sizeof(PixelShader), 0, false));
+            MemoryManager::Instance().Allocate(sizeof(PixelShader), 0, false));
         pshader->uiID = auiID;
         if (apConstantTable)
             memcpy_s(pshader->ConstantTable, sizeof(pshader->ConstantTable), apConstantTable, sizeof(pshader->ConstantTable));
@@ -11320,23 +11279,12 @@ struct D3DDevice {
 };
 
 extern "C" {
-    extern uint8_t MemoryManager_Instance_cbuffer[];
-    extern uint32_t MemoryManager_Instance_uiinitFence;
     extern void* PS_CB_SCRATCH[];
     extern D3DDevice* BSGraphics_pDevice;
     uint32_t BSIOStreamTraits_Read(void* traits, void* dst, uint32_t bytes);
     PixelShader* BSGraphics_CreatePixelShader();
-    void MemoryManager_UpdateInitState(void* mgr, uint32_t* state);
-    void* MemoryManager_GetThreadScrapHeap(void* mgr);
     void* ScrapHeap_Allocate(void* heap, size_t size, size_t align);
     void ScrapHeap_Deallocate(void* heap, void* ptr);
-}
-
-static inline void* GetMemMgr() {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
 }
 
 struct Renderer {
@@ -11358,7 +11306,7 @@ PixelShader* Renderer::CreatePixelShaderFromStream(BSIStream* apStream) {
             BSIOStreamTraits_Read(traits, pshader->f58, 0x20);
             uint8_t constantBuffers[4];
             BSIOStreamTraits_Read(traits, constantBuffers, 4);
-            void* pbuffer = ScrapHeap_Allocate(MemoryManager_GetThreadScrapHeap(GetMemMgr()), uibcSize, 8);
+            void* pbuffer = ScrapHeap_Allocate(MemoryManager::Instance().GetThreadScrapHeap(), uibcSize, 8);
             BSIOStreamTraits_Read(traits, pbuffer, uibcSize);
             if (constantBuffers[0]) {
                 pshader->f10 = constantBuffers[0];
@@ -11380,7 +11328,7 @@ PixelShader* Renderer::CreatePixelShaderFromStream(BSIStream* apStream) {
             }
             typedef void (__fastcall *CreateShaderFn)(void* dev, void* pbuffer, uint32_t sz, void* linkage, void** out);
             ((CreateShaderFn)(BSGraphics_pDevice->vtbl[15]))(BSGraphics_pDevice, pbuffer, uibcSize, 0, &pshader->pShader);
-            ScrapHeap_Deallocate(MemoryManager_GetThreadScrapHeap(GetMemMgr()), pbuffer);
+            ScrapHeap_Deallocate(MemoryManager::Instance().GetThreadScrapHeap(), pbuffer);
         }
     }
     return pshader;
@@ -14317,8 +14265,6 @@ void BSGraphics::Renderer::CleanupDynamicTriShapeData(DynamicTriShapeData& arDyn
 namespace ns_BSGraphics_Renderer_CreateContext {
 extern "C" {
     extern __declspec(thread) uint32_t etMemContextS;
-    extern char MemoryManager_Instance_cbuffer[];
-    extern uint32_t MemoryManager_Instance_uiinitFence;
 }
 
 struct ID3D11DeviceContext;
@@ -14356,20 +14302,6 @@ struct ID3D11Device {
 
 extern ID3D11Device* BSGraphics_pDevice;
 
-class MemoryManager {
-protected:
-    static void UpdateInitState(char* apBuffer, uint32_t* apInitFence);
-public:
-    static MemoryManager* GetSingleton() {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    void* Allocate(size_t aSize, uint32_t aAlignment, bool aAligned);
-};
-
 struct ScopedContextGuard {
     uint32_t uiPrevContext;
 
@@ -14389,7 +14321,7 @@ namespace BSGraphics {
         Context() throw();
 
         static void* operator new(size_t aSize) {
-            return MemoryManager::GetSingleton()->Allocate(aSize, 0, false);
+            return MemoryManager::Instance().Allocate(aSize, 0, false);
         }
 
         ID3D11DeviceContext* pDeferredContext;
@@ -16457,26 +16389,6 @@ unsigned int BSGraphics::GetFormatBPP(BSGraphics::Format aeFormat)
 
 // @f4 0x141d168a0  bsgraphics/win32/BSGraphicsRenderer.cpp:574
 namespace ns_BSGraphics_AllocateUCodeBuffer {
-// src: PC_PDB_2019 (MemoryManager, reduced)
-class MemoryManager
-{
-public:
-    void* Allocate(size_t auiSize, unsigned int auiAlignment, bool abAligned);
-
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(&MemoryManager_Instance_cbuffer);
-    }
-
-    static char MemoryManager_Instance_cbuffer;            // the singleton's storage (cbuffer)
-    static unsigned int MemoryManager_Instance_uiinitFence;    // its init fence
-
-protected:
-    static void UpdateInitState(char* apBuffer, unsigned int* apInitFence);
-};
-
 extern char* BSGraphics_pUCodeBuffer;           // the preallocated microcode buffer
 extern unsigned int uiOffset_BSGraphicsRenderer;    // uiOffset: bytes handed out so far
 
@@ -16492,7 +16404,7 @@ namespace BSGraphics
         if (uiOffset_BSGraphicsRenderer + auiSize < 0x408800)
             pResult = BSGraphics_pUCodeBuffer + uiOffset_BSGraphicsRenderer;
         else
-            pResult = MemoryManager::GetSingleton().Allocate(auiSize, 0, false);
+            pResult = MemoryManager::Instance().Allocate(auiSize, 0, false);
         uiOffset_BSGraphicsRenderer += auiSize;
         return pResult;
     }
@@ -19725,20 +19637,13 @@ struct PixelShader
 
 extern PixelShader Cache_BSGraphicsRenderer[];
 extern unsigned int uiCurrent;
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer[];
-
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void* MemoryManager_Allocate(void* mgr, unsigned __int64 size, unsigned int align, bool zero);
 
 // src: PC_PDB_2019 0x141d1b0e0
 extern "C" PixelShader* BSGraphics_CreatePixelShader()
 {
     if (uiCurrent < 0x800)
         return &Cache_BSGraphicsRenderer[uiCurrent++];
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* p = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x78, 0, false);
+    void* p = MemoryManager::Instance().Allocate(0x78, 0, false);
     uiCurrent++;
     return (PixelShader*)p;
 }
@@ -20654,12 +20559,6 @@ struct BSTScatterTableBase
     BSTScatterTableEntry_unsigned___int64_ID3D11InputLayout_ptr* pTable;  // 20
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern uint64_t MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
-void MemoryManager_Deallocate(uint64_t* heap, OwnedObject* object, int mode);
-
 // Releases every used slot's value and optionally frees the bucket array.
 void BSTScatterTableBase_KillTable_uint64_ID3D11InputLayout_BSContainer(BSTScatterTableBase* table, int aFunctor, bool abFreeMemory)
 {
@@ -20680,9 +20579,7 @@ void BSTScatterTableBase_KillTable_uint64_ID3D11InputLayout_BSContainer(BSTScatt
         if (abFreeMemory)
         {
             slot = table->pTable;
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, (OwnedObject*)slot, 0);
+            MemoryManager::Instance().Deallocate((OwnedObject*)slot, false);
             table->uiSize = 0;
             table->pTable = 0;
         }
@@ -21514,10 +21411,6 @@ unsigned int BSContainer_HashMapDeleter_operator_call_uint64(void*, void*, Arg2*
 
 // @f4 0x141d1ddc0
 namespace ns_BSTObjectArena_scalar_deleting_dtor_BSGraphics {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSTObjectArena_dtor_BSGraphics(void*, int);
 
 void* BSTObjectArena_scalar_deleting_dtor_BSGraphics(void* apArg1, int apArg2)
@@ -21525,11 +21418,7 @@ void* BSTObjectArena_scalar_deleting_dtor_BSGraphics(void* apArg1, int apArg2)
     BSTObjectArena_dtor_BSGraphics(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -21537,21 +21426,13 @@ void* BSTObjectArena_scalar_deleting_dtor_BSGraphics(void* apArg1, int apArg2)
 
 // @f4 0x141d1de20
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_ID3D11InputLayout {
-extern int MemoryManager_Instance_uiinitFence;
-extern uint64_t MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
-void MemoryManager_Deallocate(uint64_t* heap, OwnedObject* object, int mode);
-
 void* BSTScatterTableEntry_scalar_deleting_dtor_ID3D11InputLayout(OwnedObject* object, uint32_t flags)
 {
     object->payload = 0;
 
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -21559,10 +21440,6 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_ID3D11InputLayout(OwnedObject* o
 
 // @f4 0x141d1de70
 namespace ns_BSSmallBlockAllocatorUtil_TLockingUserPool_scalar_deleting_dtor_32_BSGraphics {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSSmallBlockAllocatorUtil_UserPoolBase_dtor(void*, int);
 
 void* BSSmallBlockAllocatorUtil_TLockingUserPool_scalar_deleting_dtor_32_BSGraphics(void* apArg1, int apArg2)
@@ -21570,11 +21447,7 @@ void* BSSmallBlockAllocatorUtil_TLockingUserPool_scalar_deleting_dtor_32_BSGraph
     BSSmallBlockAllocatorUtil_UserPoolBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -21582,10 +21455,6 @@ void* BSSmallBlockAllocatorUtil_TLockingUserPool_scalar_deleting_dtor_32_BSGraph
 
 // @f4 0x141d1ded0
 namespace ns_BSSmallBlockAllocatorUtil_TLockingUserPool_scalar_deleting_dtor_40_BSGraphics {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSSmallBlockAllocatorUtil_UserPoolBase_dtor(void*, int);
 
 void* BSSmallBlockAllocatorUtil_TLockingUserPool_scalar_deleting_dtor_40_BSGraphics(void* apArg1, int apArg2)
@@ -21593,11 +21462,7 @@ void* BSSmallBlockAllocatorUtil_TLockingUserPool_scalar_deleting_dtor_40_BSGraph
     BSSmallBlockAllocatorUtil_UserPoolBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -21605,10 +21470,6 @@ void* BSSmallBlockAllocatorUtil_TLockingUserPool_scalar_deleting_dtor_40_BSGraph
 
 // @f4 0x141d1df30
 namespace ns_BSSmallBlockAllocatorUtil_TLockingUserPool_scalar_deleting_dtor_48_BSGraphics {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSSmallBlockAllocatorUtil_UserPoolBase_dtor(void*, int);
 
 void* BSSmallBlockAllocatorUtil_TLockingUserPool_scalar_deleting_dtor_48_BSGraphics(void* apArg1, int apArg2)
@@ -21616,11 +21477,7 @@ void* BSSmallBlockAllocatorUtil_TLockingUserPool_scalar_deleting_dtor_48_BSGraph
     BSSmallBlockAllocatorUtil_UserPoolBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -21628,10 +21485,6 @@ void* BSSmallBlockAllocatorUtil_TLockingUserPool_scalar_deleting_dtor_48_BSGraph
 
 // @f4 0x141d1df90
 namespace ns_BSSmallBlockAllocatorUtil_TLockingUserPool_scalar_deleting_dtor_56_BSGraphics {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSSmallBlockAllocatorUtil_UserPoolBase_dtor(void*, int);
 
 void* BSSmallBlockAllocatorUtil_TLockingUserPool_scalar_deleting_dtor_56_BSGraphics(void* apArg1, int apArg2)
@@ -21639,11 +21492,7 @@ void* BSSmallBlockAllocatorUtil_TLockingUserPool_scalar_deleting_dtor_56_BSGraph
     BSSmallBlockAllocatorUtil_UserPoolBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -21651,14 +21500,8 @@ void* BSSmallBlockAllocatorUtil_TLockingUserPool_scalar_deleting_dtor_56_BSGraph
 
 // @f4 0x141d1dff0
 namespace ns_com_error_scalar_deleting_dtor {
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 extern const void* const com_error_vftable[];
 extern "C" __declspec(dllimport) void* LocalFree(void* memory);
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
 struct IErrorInfo
 {
@@ -21687,9 +21530,7 @@ _com_error* _com_error::com_error_scalar_deleting_dtor(uint32_t deletionFlags)
 
     if (deletionFlags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -22669,20 +22510,9 @@ void* TLockingUserPool<64, BSGraphics::ResourceCacheAllocator, BSNonReentrantSpi
 
 // @f4 0x141d1e930  bsgraphics/bsgraphicsresourcecache.h:36
 namespace ns_BSGraphics_ResourceCacheAllocator_Allocate {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
-
 void* BSGraphics_ResourceCacheAllocator_Allocate(size_t aiSize)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, aiSize, 0, false);
+    return MemoryManager::Instance().Allocate(aiSize, 0, false);
 }
 }   // namespace ns_BSGraphics_ResourceCacheAllocator_Allocate
 
@@ -23404,31 +23234,16 @@ void TLockingUserPool<56, BSGraphics::ResourceCacheAllocator, BSNonReentrantSpin
 
 // @f4 0x141d1f260  bsgraphics/bsgraphicsresourcecache.h:38
 namespace ns_BSGraphics_ResourceCacheAllocator_Deallocate {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 void BSGraphics_ResourceCacheAllocator_Deallocate(void* apPtr)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apPtr, false);
+    MemoryManager::Instance().Deallocate(apPtr, false);
 }
 }   // namespace ns_BSGraphics_ResourceCacheAllocator_Deallocate
 
 // @f4 0x141d1f3f0  bscore/BSSmallBlockAllocator.h:128
 namespace ns_BSSmallBlockAllocatorUtil_ExternalAllocHelper_ExternalAlloc_BSGraphics {
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void* MemoryManager_Allocate(void* self, uint64_t size, bool a, bool b);
 extern "C" void BSSmallBlockAllocatorUtil_Pool_AddPageExternal(void* self, void* node);
 extern "C" void* BSSmallBlockAllocatorUtil_Pool_AllocateFromPage(void* self, void* node);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" void* MemoryManager_Instance_cbuffer;
 
 struct Cls {
     void* pPageList;
@@ -23450,10 +23265,7 @@ extern "C" void* BSSmallBlockAllocatorUtil_ExternalAllocHelper_ExternalAlloc_BSG
             pallocPage = arPool->pPageList;
         }
     } else {
-        if (MemoryManager_Instance_uiinitFence != 2U) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        void* pbase = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x2000, false, false);
+        void* pbase = MemoryManager::Instance().Allocate(0x2000, false, false);
         pallocPage = static_cast<uint8_t*>(pbase) + 0x1fe0;
         BSSmallBlockAllocatorUtil_Pool_AddPageExternal(arPool, pallocPage);
     }
@@ -23477,10 +23289,6 @@ struct Pool {
     BlockPage* pPageList;   // +0x00
 };
 
-extern "C" int MemoryManager_Instance_uiinitFence;
-extern "C" MemoryManager MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(void* memory, void* state);
 uint64_t BSSmallBlockAllocatorUtil_BlockPage_QBlockStartAddressExternal(BlockPage* pcurrPage);
 void BSSmallBlockAllocatorUtil_Pool_RemovePage(Pool* arena, BlockPage* pcurrPage);
 bool BSSmallBlockAllocatorUtil_Pool_DeallocateToPage(Pool* arena, BlockPage* pcurrPage, uint64_t address);
@@ -23498,10 +23306,8 @@ bool BSSmallBlockAllocatorUtil_ExternalAllocHelper_ExternalDealloc_BSGraphics(vo
                     BSSmallBlockAllocatorUtil_Pool_RemovePage(arPool, pcurrPage);
 
                     uint64_t start = BSSmallBlockAllocatorUtil_BlockPage_QBlockStartAddressExternal(pcurrPage);
-                    if (MemoryManager_Instance_uiinitFence != 2)
-                        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-                    MemoryManager_Instance_cbuffer.Deallocate((void*)start, false);
+                    MemoryManager::Instance().Deallocate((void*)start, false);
                 }
                 return true;
             }

@@ -4,7 +4,7 @@
 #include <stdint.h>
 #include <atomic>
 #include "shared/NiTMallocInterface.h"
-#include "types/MemoryManager.h"
+#include "MemoryManager.h"
 
 // @f4 0x142874cf0  bsshader/ImageSpaceEffectBokehDepthOfField.cpp:45
 namespace ns_ImageSpaceEffectBokehDepthOfField_dtor {
@@ -164,11 +164,6 @@ ImageSpaceEffectBokehDepthOfField::~ImageSpaceEffectBokehDepthOfField()
 
 // @f4 0x142874e90  bsshader/ImageSpaceEffectBokehDepthOfField.cpp:79
 namespace ns_ImageSpaceEffectBokehDepthOfField_Setup {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager*, int* state);
-void* MemoryManager_Allocate(MemoryManager*, size_t size, unsigned alignment, bool aligned);
-
 struct ShaderPass { char passState[0xc]; bool useRenderTarget; };
 struct ShaderBase {
     char shaderState[0x118];
@@ -219,9 +214,7 @@ void ImageSpaceEffect_SetEffectCount(ImageSpaceEffectBokehDepthOfField*, unsigne
 void ImageSpaceEffect_SetEffect(ImageSpaceEffectBokehDepthOfField*, unsigned index, ImageSpaceEffect& shader, ShaderPass* pass, unsigned flags);
 
 static inline ShaderPass* NewShaderPass() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x90, 0, false);
+    void* storage = MemoryManager::Instance().Allocate(0x90, 0, false);
     return storage ? ImageSpaceShaderParam_ctor(storage) : 0;
 }
 
@@ -396,9 +389,6 @@ uint64_t ImageSpaceEffectOption_dtor(uint64_t self)
 
 // @f4 0x142875e60
 namespace ns_NiTArray_bool_NiTMallocInterface_bool_scalar_deleting_dtor {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char NiTArray_bool_NiTMallocInterface_bool_vftable;
 
 struct NiTArray_bool_NiTMallocInterface_bool {
@@ -407,8 +397,6 @@ struct NiTArray_bool_NiTMallocInterface_bool {
 };
 
 void NiFree_NiMemoryDefines(void* memory);
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Resets the vtable, frees the item block, then frees the object itself when the low flag bit is set.
 void* NiTArray_bool_NiTMallocInterface_bool_scalar_deleting_dtor(NiTArray_bool_NiTMallocInterface_bool* self, uint32_t flags)
@@ -418,12 +406,7 @@ void* NiTArray_bool_NiTMallocInterface_bool_scalar_deleting_dtor(NiTArray_bool_N
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, 0);
+        MemoryManager::Instance().Deallocate(self, false);
     }
 
     return self;
@@ -432,9 +415,6 @@ void* NiTArray_bool_NiTMallocInterface_bool_scalar_deleting_dtor(NiTArray_bool_N
 
 // @f4 0x142875ed0
 namespace ns_NiTPrimitiveArray_bool_scalar_deleting_dtor {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char NiTArray_bool_NiTMallocInterface_bool_vftable;
 
 struct NiTPrimitiveArray_bool {
@@ -443,8 +423,6 @@ struct NiTPrimitiveArray_bool {
 };
 
 void NiFree_NiMemoryDefines(void* memory);
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Resets the vtable, frees the item block, then frees the object itself when the low flag bit is set.
 void* NiTPrimitiveArray_bool_scalar_deleting_dtor(NiTPrimitiveArray_bool* self, uint32_t flags)
@@ -454,12 +432,7 @@ void* NiTPrimitiveArray_bool_scalar_deleting_dtor(NiTPrimitiveArray_bool* self, 
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, 0);
+        MemoryManager::Instance().Deallocate(self, false);
     }
 
     return self;
@@ -467,10 +440,6 @@ void* NiTPrimitiveArray_bool_scalar_deleting_dtor(NiTPrimitiveArray_bool* self, 
 }   // namespace ns_NiTPrimitiveArray_bool_scalar_deleting_dtor
 
 // @f4 0x142875f40
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void ImageSpaceEffectBokehDepthOfField_dtor(void*, int);
 
 void* ImageSpaceEffectBokehDepthOfField_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -478,11 +447,7 @@ void* ImageSpaceEffectBokehDepthOfField_scalar_deleting_dtor(void* apArg1, int a
     ImageSpaceEffectBokehDepthOfField_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -498,11 +463,7 @@ struct ImageSpaceEffectOption
     void* pEffectOn_m_pBase; // +0xb8
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char NiTArray_bool_NiTMallocInterface_bool_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* NiFree_NiMemoryDefines(void*, int);
 void* ImageSpaceEffect_dtor(void*);
 
@@ -513,11 +474,7 @@ void* ImageSpaceEffectOption_scalar_deleting_dtor(ImageSpaceEffectOption* apArg1
     ImageSpaceEffect_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

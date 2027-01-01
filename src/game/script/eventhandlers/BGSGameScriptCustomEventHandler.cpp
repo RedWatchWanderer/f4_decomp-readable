@@ -5076,12 +5076,8 @@ extern "C" void BSTScatterTableDefaultKVStorage_dtor_CustomEventTargets(Cls* sel
 // @f4 0x141318eb0  bssystem/BSTSmartPointer.h:165
 namespace ns_BSTSmartPointer_BSScript_Array_BSTSmartPointerIntrusiveRefCount_dtor {
 // Allocator instance used for the block and the lock word that guards it.
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
 
 void BSScript_Array_dtor(RefCountedBlock* object);
-void MemoryManager_UpdateInitState(void*,uint32_t*);
-void MemoryManager_Deallocate(void* allocator, void* object, bool aligned);
 
 // Drops the count of the held block; the last owner runs its finaliser and
 // hands the block to the default allocator.
@@ -5096,10 +5092,7 @@ void BSTSmartPointer_BSScript_Array_BSTSmartPointerIntrusiveRefCount_dtor(RefCou
 
     BSScript_Array_dtor(object);
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, false);
+    MemoryManager::Instance().Deallocate(object, false);
 }
 }   // namespace ns_BSTSmartPointer_BSScript_Array_BSTSmartPointerIntrusiveRefCount_dtor
 

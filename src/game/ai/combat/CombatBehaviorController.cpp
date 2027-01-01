@@ -212,15 +212,10 @@ Record::~Record()
 // @f4 0x1410bf710  game/ai/combat/CombatBehaviorController.cpp:38
 namespace ns_CombatBehaviorController_Start {
 class CombatBehaviorTreeNode;
-extern int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);
 
 static inline void* HeapAlloc(uint64_t size)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer.Allocate(size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
@@ -462,22 +457,12 @@ void CombatBehaviorController_UpdateThread(CombatBehaviorController* apArg1, Com
 // @f4 0x1410bfa50  game/ai/combat/CombatBehaviorController.cpp:90
 namespace ns_CombatBehaviorController_Abort {
 class CombatBehaviorController;
-class MemoryManager;
 class CombatBehaviorController {
 public:
     void Abort();
     void RemoveThread(CombatBehaviorThread *);
 };
-class MemoryManager {
-    friend class CombatBehaviorController;
-public:
-    void Deallocate(void *, bool);
-protected:
-    static void UpdateInitState(char *, unsigned int *);
-};
 
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
 extern __declspec(thread) uint64_t CombatBehaviorController_pCurrentThread;
 
 uint32_t BSTArray_CombatBehaviorThread_BSTArrayHeapAllocator_Add(uint8_t *, uint8_t * *);
@@ -515,10 +500,7 @@ void CombatBehaviorController::Abort()
         newCurrentThread = *(uint8_t **)(self + 0x60);
         if (newCurrentThread != nullptr) {
             CombatBehaviorThread_dtor(newCurrentThread);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-            }
-            ((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Deallocate((void *)(newCurrentThread), false);
+            MemoryManager::Instance().Deallocate((void *)(newCurrentThread), false);
         }
         *(uint64_t *)(self + 0x60) = 0;
     }
@@ -2423,18 +2405,8 @@ RefCell42a* NiPointer_CombatBehaviorResource_operator_assign(RefCell42a* self, R
 
 // @f4 0x1410c2250
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_CombatBehaviorThread {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_CombatBehaviorThread(void** self, uint32_t flags) {
@@ -2449,7 +2421,6 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_CombatBehaviorThread(void** self
 // @f4 0x1410c22a0
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 void BSFixedString_dtor(void*, int);
 
@@ -2459,11 +2430,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_CombatBehaviorResource(void* apA
     BSFixedString_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

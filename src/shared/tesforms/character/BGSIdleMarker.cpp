@@ -165,19 +165,9 @@ void BGSIdleMarker::InitItemImpl()
 
 // @f4 0x140567ff0  shared/tesforms/character/BGSIdleMarker.cpp:120
 namespace ns_BGSIdleMarker_Clone3D {
-class MemoryManager;
 void BGSIdleMarker_Clone3D(uint8_t *self,uint8_t *a1,uint8_t *a2);
-class MemoryManager {
-    friend void BGSIdleMarker_Clone3D(uint8_t *self,uint8_t *a1,uint8_t *a2);
-public:
-    void * Allocate(unsigned __int64, unsigned int, bool);
-protected:
-    static void UpdateInitState(char *, unsigned int *);
-};
 
 extern char bLoadMarkers_uValue_str;
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
 void TESBoundObject_Clone3DMarker(uint8_t *, uint8_t *, uint8_t *, uint8_t *, char *, float);
 
 uint64_t BSFixedString_ctor(uint8_t *);
@@ -228,10 +218,7 @@ void BGSIdleMarker_Clone3D(uint8_t *self,uint8_t *a1,uint8_t *arsp3d)
         v6 = (uint8_t *)(&home_20);
     }
     else {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
-        }
-        this_00 = ((uint8_t *)(((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Allocate(0x1c0, 0x10, true)));
+        this_00 = ((uint8_t *)(MemoryManager::Instance().Allocate(0x1c0, 0x10, true)));
         if (this_00 != nullptr) {
             v7 = (int64_t *)BSFadeNode_ctor(this_00);
         }

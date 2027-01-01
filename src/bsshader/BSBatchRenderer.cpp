@@ -3327,10 +3327,6 @@ struct ArrayHeader {
     int32_t unk04;
 };
 
-extern uint64_t MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(uint64_t*,int*);
-
 void* BSBatchRenderer_GeometryGroup_vector_deleting_dtor(GeometryGroup* data, uint32_t flags)
 {
     if (flags & 2)
@@ -3350,9 +3346,7 @@ void* BSBatchRenderer_GeometryGroup_vector_deleting_dtor(GeometryGroup* data, ui
         ArrayHeader* header = reinterpret_cast<ArrayHeader*>(data) - 1;
         if (flags & 1)
         {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            (*reinterpret_cast<MemoryManager*>(&MemoryManager_Instance_cbuffer)).Deallocate(header, false);
+            MemoryManager::Instance().Deallocate(header, false);
         }
         return header;
     }
@@ -3365,9 +3359,7 @@ void* BSBatchRenderer_GeometryGroup_vector_deleting_dtor(GeometryGroup* data, ui
     }
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        (*reinterpret_cast<MemoryManager*>(&MemoryManager_Instance_cbuffer)).Deallocate(data, false);
+        MemoryManager::Instance().Deallocate(data, false);
     }
     return data;
 }

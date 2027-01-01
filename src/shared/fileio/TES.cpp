@@ -791,8 +791,6 @@ void TES::TES_CleanUpUnusedTextures(bool abWaitForCompletion)
 
 // @f4 0x1400f67c0  shared/fileio/TES.cpp:3138
 namespace ns_TES_UpdateCellAnimations {
-class MemoryManager;
-class ScrapHeap;
 namespace BSJobs {
 class JobList;
 }
@@ -804,13 +802,9 @@ struct Sky
     float fWindAngle;  // 320
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 extern float fCellAppTime;
 extern void* BSTSingletonSDMBase_pinstanceS_FOCollisionListener;
 
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 void ScrapHeap_SetKeepPages(ScrapHeap* heap);
 void ScrapHeap_ClearKeepPages(ScrapHeap* heap);
 void BSWindModifier_SetWind(float yaw, float pitch);
@@ -840,9 +834,7 @@ struct TES
 
 void TES::TES_UpdateCellAnimations(BSJobs::JobList* apJobList)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    ScrapHeap_SetKeepPages(MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer));
+    ScrapHeap_SetKeepPages(MemoryManager::Instance().GetThreadScrapHeap());
 
     TESObjectCELL* pcell = pInteriorCell;
     if (pcell)
@@ -869,9 +861,7 @@ void TES::TES_UpdateCellAnimations(BSJobs::JobList* apJobList)
 
     FOCollisionListener_DealObjectDamage(BSTSingletonSDMBase_pinstanceS_FOCollisionListener);
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    ScrapHeap_ClearKeepPages(MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer));
+    ScrapHeap_ClearKeepPages(MemoryManager::Instance().GetThreadScrapHeap());
 }
 }   // namespace ns_TES_UpdateCellAnimations
 

@@ -9231,15 +9231,11 @@ bool latentMem_ObjectReference_OpenWorkshopSettlementMenu(BSScript::IVirtualMach
 namespace ns_GameScript_mem_ObjectReference_RaidTargetsAvailable {
 typedef uint64_t vfunc_t(...);
 
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
 bool BSStringT_char_1_DynamicMemoryManagementPol_Set(uint8_t *, char *, uint64_t);
 void TESDescription_GetDescription(uint8_t *, uint8_t *, uint8_t *);
 struct Handle { uint32_t iBits; };
 struct Owner { Handle TESObjectREFR_GetHandle(); };
 uint32_t nsWS_Caravan_CanShowMenu(const Handle &, uint8_t *, uint8_t *, uint8_t *, uint8_t *, uint8_t *, bool, bool, bool, bool, bool, uint8_t *, uint32_t);
-void MemoryManager_Deallocate(uint8_t *, uint8_t *, bool);
-void MemoryManager_UpdateInitState(char *, uint32_t *);
 
 uint32_t GameScript_mem_ObjectReference_RaidTargetsAvailable(uint8_t *apVM,uint32_t auiStackID,Owner *apSelf,uint8_t *arg1, int64_t arg2,uint8_t *arg3,uint8_t *arg4,uint8_t *arg5, bool arg6,bool arg7,bool arg8,bool arg9,bool arg10)
 {
@@ -9259,10 +9255,7 @@ uint32_t GameScript_mem_ObjectReference_RaidTargetsAvailable(uint8_t *apVM,uint3
     uint32_t returnVal = nsWS_Caravan_CanShowMenu(apSelf->TESObjectREFR_GetHandle(),arg1,(uint8_t *)&text.f0, arg3,arg4,arg5,arg6,arg7,arg8,arg9,arg10,apVM, auiStackID);
     uint8_t *v1 = text.f0;
     if (text.f0 != nullptr) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState((char *)(&MemoryManager_Instance_cbuffer),&MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer,v1,false);
+        MemoryManager::Instance().Deallocate(v1,false);
     }
     return returnVal;
 }

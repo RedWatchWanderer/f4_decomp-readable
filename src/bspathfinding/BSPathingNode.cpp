@@ -454,10 +454,6 @@ struct MovementMessage
 };
 
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Allocate(void*, int, int, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSPathingLocation_ctor(void*, void*);
 void* BSPathingLocation_dtor(void*);
 void* BSPathingLocation_SetLocation(void*, void*);
@@ -474,11 +470,7 @@ void BSPathingNode::SetTeleportDoor(BSTSmartPointer_BSPathingDoor* aspDoor)
         {
             BSPathingLocation_SetLocation(this, markerLoc);
         }
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x20, 0, 0);
+        void* memory = MemoryManager::Instance().Allocate(0 + 0x20, 0, false);
         Object4* value7 = (Object4*)memory;
         if (memory != 0)
         {

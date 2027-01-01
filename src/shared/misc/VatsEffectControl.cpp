@@ -3799,12 +3799,8 @@ namespace ns_BSTSmartPointer_VatsEffectTarget_BSTSmartPointerIntrusiveRefCount_d
 struct OwnedObject;
 
 // Allocator instance used for the block and the lock word that guards it.
-extern uint64_t MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 
 void VatsEffectTarget_dtor(OwnedObject*);
-void MemoryManager_UpdateInitState(uint64_t*,int*);
-void MemoryManager_Deallocate(uint64_t*,void*,int);
 
 // Drops the count of the held block; the last owner runs its finaliser and
 // hands the block to the default allocator.
@@ -3819,10 +3815,7 @@ void BSTSmartPointer_VatsEffectTarget_BSTSmartPointerIntrusiveRefCount_dtor(RefC
 
     VatsEffectTarget_dtor((OwnedObject*)object);
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, false);
+    MemoryManager::Instance().Deallocate(object, false);
 }
 }   // namespace ns_BSTSmartPointer_VatsEffectTarget_BSTSmartPointerIntrusiveRefCount_dtor
 

@@ -6649,11 +6649,6 @@ void CombatAnimationEvent_dtor(CombatAnimationEvent* self)
 namespace ns_CombatPathStartedEvent_dtor {
 struct CombatPathStartedEvent { char pad00[0x8]; layout::BSTSmartPointer_BSPathingSolution spPath; };   // the members used here
 
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 void BSPathingSolution_dtor(layout::BSPathingSolution*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
@@ -6664,10 +6659,7 @@ void CombatPathStartedEvent_dtor(CombatPathStartedEvent* self)
         long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>(oldPath));
         if (interlockedDecrement == 0) {
             BSPathingSolution_dtor(oldPath);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Instance_cbuffer.Deallocate(reinterpret_cast<char*>(oldPath), false);
+            MemoryManager::Instance().Deallocate(reinterpret_cast<char*>(oldPath), false);
         }
         return;
     }
@@ -9368,9 +9360,6 @@ BSTTuple* BSTTuple_scalar_deleting_dtor_BSPathingRequest(BSTTuple* a_this, unsig
 
 // @f4 0x140de76b0
 namespace ns_BSTTuple_scalar_deleting_dtor_BSPathingSolution {
-extern int MemoryManager_Instance_uiinitFence;
-extern uint64_t MemoryManager_Instance_cbuffer;
-
 struct BSPathingSolution
 {
     long uiRefCount;
@@ -9383,14 +9372,10 @@ struct BSTTuple
 };
 
 void BSPathingSolution_dtor(BSPathingSolution* child);
-void MemoryManager_UpdateInitState(uint64_t*,int*);
-void MemoryManager_Deallocate(uint64_t*,OwnedObject*,int);
 
 static inline void freeObject(void* object)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, (OwnedObject*)object, false);
+    MemoryManager::Instance().Deallocate((OwnedObject*)object, false);
 }
 
 BSTTuple* BSTTuple_scalar_deleting_dtor_BSPathingSolution(BSTTuple* object, uint32_t flags)

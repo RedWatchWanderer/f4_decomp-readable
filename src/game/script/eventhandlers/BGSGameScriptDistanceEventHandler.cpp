@@ -2685,17 +2685,6 @@ void std_function::std_function_dtor_float()
 
 // @f4 0x14147e340
 namespace ns_GameScript_Internal_DistanceEventData_dtor {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-
-inline MemoryManager& GetMemoryManager() {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
-
 namespace BSScript {
 struct Object;
 }
@@ -2714,7 +2703,7 @@ void DistanceEventData::GameScript_Internal_DistanceEventData_dtor() {
     BSScript::Object* held = pObject;
     if (held && BSScript_Object_DecRef(held) == 0) {
         BSScript_Object_dtor(held);
-        GetMemoryManager().Deallocate(held, false);
+        MemoryManager::Instance().Deallocate(held, false);
     }
 }
 }   // namespace ns_GameScript_Internal_DistanceEventData_dtor

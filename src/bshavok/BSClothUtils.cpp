@@ -4868,17 +4868,9 @@ struct hclVectorBuffer
 	unsigned int m_flags;
 };
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(void*, void*);
-
 void BSClothUtils_BSTriShapeBuffer_setupTempBuffer(void*, hclVectorBuffer* arBuffer, unsigned int auiNumElem, Arg3* arpTempBuffer)
 {
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	unsigned __int64 r1 = (unsigned __int64)MemoryManager_Instance_cbuffer.Allocate((unsigned __int64)(auiNumElem) << 4, 0x10, true);
+	unsigned __int64 r1 = (unsigned __int64)MemoryManager::Instance().Allocate((unsigned __int64)(auiNumElem) << 4, 0x10, true);
 	arpTempBuffer->u0 = r1;
 	arBuffer->m_flags = 1;
 	arBuffer->m_stride = 0x10;

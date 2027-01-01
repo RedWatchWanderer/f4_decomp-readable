@@ -3931,12 +3931,8 @@ namespace ns_VATSMenu_lambda_3b9b62ad_operator_call {
 struct VATSCommand;
 struct HitData;
 
-extern "C" int MemoryManager_Instance_uiinitFence;
-extern "C" unsigned char MemoryManager_Instance_cbuffer[];
 extern "C" void* BSTSingletonSDMBase_pinstanceS_VATS;
 
-extern "C" void MemoryManager_UpdateInitState(void*, void*);
-extern "C" void* MemoryManager_Allocate(void*, int, int, int);
 extern "C" VATSCommand* VATSCommand_ctor(void*);
 extern "C" void VATSMenuPrivate_SetVATSCommandValues(VATSCommand*, void*);
 extern "C" bool ActionPoints_IsAttackAction(int);
@@ -3967,12 +3963,7 @@ int VATSMenu_lambda_3b9b62ad_operator_call(void* apThis, ActionInfo* arAction)
 {
     VATSCommand* command;
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-
-    void* allocation = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x130, 0, 0);
+    void* allocation = MemoryManager::Instance().Allocate(0x130, 0, false);
     if (allocation != 0)
     {
         command = VATSCommand_ctor(allocation);
@@ -9215,11 +9206,6 @@ void FXPartInfo::VATSMenuPrivate_VatsMenuObj_FXPartInfo_dtor()
 
 // @f4 0x140be4670  game/interface/menus/VATSMenu.cpp:702
 namespace ns_VATSMenuPrivate_PartInfo_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 void VatsEffectTarget_dtor(VatsEffectTarget*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
@@ -9230,10 +9216,7 @@ void VATSMenuPrivate_PartInfo_dtor(layout::VATSMenuPrivate_PartInfo* self)
         long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>(oldVatsEffectTarget));
         if (interlockedDecrement == 0) {
             VatsEffectTarget_dtor(oldVatsEffectTarget);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Instance_cbuffer.Deallocate(reinterpret_cast<char*>(oldVatsEffectTarget), false);
+            MemoryManager::Instance().Deallocate(reinterpret_cast<char*>(oldVatsEffectTarget), false);
         }
     }
     if (self->spPartObj.m_pObject != 0) {
@@ -9297,11 +9280,6 @@ void VATSMenuPrivate_VatsMenuObj_FXPartInfo_PartInfoInit_dtor(PartInfoInit* apAr
 
 // @f4 0x140be4750
 namespace ns_VATSMenuPrivate_PotentialVATSTarget_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 void VatsEffectTarget_dtor(char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
@@ -9312,10 +9290,7 @@ void VATSMenuPrivate_PotentialVATSTarget_dtor(char* self)
         long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>(oldOcclusionTarget));
         if (interlockedDecrement == 0) {
             VatsEffectTarget_dtor(oldOcclusionTarget);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Instance_cbuffer.Deallocate(oldOcclusionTarget, false);
+            MemoryManager::Instance().Deallocate(oldOcclusionTarget, false);
         }
         return;
     }

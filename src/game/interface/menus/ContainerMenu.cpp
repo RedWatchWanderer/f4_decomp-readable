@@ -321,16 +321,12 @@ struct NiRefObject
 };
 
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void* BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(void*, void*);
 void* ExtraDataList_ctor(void*);
 void* BGSInventoryItem_ctor_ExtraDataList(void*, void*, void*, int);
 void* BGSInventoryItem_dtor(void*);
 void* PowerArmor_GetDefaultBatteryObject();
 void* TESObjectREFR_AddTemporaryInventoryItem(void*, void*);
-void* MemoryManager_Allocate(void*, int, int, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 
 void ContainerMenu::AddTempFusionCore()
 {
@@ -346,11 +342,7 @@ void ContainerMenu::AddTempFusionCore()
         void* value11 = 0;
         if (pfusionObject != 0)
         {
-            if (MemoryManager_Instance_uiinitFence != 2)
-            {
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x28, 0, 0);
+            void* memory = MemoryManager::Instance().Allocate(0 + 0x28, 0, false);
             void* spnewExtra = 0;
             if (memory != 0)
             {

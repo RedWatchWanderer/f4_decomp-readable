@@ -177,10 +177,7 @@ struct BGSMusicTrack
     void LoadConditions(unsigned __int64 auiArg1);
 };
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
 void TESCondition_dtor(unsigned __int64);
-void MemoryManager_UpdateInitState(void*, void*);
 unsigned __int64 TESCondition_ctor(unsigned __int64);
 void TESCondition_LoadCompact(unsigned __int64, unsigned __int64);
 
@@ -190,17 +187,9 @@ void BGSMusicTrack::LoadConditions(unsigned __int64 apFile)
 	if (u102)
 	{
 	TESCondition_dtor(u102);
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+	MemoryManager::Instance().Deallocate((void*)u102, false);
 	}
-	MemoryManager_Instance_cbuffer.Deallocate((void*)u102, false);
-	}
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	unsigned __int64 r4 = (unsigned __int64)MemoryManager_Instance_cbuffer.Allocate(8, 0, false);
+	unsigned __int64 r4 = (unsigned __int64)MemoryManager::Instance().Allocate(8, 0, false);
 	unsigned __int64 v1 = r4;
 	if (r4)
 	{

@@ -3503,7 +3503,6 @@ int32_t CombatBehaviorUseCover_lambda_89ff3d09_operator_call(void** owner)
 // @f4 0x1411c3560  game/ai/combat/CombatBehaviorUseCover.cpp:195
 namespace ns_CombatBehaviorMoveInCover_Initialize {
 struct CombatBehaviorMoveInCover;
-struct MemoryManager;
 struct TreeNode {
     const void* dispatch;
     FixedString name;
@@ -3536,10 +3535,6 @@ inline void CombatBehaviorTree::TreeBuilder::Release() {
     BSTArrayHeapAllocator_dtor(this);
 }
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager*, int32_t*);
-void* MemoryManager_Allocate(MemoryManager*, size_t, uint32_t, bool);
 void CombatBehaviorTreeNode_ctor(TreeNode*);
 CombatBehaviorTree::TreeBuilder* CombatBehaviorTree_AddNode(CombatBehaviorTree::TreeBuilder*, const char*, TreeNode*);
 CombatBehaviorTree::TreeBuilder* CombatBehaviorTree_TreeBuilder_operator_comma(CombatBehaviorTree::TreeBuilder*, CombatBehaviorTree::TreeBuilder*);
@@ -3554,9 +3549,7 @@ int FormatTextBuffer(char*, size_t, const char*, ...);
 
 template<class T>
 inline T* AllocateNode() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return static_cast<T*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(T), 0, false));
+    return static_cast<T*>(MemoryManager::Instance().Allocate(sizeof(T), 0, false));
 }
 
 extern const char CombatBehaviorTreeNodeObject_CombatBehaviorForceSuccess_vftable;

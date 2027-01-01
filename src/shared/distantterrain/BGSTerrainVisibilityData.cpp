@@ -303,20 +303,12 @@ struct BSBitField_BSBitFieldHeapAllocator
 	unsigned int uiArraySize;
 };
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(void*, void*);
-
 void BSBitField_BSBitFieldHeapAllocator_dtor(BSBitField_BSBitFieldHeapAllocator* apThis)
 {
 	if (apThis->uiArraySize > 1)
 	{
 	unsigned __int64 oldBuffer = apThis->pBuffer;
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	MemoryManager_Instance_cbuffer.Deallocate((void*)oldBuffer, false);
+	MemoryManager::Instance().Deallocate((void*)oldBuffer, false);
 	apThis->pBuffer = 0;
 	apThis->Data = 0;
 	}
@@ -409,20 +401,12 @@ struct BSBitField_BSBitFieldHeapAllocator
 	unsigned int uiArraySize;
 };
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(void*, void*);
-
 void BSBitField_BSBitFieldHeapAllocator_DestroyArray(BSBitField_BSBitFieldHeapAllocator* apThis)
 {
 	if (apThis->uiArraySize > 1)
 	{
 	unsigned __int64 oldBuffer = apThis->pBuffer;
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	MemoryManager_Instance_cbuffer.Deallocate((void*)oldBuffer, false);
+	MemoryManager::Instance().Deallocate((void*)oldBuffer, false);
 	apThis->pBuffer = 0;
 	apThis->Data = 0;
 	}

@@ -12,7 +12,7 @@
 #include "shared/BSGFxDisplayObject.h"
 #include "types/BSFixedStringCS.h"
 #include "types/UIMessage.h"
-#include "types/MemoryManager.h"
+#include "MemoryManager.h"
 #include "shared/UsesBSGFXFunctionHandler.h"
 #include "enums/BSEventNotifyControl.h"
 #include "enums/HUDColorTypes.h"
@@ -1157,12 +1157,6 @@ class FunctionHandler { public: struct Params; };
 } }
 
 
-extern char MemoryManager_Instance_cbuffer;      // the memory manager
-extern unsigned int MemoryManager_Instance_uiinitFence;       // its initialization state (2 = ready)
-
-void MemoryManager_UpdateInitState(void* manager, unsigned int* state);
-void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned);
-
 class BSGFxObject
 {
 public:
@@ -1217,9 +1211,7 @@ public:
 
     static void* operator new(size_t size)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
 
     Fn pFunc;       // 0x20
@@ -1248,19 +1240,6 @@ void UsesBSGFXFunctionHandler::AddFunction<ButtonHintDataWithClone>(ButtonHintDa
 
 // @f4 0x140b06710  bsmenu/components/BSGFxFunctionHandler.h:122
 namespace ns_UsesBSGFXFunctionHandler_AddFunction_ButtonHintDataWithClone_Value {
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
-
-inline MemoryManager* GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return &MemoryManager_Instance_cbuffer;
-}
 
 // First base of the hint data: 0x20 bytes with its own vtable.
 struct HintPrimaryBase {
@@ -1319,7 +1298,7 @@ struct UsesBSGFXFunctionHandler : BSTArrayHeapAllocator, BSTArrayBase {
 // Binds a method of the hint into a new callback and appends it to the array (a null entry when allocation fails).
 void UsesBSGFXFunctionHandler::UsesBSGFXFunctionHandler_AddFunction_ButtonHintDataWithClone(ButtonHintDataWithClone* arOwner, HintFunction::Method pMemberFunc, void* arFuncName, void* arFlashTarget)
 {
-    void* memory = MemoryManager_Allocate(GetMemoryManager(), sizeof(HintFunction), 0, false);
+    void* memory = MemoryManager::Instance().Allocate(sizeof(HintFunction), 0, false);
     HintFunction* function = memory ? ConstructHintFunction(memory, arOwner, pMemberFunc, arFuncName, arFlashTarget) : 0;
     PushBack(function);
 }
@@ -1539,17 +1518,11 @@ struct BSGFxShaderFXTarget {
 };
 
 BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* source, void* argument);
-void* MemoryManager_Allocate(void* heap, unsigned __int64 size, unsigned int alignment, bool flag);
-void MemoryManager_UpdateInitState(void* heap, void* state);
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 
 // Constructs a new object from a source and stores it in a smart-pointer slot, releasing the old one.
 void BSGFxObject_make_unique_ptr_char_36(BSGFxShaderFXTarget** arPointer, char* arParam1, void* arParam2)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0xb0, 0, false);
     BSGFxShaderFXTarget* created;
     if (memory) {
         if (arParam1)

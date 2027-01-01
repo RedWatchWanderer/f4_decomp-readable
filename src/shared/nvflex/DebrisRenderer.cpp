@@ -580,7 +580,6 @@ void BSTScatterTableBase::BSTScatterTableBase_KillTable_TESObjectCELL_DebrisNode
 
 // @f4 0x140266cc0  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_lambda_3633d308 {
-class MemoryManager;
 namespace BSPrecomputedVisibility {
 class MultiCellVisibilityData;
 }
@@ -591,16 +590,7 @@ public:
     void UnregisterDynamicObject(NiAVObject *);
 };
 }
-class MemoryManager {
-    friend void BSTScatterTableBase_KillTable_lambda_3633d308(int64_t a1,uint64_t a2,char a3);
-public:
-    void Deallocate(void *, bool);
-protected:
-    static void UpdateInitState(char *, unsigned int *);
-};
 
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t * BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData;
 extern uint8_t * TaskQueueInterface_pInstance;
 void TaskQueueInterface_QueueNodeDetach(uint8_t *, uint8_t *);
@@ -645,10 +635,7 @@ void BSTScatterTableBase_KillTable_lambda_3633d308(int64_t self,uint64_t aFuncto
         }
         if (abFreeMemory != '\0') {
             oldTable = *(uint8_t **)(self + 0x20);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-            }
-            ((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Deallocate((void *)(oldTable), false);
+            MemoryManager::Instance().Deallocate((void *)(oldTable), false);
             *(uint32_t *)(self + 4) = 0;
             *(uint64_t *)(self + 0x20) = 0;
         }

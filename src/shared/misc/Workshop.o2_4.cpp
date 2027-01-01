@@ -10828,23 +10828,15 @@ struct BSPointerHandle_TESObjectREFR
     int iBits; // +0x0
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern uint32_t Workshop_hSharedWorkshopContainer;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void* TESForm_SetTemporary(Object*);
 void Workshop_RefillSharedWorkshopContainer(int);
 Object* TESObjectREFR_ctor(void*);
 BSPointerHandle_TESObjectREFR* TESObjectREFR_GetHandle(Object*, void*);
-void* MemoryManager_Allocate(void*, int32_t, int, bool);
-void* MemoryManager_UpdateInitState(void*, void*);
 
 void TESObjectREFR::Workshop_CreateSharedWorkshopContainer()
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x110, 0x10, 1);
+    void* memory = MemoryManager::Instance().Allocate(0x110, 0x10, true);
     Object* pcontainer;
     if (memory)
     {

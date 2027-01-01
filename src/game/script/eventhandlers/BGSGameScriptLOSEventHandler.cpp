@@ -3154,11 +3154,6 @@ LOSEventData** BSTSmartPointer_operator_assign_LOSEventData(LOSEventData** apThi
 
 // @f4 0x141334e10  bssystem/BSTSmartPointer.h:175
 namespace ns_BSTSmartPointer_operator_assign_BGSGameScriptLOSEventHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 void BSScript_Object_IncRef(char*);
 uint32_t BSScript_Object_DecRef(char*);
 void BSScript_Object_dtor(char*);
@@ -3176,10 +3171,7 @@ layout::BSTSmartPointer_Object* BSTSmartPointer_operator_assign_BGSGameScriptLOS
             uint32_t result3 = BSScript_Object_DecRef(ptmp);
             if (result3 == 0) {
                 BSScript_Object_dtor(ptmp);
-                if (MemoryManager_Instance_uiinitFence != 2) {
-                    MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                }
-                MemoryManager_Instance_cbuffer.Deallocate(ptmp, false);
+                MemoryManager::Instance().Deallocate(ptmp, false);
             }
         }
     }
@@ -3235,10 +3227,6 @@ struct Holder
 {
     uint64_t pPtr;
 };
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern ObjectPool MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(ObjectPool*,int32_t*);
-void MemoryManager_Deallocate(ObjectPool*,void*,uint32_t);
 
 Holder* BSTSmartPointer_scalar_deleting_dtor_LOSEventData(Holder* holder, int flags)
 {
@@ -3251,9 +3239,7 @@ Holder* BSTSmartPointer_scalar_deleting_dtor_LOSEventData(Holder* holder, int fl
 
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, holder, false);
+        MemoryManager::Instance().Deallocate(holder, false);
     }
 
     return holder;

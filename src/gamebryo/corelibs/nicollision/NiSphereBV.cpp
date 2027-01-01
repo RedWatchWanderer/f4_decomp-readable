@@ -128,23 +128,13 @@ NiSphereBV::NiSphereBV(float fRadius, NiPoint3& kCenter)
 
 // @f4 0x141bf0930  gamebryo/corelibs/nicollision/NiSphereBV.cpp:398
 namespace ns_NiSphereBV_ConvertLozengeToSphereBoundingVolume {
-class MemoryManager;
 class NiSphereBV;
-class MemoryManager {
-    friend class NiSphereBV;
-public:
-    void * Allocate(unsigned __int64, unsigned int, bool);
-protected:
-    static void UpdateInitState(char *, unsigned int *);
-};
 class NiSphereBV {
 public:
     static NiBoundingVolume * ConvertLozengeToSphereBoundingVolume(NiStream & kStream);
 };
 
 extern uint8_t NiSphereBV_vftable;
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
 extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
@@ -178,10 +168,7 @@ NiBoundingVolume * NiSphereBV::ConvertLozengeToSphereBoundingVolume(NiStream & k
     v1 = *(int64_t **)(a1 + 0x398);
     v2 = (int64_t)(((NiBinaryStream *)v1)->DoRead(&fRadius, 4));
     v1[1] += v2;
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    }
-    SphereBV *memory = (SphereBV *)((uint8_t *)(((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Allocate(0x18, 0, false)));
+    SphereBV *memory = (SphereBV *)((uint8_t *)(MemoryManager::Instance().Allocate(0x18, 0, false)));
     if (memory) {
         float r = fRadius;
         memory->vt = &NiSphereBV_vftable;

@@ -3939,11 +3939,7 @@ struct std_basic_string_char {
     void std_basic_string_char_std_char_traits_char_std_allocator_char_Tidy(bool _Built, uint64_t _Newsize);
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void memcpy_2(void*, void*, uint64_t);
-void MemoryManager_UpdateInitState(void*, void*);
-void MemoryManager_Deallocate(void*, void*, int);
 
 void std_basic_string_char::std_basic_string_char_std_char_traits_char_std_allocator_char_Tidy(bool _Built, uint64_t _Newsize)
 {
@@ -3952,9 +3948,7 @@ void std_basic_string_char::std_basic_string_char_std_char_traits_char_std_alloc
         uint8_t* _Ptr = data;
         if (1 <= _Newsize)
             memcpy_2(this, _Ptr, _Newsize);
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, _Ptr, 0);
+        MemoryManager::Instance().Deallocate(_Ptr, false);
     }
     _Myres = 0xf;
     _Mysize = _Newsize;

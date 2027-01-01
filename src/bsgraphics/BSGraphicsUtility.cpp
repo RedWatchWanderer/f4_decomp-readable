@@ -364,21 +364,6 @@ uint64_t PackVertexData(unsigned int auiNumVertices, NiPoint3* apPositions, NiPo
 
 // @f4 0x141d26960  bsgraphics/BSGraphicsUtility.cpp:743
 namespace ns_BSGraphics_Utility_CreateTriShape {
-extern char MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-class MemoryManager {
-public:
-  static MemoryManager& GetSingleton()
-  {
-    if (MemoryManager_Instance_uiinitFence != 2) UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return *(MemoryManager*)&MemoryManager_Instance_cbuffer;
-  }
-  void* Allocate(unsigned long long size, unsigned int align, bool aligned);
-  void Deallocate(void* p, bool aligned);
-  ScrapHeap* GetThreadScrapHeap();
-protected:
-  static void UpdateInitState(char* mm, unsigned int* state);
-};
 class NiBound { public: void ComputeFromData(int n, const NiPoint3* p); };
 namespace BSGraphics {
 class TriShape;
@@ -409,8 +394,8 @@ public:
   char pad3[8];
   unsigned long long uiVertexDesc;  // src: reasoned
   char pad4[0x170 - 0x158];
-  static void* operator new(size_t size) { return MemoryManager::GetSingleton().Allocate(size, 0x10, true); }
-  static void operator delete(void* p) { MemoryManager::GetSingleton().Deallocate(p, true); }
+  static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0x10, true); }
+  static void operator delete(void* p) { MemoryManager::Instance().Deallocate(p, true); }
   BSTriShape(void* shape, unsigned long long desc, unsigned int numVerts, unsigned int numTris);
   BSTriShape();
 };
@@ -422,7 +407,7 @@ BSTriShape* CreateTriShape(unsigned int auiNumTriangles, unsigned short* apIndic
   NiColorA* apLandscapeData1, NiColorA* apLandscapeData2, float* apEyeData, bool aGeneratePositionData)
 {
   if (auiNumVertices && auiNumTriangles) {
-    ScrapHeap* pscrapheap = MemoryManager::GetSingleton().GetThreadScrapHeap();
+    ScrapHeap* pscrapheap = MemoryManager::Instance().GetThreadScrapHeap();
     unsigned int uibufsize = 0;
     PackVertexData(auiNumVertices, apPositions, apTexCoords0, apTexCoords1, apNormals, apBinormals, apTangents, apColors,
       apSkinBoneWeights, apSkinBoneIndices, apLandscapeData1, apLandscapeData2, apEyeData, 0, uibufsize, 0, 0, 0, 0);
@@ -454,21 +439,6 @@ BSTriShape* CreateTriShape(unsigned int auiNumTriangles, unsigned short* apIndic
 
 // @f4 0x141d26d40  bsgraphics/BSGraphicsUtility.cpp:812
 namespace ns_BSGraphics_Utility_CreateDynamicTriShape {
-extern char MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-class MemoryManager {
-public:
-  static MemoryManager& GetSingleton()
-  {
-    if (MemoryManager_Instance_uiinitFence != 2) UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return *(MemoryManager*)&MemoryManager_Instance_cbuffer;
-  }
-  void* Allocate(unsigned long long size, unsigned int align, bool aligned);
-  void Deallocate(void* p, bool aligned);
-  ScrapHeap* GetThreadScrapHeap();
-protected:
-  static void UpdateInitState(char* mm, unsigned int* state);
-};
 class NiBound { public: void ComputeFromData(int n, const NiPoint3* p); };
 namespace BSGraphics {
 class DynamicTriShape;
@@ -492,8 +462,8 @@ public:
   char pad[0x120];
   NiBound kBound;
   char pad2[0x1b0 - 0x121];
-  static void* operator new(size_t size) { return MemoryManager::GetSingleton().Allocate(size, 0x10, true); }
-  static void operator delete(void* p) { MemoryManager::GetSingleton().Deallocate(p, true); }
+  static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0x10, true); }
+  static void operator delete(void* p) { MemoryManager::Instance().Deallocate(p, true); }
   BSDynamicTriShape(unsigned long long desc, unsigned int numVerts, unsigned int numTris, unsigned int dynSize);
   void UnlockDynamicData();
 };
@@ -504,7 +474,7 @@ BSDynamicTriShape* CreateDynamicTriShape(unsigned int auiDynamicFlags, unsigned 
   NiPoint3* apBinormals, NiPoint3* apTangents, NiColorA* apColors, NiColorA* apSkinBoneWeights, unsigned char* apSkinBoneIndices,
   NiColorA* apLandscapeData1, NiColorA* apLandscapeData2, float* apEyeData)
 {
-  ScrapHeap* pscrapheap = MemoryManager::GetSingleton().GetThreadScrapHeap();
+  ScrapHeap* pscrapheap = MemoryManager::Instance().GetThreadScrapHeap();
   unsigned int uibufsize = 0;
   unsigned long long uivertexdesc = PackVertexData(auiNumVertices, apPositions, apTexCoords0, apTexCoords1, apNormals, apBinormals, apTangents, apColors,
     apSkinBoneWeights, apSkinBoneIndices, apLandscapeData1, apLandscapeData2, apEyeData, 0, uibufsize, 0, auiDynamicFlags, 0, 0);
@@ -527,21 +497,6 @@ BSDynamicTriShape* CreateDynamicTriShape(unsigned int auiDynamicFlags, unsigned 
 
 // @f4 0x141d27060  bsgraphics/BSGraphicsUtility.cpp:869
 namespace ns_BSGraphics_Utility_CreateSubIndexTriShape {
-extern char MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-class MemoryManager {
-public:
-  static MemoryManager& GetSingleton()
-  {
-    if (MemoryManager_Instance_uiinitFence != 2) UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return *(MemoryManager*)&MemoryManager_Instance_cbuffer;
-  }
-  void* Allocate(unsigned long long size, unsigned int align, bool aligned);
-  void Deallocate(void* p, bool aligned);
-  ScrapHeap* GetThreadScrapHeap();
-protected:
-  static void UpdateInitState(char* mm, unsigned int* state);
-};
 class NiBound { public: void ComputeFromData(int n, const NiPoint3* p); };
 namespace BSGraphics {
 class TriShape;
@@ -562,8 +517,8 @@ public:
   char pad[0x120];
   NiBound kBound;
   char pad2[0x190 - 0x121];
-  static void* operator new(size_t size) { return MemoryManager::GetSingleton().Allocate(size, 0x10, true); }
-  static void operator delete(void* p) { MemoryManager::GetSingleton().Deallocate(p, true); }
+  static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0x10, true); }
+  static void operator delete(void* p) { MemoryManager::Instance().Deallocate(p, true); }
   BSSubIndexTriShape(void* shape, unsigned long long desc, unsigned int numVerts, unsigned int numTris, unsigned int numSegs);
 };
 namespace BSGraphics {
@@ -573,7 +528,7 @@ BSSubIndexTriShape* CreateSubIndexTriShape(unsigned int auiNumTriangles, unsigne
   NiPoint3* apBinormals, NiPoint3* apTangents, NiColorA* apColors, NiColorA* apSkinBoneWeights, unsigned char* apSkinBoneIndices,
   NiColorA* apLandscapeData1, NiColorA* apLandscapeData2, float* apEyeData)
 {
-  ScrapHeap* pscrapheap = MemoryManager::GetSingleton().GetThreadScrapHeap();
+  ScrapHeap* pscrapheap = MemoryManager::Instance().GetThreadScrapHeap();
   unsigned int uibufsize = 0;
   PackVertexData(auiNumVertices, apPositions, apTexCoords0, apTexCoords1, apNormals, apBinormals, apTangents, apColors,
     apSkinBoneWeights, apSkinBoneIndices, apLandscapeData1, apLandscapeData2, apEyeData, 0, uibufsize, 0, 0, 0, 0);
@@ -592,21 +547,6 @@ BSSubIndexTriShape* CreateSubIndexTriShape(unsigned int auiNumTriangles, unsigne
 
 // @f4 0x141d27340  bsgraphics/BSGraphicsUtility.cpp:926
 namespace ns_BSGraphics_Utility_CreateLineShape {
-extern char MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-class MemoryManager {
-public:
-  static MemoryManager& GetSingleton()
-  {
-    if (MemoryManager_Instance_uiinitFence != 2) UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return *(MemoryManager*)&MemoryManager_Instance_cbuffer;
-  }
-  void* Allocate(unsigned long long size, unsigned int align, bool aligned);
-  void Deallocate(void* p, bool aligned);
-  ScrapHeap* GetThreadScrapHeap();
-protected:
-  static void UpdateInitState(char* mm, unsigned int* state);
-};
 class NiBound { public: void ComputeFromData(int n, const NiPoint3* p); };
 namespace BSGraphics {
 class LineShape;
@@ -627,8 +567,8 @@ public:
   char pad[0x120];
   NiBound kBound;
   char pad2[0x170 - 0x121];
-  static void* operator new(size_t size) { return MemoryManager::GetSingleton().Allocate(size, 0x10, true); }
-  static void operator delete(void* p) { MemoryManager::GetSingleton().Deallocate(p, true); }
+  static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0x10, true); }
+  static void operator delete(void* p) { MemoryManager::Instance().Deallocate(p, true); }
   BSLines(void* shape, unsigned long long desc, unsigned int numVerts, unsigned int numLines);
 };
 namespace BSGraphics {
@@ -638,7 +578,7 @@ BSLines* CreateLineShape(unsigned int auiNumLines, unsigned short* apIndices,
   NiPoint3* apBinormals, NiPoint3* apTangents, NiColorA* apColors, NiColorA* apSkinBoneWeights, unsigned char* apSkinBoneIndices,
   NiColorA* apLandscapeData1, NiColorA* apLandscapeData2, float* apEyeData)
 {
-  ScrapHeap* pscrapheap = MemoryManager::GetSingleton().GetThreadScrapHeap();
+  ScrapHeap* pscrapheap = MemoryManager::Instance().GetThreadScrapHeap();
   unsigned int uibufsize = 0;
   PackVertexData(auiNumVertices, apPositions, apTexCoords0, apTexCoords1, apNormals, apBinormals, apTangents, apColors,
     apSkinBoneWeights, apSkinBoneIndices, apLandscapeData1, apLandscapeData2, apEyeData, 0, uibufsize, 0, 0, 0, 0);
@@ -660,35 +600,6 @@ namespace ns_BSGraphics_Utility_CreateDynamicLineShape {
 // Builds a dynamic line shape: packs the vertex streams into a scrap buffer, creates the
 // BSDynamicLines geometry, fills its dynamic data and renderer shape, and computes its bound.
 
-
-// The engine heap.  src: PC_PDB_2019
-class MemoryManager {
-public:
-    // src: PC_PDB_2019 0x1400048a0
-    static MemoryManager& Instance();
-
-    // src: PC_PDB_2019 0x141b0efd0
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-    // src: PC_PDB_2019 0x141b0f2e0
-    void Deallocate(void* block, bool aligned);
-    // src: PC_PDB_2019 0x141b0e470
-    ScrapHeap* GetThreadScrapHeap();
-
-protected:
-    // src: PC_PDB_2019 0x141b0f450
-    static void UpdateInitState(char* manager, uint32_t* state);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& MemoryManager::Instance()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 // src: PC_PDB_2019
 // src: PC_PDB_2019
@@ -1828,20 +1739,6 @@ bool LoadSSFMetadata(const char* apSSFName, Json::Value& arOutJSONRoot)
 
 // @f4 0x141d2a7f0  bsgraphics/BSGraphicsUtility.cpp:2391
 namespace ns_BSGraphics_Utility_ApplySkinningToGeometry_NiPoint3 {
-class MemoryManager {
-public:
-  static void UpdateInitState(char *apInstanceBuffer, unsigned int *apuiInitFence);
-  ScrapHeap *GetThreadScrapHeap();
-};
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager &GetMemoryManager() {
-  if (MemoryManager_Instance_uiinitFence != 2)
-    MemoryManager::UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-  return *reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer);
-}
-
 inline void XMStoreFloat3(NiPoint3 *pDestination, const __m128 &V) {
   __m128 T1 = _mm_shuffle_ps(V, V, _MM_SHUFFLE(1, 1, 1, 1));
   __m128 T2 = _mm_shuffle_ps(V, V, _MM_SHUFFLE(2, 2, 2, 2));
@@ -1870,44 +1767,24 @@ void BSGraphics::Utility::ApplySkinningToGeometry(BSTriShape *apTriShape, NiPoin
                                                   TriShapeDataAccess *apTriShapeDataAccess) {
   unsigned int uivertcount = apTriShape->usVertexCount;
   __m128 *pxmverts = static_cast<__m128 *>(
-      GetMemoryManager().GetThreadScrapHeap()->Allocate(uivertcount * sizeof(__m128), 16));
+      MemoryManager::Instance().GetThreadScrapHeap()->Allocate(uivertcount * sizeof(__m128), 16));
   __m128 *pxmnorms = 0;
   if (apNormalsOut)
     pxmnorms = static_cast<__m128 *>(
-        GetMemoryManager().GetThreadScrapHeap()->Allocate(uivertcount * sizeof(__m128), 16));
+        MemoryManager::Instance().GetThreadScrapHeap()->Allocate(uivertcount * sizeof(__m128), 16));
   ApplySkinningToGeometry(apTriShape, pxmverts, pxmnorms, apTriShapeDataAccess);
   for (unsigned int i = 0; i < uivertcount; ++i) {
     XMStoreFloat3(&apVerticesOut[i], pxmverts[i]);
     if (apNormalsOut)
       XMStoreFloat3(&apNormalsOut[i], pxmnorms[i]);
   }
-  GetMemoryManager().GetThreadScrapHeap()->Deallocate(pxmverts);
-  GetMemoryManager().GetThreadScrapHeap()->Deallocate(pxmnorms);
+  MemoryManager::Instance().GetThreadScrapHeap()->Deallocate(pxmverts);
+  MemoryManager::Instance().GetThreadScrapHeap()->Deallocate(pxmnorms);
 }
 }   // namespace ns_BSGraphics_Utility_ApplySkinningToGeometry_NiPoint3
 
 // @f4 0x141d2b380  bsgraphics/BSGraphicsUtility.cpp:2700
 namespace ns_BSGraphics_Utility_AttachCustomizationRemapExtraData {
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-class MemoryManager
-{
-public:
-    static __forceinline MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    void* Allocate(size_t size, unsigned int alignment, bool alignmentRequired);
-
-protected:
-    static void UpdateInitState(char* storage, unsigned int* state);
-};
-
-
 class NiExtraData : public NiObject
 {
 public:
@@ -1929,7 +1806,7 @@ public:
 
     static __forceinline void* operator new(size_t size)
     {
-        return MemoryManager::GetSingleton().Allocate(size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
     static void operator delete(void* storage);
 
@@ -1976,7 +1853,7 @@ void BSGraphics::Utility::AttachCustomizationRemapExtraData(BSTriShape* apSimple
     if (!size)
         return;
 
-    unsigned char* pdata = static_cast<unsigned char*>(MemoryManager::GetSingleton().Allocate(size, 0, false));
+    unsigned char* pdata = static_cast<unsigned char*>(MemoryManager::Instance().Allocate(size, 0, false));
     NiBinaryExtraData* pextra = new NiBinaryExtraData(size, pdata);
     NiExtraData_SetName(pextra, CustomizationRemapExtraDataKey);
     CreateCustomizationRemapData(apSimpleTriShape, apFaceBonesTriShape, pdata);
@@ -3067,7 +2944,6 @@ void BSGraphics::Utility::UndoCombinations(NiNode* apNode)
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSGraphics_Utility_CombineIntoTriShapes {
-class ScrapHeap;
 struct BSTObjectArenaScrapAllocBase
 {
     BSTObjectArenaScrapAllocBase() throw();
@@ -4330,10 +4206,6 @@ inline XMMATRIX XMMatrixTranslationFromVector(XMVECTOR position) {
 
 class BSTriShape;
 class BSGeometry;
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned *apuiInitFence);
-extern ScrapHeap *MemoryManager_GetThreadScrapHeap(MemoryManager *self);
 extern void *ScrapHeap_Allocate(ScrapHeap *self, size_t aSize, size_t aAlignment);
 extern unsigned __int64 BSGeometry_GetVertexDesc(const BSGeometry *self);
 extern const void *BSDynamicTriShape_LockDynamicDataForRead(BSDynamicTriShape *self);
@@ -4395,8 +4267,7 @@ extern const XMVECTOR xmm_3f800000000000000000000000000000;
 namespace BSGraphics { namespace Utility {
 // src: PC_PDB_2019 0x141d2dd50
 void PrepareSkinningData(BSTriShape *apTriShape, SoftwareSkinningData *apSkinningData) {
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    ScrapHeap *pscrapheap = MemoryManager_GetThreadScrapHeap(reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer));
+    ScrapHeap *pscrapheap = MemoryManager::Instance().GetThreadScrapHeap();
     unsigned __int64 uivertdesc = BSGeometry_GetVertexDesc(apTriShape);
     Instance *pskin = apTriShape->skin;
     apSkinningData->ptrishape = apTriShape->rendererData;
@@ -4497,12 +4368,8 @@ void BSGraphics::Utility::SkinVertex(__m128& avOut, const __m128& avIn, unsigned
 // @f4 0x141d2e360  bsgraphics/BSGraphicsUtility.cpp:2676
 namespace ns_BSGraphics_Utility_ReleaseSkinningData {
 extern "C" {
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t BSGraphics_gRenderer;
 
-void MemoryManager_UpdateInitState(void* allocator, int* lockState);
-void* MemoryManager_GetThreadScrapHeap(void* memoryManager);
 void ScrapHeap_Deallocate(void* heap, void* data);
 void BSDynamicTriShape_UnlockDynamicData(void* ptr);
 void BSGraphics_Renderer_ReleaseTriShapeDataAccess(void* dest, void* src);
@@ -4527,10 +4394,7 @@ struct SoftwareSkinningData
 
 void BSGraphics_Utility_ReleaseSkinningData(SoftwareSkinningData* apSkinningData)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    void* pscrapheap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
+    void* pscrapheap = MemoryManager::Instance().GetThreadScrapHeap();
     ScrapHeap_Deallocate(pscrapheap, apSkinningData->pbonetransf);
 
     if (apSkinningData->uiposstream != 0)

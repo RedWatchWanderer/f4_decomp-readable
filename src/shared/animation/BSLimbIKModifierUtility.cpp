@@ -412,14 +412,8 @@ BSLimbIKModifierUtility* BSLimbIKModifierUtility::BSLimbIKModifierUtility_scalar
 namespace ns_BSLimbIKModifierUtilityCastInfo_scalar_deleting_dtor {
 // The v stamped on this object.  src: RTTI (??_7BSLimbIKModifierUtilityCastInfo@@6B@)
 extern "C" char BSLimbIKModifierUtilityCastInfo_vftable;
-// The shared scrap heap and its one-time initialisation state.  Original: BSLimbIKModifierUtilityCastInfo::scalar deleting destructor. src: reasoned name
-// (the lazy singleton and heap helpers used across this family).
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" char MemoryManager_Instance_cbuffer;
 
 extern "C" void BSLimbIKModifierCastInfo_dtor(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* heap, uint32_t* state);
-extern "C" void MemoryManager_Deallocate(void* heap, void* self, uint32_t zero);
 
 // BSLimbIKModifierUtilityCastInfo.  src: RTTI
 struct BSLimbIKModifierUtilityCastInfo {
@@ -433,9 +427,7 @@ void* BSLimbIKModifierUtilityCastInfo_scalar_deleting_dtor(BSLimbIKModifierUtili
     self->vtable = &BSLimbIKModifierUtilityCastInfo_vftable;
     BSLimbIKModifierCastInfo_dtor(self);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, 0);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }

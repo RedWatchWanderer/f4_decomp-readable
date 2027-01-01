@@ -173,7 +173,6 @@ namespace ns_ExtraDataList_GetWaterCurrentActionArray {
 // ExtraDataList::GetWaterCurrentActionArray
 
 struct ExtraWaterData;
-struct MemoryManager;
 
 namespace BSCurrent {
 class ActionArray {
@@ -239,10 +238,6 @@ namespace ns_ExtraDataList_ClearWaterCurrentActionArray {
 class ExtraDataList;
 extern "C" void* ExtraDataList_GetExtraData(void*, uint8_t);
 extern "C" void BSCurrent_ActionArray_dtor(void*);
-extern "C" int MemoryManager_Instance_uiinitFence;
-extern "C" char MemoryManager_Instance_cbuffer;
-extern "C" void MemoryManager_UpdateInitState(void*, void*);
-extern "C" void MemoryManager_Deallocate(void*, void*, int);
 
 void ExtraDataList_ClearWaterCurrentActionArray(ExtraDataList* self)
 {
@@ -251,9 +246,7 @@ void ExtraDataList_ClearWaterCurrentActionArray(ExtraDataList* self)
     void* q = *(void**)((char*)p + 0x20);
     if (q) {
         BSCurrent_ActionArray_dtor(q);
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, q, 0);
+        MemoryManager::Instance().Deallocate(q, false);
     }
     *(void**)((char*)p + 0x20) = nullptr;
 }
@@ -519,15 +512,11 @@ struct Object3
     unsigned char m2c; // +0x2c
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void* ExtraDataList_AddExtra(void*, Object3*);
 Object2* ExtraDataList_GetExtraData(void*, unsigned char);
 int ExtraDataList_RemoveExtra_uchar(void*, unsigned char);
 Object3* ExtraBendableSplineParams_ctor(void*);
 unsigned char ExtraBendableSplineParams_IsDefault(Object2*);
-void* MemoryManager_Allocate(void*, int, int, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 
 void ExtraDataList_CopyBendableSplineInfo(ExtraDataList* apThis, const TESObjectREFR& arSource)
 {
@@ -541,11 +530,7 @@ void ExtraDataList_CopyBendableSplineInfo(ExtraDataList* apThis, const TESObject
             Object3* value10 = (Object3*)result3;
             if (result3 == 0)
             {
-                if (MemoryManager_Instance_uiinitFence != 2)
-                {
-                    MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                }
-                void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x30, 0, 0);
+                void* memory = MemoryManager::Instance().Allocate(0 + 0x30, 0, false);
                 Object3* value8;
                 if (memory != 0)
                 {
@@ -585,7 +570,6 @@ void* ExtraDataList_GetMaterialSwap(void* a)
 
 // @f4 0x14009abb0  shared/extradata/ExtraDataList.cpp:17103
 namespace ns_ExtraDataList_SetInputEnableLayer {
-struct MemoryManager;
 struct BSTSmartPointerIntrusiveRefCount;
 
 template <class T, class RefCount>
@@ -608,21 +592,13 @@ struct ExtraInputEnableLayer
 };
 
 extern __declspec(thread) int32_t etMemContextS; // current allocation context of this thread
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence; // 2 once the memory manager is initialised
 
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 ExtraInputEnableLayer* ExtraInputEnableLayer_ctor(void* memory);
 InputEnableLayerPtr& BSTSmartPointer_operator_assign_BSInputEnableLayer(InputEnableLayerPtr* self, const InputEnableLayerPtr& other);
 
 inline void* AllocateExtra(size_t size)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 // Remembers the thread's allocation context while another one is active.
@@ -789,10 +765,7 @@ struct BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32
 	unsigned int Size;
 };
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
 unsigned __int64 ExtraDataList_GetExtraData(unsigned __int64, unsigned char);
-void MemoryManager_UpdateInitState(void*, void*);
 unsigned __int64 ExtraObjectSavedDynamicIdles_ctor(unsigned __int64);
 void ExtraDataList_AddExtra(unsigned __int64, unsigned __int64);
 void ExtraObjectSavedDynamicIdles_StoreSavedIdles(unsigned __int64, unsigned __int64, BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32*);
@@ -806,11 +779,7 @@ void ExtraDataList_SetSavedDynamicIdles(unsigned __int64 auiArg0, unsigned __int
 	unsigned __int64 v1 = extraData;
 	if (!extraData)
 	{
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	unsigned __int64 r2 = (unsigned __int64)MemoryManager_Instance_cbuffer.Allocate(0x38, 0, false);
+	unsigned __int64 r2 = (unsigned __int64)MemoryManager::Instance().Allocate(0x38, 0, false);
 	unsigned __int64 v0;
 	if (r2)
 	{
@@ -895,13 +864,8 @@ extern "C" void ExtraObjectSavedUnrecoverableSubgraphs_StoreSavedUnrecoverableSu
     const SubgraphArena& ar1, const SubgraphArena& ar2);
 extern "C" void* ExtraObjectSavedUnrecoverableSubgraphs_ctor(void* pMem);
 extern "C" void ExtraDataList_AddExtra(ExtraDataList* pList, BSExtraData* pExtra);
-extern "C" void MemoryManager_UpdateInitState(char* pBuffer, unsigned int* pFence);
-extern "C" void* MemoryManager_Allocate(void* pManager, unsigned __int64 aSize, unsigned int aAlign, bool aFlag);
 extern "C" void BSReadWriteLock_LockForWrite(BSReadWriteLock* pLock);
 extern "C" void BSReadWriteLock_UnlockWrite(BSReadWriteLock* pLock);
-
-extern char MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
 
 class ExtraDataList {
 public:
@@ -935,9 +899,7 @@ void ExtraDataList::SetSavedUnrecoverableSubgraphs(
     }
     if (arSavedActiveButReleasedSubgraphAC.Size == 0 && arLoadedButToBeReplacedBehaviorRootAC.Size == 0)
         return;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* pMem = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x130, 0, false);
+    void* pMem = MemoryManager::Instance().Allocate(0x130, 0, false);
     ExtraObjectSavedUnrecoverableSubgraphs* pNew = pMem
         ? (ExtraObjectSavedUnrecoverableSubgraphs*)ExtraObjectSavedUnrecoverableSubgraphs_ctor(pMem)
         : 0;
@@ -1143,13 +1105,8 @@ bool ExtraDataList::QAttractionKeywordIgnored(const BGSKeyword* apKeyword) const
 // @f4 0x14009b5d0  shared/extradata/ExtraDataList.cpp:17592
 namespace ns_ExtraDataList_AddIgnoredAttractionKeyword {
 
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
 extern void* ExtraDataList_GetExtraData(void* aList, unsigned char aType);
 extern void ExtraDataList_AddExtra(void* aList, void* aExtra);
-extern void MemoryManager_UpdateInitState(void* aBuffer, void* aFence);
-extern void* MemoryManager_Allocate(void* aPool, unsigned aSize, unsigned aAlign, bool aClear);
 extern void* ExtraIgnoredAttractKeywords_ctor(void* aMemory);
 extern void AddUnique_BGSKeyword_BSTArrayHeapAllocator_ExtraDataList(void* aArray, void* aKeyword);
 
@@ -1158,10 +1115,7 @@ void ExtraDataList_AddIgnoredAttractionKeyword(ExtraDataList* self, const BGSKey
     if (apKeyword == nullptr) return;
     void* pextra = ExtraDataList_GetExtraData(self, EXTRA_IGNORED_ATTRACT_KEYWORDS);
     if (pextra == nullptr) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        void* allocated = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x30, 0, false);
+        void* allocated = MemoryManager::Instance().Allocate(0x30, 0, false);
         if (allocated != nullptr) {
             pextra = ExtraIgnoredAttractKeywords_ctor(allocated);
         } else {
@@ -1369,11 +1323,6 @@ bool ExtraDataList_GetProtectedOverridden(ExtraDataList* owner, bool* arProtecte
 
 // @f4 0x14009b980  shared/extradata/ExtraDataList.cpp:17795
 namespace ns_ExtraDataList_OverrideEssential {
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* manager, int* state) throw();
-
 struct BSExtraData
 {
     virtual ~BSExtraData() throw();
@@ -1406,9 +1355,7 @@ void ExtraDataList::OverrideEssential(bool aEssential)
     ExtraEssentialProtected* extra = (ExtraEssentialProtected*)GetByType(EXTRA_ESSENTIAL_PROTECTED);
     if (!extra)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        void* memory = ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Allocate(0x20, 0, false);
+        void* memory = MemoryManager::Instance().Allocate(0x20, 0, false);
         extra = memory ? new (memory) ExtraEssentialProtected() : 0;
         ExtraDataList_AddExtra(this, extra);
     }
@@ -1418,9 +1365,6 @@ void ExtraDataList::OverrideEssential(bool aEssential)
 
 // @f4 0x14009ba30  shared/extradata/ExtraDataList.cpp:17810
 namespace ns_ExtraDataList_OverrideProtected {
-
-extern "C" char MemoryManager_Instance_cbuffer[1];
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 
 class BSExtraData {
 public:
@@ -1452,10 +1396,7 @@ public:
 
 struct MemHelper : public MemoryManager {
     static void* Alloc32() {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer)->Allocate(0x20, 0, false);
+        return MemoryManager::Instance().Allocate(0x20, 0, false);
     }
 };
 
@@ -1487,7 +1428,6 @@ uint64_t ExtraDataList_GetExtraInvestedGold(void* a)
 // @f4 0x14009bb10  shared/extradata/ExtraDataList.cpp:17831
 namespace ns_ExtraDataList_AddExtraInvestedGold {
 struct ExtraDataList;
-struct MemoryManager;
 
 class ExtraRecord
 {
@@ -1514,19 +1454,13 @@ public:
 
     int32_t gold;
 };
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 
 ExtraInvestedGold* ExtraDataList_GetExtraData(ExtraDataList* extras, uint8_t type);
 void ExtraDataList_AddExtra(ExtraDataList* extras, ExtraInvestedGold* entry);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 
 inline void* AllocateExtra(size_t size)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 void ExtraDataList_AddExtraInvestedGold(ExtraDataList* extras, unsigned int aInvestment)
@@ -1547,12 +1481,6 @@ void ExtraDataList_AddExtraInvestedGold(ExtraDataList* extras, unsigned int aInv
 
 // @f4 0x14009bbc0  shared/extradata/ExtraDataList.cpp:17847
 namespace ns_ExtraDataList_CreateFurnitureEntryData_QueuedFile {
-extern char MemoryManager_Instance_cbuffer;      // the memory manager
-extern int MemoryManager_Instance_uiinitFence;       // its initialization state (2 = ready)
-
-void MemoryManager_UpdateInitState(void* manager, int* state);
-void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned);
-
 struct QueuedFile
 {
     char pad00[0xf];
@@ -1566,9 +1494,7 @@ public:
 
     static void* operator new(size_t size)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
 
     char pad[0x20];
@@ -1595,13 +1521,7 @@ void ExtraDataList::ExtraDataList_CreateFurnitureEntryData_QueuedFile(void* arRe
 // @f4 0x14009bc50  shared/extradata/ExtraDataList.cpp:17857
 namespace ns_ExtraDataList_CreateFurnitureEntryData_IO_TASK_PRIORITY {
 class ExtraDataList;
-// The global memory manager instance.  src: reasoned name
-extern "C" MemoryManager MemoryManager_Instance_cbuffer;
 // Its one-time-init state.  src: reasoned name
-extern "C" int MemoryManager_Instance_uiinitFence;
-
-// The one-time initialiser.  src: reasoned name
-extern "C" void MemoryManager_UpdateInitState(void* aOnce, void* aState);
 
 // Tests the object kind.  src: reasoned name
 extern "C" bool ExtraDataList_HasExtra(void* aObject, unsigned char aKind);
@@ -1619,10 +1539,7 @@ void ExtraDataList_CreateFurnitureEntryData_IO_TASK_PRIORITY(ExtraDataList* aTar
     if (ExtraDataList_HasExtra(aTarget, EXTRA_REF_FURNITURE_ENTRY_DATA))
         return;
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    void* memory = MemoryManager_Instance_cbuffer.Allocate(0x20, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0x20, 0, false);
     if (memory)
         memory = ExtraFurnitureEntryData_ctor(memory, aePriority, arRefrC, 0);
 
@@ -1665,24 +1582,15 @@ struct ExtraDataList
     void SetOverrideVoiceType(VoiceType* voiceType);
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence; // 2 once the memory manager is initialised
-
 ExtraVoiceType* ExtraDataList_GetExtraData(ExtraDataList* list, uint8_t type);
 void ExtraDataList_AddExtra(ExtraDataList* list, BSExtraData* extra);
 BSExtraData* BaseExtraList_UnlinkExtra(BSExtraData** head, uint8_t type);
 void BSReadWriteLock_LockForWrite(uint64_t* lockState);
 void BSReadWriteLock_UnlockWrite(uint64_t* lockState);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 
 inline void* AllocateExtra(size_t size)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 inline ExtraVoiceType* ConstructVoiceType(void* memory)
@@ -1804,10 +1712,7 @@ void ExtraDataList::SetBoneScaleMap(BoneScaleMap* apMap)
     if (apMap) {
         ExtraBoneScaleMap* extra = static_cast<ExtraBoneScaleMap*>(GetByType(EXTRA_ACTOR_BONE_SCALE_MAP));
         if (!extra) {
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            void* memory = MemoryManager_Instance_cbuffer.Allocate(sizeof(ExtraBoneScaleMap), 0, false);
+            void* memory = MemoryManager::Instance().Allocate(sizeof(ExtraBoneScaleMap), 0, false);
             extra = memory ? new (memory) ExtraBoneScaleMap : 0;
             ExtraDataList_AddExtra(this, extra);
         } else {
@@ -2712,10 +2617,7 @@ ExtraRefDataBase::ExtraRefDataBase() : field08(0), field10(0), field12(0x73) {
 void* GetOrCreatePortalLinkedRefData(ExtraDataList* arExtra) {
     ExtraPortalRefData* pextra = ExtraDataList_GetExtraData(arExtra, EXTRA_PORTAL_REF_DATA);
     if (pextra == 0) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        pextra = (ExtraPortalRefData*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);
+        pextra = (ExtraPortalRefData*)MemoryManager::Instance().Allocate(0x20, 0, false);
         if (pextra != 0) {
             new (pextra) ExtraPortalRefData();
         } else {
@@ -2725,10 +2627,7 @@ void* GetOrCreatePortalLinkedRefData(ExtraDataList* arExtra) {
     }
     void* target = pextra->pData;
     if (target == 0) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        target = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 8, 0, 0);
+        target = MemoryManager::Instance().Allocate(8, 0, false);
         if (target != 0) {
             *(void**)target = 0;
         } else {
@@ -6392,12 +6291,7 @@ namespace ns_BSTScatterTableBase_KillTable_ExtraAnimSounds {
 struct RefSlot;
 struct BSTScatterTableEntry;
 struct MapEntryObject;
-void MemoryManager_Deallocate(void*,void*,bool);
-void MemoryManager_UpdateInitState(void*,int*);
 void BSFixedString_dtor(RefSlot*);
-
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 
 struct BSTScatterTableBase {
     uint32_t unk00;
@@ -6442,11 +6336,7 @@ void BSTScatterTableBase_KillTable_ExtraAnimSounds(BSTScatterTableBase* self, vo
                     if (_InterlockedDecrement(&object->refCount) == 0)
                     {
                         BSFixedString_dtor((RefSlot*)&object->unk08);
-                        if (MemoryManager_Instance_uiinitFence != 2)
-                        {
-                            MemoryManager_UpdateInitState((void*)&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                        }
-                        MemoryManager_Deallocate((void*)&MemoryManager_Instance_cbuffer, object, 0);
+                        MemoryManager::Instance().Deallocate(object, false);
                     }
                 }
                 BSFixedString_dtor((RefSlot*)&pentry->slot);
@@ -6456,11 +6346,7 @@ void BSTScatterTableBase_KillTable_ExtraAnimSounds(BSTScatterTableBase* self, vo
         if (abFreeMemory)
         {
             BSTScatterTableEntry* released = self->pTable;
-            if (MemoryManager_Instance_uiinitFence != 2)
-            {
-                MemoryManager_UpdateInitState((void*)&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate((void*)&MemoryManager_Instance_cbuffer, released, 0);
+            MemoryManager::Instance().Deallocate(released, false);
             self->uiSize = 0;
             self->pTable = nullptr;
         }
@@ -7851,7 +7737,6 @@ ExtraIgnoredAttractKeywords::ExtraIgnoredAttractKeywords() : ExtraDataBase(0xc8)
 
 // @f4 0x1400a98a0  shared/extradata/ExtraDataObjects.h:384
 namespace ns_ExtraLock_ctor_ExtraDataList {
-struct MemoryManager;
 struct LockKey;
 
 struct REFR_LOCK
@@ -7875,11 +7760,6 @@ struct ExtraLock
 };
 
 extern const void* ExtraLock_vftable[];
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, uint32_t size, uint32_t alignment, bool aligned);
 
 ExtraLock* ExtraLock_ctor_ExtraDataList(ExtraLock* extra)
 {
@@ -7888,10 +7768,7 @@ ExtraLock* ExtraLock_ctor_ExtraDataList(ExtraLock* extra)
     extra->next = 0;
     extra->linkFlags = 0;
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(REFR_LOCK), 0, false);
+    void* memory = MemoryManager::Instance().Allocate(sizeof(REFR_LOCK), 0, false);
     if (memory)
     {
         extra->lock = new (memory) REFR_LOCK();
@@ -8307,11 +8184,6 @@ void BSSimpleList_ExtraFollowerSwimBreadcrumb_dtor(void* apArg1)
 
 // @f4 0x1400aa700  bscore/BSSimpleList.inl:40
 namespace ns_BSSimpleList_REF_ACTIVATE_DATA_dtor {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
 struct BSSimpleList_REF_ACTIVATE_DATA_ptr
 {
     void* m_item;
@@ -8330,11 +8202,7 @@ void BSSimpleList_REF_ACTIVATE_DATA_ptr::BSSimpleList_REF_ACTIVATE_DATA_dtor()
         if (node)
         {
             node->BSSimpleList_REF_ACTIVATE_DATA_dtor();
-            if (MemoryManager_Instance_uiinitFence != 2)
-            {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, node, false);
+            MemoryManager::Instance().Deallocate(node, false);
         }
         m_pkNext = successor;
     }
@@ -8344,11 +8212,6 @@ void BSSimpleList_REF_ACTIVATE_DATA_ptr::BSSimpleList_REF_ACTIVATE_DATA_dtor()
 
 // @f4 0x1400aa7a0  bscore/BSSimpleList.inl:40
 namespace ns_BSSimpleList_RunOncePackage_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, int flags);
-
 // Releases every node of a singly linked list, recursively releasing each node's own list.
 void BSSimpleList_RunOncePackage_dtor(ListNode* list)
 {
@@ -8358,9 +8221,7 @@ void BSSimpleList_RunOncePackage_dtor(ListNode* list)
         ListNode* node = list->next;
         if (node) {
             BSSimpleList_RunOncePackage_dtor(node);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, node, 0);
+            MemoryManager::Instance().Deallocate(node, false);
         }
         list->next = next;
     }
@@ -8370,11 +8231,6 @@ void BSSimpleList_RunOncePackage_dtor(ListNode* list)
 
 // @f4 0x1400aa840  bscore/BSSimpleList.inl:40
 namespace ns_BSSimpleList_Crime_dtor {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
 struct BSSimpleList_Crime_ptr
 {
     void* m_item;
@@ -8385,11 +8241,7 @@ struct BSSimpleList_Crime_ptr
 
 inline void ReleaseListNode(void* node)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, node, false);
+    MemoryManager::Instance().Deallocate(node, false);
 }
 
 void BSSimpleList_Crime_ptr::BSSimpleList_Crime_dtor()
@@ -8412,11 +8264,6 @@ void BSSimpleList_Crime_ptr::BSSimpleList_Crime_dtor()
 
 // @f4 0x1400aa8e0  bscore/BSSimpleList.inl:40
 namespace ns_BSSimpleList_TESObjectREFR_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, int flags);
-
 // Releases every node of a singly linked list, recursively releasing each node's own list.
 void BSSimpleList_TESObjectREFR_dtor(ListNode* list)
 {
@@ -8426,9 +8273,7 @@ void BSSimpleList_TESObjectREFR_dtor(ListNode* list)
         ListNode* node = list->next;
         if (node) {
             BSSimpleList_TESObjectREFR_dtor(node);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, node, 0);
+            MemoryManager::Instance().Deallocate(node, false);
         }
         list->next = next;
     }
@@ -8438,11 +8283,6 @@ void BSSimpleList_TESObjectREFR_dtor(ListNode* list)
 
 // @f4 0x1400aa980  bscore/BSSimpleList.inl:40
 namespace ns_BSSimpleList_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void*, void*);
-void MemoryManager_Deallocate(void*, void*, int);
-
 struct BSSimpleList {
     int m_item;
     uint8_t pad4[0x4];
@@ -8461,11 +8301,7 @@ void BSSimpleList_dtor(BSSimpleList* list)
             if (obj)
             {
                 BSSimpleList_dtor(obj);
-                if (MemoryManager_Instance_uiinitFence != 2)
-                {
-                    MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                }
-                MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, obj, 0);
+                MemoryManager::Instance().Deallocate(obj, false);
             }
             list->m_pkNext = next;
         } while (list->m_pkNext != nullptr);
@@ -9096,10 +8932,6 @@ template BSTDefaultScatterTable<BSFixedString, NiPoint3>::TableBase::~BSTScatter
 
 // @f4 0x1400ab630
 namespace ns_BSTScatterTableDefaultKVStorage_dtor_ExtraAnimSounds {
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" char MemoryManager_Instance_cbuffer[];
-extern "C" void MemoryManager_UpdateInitState(void*, void*);
-extern "C" void MemoryManager_Deallocate(void*, void*, void*);
 extern "C" void BSFixedString_dtor(void*);
 struct ExtraAnimSounds_SoundData { volatile long uiRefCount; };
 struct S { char pad0[8]; ExtraAnimSounds_SoundData* Value; void* field10; };
@@ -9109,9 +8941,7 @@ void BSTScatterTableDefaultKVStorage_dtor_ExtraAnimSounds(S* self)
         ExtraAnimSounds_SoundData* p = self->Value;
     if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
         BSFixedString_dtor((char*)p + 8);
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, nullptr);
+        MemoryManager::Instance().Deallocate(p, false);
     }
     return BSFixedString_dtor(self);
 }
@@ -9119,10 +8949,6 @@ void BSTScatterTableDefaultKVStorage_dtor_ExtraAnimSounds(S* self)
 
 // @f4 0x1400ab6e0  bscore/BSTScatterTable.h:73
 namespace ns_BSTScatterTableEntry_dtor_ExtraAnimSounds {
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" char MemoryManager_Instance_cbuffer[];
-extern "C" void MemoryManager_UpdateInitState(void*, void*);
-extern "C" void MemoryManager_Deallocate(void*, void*, void*);
 extern "C" void BSFixedString_dtor(void*);
 struct ExtraAnimSounds_SoundData { volatile long uiRefCount; };
 struct BSTScatterTableEntry { char pad0[8]; ExtraAnimSounds_SoundData* Value; void* pNext; };
@@ -9133,9 +8959,7 @@ void BSTScatterTableEntry_dtor_ExtraAnimSounds(BSTScatterTableEntry* self)
     ExtraAnimSounds_SoundData* p = self->Value;
     if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
         BSFixedString_dtor((char*)p + 8);
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, nullptr);
+        MemoryManager::Instance().Deallocate(p, false);
     }
     return BSFixedString_dtor(self);
 }
@@ -9206,19 +9030,13 @@ void BSTSmallArray_SubgraphHandle_1_dtor(BSTSmallArray_SubgraphHandle_1* self)
 
 // @f4 0x1400ab960  bssystem/BSTSmartPointer.h:165
 namespace ns_BSTSmartPointer_BSInputEnableLayer_BSTSmartPointerIntrusiveRefCount_dtor {
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" char MemoryManager_Instance_cbuffer[];
-extern "C" void MemoryManager_UpdateInitState(void*, void*);
-extern "C" void MemoryManager_Deallocate(void*, void*, void*);
 extern "C" uint32_t BSInputEnableLayer_DecRef(void*);
 struct BSTSmartPointer_BSInputEnableLayer { void* pPtr; };
 void BSTSmartPointer_BSInputEnableLayer_BSTSmartPointerIntrusiveRefCount_dtor(BSTSmartPointer_BSInputEnableLayer* self)
 {
     void* p = self->pPtr;
     if (p && BSInputEnableLayer_DecRef(p) == 0) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, nullptr);
+        return MemoryManager::Instance().Deallocate(p, false);
     }
 }
 }   // namespace ns_BSTSmartPointer_BSInputEnableLayer_BSTSmartPointerIntrusiveRefCount_dtor
@@ -9226,12 +9044,8 @@ void BSTSmartPointer_BSInputEnableLayer_BSTSmartPointerIntrusiveRefCount_dtor(BS
 // @f4 0x1400ab9c0  bssystem/BSTSmartPointer.h:165
 namespace ns_BSTSmartPointer_BipedAnim_BSTSmartPointerIntrusiveRefCount_dtor {
 // Allocator instance used for the block and the lock word that guards it.
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 
 void BipedAnim_dtor(RefCountedBlock* object);
-void MemoryManager_UpdateInitState(void* allocator, int* lockState);
-void MemoryManager_Deallocate(void* allocator, void* object, bool aligned);
 
 // Drops the count of the held block; the last owner runs its finaliser and
 // hands the block to the default allocator.
@@ -9246,19 +9060,12 @@ void BSTSmartPointer_BipedAnim_BSTSmartPointerIntrusiveRefCount_dtor(RefCountedB
 
     BipedAnim_dtor(object);
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, false);
+    MemoryManager::Instance().Deallocate(object, false);
 }
 }   // namespace ns_BSTSmartPointer_BipedAnim_BSTSmartPointerIntrusiveRefCount_dtor
 
 // @f4 0x1400aba40  bssystem/BSTSmartPointer.h:165
 namespace ns_BSTSmartPointer_dtor_ExtraAnimSounds {
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" char MemoryManager_Instance_cbuffer[];
-extern "C" void MemoryManager_UpdateInitState(void*, void*);
-extern "C" void MemoryManager_Deallocate(void*, void*, void*);
 extern "C" void BSFixedString_dtor(void*);
 struct SoundData { volatile long uiRefCount; };
 struct BSTSmartPointer_ExtraAnimSounds_SoundData { SoundData* pPtr; };
@@ -9268,9 +9075,7 @@ void BSTSmartPointer_dtor_ExtraAnimSounds(BSTSmartPointer_ExtraAnimSounds_SoundD
     SoundData* p = self->pPtr;
     if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
         BSFixedString_dtor((char*)p + 8);
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, nullptr);
+        return MemoryManager::Instance().Deallocate(p, false);
     }
 }
 }   // namespace ns_BSTSmartPointer_dtor_ExtraAnimSounds
@@ -9389,12 +9194,6 @@ void ExtraAttachRefChildren_dtor(void* self)
 
 // @f4 0x1400abd50  shared/extradata/ExtraDataObjects.h:4021
 namespace ns_ExtraBoneScaleMap_dtor {
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager*, int32_t*);
-void MemoryManager_Deallocate(MemoryManager*, void*, bool);
-
 struct BoneScaleEntries
 {
     void* entries;
@@ -9424,9 +9223,7 @@ void ExtraBoneScaleMap_dtor(ExtraBoneScaleMap* extra)
     if (map)
     {
         BSTScatterTableBase_dtor_BSFixedString_NiPoint3(&map->scales);
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, map, false);
+        MemoryManager::Instance().Deallocate(map, false);
     }
     extra->dispatch = &BSExtraData_vftable;
 }
@@ -9445,12 +9242,8 @@ void ExtraCellWaterEnvMap_dtor(void* self)
 
 // @f4 0x1400abe30  shared/extradata/ExtraDataObjects.h:2405
 namespace ns_ExtraCollisionData_dtor {
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" void* ExtraCollisionData_vftable;
 extern "C" void* BSExtraData_vftable;
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" char MemoryManager_Instance_cbuffer;
 
 struct ExtraCollisionData {
     void* vtable;
@@ -9463,10 +9256,7 @@ extern "C" void ExtraCollisionData_dtor(ExtraCollisionData* self)
 {
     void* p = self->pCollisionData;
     self->vtable = &ExtraCollisionData_vftable;
-    if (MemoryManager_Instance_uiinitFence != 2U) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
+    MemoryManager::Instance().Deallocate(p, false);
     self->vtable = &BSExtraData_vftable;
 }
 }   // namespace ns_ExtraCollisionData_dtor
@@ -9576,21 +9366,14 @@ struct ExtraGIDBuffer
 	unsigned __int64 pBuffer;
 };
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
 extern void* ExtraGIDBuffer_vftable[];
 extern void* BSExtraData_vftable[];
-void MemoryManager_UpdateInitState(void*, void*);
 
 void ExtraGIDBuffer_dtor(ExtraGIDBuffer* apThis)
 {
 	unsigned __int64 u182 = apThis->pBuffer;
 	apThis->pVtable = ExtraGIDBuffer_vftable;
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	MemoryManager_Instance_cbuffer.Deallocate((void*)u182, false);
+	MemoryManager::Instance().Deallocate((void*)u182, false);
 	apThis->pVtable = BSExtraData_vftable;
 }
 }   // namespace ns_ExtraGIDBuffer_dtor
@@ -10303,18 +10086,11 @@ BSTSmartPointer_BSAnimationGraphManager* BSTSmartPointer_operator_assign_BSAnima
 // @f4 0x1400aca50  bssystem/BSTSmartPointer.h:194
 namespace ns_BSTSmartPointer_operator_assign_BSInputEnableLayer_ExtraDataList {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 int BSInputEnableLayer_DecRef(void* ptr);
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void** BSTSmartPointer_operator_assign_BSInputEnableLayer(layout::BSTSmartPointer_BSInputEnableLayer* self, long** aRhs) {
@@ -10343,11 +10119,7 @@ struct BSTSmartPointer_BipedAnim {
     BipedAnim* pPtr;
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-
 void BipedAnim_dtor(BipedAnim* object);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 
 // Reference-counted handle assignment: shares the other handle's object and releases the old one.
 BSTSmartPointer_BipedAnim* BSTSmartPointer_operator_assign_BipedAnim_ExtraDataList(BSTSmartPointer_BipedAnim* handle, BSTSmartPointer_BipedAnim* aRhs)
@@ -10360,9 +10132,7 @@ BSTSmartPointer_BipedAnim* BSTSmartPointer_operator_assign_BipedAnim_ExtraDataLi
         handle->pPtr = incoming;
         if (previous && _InterlockedDecrement(reinterpret_cast<long*>(&previous->uiRefCount)) == 0) {
             BipedAnim_dtor(previous);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(previous, false);
+            MemoryManager::Instance().Deallocate(previous, false);
         }
     }
     return handle;

@@ -2740,12 +2740,7 @@ struct HashMap
     MapEntry* buckets;
 };
 
-extern uint64_t MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
 void BSTScatterTableKernel_NoOpFunctor_CellLoaderTask(MapEntry* entry, CellLoaderTask** value);
-void MemoryManager_UpdateInitState(uint64_t*,int*);
-void MemoryManager_Deallocate(uint64_t*,OwnedObject*,int);
 
 void BSTScatterTableBase_dtor_CellLoaderTask(HashMap* map)
 {
@@ -2765,9 +2760,7 @@ void BSTScatterTableBase_dtor_CellLoaderTask(HashMap* map)
             ++entry;
         }
         void* block = map->buckets;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, (OwnedObject*)block, false);
+        MemoryManager::Instance().Deallocate((OwnedObject*)block, false);
         map->count = 0;
         map->unk08 = 0;
         map->buckets = 0;

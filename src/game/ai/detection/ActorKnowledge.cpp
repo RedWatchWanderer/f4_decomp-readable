@@ -326,12 +326,6 @@ void ActorKnowledge_ClearDetectionState(HolderAt18* holder)
 namespace ns_ActorKnowledge_LoadGame {
 struct BGSLoadFormBuffer;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
-
 void BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(BGSLoadFormBuffer* stream, uint32_t* formID);
 void BGSLoadGameBuffer_LoadDataEndian(BGSLoadFormBuffer* stream, void* data, uint32_t size, uint32_t elementSize);
 void AITimeStamp_LoadGame(AITimeStamp* state, BGSLoadFormBuffer* stream);
@@ -339,9 +333,7 @@ void AITimeStamp_LoadGame(AITimeStamp* state, BGSLoadFormBuffer* stream);
 // Allocates memory from the game heap, setting the heap up first if needed.
 inline void* GameHeapAllocate(size_t size)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 // Reference-counted engine object (NiRefObject: count at 0x08, slot 1 deletes it).

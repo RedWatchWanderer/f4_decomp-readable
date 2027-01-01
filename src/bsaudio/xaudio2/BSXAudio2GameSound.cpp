@@ -1055,27 +1055,16 @@ BSEventNotifyControl BSXAudio2GameSound::ProcessEvent(const BSXAudio2StreamEvent
 
 // @f4 0x141afc4f0  bsaudio/xaudio2/BSXAudio2GameSound.cpp:1654
 namespace ns_BSXAudio2GameSound_ClearDefaultOutputMatrices {
-extern unsigned int MemoryManager_Instance_uiinitFence;
 extern unsigned __int64 pDefaultMonoOutputMatrix;
-extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned __int64 pDefaultStereoOutputMatrix;
-void MemoryManager_UpdateInitState(void*, void*);
 
 void BSXAudio2GameSound_ClearDefaultOutputMatrices()
 {
 	unsigned __int64 oldDefaultMonoOutputMatrix = pDefaultMonoOutputMatrix;
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	MemoryManager_Instance_cbuffer.Deallocate((void*)oldDefaultMonoOutputMatrix, false);
+	MemoryManager::Instance().Deallocate((void*)oldDefaultMonoOutputMatrix, false);
 	unsigned __int64 oldDefaultStereoOutputMatrix = pDefaultStereoOutputMatrix;
 	pDefaultMonoOutputMatrix = 0;
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	MemoryManager_Instance_cbuffer.Deallocate((void*)oldDefaultStereoOutputMatrix, false);
+	MemoryManager::Instance().Deallocate((void*)oldDefaultStereoOutputMatrix, false);
 	pDefaultStereoOutputMatrix = 0;
 }
 }   // namespace ns_BSXAudio2GameSound_ClearDefaultOutputMatrices

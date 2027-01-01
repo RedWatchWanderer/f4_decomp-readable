@@ -9020,13 +9020,8 @@ struct BSResource_EntryDBTraits_CArgs
     void* NameText;
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void BSFixedString_dtor(void** member);
 void BGSCombinedCellGeometryDB_ModelDB_DBTraits_ArgsType_dtor(BSResource_EntryDBTraits_CArgs* object);
-void MemoryManager_UpdateInitState(void*,int*);
-void MemoryManager_Deallocate(void* heap, void* block, bool aligned);
 
 // Scalar deleting destructor: tears the object down and frees it when bit 0 of the flags is set.
 BSResource_EntryDBTraits_CArgs* BSResource_EntryDBTraits_CArgs_scalar_deleting_dtor_ModelDB(BSResource_EntryDBTraits_CArgs* object, unsigned int deleteFlags)
@@ -9035,9 +9030,7 @@ BSResource_EntryDBTraits_CArgs* BSResource_EntryDBTraits_CArgs_scalar_deleting_d
     BGSCombinedCellGeometryDB_ModelDB_DBTraits_ArgsType_dtor(object);
     if (deleteFlags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }

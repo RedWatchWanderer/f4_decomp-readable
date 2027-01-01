@@ -831,10 +831,6 @@ namespace ns_BSBlendTreadTransfInterpolator_vector_deleting_dtor {
 typedef uint64_t code_t(...);
 
 
-extern uint64_t MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSBlendTreadTransfInterpolator_dtor(uint64_t *a1);
 void BSBlendTreadTransfInterpolator_dtor(void);
 
@@ -851,19 +847,13 @@ void * BSBlendTreadTransfInterpolator_vector_deleting_dtor(void *a1,uint32_t a2)
       BSBlendTreadTransfInterpolator_dtor((uint64_t *)(pv2));
     }
     if ((a2 & 1) != 0) {
-      if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer,&MemoryManager_Instance_uiinitFence);
-      }
-      MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer,(void *)((int64_t)a1 - 8),0);
+      MemoryManager::Instance().Deallocate((void *)((int64_t)a1 - 8),false);
     }
     return (void *)((int64_t)a1 - 8);
   }
   BSBlendTreadTransfInterpolator_dtor(static_cast<uint64_t *>(a1));
   if ((a2 & 1) != 0) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-      MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer,&MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer,a1,0);
+    MemoryManager::Instance().Deallocate(a1,false);
   }
   return a1;
 }

@@ -123,7 +123,6 @@ extern void* BSShaderManager_DismembermentTextureArray;
 class ImageSpaceManager;
 extern ImageSpaceManager* ImageSpaceManager_pInstance;
 void* BSsprintf_char_uint64(void*, int, const char*, int, int);
-void* MemoryManager_Deallocate(void*, void*, int32_t);
 void* MemoryManager_UpdateInitState(void*, void*);
 void* BSTArrayHeapAllocator_Deallocate(void*);
 void* BSGraphics_State_DestroyDefaultTextures(void*);
@@ -165,11 +164,7 @@ void BSShaderManager::Free(bool apArg1)
         {
             void* imageSpaceManager = ImageSpaceManager_pInstance;
             ImageSpaceManager_dtor(ImageSpaceManager_pInstance);
-            if (MemoryManager_Instance_uiinitFence != 2)
-            {
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, imageSpaceManager, 0);
+            MemoryManager::Instance().Deallocate(imageSpaceManager, false);
             value10 = imageSpaceManager;
         }
         ImageSpaceManager_pInstance = 0;
@@ -224,22 +219,6 @@ void BSShaderManager::Free(bool apArg1)
 
 // @f4 0x1427d5c60  bsshader/BSShaderManager.cpp:630
 namespace ns_BSShaderManager_Reinitialize {
-struct MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
-inline MemoryManager* GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return &MemoryManager_Instance_cbuffer;
-}
-
 struct ImageSpaceManager;
 
 extern bool BSShaderManager_bInitialized;
@@ -261,10 +240,10 @@ void BSShaderManager_Reinitialize()
     ImageSpaceManager* old = ImageSpaceManager_pInstance;
     if (old) {
         ImageSpaceManager_dtor(old);
-        MemoryManager_Deallocate(GetMemoryManager(), old, false);
+        MemoryManager::Instance().Deallocate(old, false);
         ImageSpaceManager_pInstance = nullptr;
     }
-    void* memory = MemoryManager_Allocate(GetMemoryManager(), 0x1b8, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0x1b8, 0, false);
     ImageSpaceManager_pInstance = memory ? ImageSpaceManager_ctor(memory) : nullptr;
 }
 }   // namespace ns_BSShaderManager_Reinitialize
@@ -1631,12 +1610,7 @@ struct BSTScatterTableBase
 // The object that receives each entry.  src: reasoned name
 struct EntryOwner;
 
-extern uint64_t MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
 void BSShaderManager_lambda_76939555_operator_call(EntryOwner* owner, void* key, uint64_t value);
-void MemoryManager_UpdateInitState(uint64_t* global, int* flag);
-void MemoryManager_Deallocate(uint64_t* global, OwnedObject* block, int mode);
 
 // Hands every chained entry to the owner, then frees the bucket block when asked to.
 void BSTScatterTableBase_KillTable_lambda_76939555(BSTScatterTableBase* map, EntryOwner* aFunctor, bool abFreeMemory)
@@ -1652,9 +1626,7 @@ void BSTScatterTableBase_KillTable_lambda_76939555(BSTScatterTableBase* map, Ent
         }
         if (abFreeMemory) {
             entry = map->pTable;
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, (OwnedObject*)entry, false);
+            MemoryManager::Instance().Deallocate((OwnedObject*)entry, false);
             map->uiSize = 0;
             map->pTable = 0;
         }
@@ -2361,13 +2333,8 @@ BSVisit::BSVisitControl SetExternalEmittanceFunctor::operator()(BSGeometry* apGe
 
 // @f4 0x1427d8c30
 namespace ns_BSTArray_BSGeometry_BSTArrayHeapAllocator_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-
 void BSTArrayBase_dtor(void* object);
 void BSTArrayHeapAllocator_dtor(void* object);
-void MemoryManager_UpdateInitState(void* context, void* kind);
-void MemoryManager_Deallocate(void* context, void* memory, uint32_t flags);
 
 // Array object: allocator block at offset 0, element count at 0x10.
 struct BSTArray_BSGeometry_ptr {
@@ -2386,9 +2353,7 @@ void* BSTArray_BSGeometry_BSTArrayHeapAllocator_scalar_deleting_dtor(BSTArray_BS
     BSTArrayBase_dtor(&object->iSize);
     BSTArrayHeapAllocator_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -2396,10 +2361,6 @@ void* BSTArray_BSGeometry_BSTArrayHeapAllocator_scalar_deleting_dtor(BSTArray_BS
 
 // @f4 0x1427d8cb0
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSReloadShaderI {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSFixedString_dtor(void*, int);
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_BSReloadShaderI(void* apArg1, int apArg2)
@@ -2408,11 +2369,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSReloadShaderI(void* apArg1, in
     BSFixedString_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -2420,12 +2377,6 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSReloadShaderI(void* apArg1, in
 
 // @f4 0x1427d8d10
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSTArray_BSGeometry {
-// The global heap and its singleton state (2 = initialised).
-extern char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void MemoryManager_Deallocate(void* heap, void* block, bool aligned);
-
 struct BSTScatterTableEntry {
     void* Key;  // 00
     char pad08[8];
@@ -2440,11 +2391,7 @@ BSTScatterTableEntry* BSTScatterTableEntry::BSTScatterTableEntry_scalar_deleting
     pNext = NULL;
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -2452,18 +2399,8 @@ BSTScatterTableEntry* BSTScatterTableEntry::BSTScatterTableEntry_scalar_deleting
 
 // @f4 0x1427d8d60
 namespace ns_NiPointer_BSInstanceGroup_scalar_deleting_dtor {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* NiPointer_BSInstanceGroup_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -2480,10 +2417,6 @@ void* NiPointer_BSInstanceGroup_scalar_deleting_dtor(void** self, uint32_t flags
 
 // @f4 0x1427d8dd0
 namespace ns_ImageSpaceManager_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void ImageSpaceManager_dtor(void*, int);
 
 void* ImageSpaceManager_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -2491,11 +2424,7 @@ void* ImageSpaceManager_scalar_deleting_dtor(void* apArg1, int apArg2)
     ImageSpaceManager_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

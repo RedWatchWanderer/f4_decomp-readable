@@ -171,19 +171,11 @@ struct Object4
 };
 
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Allocate(void*, int, int, unsigned char);
-void* MemoryManager_UpdateInitState(void*, void*);
 Object2* NiNode_ctor(void*, int);
 
 void SkyObject::InitSkyObj(Object4* apSkyRoot)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x140, 0x10, 1);
+    void* memory = MemoryManager::Instance().Allocate(0x140, 0x10, true);
     Object2* value4 = (Object2*)memory;
     if (memory != 0)
     {

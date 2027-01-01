@@ -8570,13 +8570,8 @@ struct CombatBehaviorTreeNodeObject1
     void* member;
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern uint64_t MemoryManager_Instance_cbuffer;
-
 void BSFixedString_dtor(void** member);
 void CombatBehaviorTreeNode_dtor(CombatBehaviorTreeNodeObject1* object);
-void MemoryManager_UpdateInitState(uint64_t*,int*);
-void MemoryManager_Deallocate(uint64_t*,OwnedObject*,int);
 
 // Scalar deleting destructor: tears the object down and frees it when bit 0 of the flags is set.
 CombatBehaviorTreeNodeObject1* CombatBehaviorTreeNodeObject1_scalar_deleting_dtor_CombatBehaviorResetResource(CombatBehaviorTreeNodeObject1* object, unsigned int deleteFlags)
@@ -8585,9 +8580,7 @@ CombatBehaviorTreeNodeObject1* CombatBehaviorTreeNodeObject1_scalar_deleting_dto
     CombatBehaviorTreeNode_dtor(object);
     if (deleteFlags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, (OwnedObject*)object, false);
+        MemoryManager::Instance().Deallocate((OwnedObject*)object, false);
     }
     return object;
 }

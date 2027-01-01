@@ -2707,9 +2707,6 @@ void BSScriptInternalCodeTasklet_lambda_c295031e_helper_func_cdecl()
 
 // @f4 0x14277b270  bsscript/BSScriptInternalCodeTasklet.cpp:1984
 namespace ns_BSScriptInternalCodeTasklet_lambda_a448cbea_operator_call {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 namespace BSScript {
 struct Variable;
 }
@@ -2718,8 +2715,6 @@ struct BSScriptArrayPtr;
 
 const BSScriptArrayPtr& BSScript_Variable_AsArrayReference(const BSScript::Variable* apVar);
 void BSScript_Array_dtor(BSScript_Array* apArray);
-void MemoryManager_UpdateInitState(void* apManager, int32_t* apInitState);
-void MemoryManager_Deallocate(void* apManager, void* apMemory, bool abAligned);
 
 struct BSScript_Array {
     volatile long uiRefCount;
@@ -2743,10 +2738,7 @@ struct BSScriptArrayPtr {
         if (pObject) {
             if (_InterlockedDecrement(&pObject->uiRefCount) == 0) {
                 BSScript_Array_dtor(pObject);
-                if (MemoryManager_Instance_uiinitFence != 2) {
-                    MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                }
-                MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, pObject, false);
+                MemoryManager::Instance().Deallocate(pObject, false);
             }
         }
     }

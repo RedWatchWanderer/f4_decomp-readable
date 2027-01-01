@@ -1265,8 +1265,6 @@ struct Object2
     unsigned char m1c;
 };
 
-extern "C" int MemoryManager_Instance_uiinitFence;
-extern "C" unsigned char MemoryManager_Instance_cbuffer[];
 extern "C" void* BSTSingletonSDMBase_pinstanceS_PlayerControls;
 extern "C" void* BSTSingletonSDMBase_pinstanceS_MenuCursor;
 class PlayerCharacter;
@@ -1277,8 +1275,6 @@ extern "C" Object2* WorkbenchMenuBase_InitParams_ctor(void*);
 extern "C" void PipboyManager_ProcessLoweringReason(PipboyManager*);
 extern "C" void PipboyManager_UpdateCursorConstraint(PipboyManager*, bool);
 extern "C" bool PlayerControls_DoAction(void*, int, int);
-extern "C" void* MemoryManager_Allocate(void*, int, int, int);
-extern "C" void MemoryManager_UpdateInitState(void*, void*);
 extern "C" void* InterfaceStrings_QExamineMenu();
 extern "C" void BSUIMessageData_SendUIPtrMessage(void*, int, Object2*);
 extern "C" void MenuCursor_ClearConstraints(void*);
@@ -1302,11 +1298,7 @@ void PipboyManager::LowerPipboy(int aeReason)
         {
             if (bResult)
             {
-                if (MemoryManager_Instance_uiinitFence != 2)
-                {
-                    MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                }
-                void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x28, 0, 0);
+                void* memory = MemoryManager::Instance().Allocate(0 + 0x28, 0, false);
                 Object2* pparams;
                 if (memory != 0)
                 {

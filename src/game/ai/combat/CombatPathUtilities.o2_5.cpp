@@ -7252,7 +7252,6 @@ void CombatPathT_SaveGame_CombatSharedPathT_CombatPathRequestFlyingAttack(uint8_
 namespace ns_CombatPathT_SaveGame_CombatSharedPathT_CombatPath_CombatPathRequestHover_CombatPathDestinationNone {
 struct BGSSaveGameBuffer;
 struct PathRegistry;
-struct MemoryManager;
 struct CombatPathT;
 struct PathRoot;
 struct PathEntry;
@@ -7293,8 +7292,6 @@ struct CombatPathT {
 
 extern "C" {
     extern PathRegistry* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
-    extern MemoryManager MemoryManager_Instance_cbuffer;
-    extern int32_t MemoryManager_Instance_uiinitFence;
     void CombatSharedPathT_CombatPath_SaveGame(CombatPathT*, BGSSaveGameBuffer*);
     void CombatPathRequestHover_SaveGame(const CombatPathRequestHover* snapshot, BGSSaveGameBuffer* buffer);
 
@@ -7302,8 +7299,6 @@ extern "C" {
     void PathingStreamSaveGame_dtor(PathSaveStream*);
     void CombatPathManager_GetPath(PathRegistry*, CombatPathT*, BSTSmartPointer_BSPathingSolution*);
     void BSPathingSolution_dtor(BSPathingSolution*);
-    void MemoryManager_UpdateInitState(MemoryManager*, int32_t*);
-    void MemoryManager_Deallocate(MemoryManager*, void*, bool);
 }
 
 void CombatPathT_SaveGame_CombatSharedPathT_CombatPathRequestHover(CombatPathT* path, BGSSaveGameBuffer* apSaveGameBuffer)
@@ -7321,9 +7316,7 @@ void CombatPathT_SaveGame_CombatSharedPathT_CombatPathRequestHover(CombatPathT* 
         BSPathingSolution* retained = saved.pPtr;
         if (retained && _InterlockedDecrement(&retained->uiRefCount) == 0) {
             BSPathingSolution_dtor(retained);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, retained, false);
+            MemoryManager::Instance().Deallocate(retained, false);
         }
         PathingStreamSaveGame_dtor(&stream);
     }
@@ -7432,7 +7425,6 @@ void SharedOrbitPath::Save(BGSSaveFormBuffer* apSaveGameBuffer)
 namespace ns_CombatPathT_SaveGame_CombatSharedPathT_CombatPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationLocations {
 struct BGSSaveGameBuffer;
 struct PathRegistry;
-struct MemoryManager;
 struct CombatPathT;
 struct PathNode;
 struct PathEntry;
@@ -7479,8 +7471,6 @@ struct CombatPathT {
 
 extern "C" {
     extern PathRegistry* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
-    extern MemoryManager MemoryManager_Instance_cbuffer;
-    extern int32_t MemoryManager_Instance_uiinitFence;
     void CombatSharedPathT_CombatPath_SaveGame(CombatPathT*, BGSSaveGameBuffer*);
     void CombatPathRequestWeightedMultiGoal_SaveGame(PathGoal*, BGSSaveGameBuffer*);
     void CombatPathDestinationLocations_SaveGame(PathSettings*, BGSSaveGameBuffer*);
@@ -7488,8 +7478,6 @@ extern "C" {
     void PathingStreamSaveGame_dtor(PathSaveStream*);
     void CombatPathManager_GetPath(PathRegistry*, CombatPathT*, BSTSmartPointer_BSPathingSolution*);
     void BSPathingSolution_dtor(BSPathingSolution*);
-    void MemoryManager_UpdateInitState(MemoryManager*, int32_t*);
-    void MemoryManager_Deallocate(MemoryManager*, void*, bool);
 }
 
 void CombatPathT_SaveGame_CombatSharedPathT_CombatPath_CombatPathRequestWeightedMultiGoal(CombatPathT* path, BGSSaveGameBuffer* apSaveGameBuffer)
@@ -7507,9 +7495,7 @@ void CombatPathT_SaveGame_CombatSharedPathT_CombatPath_CombatPathRequestWeighted
         BSPathingSolution* retained = saved.pPtr;
         if (retained && _InterlockedDecrement(&retained->uiRefCount) == 0) {
             BSPathingSolution_dtor(retained);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, retained, false);
+            MemoryManager::Instance().Deallocate(retained, false);
         }
         PathingStreamSaveGame_dtor(&stream);
     }

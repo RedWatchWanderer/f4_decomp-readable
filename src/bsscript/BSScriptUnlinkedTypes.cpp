@@ -5472,8 +5472,6 @@ StringBufferRecord* StringBufferRecord::BSScript_UnlinkedTypes_FunctionDebugInfo
 namespace ns_BSScript_UnlinkedTypes_InstructionBuilder_scalar_deleting_dtor {
 struct OwnedObject;
 
-class MemoryManager;
-
 struct InstructionInfo {
     uint32_t eOpcode;
     uint16_t uiNumArguments;
@@ -5495,10 +5493,6 @@ struct InstructionBuilder {
     Target AllArgumentsA;
 };
 
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void*,int*);
-void MemoryManager_Deallocate(void*,OwnedObject*,int);
 void BSScript_UnlinkedTypes_InstructionBuilder_RevertAllArguments(InstructionBuilder* object);
 void BSTArray_BSScript_ByteCode_Argument_BSTArrayHeapAllocator_dtor(Target* target, InstructionInfo* storage);
 
@@ -5515,9 +5509,7 @@ InstructionBuilder* BSScript_UnlinkedTypes_InstructionBuilder_scalar_deleting_dt
     BSTArray_BSScript_ByteCode_Argument_BSTArrayHeapAllocator_dtor(&object->AllArgumentsA, storage);
 
     if (flags & 1) {
-        if ((*&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_UpdateInitState((void*)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate((void*)(&MemoryManager_Instance_cbuffer), (OwnedObject*)object, false);
+        MemoryManager::Instance().Deallocate((OwnedObject*)object, false);
     }
 
     return object;

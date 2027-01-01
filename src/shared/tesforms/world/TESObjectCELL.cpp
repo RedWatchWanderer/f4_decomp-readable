@@ -4844,18 +4844,6 @@ struct BGSSaveLoadGame {
     unsigned char saveLoadData[0x360];
     unsigned iGlobalFlags;
 };
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager*, int*);
-struct MemoryManager {
-    void* Allocate(size_t size, unsigned alignment, bool aligned);
-    static MemoryManager* GetSingleton() {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return &MemoryManager_Instance_cbuffer;
-    }
-};
 extern __declspec(thread) unsigned etMemContextS;
 struct AutoMemContext {
     unsigned previous;
@@ -4875,7 +4863,7 @@ extern BSMultiBound* BSMultiBound_ctor(void*);
 extern BSMultiBoundAABB* BSMultiBoundAABB_ctor(void*);
 extern NiNode* NiNode_ctor(void*, unsigned short);
 inline NiNode* NiNode::Create(unsigned short childCount) {
-    void* storage = MemoryManager::GetSingleton()->Allocate(sizeof(NiNode), 16, true);
+    void* storage = MemoryManager::Instance().Allocate(sizeof(NiNode), 16, true);
     return storage ? NiNode_ctor(storage, childCount) : 0;
 }
 extern FixedString* BSFixedString_ctor_char(FixedString*, const char*);
@@ -4895,14 +4883,14 @@ NiNode* TESObjectCELL::Load3D() {
     if (!root) {
         cCellState = Loading;
         bCellDetached = false;
-        void* memory = MemoryManager::GetSingleton()->Allocate(sizeof(BSMultiBoundNode), 16, true);
+        void* memory = MemoryManager::Instance().Allocate(sizeof(BSMultiBoundNode), 16, true);
         BSMultiBoundNode* cellRoot = memory ? BSMultiBoundNode_ctor(memory) : 0;
         root = cellRoot;
         root->local.m_Translate = NiPoint3_ZERO;
         root->local.m_Rotate = NiMatrix3_IDENTITY;
-        memory = MemoryManager::GetSingleton()->Allocate(sizeof(BSMultiBound), 0, false);
+        memory = MemoryManager::Instance().Allocate(sizeof(BSMultiBound), 0, false);
         BSMultiBound* pcmBound = memory ? BSMultiBound_ctor(memory) : 0;
-        memory = MemoryManager::GetSingleton()->Allocate(sizeof(BSMultiBoundAABB), 16, true);
+        memory = MemoryManager::Instance().Allocate(sizeof(BSMultiBoundAABB), 16, true);
         BSMultiBoundAABB* pcmbaabb = memory ? BSMultiBoundAABB_ctor(memory) : 0;
         NiPoint3 cellLoc;
         if (!(sCellFlags & 1) && exterior) {
@@ -4964,12 +4952,12 @@ NiNode* TESObjectCELL::Load3D() {
         landNode->children.NiTArray_SetSize_NiAVObject_NiTNewInterface(4);
 
         for (size_t i = 0; i < 4; ++i) {
-            memory = MemoryManager::GetSingleton()->Allocate(sizeof(BSMultiBoundNode), 16, true);
+            memory = MemoryManager::Instance().Allocate(sizeof(BSMultiBoundNode), 16, true);
             BSMultiBoundNode* plandnode = memory ? BSMultiBoundNode_ctor(memory) : 0;
             plandnode->cullMode = 1;
-            memory = MemoryManager::GetSingleton()->Allocate(sizeof(BSMultiBound), 0, false);
+            memory = MemoryManager::Instance().Allocate(sizeof(BSMultiBound), 0, false);
             BSMultiBound* pmultibound = memory ? BSMultiBound_ctor(memory) : 0;
-            memory = MemoryManager::GetSingleton()->Allocate(sizeof(BSMultiBoundAABB), 16, true);
+            memory = MemoryManager::Instance().Allocate(sizeof(BSMultiBoundAABB), 16, true);
             pmultibound->spShape = memory ? BSMultiBoundAABB_ctor(memory) : 0;
             plandnode->bound = pmultibound;
             landNode->AttachChild(plandnode, true);

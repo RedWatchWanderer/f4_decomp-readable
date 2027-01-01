@@ -4452,23 +4452,6 @@ void MagicTarget::MagicTarget_QueueSpellDispel(void* apSpell, const uint32_t& ah
 
 // @f4 0x140c6de60  game/magic/MagicTarget.cpp:1070
 namespace ns_MagicTarget_DispelQueuedSpells {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-class MemoryManager
-{
-public:
-    void Deallocate(void* p, bool aligned);
-    static __forceinline MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState((char*)&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *(MemoryManager*)&MemoryManager_Instance_cbuffer;
-    }
-protected:
-    static void MemoryManager_UpdateInitState(char* a, unsigned* b);
-};
-
 template <int A, int B>
 class BSUntypedPointerHandle
 {
@@ -4509,7 +4492,7 @@ public:
         BSPointerHandle<Actor> hCaster;
         BSTSmartPointer_ActiveEffect spActiveEffect;
         SpellDispelData* pNext;
-        static __forceinline void operator delete(void* p) { MemoryManager::GetSingleton().Deallocate(p, false); }
+        static __forceinline void operator delete(void* p) { MemoryManager::Instance().Deallocate(p, false); }
     };
     virtual ~MagicTarget();
     bool Dispel(const MagicItem* apSpell, BSPointerHandle<Actor> ahCaster, ActiveEffect* apEffect);

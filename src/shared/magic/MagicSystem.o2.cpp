@@ -629,12 +629,8 @@ namespace ns_GetMagicItemDescriptionFunctor_operator_call {
 // src: PC_PDB_2019 0x14007c480 (declaration types; members are read and written at byte offsets)
 
 extern uint8_t str_empty_11[];
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t MemoryManager_Instance_uiinitFence[];
 uint8_t* BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign(uint8_t*, uint8_t*);
 void EffectItem_GetDescription(uint8_t*, uint8_t*, uint8_t*, uint8_t*, float, float);
-void MemoryManager_Deallocate(uint8_t*, uint8_t*, bool);
-void MemoryManager_UpdateInitState(uint8_t*, uint8_t*);
 
 int32_t GetMagicItemDescriptionFunctor_operator_call(uint8_t* self, uint8_t* apItem)
 {
@@ -682,10 +678,7 @@ int32_t GetMagicItemDescriptionFunctor_operator_call(uint8_t* self, uint8_t* apI
     }
     uint64_t t8 = *cbuf;
     if (t8 != (uint64_t)0) {
-        if (*(uint32_t*)MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, (uint8_t*)t8, false);
+        MemoryManager::Instance().Deallocate((uint8_t*)t8, false);
         v4 = t8;
     } else {
         v4 = (uint64_t)0;

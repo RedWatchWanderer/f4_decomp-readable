@@ -125,12 +125,8 @@ void BSBound_SaveBinary(uint64_t self, uint64_t arStream)
 
 // @f4 0x141cd7880  bsmain/BSBound.cpp:127
 namespace ns_BSBound_CreateObject {
-extern int MemoryManager_Instance_uiinitFence;
 extern int BSFixedString_QEmptyString_local_static_guard;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 extern unsigned char BSFixedString_QEmptyString_empty[];
-void* MemoryManager_Allocate(void*, int, int, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSFixedString_ctor_char(void*, void*);
 void* NiExtraData_SetName(void*, void*);
 void* BSBound_ctor(void*);
@@ -139,11 +135,7 @@ void atexit_BSFixedString_QEmptyString_empty();
 
 void* BSBound_CreateObject()
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x30, 0, 0);
+    void* memory = MemoryManager::Instance().Allocate(0 + 0x30, 0, false);
     void* pb;
     if (memory != 0)
     {

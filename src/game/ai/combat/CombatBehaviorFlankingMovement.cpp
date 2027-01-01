@@ -19318,13 +19318,8 @@ void* ScalarDeletingDestructor(CombatPathingRequestGeneric<CombatPathingGoalPoli
 // @f4 0x1411289d0
 namespace ns_CombatBehaviorChase_scalar_deleting_dtor {
 struct CombatBehaviorChase;
-struct MemoryManager;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 void CombatBehaviorChase_dtor(CombatBehaviorChase* bundle);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* allocation, bool aligned);
 
 CombatBehaviorChase* CombatBehaviorChase_scalar_deleting_dtor(CombatBehaviorChase* bundle, uint32_t flags)
 {
@@ -19332,9 +19327,7 @@ CombatBehaviorChase* CombatBehaviorChase_scalar_deleting_dtor(CombatBehaviorChas
     const uint32_t releaseStorage = 1;
     if (flags & releaseStorage)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, bundle, false);
+        MemoryManager::Instance().Deallocate(bundle, false);
     }
     return bundle;
 }

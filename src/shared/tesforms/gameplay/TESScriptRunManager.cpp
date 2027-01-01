@@ -601,20 +601,12 @@ struct ScriptRunManager
 	unsigned __int64 pCurrentRunner;
 };
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(void*, void*);
-
 void ScriptRunManager_dtor(ScriptRunManager* apThis)
 {
 	unsigned __int64 oldScriptRunner = apThis->m_pScriptRunner;
 	if (oldScriptRunner)
 	{
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	MemoryManager_Instance_cbuffer.Deallocate((void*)oldScriptRunner, false);
+	MemoryManager::Instance().Deallocate((void*)oldScriptRunner, false);
 	apThis->m_pScriptRunner = 0;
 	apThis->pCurrentRunner = 0;
 	return;

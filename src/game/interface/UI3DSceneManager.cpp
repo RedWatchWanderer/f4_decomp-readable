@@ -1243,11 +1243,7 @@ void MenuLight::AttachLightsToNode(NiNode* apNode)
 // @f4 0x1412b76a0  game/interface/UI3DSceneManager.cpp:731
 // src: PC_PDB_2019 0x1412b76a0 (declaration types; members are read and written at byte offsets)
 
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t MemoryManager_Instance_uiinitFence[];
 void MenuLight_DeleteChildren(uint8_t*);
-void MemoryManager_Deallocate(uint8_t*, uint8_t*, bool);
-void MemoryManager_UpdateInitState(uint8_t*, uint8_t*);
 
 void MenuLight_DeleteChildren(uint8_t* self)
 {
@@ -1262,10 +1258,7 @@ void MenuLight_DeleteChildren(uint8_t* self)
         if (t1 != (uint64_t)0) {
             ((NiRefObject *)t1)->DecRefCount();
         }
-        if (*(uint32_t*)MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, (uint8_t*)t0, false);
+        MemoryManager::Instance().Deallocate((uint8_t*)t0, false);
         v0 = t0;
     } else {
         v0 = (uint64_t)0;

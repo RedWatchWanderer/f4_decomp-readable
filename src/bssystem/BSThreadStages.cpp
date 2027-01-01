@@ -49,11 +49,8 @@ struct BSThreadStagesManager
 	unsigned __int64 pElements;
 };
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_BSThreadStagesManager;
 void BSThreadStagesManager_ForEach_lambda_89f1a5d9(BSThreadStagesManager*, void*);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void BSThreadStagesManager_dtor(BSThreadStagesManager* apThis)
 {
@@ -62,11 +59,7 @@ void BSThreadStagesManager_dtor(BSThreadStagesManager* apThis)
 	unsigned __int64 oldElements = apThis->pElements;
 	if (oldElements)
 	{
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	MemoryManager_Instance_cbuffer.Deallocate((void*)oldElements, false);
+	MemoryManager::Instance().Deallocate((void*)oldElements, false);
 	apThis->pElements = 0;
 	BSTSingletonSDMBase_pinstanceS_BSThreadStagesManager = 0;
 	return;

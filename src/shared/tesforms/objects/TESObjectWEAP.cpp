@@ -2757,9 +2757,6 @@ TESObjectWEAP* TESObjectWEAP::FindEmbeddedWeaponForModAndEquipSlot(BGSMod::Attac
 
 // @f4 0x14034c6e0  shared/tesforms/objects/TESObjectWEAP.cpp:2058
 namespace ns_TESObjectWEAP_SetFireSeconds {
-extern int MemoryManager_Instance_uiinitFence;   // MemoryManager singleton init state
-extern char MemoryManager_Instance_cbuffer;  // MemoryManager singleton
-
 // The thread's current memory context id.
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -2770,9 +2767,6 @@ struct MemoryContextScope
     ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
-
-void MemoryManager_UpdateInitState(void* singleton, int* state) throw();
-void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned) throw();
 
 class BGSProjectile;
 
@@ -2799,9 +2793,7 @@ public:
 
         static void* operator new(size_t size)
         {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+            return MemoryManager::Instance().Allocate(size, 0, false);
         }
         static void operator delete(void* block);
 
@@ -16744,10 +16736,6 @@ template bool BSTDefaultScatterTable<unsigned int, MELEE_ATTACK_SPEED>::TableBas
 // @f4 0x140357260  shared/tesforms/objects/TESObjectWEAP.cpp:2117
 namespace ns_SetRangedData_lambda_37800fb6_unsigned_int {
 extern __declspec(thread) uint32_t etMemContextS;
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void*, void*) throw();
-void* MemoryManager_Allocate(void*, int, int, int) throw();
 
 struct ScopedMemoryContext {
     ScopedMemoryContext(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
@@ -16784,11 +16772,7 @@ void SetRangedData_lambda_37800fb6_unsigned_int(SetRangedDataLambda const& arSet
     if (aSetValue != aDefaultValue && arData.pRangedData == 0)
     {
         ScopedMemoryContext context(0x62);
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        TESObjectWEAP_RangedData* ranged = (TESObjectWEAP_RangedData*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x30, 0, 0);
+        TESObjectWEAP_RangedData* ranged = (TESObjectWEAP_RangedData*)MemoryManager::Instance().Allocate(0x30, 0, false);
         if (ranged)
         {
             ranged->pad00 = 0;
@@ -16976,9 +16960,6 @@ void SetRangedData_lambda_9a19d451_BGSProjectile(const SetProjectileFunctor& arS
 
 // @f4 0x140357890  shared/tesforms/objects/TESObjectWEAP.cpp:2117
 namespace ns_SetRangedData_lambda_bd6032ff_WEAPON_RUMBLE_PATTERN {
-extern int MemoryManager_Instance_uiinitFence;   // MemoryManager singleton init state
-extern char MemoryManager_Instance_cbuffer;  // MemoryManager singleton
-
 // The thread's current memory context id.
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -16989,9 +16970,6 @@ struct MemoryContextScope
     ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
-
-void MemoryManager_UpdateInitState(void* singleton, int* state) throw();
-void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned) throw();
 
 class BGSProjectile;
 
@@ -17018,9 +16996,7 @@ public:
 
         static void* operator new(size_t size)
         {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+            return MemoryManager::Instance().Allocate(size, 0, false);
         }
         static void operator delete(void* block);
 

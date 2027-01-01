@@ -223,24 +223,6 @@ void BGSSoundKeywordMapping_InitializeData(BGSSoundKeywordMapping* self)
 
 // @f4 0x1402db180  shared/tesforms/gameplay/BGSSoundKeywordMapping.cpp:51
 namespace ns_BGSSoundKeywordMapping_ClearData {
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-class MemoryManager {
-public:
-    static MemoryManager* GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    void Deallocate(void* memory, bool aligned);
-
-protected:
-    static void UpdateInitState(char* buffer, unsigned int* fence);
-};
-
 class BGSKeyword;
 class BGSSoundDescriptorForm;
 
@@ -307,7 +289,7 @@ void BGSSoundKeywordMapping::ClearData()
             }
         }
         BSTScatterTableEntry* storage = soundKeywords.entries;
-        MemoryManager::GetSingleton()->Deallocate(storage, false);
+        MemoryManager::Instance().Deallocate(storage, false);
         soundKeywords.size = 0;
         soundKeywords.entries = nullptr;
     } else {
@@ -325,7 +307,7 @@ void BGSSoundKeywordMapping::ClearData()
             }
         }
         BSTScatterTableEntry_unsigned_int_BGSSoundDescriptorForm_ptr* storage = reverbs.entries;
-        MemoryManager::GetSingleton()->Deallocate(storage, false);
+        MemoryManager::Instance().Deallocate(storage, false);
         reverbs.entries = nullptr;
         reverbs.size = 0;
     } else {
@@ -1859,13 +1841,6 @@ ConcreteFormFactory<BGSSoundKeywordMapping, 148>::~ConcreteFormFactory()
 
 // @f4 0x1402dd7c0
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSSoundDescriptorForm_BSTScatterTableDefaultKVStorage {
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence; // 2 once the memory manager is initialised
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* object, bool aligned);
-
 struct BSTScatterTableEntry_unsigned_int_BGSSoundDescriptorForm_ptr
 {
     void* vtable;
@@ -1879,9 +1854,7 @@ BSTScatterTableEntry_unsigned_int_BGSSoundDescriptorForm_ptr* BSTScatterTableEnt
     object->pNext = 0;
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1889,26 +1862,6 @@ BSTScatterTableEntry_unsigned_int_BGSSoundDescriptorForm_ptr* BSTScatterTableEnt
 
 // @f4 0x1402dd810
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSSoundKeywordMapping {
-// MemoryManager: the game's heap.
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(char* object, uint32_t* state);
-    // MemoryManager::Deallocate  // src: modding community (Buffout 4 PDB)
-    void MemoryManager_Deallocate(void* block, bool aligned);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer_global;  // the MemoryManager singleton
-extern uint32_t MemoryManager_Instance_uiinitFence_global;       // its init state (2 when ready)
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence_global != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer_global), &MemoryManager_Instance_uiinitFence_global);
-    }
-    return MemoryManager_Instance_cbuffer_global;
-}
-
 // BSTScatterTableEntry<BGSKeyword*, (a set: no value)>: one slot of the hash table.
 struct BSTScatterTableEntry {
     void* Item;
@@ -1923,7 +1876,7 @@ BSTScatterTableEntry* BSTScatterTableEntry::BSTScatterTableEntry_scalar_deleting
 {
     pNext = nullptr;
     if (flags & 1) {
-        GetMemoryManager().MemoryManager_Deallocate(this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -1932,10 +1885,6 @@ BSTScatterTableEntry* BSTScatterTableEntry::BSTScatterTableEntry_scalar_deleting
 // @f4 0x1402dd860
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
 namespace ns_ConcreteFormFactory_BGSSoundKeywordMapping_148_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern void IFormFactory_dtor(void* factory);
 
@@ -1957,10 +1906,7 @@ ConcreteFormFactory<BGSSoundKeywordMapping, 148>* ConcreteFormFactory_BGSSoundKe
 {
     object->ConcreteFormFactory<BGSSoundKeywordMapping, 148>::~ConcreteFormFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1970,10 +1916,6 @@ ConcreteFormFactory<BGSSoundKeywordMapping, 148>* ConcreteFormFactory_BGSSoundKe
 // @f4 0x1402dd8d0
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
 namespace ns_ConcreteObjectFormFactory_scalar_deleting_dtor_BGSSoundKeywordMapping {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern void IFormFactory_dtor(void* factory);
 
@@ -1995,10 +1937,7 @@ ConcreteFormFactory<BGSSoundKeywordMapping, 148>* ConcreteObjectFormFactory_scal
 {
     object->ConcreteFormFactory<BGSSoundKeywordMapping, 148>::~ConcreteFormFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -2007,10 +1946,6 @@ ConcreteFormFactory<BGSSoundKeywordMapping, 148>* ConcreteObjectFormFactory_scal
 
 // @f4 0x1402dd940
 namespace ns_BGSSoundKeywordMapping_scalar_deleting_dtor {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
-
 struct Member28
 {
 	char data[0x30];
@@ -2041,9 +1976,7 @@ BGSSoundKeywordMapping* BGSSoundKeywordMapping_scalar_deleting_dtor(BGSSoundKeyw
 	TESForm_dtor(apThis);
 	if (auiFlags & 1)
 	{
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Instance_cbuffer.Deallocate(apThis, false);
+		MemoryManager::Instance().Deallocate(apThis, false);
 	}
 	return apThis;
 }
@@ -2063,14 +1996,9 @@ template void BSTArray<BSTTuple<unsigned int,BGSKeyword const*>, BSScrapArrayAll
 
 // @f4 0x1402ddc00  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_BGSSoundKeywordMapping_148_Create {
-class MemoryManager;
 class BGSSoundKeywordMapping;
 enum class ENUM_FORM_ID : int;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t size, unsigned alignment, bool alignmentRequired);
 extern BGSSoundKeywordMapping* BGSSoundKeywordMapping_ctor(void* storage);
 
 template <class Form, ENUM_FORM_ID FormID>
@@ -2086,12 +2014,9 @@ public:
 BGSSoundKeywordMapping* ConcreteFormFactory<BGSSoundKeywordMapping, static_cast<ENUM_FORM_ID>(148)>::Create()
 {
     const int initialized = 2;
-    if (MemoryManager_Instance_uiinitFence != initialized) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
 
     const size_t formSize = 0xa0;
-    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, formSize, 0, false);
+    void* storage = MemoryManager::Instance().Allocate(formSize, 0, false);
     if (storage) {
         return BGSSoundKeywordMapping_ctor(storage);
     }
@@ -2100,11 +2025,6 @@ BGSSoundKeywordMapping* ConcreteFormFactory<BGSSoundKeywordMapping, static_cast<
 }   // namespace ns_ConcreteFormFactory_BGSSoundKeywordMapping_148_Create
 
 // @f4 0x1402ddc50  bscore/BSTScatterTable.h:1666
-class MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BGSSoundDescriptorForm*, BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<unsigned int, BGSSoundDescriptorForm*, BSTScatterTableDefaultKVStorage>*) const;
 
 // @f4 0x1402ddc90  bscore/BSTScatterTable.h:1666

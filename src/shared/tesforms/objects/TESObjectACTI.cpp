@@ -460,9 +460,7 @@ void TESObjectACTI_ClearData(TESObjectACTI *form) {
               next->next = 0;
             }
             ++map.freeCount;
-            if (MemoryManager_Instance_uiinitFence != 2)
-              MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.MemoryManager_Deallocate(removed, false);
+            MemoryManager::Instance().Deallocate(removed, false);
             break;
           }
           previous = entry;
@@ -2940,11 +2938,6 @@ template void BSTDefaultScatterTable<unsigned int, TESCondition*>::TableBase::Ki
 
 // @f4 0x14032a600  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_uint_BGSLocalizedString {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-
-
 void BSFixedStringCS_dtor(BGSLocalizedString* value);
 
 struct BSTScatterTableEntry_unsigned_int_BGSLocalizedString {
@@ -2981,10 +2974,7 @@ void BSTScatterTableBase_KillTable_uint_BGSLocalizedString(HashMap* map, HashMap
         }
         if (abFreeMemory) {
             BSTScatterTableEntry_unsigned_int_BGSLocalizedString* block = map->entries;
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Instance_cbuffer.Deallocate(block, false);
+            MemoryManager::Instance().Deallocate(block, false);
             map->capacity = 0;
             map->entries = 0;
         }
@@ -2999,30 +2989,6 @@ void BSTScatterTableBase_KillTable_uint_BGSLocalizedString(HashMap* map, HashMap
 // @f4 0x14032a6e0  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_TESObjectACTIDefs_RadioReceiverData_BSContainer {
 struct BSTScatterTableDefaultKVStorage {};
-// The engine heap.  src: PC_PDB_2019
-class MemoryManager {
-public:
-    // src: PC_PDB_2019 0x1400048a0
-    static MemoryManager& Instance();
-
-    // src: PC_PDB_2019 0x141b0f2e0
-    void Deallocate(void* block, bool aligned);
-
-protected:
-    // src: PC_PDB_2019 0x141b0f450
-    static void UpdateInitState(char* manager, uint32_t* state);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& MemoryManager::Instance()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 namespace TESObjectACTIDefs {
 // src: PC_PDB_2019
@@ -3150,10 +3116,6 @@ struct BSTScatterTableBase {
 };
 
 extern void TESCondition_dtor(void* object);
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-extern void MemoryManager_UpdateInitState(void* heap, void* state);
-extern void MemoryManager_Deallocate(void* heap, void* memory, bool flag);
 
 // Releases the data of every entry in a container and optionally the entry storage.
 void BSTScatterTableBase_KillTable_TESCondition_BSContainer(BSTScatterTableBase* container, int aFunctor, bool abFreeMemory)
@@ -3169,9 +3131,7 @@ void BSTScatterTableBase_KillTable_TESCondition_BSContainer(BSTScatterTableBase*
                     void* data = entry->Value;
                     if (data) {
                         TESCondition_dtor(data);
-                        if (MemoryManager_Instance_uiinitFence != 2)
-                            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, data, false);
+                        MemoryManager::Instance().Deallocate(data, false);
                     }
                     entry->pNext = 0;
                 }
@@ -3180,9 +3140,7 @@ void BSTScatterTableBase_KillTable_TESCondition_BSContainer(BSTScatterTableBase*
         }
         if (abFreeMemory) {
             void* storage = container->pTable;
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, storage, false);
+            MemoryManager::Instance().Deallocate(storage, false);
             container->uiSize = 0;
             container->pTable = 0;
         }
@@ -3593,40 +3551,23 @@ uint64_t TESForm_DefaultFormIDResolver_TESWaterForm_operator_call(uint64_t self,
 
 // @f4 0x14032b950  bscore/bsthashmaputils.h:36
 namespace ns_BSContainer_HashMapDeleter_operator_call_TESObjectACTIDefs {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*, void*);
-
 int BSContainer_HashMapDeleter_operator_call_TESObjectACTIDefs(void* apArg1, void* apArg2, void* apItem)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence, apItem);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apItem, 0);
+    MemoryManager::Instance().Deallocate(apItem, false);
     return BSContainer::Continue;
 }
 }   // namespace ns_BSContainer_HashMapDeleter_operator_call_TESObjectACTIDefs
 
 // @f4 0x14032b9a0  bscore/bsthashmaputils.h:36
 namespace ns_BSContainer_HashMapDeleter_unsigned_int_TESCondition_operator_call {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void TESCondition_dtor(void*, void*, void*);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 int BSContainer_HashMapDeleter_unsigned_int_TESCondition_operator_call(void* apArg1, void* apArg2, void* apItem)
 {
     if (apItem != 0)
     {
         TESCondition_dtor(apItem, apArg2, apItem);
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apItem, 0);
+        MemoryManager::Instance().Deallocate(apItem, false);
     }
     return BSContainer::Continue;
 }
@@ -3854,13 +3795,6 @@ template void InstantiateVtable<TESObjectACTI>();
 
 // @f4 0x14032ba80
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_TESObjectACTIDefs {
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
 struct BSTScatterTableEntry
 {
     void* vtable;
@@ -3873,9 +3807,7 @@ BSTScatterTableEntry* BSTScatterTableEntry_scalar_deleting_dtor_TESObjectACTIDef
     link->pNext = 0;
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, link, false);
+        MemoryManager::Instance().Deallocate(link, false);
     }
     return link;
 }
@@ -3883,26 +3815,6 @@ BSTScatterTableEntry* BSTScatterTableEntry_scalar_deleting_dtor_TESObjectACTIDef
 
 // @f4 0x14032bad0
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_TESObjectACTI {
-// MemoryManager: the game's heap.
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(char* object, uint32_t* state);
-    // MemoryManager::Deallocate  // src: modding community (Buffout 4 PDB)
-    void MemoryManager_Deallocate(void* block, bool aligned);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer_global;  // the MemoryManager singleton
-extern uint32_t MemoryManager_Instance_uiinitFence_global;       // its init state (2 when ready)
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence_global != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer_global), &MemoryManager_Instance_uiinitFence_global);
-    }
-    return MemoryManager_Instance_cbuffer_global;
-}
-
 // BSTScatterTableEntry<uint, BGSKeyword*>: one slot of the hash table.
 struct BSTScatterTableEntry_unsigned_int_BGSKeyword_ptr {
     uint32_t Key;
@@ -3918,7 +3830,7 @@ BSTScatterTableEntry_unsigned_int_BGSKeyword_ptr* BSTScatterTableEntry_unsigned_
 {
     pNext = nullptr;
     if (flags & 1) {
-        GetMemoryManager().MemoryManager_Deallocate(this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -3926,26 +3838,6 @@ BSTScatterTableEntry_unsigned_int_BGSKeyword_ptr* BSTScatterTableEntry_unsigned_
 
 // @f4 0x14032bb20
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_TESCondition {
-// MemoryManager: the game's heap.
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(char* object, uint32_t* state);
-    // MemoryManager::Deallocate  // src: modding community (Buffout 4 PDB)
-    void MemoryManager_Deallocate(void* block, bool aligned);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer_global;  // the MemoryManager singleton
-extern uint32_t MemoryManager_Instance_uiinitFence_global;       // its init state (2 when ready)
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence_global != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer_global), &MemoryManager_Instance_uiinitFence_global);
-    }
-    return MemoryManager_Instance_cbuffer_global;
-}
-
 // BSTScatterTableEntry<uint, TESCondition*>: one slot of the hash table.
 struct BSTScatterTableEntry_unsigned_int_TESCondition_ptr {
     uint32_t Key;
@@ -3961,7 +3853,7 @@ BSTScatterTableEntry_unsigned_int_TESCondition_ptr* BSTScatterTableEntry_unsigne
 {
     pNext = nullptr;
     if (flags & 1) {
-        GetMemoryManager().MemoryManager_Deallocate(this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -3969,10 +3861,6 @@ BSTScatterTableEntry_unsigned_int_TESCondition_ptr* BSTScatterTableEntry_unsigne
 
 // @f4 0x14032bb70
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSLocalizedString_BSTScatterTableDefaultKVStorage {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSFixedStringCS_dtor(void*, int);
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_BGSLocalizedString_BSTScatterTableDefaultKVStorage(void* apArg1, int apArg2)
@@ -3981,11 +3869,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BGSLocalizedString_BSTScatterTab
     BSFixedStringCS_dtor((char*)apArg1 + 8, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -3994,10 +3878,6 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BGSLocalizedString_BSTScatterTab
 // @f4 0x14032bbe0
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
 namespace ns_ConcreteFormFactory_TESObjectACTI_27_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern void IFormFactory_dtor(void* factory);
 
@@ -4019,10 +3899,7 @@ ConcreteFormFactory<TESObjectACTI, 27>* ConcreteFormFactory_TESObjectACTI_27_sca
 {
     object->ConcreteFormFactory<TESObjectACTI, 27>::~ConcreteFormFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -4032,10 +3909,6 @@ ConcreteFormFactory<TESObjectACTI, 27>* ConcreteFormFactory_TESObjectACTI_27_sca
 // @f4 0x14032bc50
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
 namespace ns_ConcreteObjectFormFactory_TESObjectACTI_27_0_3_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern void IFormFactory_dtor(void* factory);
 
@@ -4057,10 +3930,7 @@ ConcreteFormFactory<TESObjectACTI, 27>* ConcreteObjectFormFactory_TESObjectACTI_
 {
     object->ConcreteFormFactory<TESObjectACTI, 27>::~ConcreteFormFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -4070,25 +3940,15 @@ ConcreteFormFactory<TESObjectACTI, 27>* ConcreteObjectFormFactory_TESObjectACTI_
 // @f4 0x14032bcc0
 namespace ns_TESCondition_scalar_deleting_dtor {
 struct TESCondition;
-struct MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 
 void TESCondition_dtor(TESCondition* object);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
 TESCondition* TESCondition_scalar_deleting_dtor(TESCondition* object, uint32_t flags)
 {
     TESCondition_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -4097,22 +3957,14 @@ TESCondition* TESCondition_scalar_deleting_dtor(TESCondition* object, uint32_t f
 // @f4 0x14032bd20
 namespace ns_TESObjectACTI_scalar_deleting_dtor {
 class TESObjectACTI;
-struct MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 
 void TESObjectACTI_dtor(TESObjectACTI*);
-void MemoryManager_UpdateInitState(MemoryManager*, int32_t*);
-void MemoryManager_Deallocate(MemoryManager*, void*, bool);
 
 TESObjectACTI* TESObjectACTI_scalar_deleting_dtor(TESObjectACTI* activator, uint32_t deleteFlags)
 {
     TESObjectACTI_dtor(activator);
     if (deleteFlags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, activator, false);
+        MemoryManager::Instance().Deallocate(activator, false);
     }
     return activator;
 }
@@ -4146,14 +3998,9 @@ void BSTScatterTableKernel_ConstructEntry_uint_BGSLocalizedString(uint64_t apEnt
 
 // @f4 0x14032bf50  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_TESObjectACTI_27_Create {
-class MemoryManager;
 class TESObjectACTI;
 enum class ENUM_FORM_ID : int;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t size, unsigned alignment, bool alignmentRequired);
 extern TESObjectACTI* TESObjectACTI_ctor(void* storage);
 
 template <class Form, ENUM_FORM_ID FormID>
@@ -4170,12 +4017,9 @@ public:
 TESObjectACTI* ConcreteFormFactory<TESObjectACTI, static_cast<ENUM_FORM_ID>(27)>::DoCreate()
 {
     const int initialized = 2;
-    if (MemoryManager_Instance_uiinitFence != initialized) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
 
     const size_t formSize = 0x148;
-    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, formSize, 0, false);
+    void* storage = MemoryManager::Instance().Allocate(formSize, 0, false);
     if (storage) {
         return TESObjectACTI_ctor(storage);
     }
@@ -4184,7 +4028,6 @@ TESObjectACTI* ConcreteFormFactory<TESObjectACTI, static_cast<ENUM_FORM_ID>(27)>
 }   // namespace ns_ConcreteFormFactory_TESObjectACTI_27_Create
 
 // @f4 0x14032bfa0  bscore/BSTScatterTable.h:1666
-class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);

@@ -905,10 +905,6 @@ void BSTObjectArena_dtor_FunctionMessage(void* apArg1)
 namespace ns_BSTPointerAndFlags_dtor {
 extern "C" int BSScript_Object_DecRef(void* self);
 extern "C" void BSScript_Object_dtor(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" char MemoryManager_Instance_cbuffer;
 
 struct BSTPointerAndFlags {
     uint64_t uiPtrAndFlagsStorage;
@@ -925,10 +921,7 @@ extern "C" void BSTPointerAndFlags_dtor(BSTPointerAndFlags* self)
         return;
     }
     BSScript_Object_dtor(rbx);
-    if (MemoryManager_Instance_uiinitFence != 2U) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, rbx, false);
+    MemoryManager::Instance().Deallocate(rbx, false);
 }
 }   // namespace ns_BSTPointerAndFlags_dtor
 
@@ -938,10 +931,6 @@ template BSTDefaultScatterTable<unsigned __int64, unsigned __int64>::TableBase::
 // @f4 0x14275b760
 namespace ns_BSTScatterTableDefaultKVStorage_dtor_Stack {
 // Releases a reference-counted object held at offset 8 and frees it when the count reaches zero.
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 
 struct Stack {
     volatile long uiRefCount;
@@ -959,10 +948,7 @@ void BSTScatterTableDefaultKVStorage_dtor_Stack(BSTScatterTableDefaultKVStorage*
     Stack* data = holder->Value;
     if (data && _InterlockedDecrement(&data->uiRefCount) == 0) {
         BSScript_Stack_dtor(data);
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(data, false);
+        MemoryManager::Instance().Deallocate(data, false);
     }
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_dtor_Stack
@@ -970,9 +956,6 @@ void BSTScatterTableDefaultKVStorage_dtor_Stack(BSTScatterTableDefaultKVStorage*
 // @f4 0x14275b7c0
 namespace ns_BSTScatterTableDefaultKVStorage_dtor_ScriptNode {
 struct TriggerEnterEventSink;
-
-extern uint64_t MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 
 // Ref-counted block; the count word sits at +0x0.
 struct ScriptNode
@@ -988,8 +971,6 @@ struct BlockHolder
 };
 
 void BSScript_Internal_ScriptNode_dtor(ScriptNode* object);
-void MemoryManager_UpdateInitState(uint64_t*,int*);
-void MemoryManager_Deallocate(uint64_t*,TriggerEnterEventSink*,int);
 void BSFixedString_dtor(void* field);
 
 // Drops the held block, then destroys the string field the holder starts with.
@@ -1001,10 +982,7 @@ void BSTScatterTableDefaultKVStorage_dtor_ScriptNode(BlockHolder* holder)
         {
             BSScript_Internal_ScriptNode_dtor(object);
 
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, (TriggerEnterEventSink*)object, false);
+            MemoryManager::Instance().Deallocate((TriggerEnterEventSink*)object, false);
         }
     }
 
@@ -1015,12 +993,8 @@ void BSTScatterTableDefaultKVStorage_dtor_ScriptNode(BlockHolder* holder)
 // @f4 0x14275b830
 namespace ns_BSTScatterTableDefaultKVStorage_dtor_TargetList {
 extern "C" void BSTScatterTableBase_KillTable_Object_BSTSetKeyValuePolicy(void* self, void* fn, bool flag);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" void BSFixedString_dtor(void* self);
 extern "C" void BSTScatterTableKernel_NoOpFunctor_Object_BSTSetKeyValuePolicy();
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" void* MemoryManager_Instance_cbuffer;
 
 struct TargetList {
     volatile long uiRefCount;
@@ -1037,10 +1011,7 @@ extern "C" void BSTScatterTableDefaultKVStorage_dtor_EventRelay(BSTScatterTableD
     if (rbx != nullptr) {
         if (_InterlockedDecrement(&rbx->uiRefCount) == 0) {
             BSTScatterTableBase_KillTable_Object_BSTSetKeyValuePolicy(reinterpret_cast<uint8_t*>(rbx) + 0x10, &BSTScatterTableKernel_NoOpFunctor_Object_BSTSetKeyValuePolicy, true);
-            if (MemoryManager_Instance_uiinitFence != 2U) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, rbx, false);
+            MemoryManager::Instance().Deallocate(rbx, false);
         }
     }
     BSFixedString_dtor(self);
@@ -1050,10 +1021,6 @@ extern "C" void BSTScatterTableDefaultKVStorage_dtor_EventRelay(BSTScatterTableD
 // @f4 0x14275b8a0
 namespace ns_BSTScatterTableDefaultKVStorage_dtor_VirtualMachine {
 // Releases a reference-counted object held at offset 8 and frees it when the count reaches zero.
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 
 struct Array {
     volatile long uiRefCount;
@@ -1071,32 +1038,24 @@ void BSTScatterTableDefaultKVStorage_dtor_VirtualMachine(BSTScatterTableDefaultK
     Array* data = holder->Value_pArray;
     if (data && _InterlockedDecrement(&data->uiRefCount) == 0) {
         BSScript_Array_dtor(data);
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(data, false);
+        MemoryManager::Instance().Deallocate(data, false);
     }
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_dtor_VirtualMachine
 
 // @f4 0x14275b920
 namespace ns_BSTScatterTableDefaultKVStorage_dtor_uint64_EventRelay {
-extern int MemoryManager_Instance_uiinitFence; extern char MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* pool, int* state);
+
 void BSTScatterTableBase_KillTable_TargetList(void* p, void (*fn)(), bool flag); void BSTScatterTableKernel_NoOpFunctor_TargetList();
 struct BSScript_Internal_EventRelay { volatile long uiRefCount; uint32_t pad; uint64_t pad2; char data[1]; };
 struct BSTScatterTableDefaultKVStorage { void* Key; BSScript_Internal_EventRelay* Value; void Release(); };
-void BSTScatterTableDefaultKVStorage::Release() { BSScript_Internal_EventRelay* b = Value; if (b && _InterlockedDecrement(&b->uiRefCount) == 0) { BSTScatterTableBase_KillTable_TargetList(b->data, &BSTScatterTableKernel_NoOpFunctor_TargetList, true); if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence); ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(b, false); } }
+void BSTScatterTableDefaultKVStorage::Release() { BSScript_Internal_EventRelay* b = Value; if (b && _InterlockedDecrement(&b->uiRefCount) == 0) { BSTScatterTableBase_KillTable_TargetList(b->data, &BSTScatterTableKernel_NoOpFunctor_TargetList, true); MemoryManager::Instance().Deallocate(b, false); } }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_dtor_uint64_EventRelay
 
 // @f4 0x14275b980
 namespace ns_BSTScatterTableDefaultKVStorage_dtor_uint64_Object {
 extern "C" int BSScript_Object_DecRef(void* self);
 extern "C" void BSScript_Object_dtor(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" void* MemoryManager_Instance_cbuffer;
 
 struct BSTScatterTableDefaultKVStorage {
     uint8_t unk00[8];
@@ -1113,29 +1072,18 @@ extern "C" void BSTScatterTableDefaultKVStorage_dtor_uint64_Object(BSTScatterTab
         return;
     }
     BSScript_Object_dtor(rbx);
-    if (MemoryManager_Instance_uiinitFence != 2U) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, rbx, false);
+    MemoryManager::Instance().Deallocate(rbx, false);
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_dtor_uint64_Object
 
 // @f4 0x14275b9e0
 namespace ns_BSTScatterTableDefaultKVStorage_dtor_Struct {
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* manager, int* state);
-void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
-
 class Struct
 {
 public:
     static void operator delete(void* memory)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
+        MemoryManager::Instance().Deallocate(memory, false);
     }
 
     volatile long uiRefCount;
@@ -1173,14 +1121,9 @@ struct BSTScatterTableEntry
     uint64_t pNext;
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-
 extern "C" long _InterlockedDecrement(long* addend);
 
 void BSScript_Stack_dtor(Stack* object);
-void MemoryManager_UpdateInitState(unsigned char* manager, int* state);
-void MemoryManager_Deallocate(unsigned char* manager, void* object, int flags);
 
 void BSTScatterTableEntry_dtor_Stack(BSTScatterTableEntry* reference)
 {
@@ -1191,9 +1134,7 @@ void BSTScatterTableEntry_dtor_Stack(BSTScatterTableEntry* reference)
         if (_InterlockedDecrement(&object->uiRefCount) == 0)
         {
             BSScript_Stack_dtor(object);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, 0);
+            MemoryManager::Instance().Deallocate(object, false);
         }
     }
 }
@@ -1202,11 +1143,6 @@ void BSTScatterTableEntry_dtor_Stack(BSTScatterTableEntry* reference)
 // @f4 0x14275baa0  bscore/BSTScatterTable.h:73
 namespace ns_BSTScatterTableEntry_dtor_ScriptNode {
 extern "C" void BSScript_Internal_ScriptNode_dtor(void* object);
-extern "C" void MemoryManager_UpdateInitState(void* manager, void* state);
-extern "C" void MemoryManager_Deallocate(void* manager, void* object, bool unk);
-
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" uint8_t MemoryManager_Instance_cbuffer[];
 
 // The engine's fixed string, used as the base class.  src: modding community (BSFixedString)
 class BSFixedString
@@ -1241,9 +1177,7 @@ void BSTScatterTableEntry_dtor_ScriptNode(Derived* self)
         if (_InterlockedDecrement(&ref->uiRefCount) == 0)
         {
             BSScript_Internal_ScriptNode_dtor(ref);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ref, false);
+            MemoryManager::Instance().Deallocate(ref, false);
         }
     }
 
@@ -1253,10 +1187,6 @@ void BSTScatterTableEntry_dtor_ScriptNode(Derived* self)
 
 // @f4 0x14275bb20  bscore/BSTScatterTable.h:73
 namespace ns_BSTScatterTableEntry_dtor_VirtualMachine {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 struct Array {
     long uiRefCount;  // 00
 };
@@ -1275,10 +1205,7 @@ void BSTScatterTableEntry_dtor_VirtualMachine(BSTScatterTableEntry* holder)
     holder->pNext = 0;
     if (object && _InterlockedDecrement(&object->uiRefCount) == 0) {
         BSScript_Array_dtor(object);
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 }
 }   // namespace ns_BSTScatterTableEntry_dtor_VirtualMachine
@@ -1286,10 +1213,6 @@ void BSTScatterTableEntry_dtor_VirtualMachine(BSTScatterTableEntry* holder)
 // @f4 0x14275bba0  bscore/BSTScatterTable.h:73
 namespace ns_BSTScatterTableEntry_dtor_EventRelay {
 // Releases a reference to a shared hash map block and frees it when the last reference goes away.
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 
 struct SharedMap;
 
@@ -1321,10 +1244,7 @@ void BSTScatterTableEntry_dtor_EventRelay(BSTScatterTableEntry* handle)
     handle->pNext = 0;
     if (block && _InterlockedDecrement(&block->uiRefCount) == 0) {
         BSTScatterTableBase_KillTable_TargetList(&block->map, BSTScatterTableKernel_NoOpFunctor_TargetList, true);
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(block, false);
+        MemoryManager::Instance().Deallocate(block, false);
     }
 }
 }   // namespace ns_BSTScatterTableEntry_dtor_EventRelay
@@ -1333,10 +1253,6 @@ void BSTScatterTableEntry_dtor_EventRelay(BSTScatterTableEntry* handle)
 namespace ns_BSTScatterTableEntry_dtor_uint64_Object {
 extern "C" int BSScript_Object_DecRef(void* self);
 extern "C" void BSScript_Object_dtor(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" void* MemoryManager_Instance_cbuffer;
 
 struct BSTScatterTableEntry {
     uint8_t unk00[8];
@@ -1351,10 +1267,7 @@ extern "C" void BSTScatterTableEntry_dtor_uint64_Object(BSTScatterTableEntry* se
     if (rbx != nullptr) {
         if (BSScript_Object_DecRef(rbx) == 0) {
             BSScript_Object_dtor(rbx);
-            if (MemoryManager_Instance_uiinitFence != 2U) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, rbx, false);
+            MemoryManager::Instance().Deallocate(rbx, false);
         }
     }
 }
@@ -1374,13 +1287,7 @@ struct BSTScatterTableEntry
     void* pNext;
 };
 
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
 void BSScript_Struct_dtor(Struct* storage);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
 void BSTScatterTableEntry_dtor_Struct(BSTScatterTableEntry* resource)
 {
@@ -1389,11 +1296,7 @@ void BSTScatterTableEntry_dtor_Struct(BSTScatterTableEntry* resource)
     if (storage && !_InterlockedDecrement(&storage->uiRefCount))
     {
         BSScript_Struct_dtor(storage);
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, storage, false);
+        return MemoryManager::Instance().Deallocate(storage, false);
     }
 }
 }   // namespace ns_BSTScatterTableEntry_dtor_Struct
@@ -1468,11 +1371,6 @@ struct BSTSmartPointer_BSScript_Internal_EventRelay {
 
 void BSTScatterTableKernel_NoOpFunctor_TargetList();
 void BSTScatterTableBase_KillTable_TargetList(void* member, void (*callback)(), bool flag);
-void MemoryManager_UpdateInitState(void* pool, void* flag);
-void MemoryManager_Deallocate(void* pool, void* block, int alignment);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 
 // Drops a reference; at zero runs the member cleanup and frees the object through the pool.
 void BSTSmartPointer_dtor_BSScript_EventRelay(BSTSmartPointer_BSScript_Internal_EventRelay* pointer)
@@ -1480,10 +1378,7 @@ void BSTSmartPointer_dtor_BSScript_EventRelay(BSTSmartPointer_BSScript_Internal_
     EventRelay* object = pointer->pPtr;
     if (object && _InterlockedDecrement(&object->uiRefCount) == 0) {
         BSTScatterTableBase_KillTable_TargetList(object->member, BSTScatterTableKernel_NoOpFunctor_TargetList, true);
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 }
 }   // namespace ns_BSTSmartPointer_dtor_BSScript_EventRelay
@@ -1502,10 +1397,6 @@ struct CountedHandle {
 
 extern "C" {
 void BSScript_Internal_ScriptNode_dtor(void* obj);
-void MemoryManager_UpdateInitState(void* registry, int* state);
-void MemoryManager_Deallocate(void* registry, void* obj, int flags);
-extern int MemoryManager_Instance_uiinitFence;
-extern int MemoryManager_Instance_cbuffer;
 }
 
 extern "C" void BSTSmartPointer_dtor_ScriptNode(CountedHandle* handle)
@@ -1517,9 +1408,7 @@ extern "C" void BSTSmartPointer_dtor_ScriptNode(CountedHandle* handle)
         return;
 
     BSScript_Internal_ScriptNode_dtor(obj);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, obj, 0);
+    MemoryManager::Instance().Deallocate(obj, false);
 }
 }   // namespace ns_BSTSmartPointer_dtor_ScriptNode
 
@@ -1538,15 +1427,11 @@ struct BSTSmartPointer_BSScript_Internal_EventRelay_TargetList
     TargetList* pPtr;
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char BSTScatterTableKernel_NoOpFunctor_Object_BSTSetKeyValuePolicy_address[];
-extern MemoryManager MemoryManager_Instance_cbuffer;
 
 extern "C" long _InterlockedDecrement(long* addend);
 
 void BSTScatterTableBase_KillTable_Object_BSTSetKeyValuePolicy(uint8_t* object, unsigned char* info, bool flag);
-void MemoryManager_UpdateInitState(MemoryManager* pool, int* state);
-void MemoryManager_Deallocate(MemoryManager* pool, void* object, int flags);
 
 void BSTSmartPointer_dtor_TargetList(BSTSmartPointer_BSScript_Internal_EventRelay_TargetList* reference)
 {
@@ -1556,9 +1441,7 @@ void BSTSmartPointer_dtor_TargetList(BSTSmartPointer_BSScript_Internal_EventRela
     if (_InterlockedDecrement(&object->uiRefCount) != 0)
         return;
     BSTScatterTableBase_KillTable_Object_BSTSetKeyValuePolicy(&object->unknown010, BSTScatterTableKernel_NoOpFunctor_Object_BSTSetKeyValuePolicy_address, true);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+    MemoryManager::Instance().Deallocate(object, false);
 }
 }   // namespace ns_BSTSmartPointer_dtor_TargetList
 
@@ -2363,10 +2246,6 @@ void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_fb99de77_dtor()
 // @f4 0x14275c510
 namespace ns_BSTLocklessQueue_ObjQueueBase_dtor_BSScript {
 extern "C" void BSScript_Stack_dtor(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool a);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" void* MemoryManager_Instance_cbuffer;
 
 struct RefCounted2 {
     volatile long refCount;
@@ -2391,10 +2270,7 @@ extern "C" void BSTLocklessQueue_ObjQueueBase_dtor_BSScript(uint8_t* self)
             RefCounted2* rc2 = reinterpret_cast<RefCounted2*>(rbx);
             if (_InterlockedDecrement(&rc2->refCount) == 0) {
                 BSScript_Stack_dtor(rbx);
-                if (MemoryManager_Instance_uiinitFence != 2U) {
-                    MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                }
-                MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, rbx, false);
+                MemoryManager::Instance().Deallocate(rbx, false);
             }
         }
         --esi;
@@ -2415,11 +2291,7 @@ struct std_unique_ptr
     PendingLatentReturn* _Myptr;
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
 void BSScript_Variable_Cleanup(uint8_t* field);
-void MemoryManager_UpdateInitState(MemoryManager* pool, int* state);
 
 void std_unique_ptr_dtor_VirtualMachine(std_unique_ptr* reference)
 {
@@ -2427,9 +2299,7 @@ void std_unique_ptr_dtor_VirtualMachine(std_unique_ptr* reference)
     if (object == NULL)
         return;
     BSScript_Variable_Cleanup(&object->unknown008);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(object, false);
+    MemoryManager::Instance().Deallocate(object, false);
 }
 }   // namespace ns_std_unique_ptr_dtor_VirtualMachine
 
@@ -2437,10 +2307,6 @@ void std_unique_ptr_dtor_VirtualMachine(std_unique_ptr* reference)
 namespace ns_BSScript_Internal_AttachedScript_dtor {
 extern "C" int BSScript_Object_DecRef(void* self);
 extern "C" void BSScript_Object_dtor(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" char MemoryManager_Instance_cbuffer;
 
 struct AttachedScript {
     uint64_t uiPtrAndFlagsStorage;
@@ -2457,10 +2323,7 @@ extern "C" void BSScript_Internal_AttachedScript_dtor(AttachedScript* self)
         return;
     }
     BSScript_Object_dtor(rbx);
-    if (MemoryManager_Instance_uiinitFence != 2U) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, rbx, false);
+    MemoryManager::Instance().Deallocate(rbx, false);
 }
 }   // namespace ns_BSScript_Internal_AttachedScript_dtor
 
@@ -2518,11 +2381,6 @@ void DeadlockedStacksCollectionFunctor::BSScript_Internal_DeadlockedStacksCollec
 namespace ns_BSTScrapSet_Entry_dtor {
 struct Entry { layout::BSTSmartPointer_Object Elem; };   // the members used here
 
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 int BSScript_Object_DecRef(void* object);
 void BSScript_Object_dtor(void* object);
 
@@ -2532,21 +2390,13 @@ void BSTScrapSet_Entry_dtor(Entry* holder)
     void* object = holder->Elem.pPtr;
     if (object && !BSScript_Object_DecRef(object)) {
         BSScript_Object_dtor(object);
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 }
 }   // namespace ns_BSTScrapSet_Entry_dtor
 
 // @f4 0x14275c7a0  bscore/bstbtree.h:142
 namespace ns_BSTBTreePolicy_EntryAccum_dtor_BSTSmartPointer {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 int BSScript_Object_DecRef(void* object);
 void BSScript_Object_dtor(void* object);
 
@@ -2556,10 +2406,7 @@ void BSTBTreePolicy_EntryAccum_dtor_BSTSmartPointer(void** holder)
     void* object = *holder;
     if (object && !BSScript_Object_DecRef(object)) {
         BSScript_Object_dtor(object);
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 }
 }   // namespace ns_BSTBTreePolicy_EntryAccum_dtor_BSTSmartPointer
@@ -2590,10 +2437,7 @@ struct BSScript_Stack
 	volatile long uiRefCount;
 };
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
 void BSScript_Stack_dtor(BSScript_Stack*);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void BSScript_Internal_FunctionMessage_dtor(FunctionMessage* apThis)
 {
@@ -2611,11 +2455,7 @@ void BSScript_Internal_FunctionMessage_dtor(FunctionMessage* apThis)
 	if (!_InterlockedDecrement(&v1->uiRefCount))
 	{
 	BSScript_Stack_dtor(v1);
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	MemoryManager_Instance_cbuffer.Deallocate(v1, false);
+	MemoryManager::Instance().Deallocate(v1, false);
 	}
 	}
 }
@@ -2628,12 +2468,7 @@ struct SharedResource
     long uiRefCount;
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
 void BSScript_Array_dtor(SharedResource* resource);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
 void BSScript_Internal_VirtualMachine_LoadedArrayEntry_dtor(SharedResource* const* handle)
 {
@@ -2641,11 +2476,7 @@ void BSScript_Internal_VirtualMachine_LoadedArrayEntry_dtor(SharedResource* cons
     if (resource && !_InterlockedDecrement(&resource->uiRefCount))
     {
         BSScript_Array_dtor(resource);
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, resource, false);
+        return MemoryManager::Instance().Deallocate(resource, false);
     }
 }
 }   // namespace ns_BSScript_Internal_VirtualMachine_LoadedArrayEntry_dtor
@@ -2653,11 +2484,6 @@ void BSScript_Internal_VirtualMachine_LoadedArrayEntry_dtor(SharedResource* cons
 // @f4 0x14275ca70
 namespace ns_BSScript_Internal_VirtualMachine_QueuedUnbindRefs_dtor {
 struct QueuedUnbindRefs { layout::BSTSmartPointer_Object pObj; };   // the members used here
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 int BSScript_Object_DecRef(void* object);
 void BSScript_Object_dtor(void* object);
@@ -2668,10 +2494,7 @@ void BSScript_Internal_VirtualMachine_QueuedUnbindRefs_dtor(QueuedUnbindRefs* ho
     void* object = holder->pObj.pPtr;
     if (object && !BSScript_Object_DecRef(object)) {
         BSScript_Object_dtor(object);
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 }
 }   // namespace ns_BSScript_Internal_VirtualMachine_QueuedUnbindRefs_dtor
@@ -2753,12 +2576,6 @@ void* BSScript_Internal_RawFuncCallQuery_dtor(RawFuncCallQuery* apArg1)
 
 // @f4 0x14275cc00
 namespace ns_BSScript_Internal_SuspendedStack_dtor {
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* manager, int* state);
-void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
-
 // Stand-in for the first held object; its destructor is BSScript_Stack_dtor.
 class BSScript_Stack
 {
@@ -2767,9 +2584,7 @@ public:
 
     static void operator delete(void* memory)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
+        MemoryManager::Instance().Deallocate(memory, false);
     }
 
     volatile long uiRefCount;   // 0x00
@@ -2821,11 +2636,7 @@ struct Object2
     unsigned char m10; // +0x10
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void* BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_dtor(void*);
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* ScrapHeap_Deallocate(void*, void*);
 void* BSTScatterTableBase_dtor_BSFixedString_uint_BSTScatterTableScrapAllocator(void*);
 
@@ -2844,11 +2655,7 @@ void BSScript_Internal_WritableStringTable_dtor(WritableStringTable* apArg1)
     {
         void* oldStringTable = apArg1->spStringTable;
         BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_dtor(apArg1->spStringTable);
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, oldStringTable, 0);
+        MemoryManager::Instance().Deallocate(oldStringTable, false);
         value9 = oldStringTable;
     }
 }
@@ -2856,37 +2663,20 @@ void BSScript_Internal_WritableStringTable_dtor(WritableStringTable* apArg1)
 
 // @f4 0x14275cd20  bsscript/BSScriptObject.h:128
 namespace ns_BSScript_Object_operator_new {
-extern "C" char MemoryManager_Instance_cbuffer[];
-extern "C" int32_t MemoryManager_Instance_uiinitFence;
-
-extern "C" void MemoryManager_UpdateInitState(void* memoryManager, int32_t* state);
-
 // Allocates the block for one 16-byte slot at the given base size.
 // src: reasoned name
 void* BSScript_Object_operator_new(uint64_t auiObjectSize, uint32_t auiVarCount)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    return ((MemoryManager*)MemoryManager_Instance_cbuffer)->Allocate(auiObjectSize + ((uint64_t)auiVarCount << 4), 0, false);
+    return MemoryManager::Instance().Allocate(auiObjectSize + ((uint64_t)auiVarCount << 4), 0, false);
 }
 }   // namespace ns_BSScript_Object_operator_new
 
 // @f4 0x14275cd80  bsscript/BSScriptStruct.h:108
 namespace ns_BSScript_Struct_operator_new {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
-
 // Allocates base + count 16-byte entries on the engine heap.
 void* BSScript_Struct_operator_new(size_t auiStructSize, uint32_t auiVarCount)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiStructSize + (static_cast<size_t>(auiVarCount) << 4), 0, false);
+    return MemoryManager::Instance().Allocate(auiStructSize + (static_cast<size_t>(auiVarCount) << 4), 0, false);
 }
 }   // namespace ns_BSScript_Struct_operator_new
 
@@ -3001,11 +2791,7 @@ struct BSTSmartPointer_BSScript_Array {
     BSScript_Array* pPtr;
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-
 void BSScript_Array_dtor(BSScript_Array* object);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 
 // Reference-counted handle assignment: shares the other handle's object and releases the old one.
 BSTSmartPointer_BSScript_Array* BSTSmartPointer_operator_assign_BSScript_Array_BSTSmartPointerIntrusiveRefCount_BSScriptInternalVirtualMachine(BSTSmartPointer_BSScript_Array* handle, BSTSmartPointer_BSScript_Array* aRhs)
@@ -3018,9 +2804,7 @@ BSTSmartPointer_BSScript_Array* BSTSmartPointer_operator_assign_BSScript_Array_B
         handle->pPtr = incoming;
         if (previous && _InterlockedDecrement(reinterpret_cast<long*>(&previous->uiRefCount)) == 0) {
             BSScript_Array_dtor(previous);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(previous, false);
+            MemoryManager::Instance().Deallocate(previous, false);
         }
     }
     return handle;
@@ -3030,10 +2814,6 @@ BSTSmartPointer_BSScript_Array* BSTSmartPointer_operator_assign_BSScript_Array_B
 // @f4 0x14275d010  bssystem/BSTSmartPointer.h:175
 namespace ns_BSTSmartPointer_operator_assign_BSScript_Array_BSTSmartPointerIntrusiveRefCount_BSScriptInternalVirtualMachine_2 {
 // Intrusive ref-counted smart pointer assignment (refcount at offset 0); frees the old object when its count reaches zero.
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* a_manager, int* a_state);
 
 struct BSScript_Array
 {
@@ -3057,10 +2837,7 @@ BSTSmartPointer_BSScript_Array* BSTSmartPointer_operator_assign_BSScript_Array_B
         a_this->pPtr = apRhs;
         if (old && _InterlockedDecrement(&old->uiRefCount) == 0) {
             BSScript_Array_dtor(old);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Instance_cbuffer.Deallocate(old, false);
+            MemoryManager::Instance().Deallocate(old, false);
         }
     }
     return a_this;
@@ -3092,9 +2869,6 @@ CodeTasklet** BSTSmartPointer_operator_assign_CodeTasklet(CodeTasklet** apThis, 
 
 // @f4 0x14275d0e0  bssystem/BSTSmartPointer.h:194
 namespace ns_BSTSmartPointer_operator_assign_BSScript_EventRelay {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern uint8_t BSTScatterTableKernel_NoOpFunctor_TargetList;
 
 struct SharedBlock {
@@ -3106,8 +2880,6 @@ struct SharedBlock {
 };
 
 void BSTScatterTableBase_KillTable_TargetList(void* payload, void* info, bool flag);
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Assigns a counted reference, releasing the previous target and freeing it when its count reaches zero.
 SharedBlock** BSTSmartPointer_operator_assign_BSScript_EventRelay(SharedBlock** self, SharedBlock** aRhs)
@@ -3120,9 +2892,7 @@ SharedBlock** BSTSmartPointer_operator_assign_BSScript_EventRelay(SharedBlock** 
         *self = block;
         if (ptmp && _InterlockedDecrement(reinterpret_cast<long*>(&ptmp->uiRefCount)) == 0) {
             BSTScatterTableBase_KillTable_TargetList(ptmp->payload, &BSTScatterTableKernel_NoOpFunctor_TargetList, true);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, ptmp, 0);
+            MemoryManager::Instance().Deallocate(ptmp, false);
         }
     }
     return self;
@@ -3198,11 +2968,7 @@ struct Handle {
     Counted* pPtr;
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-
 void BSScript_Internal_ScriptNode_dtor(Counted* object);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 
 // Reference-counted handle assignment: shares the other handle's object and releases the old one.
 Handle* BSTSmartPointer_operator_assign_ScriptNode(Handle* handle, Handle* aRhs)
@@ -3215,9 +2981,7 @@ Handle* BSTSmartPointer_operator_assign_ScriptNode(Handle* handle, Handle* aRhs)
         handle->pPtr = incoming;
         if (ptmp && _InterlockedDecrement(reinterpret_cast<long*>(&ptmp->uiRefCount)) == 0) {
             BSScript_Internal_ScriptNode_dtor(ptmp);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(ptmp, false);
+            MemoryManager::Instance().Deallocate(ptmp, false);
         }
     }
     return handle;
@@ -3234,11 +2998,7 @@ struct BSTSmartPointer_BSScript_Stack {
     BSScript_Stack* pPtr;
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-
 void BSScript_Stack_dtor(BSScript_Stack* object);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 
 // Reference-counted handle assignment: shares the other handle's object and releases the old one.
 BSTSmartPointer_BSScript_Stack* BSTSmartPointer_operator_assign_BSScript_Stack_BSTSmartPointerIntrusiveRefCount_BSScriptInternalVirtualMachine(BSTSmartPointer_BSScript_Stack* handle, BSTSmartPointer_BSScript_Stack* aRhs)
@@ -3251,9 +3011,7 @@ BSTSmartPointer_BSScript_Stack* BSTSmartPointer_operator_assign_BSScript_Stack_B
         handle->pPtr = incoming;
         if (previous && _InterlockedDecrement(reinterpret_cast<long*>(&previous->uiRefCount)) == 0) {
             BSScript_Stack_dtor(previous);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(previous, false);
+            MemoryManager::Instance().Deallocate(previous, false);
         }
     }
     return handle;
@@ -3263,10 +3021,6 @@ BSTSmartPointer_BSScript_Stack* BSTSmartPointer_operator_assign_BSScript_Stack_B
 // @f4 0x14275d340  bssystem/BSTSmartPointer.h:175
 namespace ns_BSTSmartPointer_operator_assign_BSScript_Stack_BSTSmartPointerIntrusiveRefCount_BSScriptInternalVirtualMachine_2 {
 // Intrusive ref-counted smart pointer assignment (refcount at offset 0); frees the old object when its count reaches zero.
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* a_manager, int* a_state);
 
 struct BSScript_Stack
 {
@@ -3290,10 +3044,7 @@ BSTSmartPointer_BSScript_Stack* BSTSmartPointer_operator_assign_BSScript_Stack_B
         a_this->pPtr = apRhs;
         if (old && _InterlockedDecrement(&old->uiRefCount) == 0) {
             BSScript_Stack_dtor(old);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Instance_cbuffer.Deallocate(old, false);
+            MemoryManager::Instance().Deallocate(old, false);
         }
     }
     return a_this;
@@ -3310,11 +3061,7 @@ struct BSTSmartPointer_BSScript_Struct {
     BSScript_Struct* pPtr;
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-
 void BSScript_Struct_dtor(BSScript_Struct* object);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 
 // Reference-counted handle assignment: shares the other handle's object and releases the old one.
 BSTSmartPointer_BSScript_Struct* BSTSmartPointer_operator_assign_BSScript_Struct_BSTSmartPointerIntrusiveRefCount_BSScriptInternalVirtualMachin(BSTSmartPointer_BSScript_Struct* handle, BSTSmartPointer_BSScript_Struct* aRhs)
@@ -3327,9 +3074,7 @@ BSTSmartPointer_BSScript_Struct* BSTSmartPointer_operator_assign_BSScript_Struct
         handle->pPtr = incoming;
         if (previous && _InterlockedDecrement(reinterpret_cast<long*>(&previous->uiRefCount)) == 0) {
             BSScript_Struct_dtor(previous);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(previous, false);
+            MemoryManager::Instance().Deallocate(previous, false);
         }
     }
     return handle;
@@ -3338,20 +3083,12 @@ BSTSmartPointer_BSScript_Struct* BSTSmartPointer_operator_assign_BSScript_Struct
 
 // @f4 0x14275d430  bssystem/BSTSmartPointer.h:175
 namespace ns_BSTSmartPointer_operator_assign_BSScript_Struct_BSTSmartPointerIntrusiveRefCount_BSScriptInternalVirtualMachin_2 {
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* manager, int* state);
-void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
-
 class BSScript_Struct
 {
 public:
     static void operator delete(void* memory)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
+        MemoryManager::Instance().Deallocate(memory, false);
     }
 
     volatile long uiRefCount;
@@ -3373,9 +3110,7 @@ BSTSmartPointer_BSScript_Struct* BSTSmartPointer_operator_assign_BSScript_Struct
         self->pPtr = apRhs;
         if (old && _InterlockedDecrement(&old->uiRefCount) == 0) {
             BSScript_Struct_dtor(old);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, old, false);
+            MemoryManager::Instance().Deallocate(old, false);
         }
     }
     return self;
@@ -3666,11 +3401,6 @@ void std_Func_class_operator_call_BSTSmartPointer_Object(char* apThis)
 
 // @f4 0x14275dec0  VC/Memory:1149
 namespace ns_std_default_delete_operator_call_VirtualMachine {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 struct Object {
     char pad00[8];
     char ReturnValue_VarType[8];  // 08
@@ -3682,10 +3412,7 @@ void std_default_delete_operator_call_VirtualMachine(void* self, Object* _Ptr)
 {
     if (_Ptr) {
         BSScript_Variable_Cleanup(_Ptr->ReturnValue_VarType);
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(_Ptr, false);
+        MemoryManager::Instance().Deallocate(_Ptr, false);
     }
 }
 }   // namespace ns_std_default_delete_operator_call_VirtualMachine
@@ -4974,10 +4701,6 @@ namespace BSScript
 
 // @f4 0x14275f830
 namespace ns_BSTCommonLLMessageQueue_scalar_deleting_dtor_BSScript {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSTCommonLLMessageQueue_BSScript_Internal_FunctionMessage_dtor(void*, int);
 
 void* BSTCommonLLMessageQueue_scalar_deleting_dtor_BSScript(void* apArg1, int apArg2)
@@ -4985,11 +4708,7 @@ void* BSTCommonLLMessageQueue_scalar_deleting_dtor_BSScript(void* apArg1, int ap
     BSTCommonLLMessageQueue_BSScript_Internal_FunctionMessage_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -5000,16 +4719,10 @@ namespace ns_BSTCommonMessageQueue_scalar_deleting_dtor_BSScript {
 // The event sink's virtual table.
 extern const void* const BSTMessageQueue_BSScript_Internal_FunctionMessage_vftable[];
 
-extern int MemoryManager_Instance_uiinitFence;
-extern uint64_t MemoryManager_Instance_cbuffer;
-
 struct TriggerEnterEventSink
 {
     const void* const* vtable; // 0x00
 };
-
-void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
-void MemoryManager_Deallocate(uint64_t* heap, TriggerEnterEventSink* object, int mode);
 
 void* BSTCommonMessageQueue_scalar_deleting_dtor(TriggerEnterEventSink* sink, uint32_t flags)
 {
@@ -5017,9 +4730,7 @@ void* BSTCommonMessageQueue_scalar_deleting_dtor(TriggerEnterEventSink* sink, ui
 
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, sink, 0);
+        MemoryManager::Instance().Deallocate(sink, false);
     }
     return sink;
 }
@@ -5027,12 +4738,6 @@ void* BSTCommonMessageQueue_scalar_deleting_dtor(TriggerEnterEventSink* sink, ui
 
 // @f4 0x14275f8e0
 namespace ns_BSTCommonStaticMessageQueue_scalar_deleting_dtor_BSScript {
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* manager, int* state);
-void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
-
 namespace BSScript { namespace Internal { struct SuspendedStack { char data[0x38]; }; } }
 
 template <class T>
@@ -5049,9 +4754,7 @@ class BSTCommonStaticMessageQueue : public BSTMessageQueue<T>
 public:
     static void operator delete(void* memory)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
+        MemoryManager::Instance().Deallocate(memory, false);
     }
 
     virtual ~BSTCommonStaticMessageQueue() throw() { used = 0; }
@@ -5074,11 +4777,6 @@ void* Queue::BSTCommonStaticMessageQueue_scalar_deleting_dtor_BSScript(uint32_t 
 
 // @f4 0x14275f940
 namespace ns_BSTFreeList_BSScript_Internal_FunctionMessage_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 namespace BSScript {
     namespace Internal {
         struct FunctionMessage;
@@ -5100,10 +4798,7 @@ void* ScalarDeletingDestructor(BSTFreeList<BSScript::Internal::FunctionMessage>*
 {
     object->BSTFreeList<BSScript::Internal::FunctionMessage>::~BSTFreeList();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -5111,11 +4806,6 @@ void* ScalarDeletingDestructor(BSTFreeList<BSScript::Internal::FunctionMessage>*
 
 // @f4 0x14275f990
 namespace ns_BSTMessageQueue_BSScript_Internal_FunctionMessage_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 namespace BSScript {
     namespace Internal {
         struct FunctionMessage;
@@ -5137,10 +4827,7 @@ void* ScalarDeletingDestructor(BSTMessageQueue<BSScript::Internal::FunctionMessa
 {
     object->BSTMessageQueue<BSScript::Internal::FunctionMessage>::~BSTMessageQueue();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -5148,11 +4835,6 @@ void* ScalarDeletingDestructor(BSTMessageQueue<BSScript::Internal::FunctionMessa
 
 // @f4 0x14275f9e0
 namespace ns_BSTMessageQueue_BSScript_Internal_SuspendedStack_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 namespace BSScript {
     namespace Internal {
         struct SuspendedStack;
@@ -5174,10 +4856,7 @@ void* ScalarDeletingDestructor(BSTMessageQueue<BSScript::Internal::SuspendedStac
 {
     object->BSTMessageQueue<BSScript::Internal::SuspendedStack>::~BSTMessageQueue();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -5185,8 +4864,6 @@ void* ScalarDeletingDestructor(BSTMessageQueue<BSScript::Internal::SuspendedStac
 
 // @f4 0x14275fa30
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSScript_Stack {
-class MemoryManager;
-
 struct BSScript_Stack {
     volatile long uiRefCount;
 };
@@ -5197,12 +4874,7 @@ struct BSTScatterTableEntry {
     void* pNext;
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
 void BSScript_Stack_dtor(BSScript_Stack* storage);
-void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
 // Original: BSTScatterTableEntry<unsigned int,BSTSmartPointer<BSScript::Stack,BSTSmartPointerIntrusiveRefCount>,BSTScatterTableDe.... src: reasoned name from dropping shared script storage and optionally freeing its owner.
 BSTScatterTableEntry* DestroySharedScriptStorageOwner(BSTScatterTableEntry* owner, uint32_t flags)
@@ -5211,16 +4883,10 @@ BSTScatterTableEntry* DestroySharedScriptStorageOwner(BSTScatterTableEntry* owne
     owner->pNext = nullptr;
     if (storage && _InterlockedDecrement(&storage->uiRefCount) == 0) {
         BSScript_Stack_dtor(storage);
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, storage, false);
+        MemoryManager::Instance().Deallocate(storage, false);
     }
     if ((flags & 1) != 0) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, owner, false);
+        MemoryManager::Instance().Deallocate(owner, false);
     }
     return owner;
 }
@@ -5228,10 +4894,6 @@ BSTScatterTableEntry* DestroySharedScriptStorageOwner(BSTScatterTableEntry* owne
 
 // @f4 0x14275fae0
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_ScriptNode {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSTScatterTableEntry_dtor_ScriptNode(void*, int);
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_ScriptNode(void* apArg1, int apArg2)
@@ -5239,11 +4901,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_ScriptNode(void* apArg1, int apA
     BSTScatterTableEntry_dtor_ScriptNode(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -5251,10 +4909,6 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_ScriptNode(void* apArg1, int apA
 
 // @f4 0x14275fb40
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_TargetList {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSTScatterTableDefaultKVStorage_dtor_EventRelay(void*, int);
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_TargetList(void* apArg1, int apArg2)
@@ -5263,11 +4917,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_TargetList(void* apArg1, int apA
     BSTScatterTableDefaultKVStorage_dtor_EventRelay(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -5292,10 +4942,6 @@ struct Array
 };
 
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSScript_Array_dtor(void*, int);
 
 BSTScatterTableEntry* BSTScatterTableEntry_scalar_deleting_dtor_VirtualMachine(BSTScatterTableEntry* apArg1, int apArg2)
@@ -5307,20 +4953,12 @@ BSTScatterTableEntry* BSTScatterTableEntry_scalar_deleting_dtor_VirtualMachine(B
         if (_InterlockedDecrement((long*)&value->uiRefCount) == 0)
         {
             BSScript_Array_dtor(value, apArg2);
-            if (MemoryManager_Instance_uiinitFence != 2)
-            {
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value, 0);
+            MemoryManager::Instance().Deallocate(value, false);
         }
     }
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -5332,27 +4970,6 @@ namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_AttachedScript {
 // BSScript/BSScriptInternalVirtualMachine.cpp
 // BSTScatterTableEntry<unsigned __int64, BSTSmallSharedArray<BSScript::Internal::AttachedScript>,
 //                      BSTScatterTableDefaultKVStorage>::`scalar deleting destructor'
-
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton();
-    void Deallocate(void* pvMem, bool bAligned);
-
-protected:
-    static void UpdateInitState(char* pcInstance, unsigned int* puiState);
-};
-
-// The global memory manager and its initialization state.
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
 
 namespace BSScript
 {
@@ -5398,17 +5015,13 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_AttachedScript(BSTScatterTableEn
 {
     pEntry->~BSTScatterTableEntry();
     if (uiFlags & 1)
-        MemoryManager::GetSingleton().Deallocate(pEntry, false);
+        MemoryManager::Instance().Deallocate(pEntry, false);
     return pEntry;
 }
 }   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_AttachedScript
 
 // @f4 0x14275fcc0
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_Internal_EventRelay {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSTScatterTableEntry_dtor_EventRelay(void*, int);
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_Internal_EventRelay(void* apArg1, int apArg2)
@@ -5416,11 +5029,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_Internal_EventRelay(void* apArg1
     BSTScatterTableEntry_dtor_EventRelay(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -5437,10 +5046,6 @@ struct BSTScatterTableEntry
     void* pNext; // +0x10
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSScript_Object_dtor(void*);
 int BSScript_Object_DecRef(void*, int);
 
@@ -5454,20 +5059,12 @@ BSTScatterTableEntry* BSTScatterTableEntry_scalar_deleting_dtor_uint64_Object(BS
         if (result == 0)
         {
             BSScript_Object_dtor(value);
-            if (MemoryManager_Instance_uiinitFence != 2)
-            {
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value, 0);
+            MemoryManager::Instance().Deallocate(value, false);
         }
     }
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -5487,12 +5084,7 @@ struct BSTScatterTableEntry {
 
 struct HeapManager;
 
-extern int MemoryManager_Instance_uiinitFence;
-extern HeapManager MemoryManager_Instance_cbuffer;
-
 void BSScript_Struct_dtor(Struct* block);
-void MemoryManager_UpdateInitState(HeapManager* heap, int* initState);
-void MemoryManager_Deallocate(HeapManager* heap, void* memory, int alignment);
 
 BSTScatterTableEntry* BSTScatterTableEntry_scalar_deleting_dtor_Struct(BSTScatterTableEntry* object, unsigned int flags)
 {
@@ -5501,15 +5093,11 @@ BSTScatterTableEntry* BSTScatterTableEntry_scalar_deleting_dtor_Struct(BSTScatte
     if (block) {
         if (_InterlockedDecrement(&block->uiRefCount) == 0) {
             BSScript_Struct_dtor(block);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, 0);
+            MemoryManager::Instance().Deallocate(block, false);
         }
     }
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -5517,26 +5105,6 @@ BSTScatterTableEntry* BSTScatterTableEntry_scalar_deleting_dtor_Struct(BSTScatte
 
 // @f4 0x14275fe80
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSScriptInternalVirtualMachine {
-// MemoryManager: the game's heap.
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(char* object, uint32_t* state);
-    // MemoryManager::Deallocate  // src: modding community (Buffout 4 PDB)
-    void MemoryManager_Deallocate(void* block, bool aligned);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer_global;  // the MemoryManager singleton
-extern uint32_t MemoryManager_Instance_uiinitFence_global;       // its init state (2 when ready)
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence_global != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer_global), &MemoryManager_Instance_uiinitFence_global);
-    }
-    return MemoryManager_Instance_cbuffer_global;
-}
-
 // BSTScatterTableEntry<unsigned___int64, unsigned___int64>: one slot of the hash table.
 struct BSTScatterTableEntry_unsigned___int64_unsigned___int64 {
     uint64_t Key;
@@ -5552,7 +5120,7 @@ BSTScatterTableEntry_unsigned___int64_unsigned___int64* BSTScatterTableEntry_uns
 {
     pNext = nullptr;
     if (flags & 1) {
-        GetMemoryManager().MemoryManager_Deallocate(this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -5574,11 +5142,6 @@ struct BSTSmartPointer_BSScript_ObjectTypeInfo {
     ObjectTypeInfo* pPtr;
 };
 
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // Original: BSTSmartPointer<BSScript::ObjectTypeInfo,BSTSmartPointerIntrusiveRefCount>::scalar deleting destructor. src: reasoned name (the scalar deleting destructor of a heap-allocated holder of one intrusively counted
 // reference, written out). Drops the reference, deleting the object when it was the last, and returns the holder's
 // memory to the engine heap when bit 0 of flags is set.
@@ -5589,10 +5152,7 @@ BSTSmartPointer_BSScript_ObjectTypeInfo* BSTSmartPointer_scalar_deleting_dtor_Ob
         delete object;
     }
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(holder, false);
+        MemoryManager::Instance().Deallocate(holder, false);
     }
     return holder;
 }
@@ -5600,11 +5160,6 @@ BSTSmartPointer_BSScript_ObjectTypeInfo* BSTSmartPointer_scalar_deleting_dtor_Ob
 
 // @f4 0x14275ff40
 namespace ns_BSTSmartPointer_scalar_deleting_dtor_ScriptNode {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 struct Object {
     void* pPtr;  // 00
 };
@@ -5615,10 +5170,7 @@ Object* BSTSmartPointer_scalar_deleting_dtor_ScriptNode(Object* object, uint32_t
 {
     BSTSmartPointerIntrusiveRefCount_BSScript_Internal_ScriptNode_Release(object->pPtr);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -5628,14 +5180,6 @@ Object* BSTSmartPointer_scalar_deleting_dtor_ScriptNode(Object* object, uint32_t
 namespace ns_BSTStaticFreeList_scalar_deleting_dtor_BSScript {
 // vftable of std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>.  src: RTTI
 extern const void* const BSTFreeList_BSScript_Internal_FunctionMessage_vftable[];
-
-// The global heap and its singleton state (2 = initialised).
-extern char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-// Initialise the heap singleton.
-void MemoryManager_UpdateInitState(void* heap, int* state);
-// Free a block: heap, block, aligned.
-void MemoryManager_Deallocate(void* heap, void* block, bool aligned);
 
 // Stand-in for std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>.
 struct EventSink {
@@ -5650,11 +5194,7 @@ EventSink* EventSink::BSTStaticFreeList_scalar_deleting_dtor_BSScript(uint32_t f
     vftable = BSTFreeList_BSScript_Internal_FunctionMessage_vftable;
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -5662,12 +5202,6 @@ EventSink* EventSink::BSTStaticFreeList_scalar_deleting_dtor_BSScript(uint32_t f
 
 // @f4 0x14275fff0
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_scalar_deleting_dtor_lambda_0333d019 {
-extern int MemoryManager_Instance_uiinitFence;       // memory manager init state
-extern uint8_t MemoryManager_Instance_cbuffer[]; // memory manager
-
-void MemoryManager_UpdateInitState(void* manager, int* initState);
-void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
-
 // A lazily formatted script error message: the lambda capture and the cached text.  src: RTTI
 struct CachedErrorMessageImpl_0333d019 {
     const void* const* vtable;
@@ -5686,10 +5220,7 @@ CachedErrorMessageImpl_0333d019* CachedErrorMessageImpl_0333d019::ScalarDeleting
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -5697,12 +5228,6 @@ CachedErrorMessageImpl_0333d019* CachedErrorMessageImpl_0333d019::ScalarDeleting
 
 // @f4 0x142760060
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_scalar_deleting_dtor_lambda_03937cd3 {
-extern int MemoryManager_Instance_uiinitFence;       // memory manager init state
-extern uint8_t MemoryManager_Instance_cbuffer[]; // memory manager
-
-void MemoryManager_UpdateInitState(void* manager, int* initState);
-void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
-
 // A lazily formatted script error message: the lambda capture and the cached text.  src: RTTI
 struct CachedErrorMessageImpl_03937cd3 {
     const void* const* vtable;
@@ -5721,10 +5246,7 @@ CachedErrorMessageImpl_03937cd3* CachedErrorMessageImpl_03937cd3::ScalarDeleting
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -5732,12 +5254,6 @@ CachedErrorMessageImpl_03937cd3* CachedErrorMessageImpl_03937cd3::ScalarDeleting
 
 // @f4 0x1427600d0
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_scalar_deleting_dtor_lambda_09405778 {
-extern int MemoryManager_Instance_uiinitFence;       // memory manager init state
-extern uint8_t MemoryManager_Instance_cbuffer[]; // memory manager
-
-void MemoryManager_UpdateInitState(void* manager, int* initState);
-void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
-
 // A lazily formatted script error message: the lambda capture and the cached text.  src: RTTI
 struct CachedErrorMessageImpl_09405778 {
     const void* const* vtable;
@@ -5756,10 +5272,7 @@ CachedErrorMessageImpl_09405778* CachedErrorMessageImpl_09405778::ScalarDeleting
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -5767,12 +5280,6 @@ CachedErrorMessageImpl_09405778* CachedErrorMessageImpl_09405778::ScalarDeleting
 
 // @f4 0x142760140
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_scalar_deleting_dtor_lambda_19622272 {
-extern int MemoryManager_Instance_uiinitFence;       // memory manager init state
-extern uint8_t MemoryManager_Instance_cbuffer[]; // memory manager
-
-void MemoryManager_UpdateInitState(void* manager, int* initState);
-void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
-
 // A lazily formatted script error message: the lambda capture and the cached text.  src: RTTI
 struct CachedErrorMessageImpl_19622272 {
     const void* const* vtable;
@@ -5791,10 +5298,7 @@ CachedErrorMessageImpl_19622272* CachedErrorMessageImpl_19622272::ScalarDeleting
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -5802,12 +5306,6 @@ CachedErrorMessageImpl_19622272* CachedErrorMessageImpl_19622272::ScalarDeleting
 
 // @f4 0x1427601b0
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_scalar_deleting_dtor_lambda_199e09d3 {
-extern int MemoryManager_Instance_uiinitFence;       // memory manager init state
-extern uint8_t MemoryManager_Instance_cbuffer[]; // memory manager
-
-void MemoryManager_UpdateInitState(void* manager, int* initState);
-void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
-
 // A lazily formatted script error message: the lambda capture and the cached text.  src: RTTI
 struct CachedErrorMessageImpl_199e09d3 {
     const void* const* vtable;
@@ -5826,10 +5324,7 @@ CachedErrorMessageImpl_199e09d3* CachedErrorMessageImpl_199e09d3::ScalarDeleting
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -5837,12 +5332,6 @@ CachedErrorMessageImpl_199e09d3* CachedErrorMessageImpl_199e09d3::ScalarDeleting
 
 // @f4 0x142760220
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_scalar_deleting_dtor_lambda_1bea699f {
-extern int MemoryManager_Instance_uiinitFence;       // memory manager init state
-extern uint8_t MemoryManager_Instance_cbuffer[]; // memory manager
-
-void MemoryManager_UpdateInitState(void* manager, int* initState);
-void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
-
 // A lazily formatted script error message: the lambda capture and the cached text.  src: RTTI
 struct CachedErrorMessageImpl_1bea699f {
     const void* const* vtable;
@@ -5861,10 +5350,7 @@ CachedErrorMessageImpl_1bea699f* CachedErrorMessageImpl_1bea699f::ScalarDeleting
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -5872,12 +5358,6 @@ CachedErrorMessageImpl_1bea699f* CachedErrorMessageImpl_1bea699f::ScalarDeleting
 
 // @f4 0x142760290
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_scalar_deleting_dtor_lambda_305d2cc5 {
-extern int MemoryManager_Instance_uiinitFence;       // memory manager init state
-extern uint8_t MemoryManager_Instance_cbuffer[]; // memory manager
-
-void MemoryManager_UpdateInitState(void* manager, int* initState);
-void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
-
 // A lazily formatted script error message: the lambda capture and the cached text.  src: RTTI
 struct CachedErrorMessageImpl_305d2cc5 {
     const void* const* vtable;
@@ -5896,10 +5376,7 @@ CachedErrorMessageImpl_305d2cc5* CachedErrorMessageImpl_305d2cc5::ScalarDeleting
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -5907,12 +5384,6 @@ CachedErrorMessageImpl_305d2cc5* CachedErrorMessageImpl_305d2cc5::ScalarDeleting
 
 // @f4 0x142760300
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_scalar_deleting_dtor_lambda_313bb608 {
-extern int MemoryManager_Instance_uiinitFence;       // memory manager init state
-extern uint8_t MemoryManager_Instance_cbuffer[]; // memory manager
-
-void MemoryManager_UpdateInitState(void* manager, int* initState);
-void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
-
 // A lazily formatted script error message: the lambda capture and the cached text.  src: RTTI
 struct CachedErrorMessageImpl_313bb608 {
     const void* const* vtable;
@@ -5931,10 +5402,7 @@ CachedErrorMessageImpl_313bb608* CachedErrorMessageImpl_313bb608::ScalarDeleting
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -5942,12 +5410,6 @@ CachedErrorMessageImpl_313bb608* CachedErrorMessageImpl_313bb608::ScalarDeleting
 
 // @f4 0x142760370
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_scalar_deleting_dtor_lambda_3176f3e9 {
-extern int MemoryManager_Instance_uiinitFence;       // memory manager init state
-extern uint8_t MemoryManager_Instance_cbuffer[]; // memory manager
-
-void MemoryManager_UpdateInitState(void* manager, int* initState);
-void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
-
 // A lazily formatted script error message: the lambda capture and the cached text.  src: RTTI
 struct CachedErrorMessageImpl_3176f3e9 {
     const void* const* vtable;
@@ -5966,10 +5428,7 @@ CachedErrorMessageImpl_3176f3e9* CachedErrorMessageImpl_3176f3e9::ScalarDeleting
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -5977,12 +5436,6 @@ CachedErrorMessageImpl_3176f3e9* CachedErrorMessageImpl_3176f3e9::ScalarDeleting
 
 // @f4 0x1427603e0
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_scalar_deleting_dtor_lambda_37f8c676 {
-extern int MemoryManager_Instance_uiinitFence;       // memory manager init state
-extern uint8_t MemoryManager_Instance_cbuffer[]; // memory manager
-
-void MemoryManager_UpdateInitState(void* manager, int* initState);
-void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
-
 // A lazily formatted script error message: the lambda capture and the cached text.  src: RTTI
 struct CachedErrorMessageImpl_37f8c676 {
     const void* const* vtable;
@@ -6001,10 +5454,7 @@ CachedErrorMessageImpl_37f8c676* CachedErrorMessageImpl_37f8c676::ScalarDeleting
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -6012,12 +5462,6 @@ CachedErrorMessageImpl_37f8c676* CachedErrorMessageImpl_37f8c676::ScalarDeleting
 
 // @f4 0x142760450
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_scalar_deleting_dtor_lambda_3a565003 {
-extern int MemoryManager_Instance_uiinitFence;       // memory manager init state
-extern uint8_t MemoryManager_Instance_cbuffer[]; // memory manager
-
-void MemoryManager_UpdateInitState(void* manager, int* initState);
-void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
-
 // A lazily formatted script error message: the lambda capture and the cached text.  src: RTTI
 struct CachedErrorMessageImpl_3a565003 {
     const void* const* vtable;
@@ -6036,10 +5480,7 @@ CachedErrorMessageImpl_3a565003* CachedErrorMessageImpl_3a565003::ScalarDeleting
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -6047,13 +5488,8 @@ CachedErrorMessageImpl_3a565003* CachedErrorMessageImpl_3a565003::ScalarDeleting
 
 // @f4 0x1427604c0
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_scalar_deleting_dtor_lambda_42ad8da0 {
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void BSFixedString_dtor(void* member);
 void BSScript_ICachedErrorMessage_dtor(void* self);
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 struct CachedErrorMessageImpl {
     uint8_t prefix[0x10];
@@ -6068,12 +5504,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_scalar_deleting_dtor_lambda_42ad8
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -6082,12 +5513,6 @@ void* BSScript_Internal_CachedErrorMessageImpl_scalar_deleting_dtor_lambda_42ad8
 
 // @f4 0x142760530
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_scalar_deleting_dtor_lambda_48fecc7c {
-extern int MemoryManager_Instance_uiinitFence;       // memory manager init state
-extern uint8_t MemoryManager_Instance_cbuffer[]; // memory manager
-
-void MemoryManager_UpdateInitState(void* manager, int* initState);
-void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
-
 // A lazily formatted script error message: the lambda capture and the cached text.  src: RTTI
 struct CachedErrorMessageImpl_48fecc7c {
     const void* const* vtable;
@@ -6106,10 +5531,7 @@ CachedErrorMessageImpl_48fecc7c* CachedErrorMessageImpl_48fecc7c::ScalarDeleting
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -6117,12 +5539,6 @@ CachedErrorMessageImpl_48fecc7c* CachedErrorMessageImpl_48fecc7c::ScalarDeleting
 
 // @f4 0x1427605a0
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_scalar_deleting_dtor_lambda_523ce1a6 {
-extern int MemoryManager_Instance_uiinitFence;       // memory manager init state
-extern uint8_t MemoryManager_Instance_cbuffer[]; // memory manager
-
-void MemoryManager_UpdateInitState(void* manager, int* initState);
-void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
-
 // A lazily formatted script error message: the lambda capture and the cached text.  src: RTTI
 struct CachedErrorMessageImpl_523ce1a6 {
     const void* const* vtable;
@@ -6141,10 +5557,7 @@ CachedErrorMessageImpl_523ce1a6* CachedErrorMessageImpl_523ce1a6::ScalarDeleting
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -6152,12 +5565,6 @@ CachedErrorMessageImpl_523ce1a6* CachedErrorMessageImpl_523ce1a6::ScalarDeleting
 
 // @f4 0x142760610
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_scalar_deleting_dtor_lambda_5b5da570 {
-extern int MemoryManager_Instance_uiinitFence;       // memory manager init state
-extern uint8_t MemoryManager_Instance_cbuffer[]; // memory manager
-
-void MemoryManager_UpdateInitState(void* manager, int* initState);
-void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
-
 // A lazily formatted script error message: the lambda capture and the cached text.  src: RTTI
 struct CachedErrorMessageImpl_5b5da570 {
     const void* const* vtable;
@@ -6176,10 +5583,7 @@ CachedErrorMessageImpl_5b5da570* CachedErrorMessageImpl_5b5da570::ScalarDeleting
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -6199,13 +5603,8 @@ struct CachedErrorMessage
     CachedErrorMessage* BSScript_Internal_CachedErrorMessageImpl_scalar_deleting_dtor_lambda_60beb8b8(uint32_t deletionFlags);
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
 void BSFixedString_dtor(FixedString* string);
 void BSScript_ICachedErrorMessage_dtor(CachedErrorMessage* message);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* allocation, bool aligned);
 
 CachedErrorMessage* CachedErrorMessage::BSScript_Internal_CachedErrorMessageImpl_scalar_deleting_dtor_lambda_60beb8b8(uint32_t deletionFlags)
 {
@@ -6213,9 +5612,7 @@ CachedErrorMessage* CachedErrorMessage::BSScript_Internal_CachedErrorMessageImpl
     BSScript_ICachedErrorMessage_dtor(this);
     if (deletionFlags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -6223,12 +5620,6 @@ CachedErrorMessage* CachedErrorMessage::BSScript_Internal_CachedErrorMessageImpl
 
 // @f4 0x1427606f0
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_scalar_deleting_dtor_lambda_616ebea3 {
-extern int MemoryManager_Instance_uiinitFence;       // memory manager init state
-extern uint8_t MemoryManager_Instance_cbuffer[]; // memory manager
-
-void MemoryManager_UpdateInitState(void* manager, int* initState);
-void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
-
 // A lazily formatted script error message: the lambda capture and the cached text.  src: RTTI
 struct CachedErrorMessageImpl_616ebea3 {
     const void* const* vtable;
@@ -6247,10 +5638,7 @@ CachedErrorMessageImpl_616ebea3* CachedErrorMessageImpl_616ebea3::ScalarDeleting
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -6258,12 +5646,6 @@ CachedErrorMessageImpl_616ebea3* CachedErrorMessageImpl_616ebea3::ScalarDeleting
 
 // @f4 0x142760760
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_scalar_deleting_dtor_lambda_65ce5eb2 {
-extern int MemoryManager_Instance_uiinitFence;       // memory manager init state
-extern uint8_t MemoryManager_Instance_cbuffer[]; // memory manager
-
-void MemoryManager_UpdateInitState(void* manager, int* initState);
-void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
-
 // A lazily formatted script error message: the lambda capture and the cached text.  src: RTTI
 struct CachedErrorMessageImpl_65ce5eb2 {
     const void* const* vtable;
@@ -6282,10 +5664,7 @@ CachedErrorMessageImpl_65ce5eb2* CachedErrorMessageImpl_65ce5eb2::ScalarDeleting
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -6293,12 +5672,6 @@ CachedErrorMessageImpl_65ce5eb2* CachedErrorMessageImpl_65ce5eb2::ScalarDeleting
 
 // @f4 0x1427607d0
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_scalar_deleting_dtor_lambda_6c614d21 {
-extern int MemoryManager_Instance_uiinitFence;       // memory manager init state
-extern uint8_t MemoryManager_Instance_cbuffer[]; // memory manager
-
-void MemoryManager_UpdateInitState(void* manager, int* initState);
-void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
-
 // A lazily formatted script error message: the lambda capture and the cached text.  src: RTTI
 struct CachedErrorMessageImpl_6c614d21 {
     const void* const* vtable;
@@ -6317,10 +5690,7 @@ CachedErrorMessageImpl_6c614d21* CachedErrorMessageImpl_6c614d21::ScalarDeleting
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -6328,12 +5698,6 @@ CachedErrorMessageImpl_6c614d21* CachedErrorMessageImpl_6c614d21::ScalarDeleting
 
 // @f4 0x142760840
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_scalar_deleting_dtor_lambda_727d175a {
-extern int MemoryManager_Instance_uiinitFence;       // memory manager init state
-extern uint8_t MemoryManager_Instance_cbuffer[]; // memory manager
-
-void MemoryManager_UpdateInitState(void* manager, int* initState);
-void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
-
 // A lazily formatted script error message: the lambda capture and the cached text.  src: RTTI
 struct CachedErrorMessageImpl_727d175a {
     const void* const* vtable;
@@ -6352,10 +5716,7 @@ CachedErrorMessageImpl_727d175a* CachedErrorMessageImpl_727d175a::ScalarDeleting
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -6363,12 +5724,6 @@ CachedErrorMessageImpl_727d175a* CachedErrorMessageImpl_727d175a::ScalarDeleting
 
 // @f4 0x1427608b0
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_scalar_deleting_dtor_lambda_7aa398cd {
-extern int MemoryManager_Instance_uiinitFence;       // memory manager init state
-extern uint8_t MemoryManager_Instance_cbuffer[]; // memory manager
-
-void MemoryManager_UpdateInitState(void* manager, int* initState);
-void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
-
 // A lazily formatted script error message: the lambda capture and the cached text.  src: RTTI
 struct CachedErrorMessageImpl_7aa398cd {
     const void* const* vtable;
@@ -6387,10 +5742,7 @@ CachedErrorMessageImpl_7aa398cd* CachedErrorMessageImpl_7aa398cd::ScalarDeleting
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -6398,12 +5750,6 @@ CachedErrorMessageImpl_7aa398cd* CachedErrorMessageImpl_7aa398cd::ScalarDeleting
 
 // @f4 0x142760920
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_scalar_deleting_dtor_lambda_7ae6587c {
-extern int MemoryManager_Instance_uiinitFence;       // memory manager init state
-extern uint8_t MemoryManager_Instance_cbuffer[]; // memory manager
-
-void MemoryManager_UpdateInitState(void* manager, int* initState);
-void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
-
 // A lazily formatted script error message: the lambda capture and the cached text.  src: RTTI
 struct CachedErrorMessageImpl_7ae6587c {
     const void* const* vtable;
@@ -6422,10 +5768,7 @@ CachedErrorMessageImpl_7ae6587c* CachedErrorMessageImpl_7ae6587c::ScalarDeleting
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -6433,12 +5776,6 @@ CachedErrorMessageImpl_7ae6587c* CachedErrorMessageImpl_7ae6587c::ScalarDeleting
 
 // @f4 0x142760990
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_scalar_deleting_dtor_lambda_7d3df9f8 {
-extern int MemoryManager_Instance_uiinitFence;       // memory manager init state
-extern uint8_t MemoryManager_Instance_cbuffer[]; // memory manager
-
-void MemoryManager_UpdateInitState(void* manager, int* initState);
-void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
-
 // A lazily formatted script error message: the lambda capture and the cached text.  src: RTTI
 struct CachedErrorMessageImpl_7d3df9f8 {
     const void* const* vtable;
@@ -6457,10 +5794,7 @@ CachedErrorMessageImpl_7d3df9f8* CachedErrorMessageImpl_7d3df9f8::ScalarDeleting
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -6468,12 +5802,6 @@ CachedErrorMessageImpl_7d3df9f8* CachedErrorMessageImpl_7d3df9f8::ScalarDeleting
 
 // @f4 0x142760a00
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_scalar_deleting_dtor_lambda_82258dc9 {
-extern int MemoryManager_Instance_uiinitFence;       // memory manager init state
-extern uint8_t MemoryManager_Instance_cbuffer[]; // memory manager
-
-void MemoryManager_UpdateInitState(void* manager, int* initState);
-void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
-
 // A lazily formatted script error message: the lambda capture and the cached text.  src: RTTI
 struct CachedErrorMessageImpl_82258dc9 {
     const void* const* vtable;
@@ -6492,10 +5820,7 @@ CachedErrorMessageImpl_82258dc9* CachedErrorMessageImpl_82258dc9::ScalarDeleting
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -6503,12 +5828,6 @@ CachedErrorMessageImpl_82258dc9* CachedErrorMessageImpl_82258dc9::ScalarDeleting
 
 // @f4 0x142760a70
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_scalar_deleting_dtor_lambda_86ddea8a {
-extern int MemoryManager_Instance_uiinitFence;       // memory manager init state
-extern uint8_t MemoryManager_Instance_cbuffer[]; // memory manager
-
-void MemoryManager_UpdateInitState(void* manager, int* initState);
-void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
-
 // A lazily formatted script error message: the lambda capture and the cached text.  src: RTTI
 struct CachedErrorMessageImpl_86ddea8a {
     const void* const* vtable;
@@ -6527,10 +5846,7 @@ CachedErrorMessageImpl_86ddea8a* CachedErrorMessageImpl_86ddea8a::ScalarDeleting
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -6538,12 +5854,6 @@ CachedErrorMessageImpl_86ddea8a* CachedErrorMessageImpl_86ddea8a::ScalarDeleting
 
 // @f4 0x142760ae0
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_scalar_deleting_dtor_lambda_897dc3f8 {
-extern int MemoryManager_Instance_uiinitFence;       // memory manager init state
-extern uint8_t MemoryManager_Instance_cbuffer[]; // memory manager
-
-void MemoryManager_UpdateInitState(void* manager, int* initState);
-void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
-
 // A lazily formatted script error message: the lambda capture and the cached text.  src: RTTI
 struct CachedErrorMessageImpl_897dc3f8 {
     const void* const* vtable;
@@ -6562,10 +5872,7 @@ CachedErrorMessageImpl_897dc3f8* CachedErrorMessageImpl_897dc3f8::ScalarDeleting
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -6573,12 +5880,6 @@ CachedErrorMessageImpl_897dc3f8* CachedErrorMessageImpl_897dc3f8::ScalarDeleting
 
 // @f4 0x142760b50
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_scalar_deleting_dtor_lambda_8e322d14 {
-extern int MemoryManager_Instance_uiinitFence;       // memory manager init state
-extern uint8_t MemoryManager_Instance_cbuffer[]; // memory manager
-
-void MemoryManager_UpdateInitState(void* manager, int* initState);
-void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
-
 // A lazily formatted script error message: the lambda capture and the cached text.  src: RTTI
 struct CachedErrorMessageImpl_8e322d14 {
     const void* const* vtable;
@@ -6597,10 +5898,7 @@ CachedErrorMessageImpl_8e322d14* CachedErrorMessageImpl_8e322d14::ScalarDeleting
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -6608,12 +5906,6 @@ CachedErrorMessageImpl_8e322d14* CachedErrorMessageImpl_8e322d14::ScalarDeleting
 
 // @f4 0x142760bc0
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_scalar_deleting_dtor_lambda_9455d53f {
-extern int MemoryManager_Instance_uiinitFence;       // memory manager init state
-extern uint8_t MemoryManager_Instance_cbuffer[]; // memory manager
-
-void MemoryManager_UpdateInitState(void* manager, int* initState);
-void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
-
 // A lazily formatted script error message: the lambda capture and the cached text.  src: RTTI
 struct CachedErrorMessageImpl_9455d53f {
     const void* const* vtable;
@@ -6632,10 +5924,7 @@ CachedErrorMessageImpl_9455d53f* CachedErrorMessageImpl_9455d53f::ScalarDeleting
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -6643,12 +5932,6 @@ CachedErrorMessageImpl_9455d53f* CachedErrorMessageImpl_9455d53f::ScalarDeleting
 
 // @f4 0x142760c30
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_scalar_deleting_dtor_lambda_94a0b9b0 {
-extern int MemoryManager_Instance_uiinitFence;       // memory manager init state
-extern uint8_t MemoryManager_Instance_cbuffer[]; // memory manager
-
-void MemoryManager_UpdateInitState(void* manager, int* initState);
-void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
-
 // A lazily formatted script error message: the lambda capture and the cached text.  src: RTTI
 struct CachedErrorMessageImpl_94a0b9b0 {
     const void* const* vtable;
@@ -6667,10 +5950,7 @@ CachedErrorMessageImpl_94a0b9b0* CachedErrorMessageImpl_94a0b9b0::ScalarDeleting
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -6687,14 +5967,9 @@ struct CachedErrorMessage
     void* sCachedValue;       // +0x10 - BSFixedString is one pointer wide
 };
 
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
-
 extern "C" {
 void BSFixedString_dtor(void* self);                        // BSFixedString destructor  // src: PDB 1.10.155
 void BSScript_ICachedErrorMessage_dtor(CachedErrorMessage* self);          // ICachedErrorMessage destructor  // src: PDB 1.10.155
-void MemoryManager_UpdateInitState(void* buffer, unsigned* fence);     // MemoryManager::UpdateInitState  // src: PDB 1.10.155
-void MemoryManager_Deallocate(void* buffer, void* p, bool free);  // MemoryManager::Deallocate  // src: PDB 1.10.155
 }
 
 CachedErrorMessage* BSScript_Internal_CachedErrorMessageImpl_scalar_deleting_dtor_lambda_9605dbb6(CachedErrorMessage* self, int flags)
@@ -6704,9 +5979,7 @@ CachedErrorMessage* BSScript_Internal_CachedErrorMessageImpl_scalar_deleting_dto
 
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, self, false);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -6714,12 +5987,6 @@ CachedErrorMessage* BSScript_Internal_CachedErrorMessageImpl_scalar_deleting_dto
 
 // @f4 0x142760d10
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_scalar_deleting_dtor_lambda_9c72b51f {
-extern int MemoryManager_Instance_uiinitFence;       // memory manager init state
-extern uint8_t MemoryManager_Instance_cbuffer[]; // memory manager
-
-void MemoryManager_UpdateInitState(void* manager, int* initState);
-void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
-
 // A lazily formatted script error message: the lambda capture and the cached text.  src: RTTI
 struct CachedErrorMessageImpl_9c72b51f {
     const void* const* vtable;
@@ -6738,10 +6005,7 @@ CachedErrorMessageImpl_9c72b51f* CachedErrorMessageImpl_9c72b51f::ScalarDeleting
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -6749,12 +6013,6 @@ CachedErrorMessageImpl_9c72b51f* CachedErrorMessageImpl_9c72b51f::ScalarDeleting
 
 // @f4 0x142760d80
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_scalar_deleting_dtor_lambda_be3baeb0 {
-extern int MemoryManager_Instance_uiinitFence;       // memory manager init state
-extern uint8_t MemoryManager_Instance_cbuffer[]; // memory manager
-
-void MemoryManager_UpdateInitState(void* manager, int* initState);
-void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
-
 // A lazily formatted script error message: the lambda capture and the cached text.  src: RTTI
 struct CachedErrorMessageImpl_be3baeb0 {
     const void* const* vtable;
@@ -6773,10 +6031,7 @@ CachedErrorMessageImpl_be3baeb0* CachedErrorMessageImpl_be3baeb0::ScalarDeleting
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -6795,20 +6050,12 @@ struct CachedErrorMessageImpl {
 
 void BSFixedString_dtor(void* subobject);
 void BSScript_ICachedErrorMessage_dtor(void* base);
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* block, int zero);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 
 void* BSScript_Internal_CachedErrorMessageImpl_scalar_deleting_dtor_lambda_c87d990e(CachedErrorMessageImpl* self, unsigned int flags) {
     BSFixedString_dtor(&self->member_10);
     BSScript_ICachedErrorMessage_dtor(self);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, 0);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -6816,12 +6063,6 @@ void* BSScript_Internal_CachedErrorMessageImpl_scalar_deleting_dtor_lambda_c87d9
 
 // @f4 0x142760e60
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_scalar_deleting_dtor_lambda_d269bb3c {
-extern int MemoryManager_Instance_uiinitFence;       // memory manager init state
-extern uint8_t MemoryManager_Instance_cbuffer[]; // memory manager
-
-void MemoryManager_UpdateInitState(void* manager, int* initState);
-void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
-
 // A lazily formatted script error message: the lambda capture and the cached text.  src: RTTI
 struct CachedErrorMessageImpl_d269bb3c {
     const void* const* vtable;
@@ -6840,10 +6081,7 @@ CachedErrorMessageImpl_d269bb3c* CachedErrorMessageImpl_d269bb3c::ScalarDeleting
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -6851,12 +6089,6 @@ CachedErrorMessageImpl_d269bb3c* CachedErrorMessageImpl_d269bb3c::ScalarDeleting
 
 // @f4 0x142760ed0
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_scalar_deleting_dtor_lambda_d3213256 {
-extern int MemoryManager_Instance_uiinitFence;       // memory manager init state
-extern uint8_t MemoryManager_Instance_cbuffer[]; // memory manager
-
-void MemoryManager_UpdateInitState(void* manager, int* initState);
-void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
-
 // A lazily formatted script error message: the lambda capture and the cached text.  src: RTTI
 struct CachedErrorMessageImpl_d3213256 {
     const void* const* vtable;
@@ -6875,10 +6107,7 @@ CachedErrorMessageImpl_d3213256* CachedErrorMessageImpl_d3213256::ScalarDeleting
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -6886,12 +6115,6 @@ CachedErrorMessageImpl_d3213256* CachedErrorMessageImpl_d3213256::ScalarDeleting
 
 // @f4 0x142760f40
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_scalar_deleting_dtor_lambda_ece9c0d9 {
-extern int MemoryManager_Instance_uiinitFence;       // memory manager init state
-extern uint8_t MemoryManager_Instance_cbuffer[]; // memory manager
-
-void MemoryManager_UpdateInitState(void* manager, int* initState);
-void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
-
 // A lazily formatted script error message: the lambda capture and the cached text.  src: RTTI
 struct CachedErrorMessageImpl_ece9c0d9 {
     const void* const* vtable;
@@ -6910,10 +6133,7 @@ CachedErrorMessageImpl_ece9c0d9* CachedErrorMessageImpl_ece9c0d9::ScalarDeleting
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -6921,12 +6141,6 @@ CachedErrorMessageImpl_ece9c0d9* CachedErrorMessageImpl_ece9c0d9::ScalarDeleting
 
 // @f4 0x142760fb0
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_scalar_deleting_dtor_lambda_f8b52b4d {
-extern int MemoryManager_Instance_uiinitFence;       // memory manager init state
-extern uint8_t MemoryManager_Instance_cbuffer[]; // memory manager
-
-void MemoryManager_UpdateInitState(void* manager, int* initState);
-void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
-
 // A lazily formatted script error message: the lambda capture and the cached text.  src: RTTI
 struct CachedErrorMessageImpl_f8b52b4d {
     const void* const* vtable;
@@ -6945,10 +6159,7 @@ CachedErrorMessageImpl_f8b52b4d* CachedErrorMessageImpl_f8b52b4d::ScalarDeleting
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -6956,12 +6167,6 @@ CachedErrorMessageImpl_f8b52b4d* CachedErrorMessageImpl_f8b52b4d::ScalarDeleting
 
 // @f4 0x142761020
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_scalar_deleting_dtor_lambda_fb99de77 {
-extern int MemoryManager_Instance_uiinitFence;       // memory manager init state
-extern uint8_t MemoryManager_Instance_cbuffer[]; // memory manager
-
-void MemoryManager_UpdateInitState(void* manager, int* initState);
-void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
-
 // A lazily formatted script error message: the lambda capture and the cached text.  src: RTTI
 struct CachedErrorMessageImpl_fb99de77 {
     const void* const* vtable;
@@ -6980,10 +6185,7 @@ CachedErrorMessageImpl_fb99de77* CachedErrorMessageImpl_fb99de77::ScalarDeleting
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -6992,18 +6194,11 @@ CachedErrorMessageImpl_fb99de77* CachedErrorMessageImpl_fb99de77::ScalarDeleting
 // @f4 0x142761090
 namespace ns_std_Func_impl_scalar_deleting_dtor_lambda_b16391e4 {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t std_Func_base_vftable_BSScrapArray[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* std_Func_impl_scalar_deleting_dtor_lambda_b16391e4(void** self, uint32_t flags) {
@@ -7031,10 +6226,6 @@ struct Object2
     unsigned char m8; // +0x8
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSScript_Variable_Cleanup(void*, int);
 
 std_unique_ptr* std_unique_ptr_scalar_deleting_dtor_BSScript(std_unique_ptr* apArg1, int apArg2)
@@ -7044,20 +6235,12 @@ std_unique_ptr* std_unique_ptr_scalar_deleting_dtor_BSScript(std_unique_ptr* apA
     {
         void* value = apArg1->_Myptr;
         BSScript_Variable_Cleanup(&apArg1->_Myptr->m8, apArg2);
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value, 0);
+        MemoryManager::Instance().Deallocate(value, false);
         value5 = value;
     }
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -7065,11 +6248,6 @@ std_unique_ptr* std_unique_ptr_scalar_deleting_dtor_BSScript(std_unique_ptr* apA
 
 // @f4 0x142761180
 namespace ns_BSScript_Internal_AttachedScript_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(void*, int*);
-void MemoryManager_Deallocate(void*, void*, bool);
 int BSScript_Object_DecRef(void* object);
 void BSScript_Object_dtor(void* object);
 
@@ -7090,17 +6268,13 @@ AttachedScript* BSScript_Internal_AttachedScript_scalar_deleting_dtor(AttachedSc
         if (BSScript_Object_DecRef(object) == 0)
         {
             BSScript_Object_dtor(object);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+            MemoryManager::Instance().Deallocate(object, false);
         }
     }
 
     if (flagBits & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, 0);
+        MemoryManager::Instance().Deallocate(self, false);
     }
 
     return self;
@@ -7111,10 +6285,6 @@ AttachedScript* BSScript_Internal_AttachedScript_scalar_deleting_dtor(AttachedSc
 namespace ns_BSTScrapSet_Entry_scalar_deleting_dtor_BSTSmartPointer {
 extern "C" int BSScript_Object_DecRef(void* self);
 extern "C" void BSScript_Object_dtor(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" char MemoryManager_Instance_cbuffer;
 
 struct BSTScrapSet_Entry {
     void* Elem;
@@ -7126,17 +6296,11 @@ extern "C" BSTScrapSet_Entry* BSTScrapSet_Entry_scalar_deleting_dtor_BSTSmartPoi
     if (p != nullptr) {
         if (BSScript_Object_DecRef(p) == 0) {
             BSScript_Object_dtor(p);
-            if (MemoryManager_Instance_uiinitFence != 2U) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
+            MemoryManager::Instance().Deallocate(p, false);
         }
     }
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2U) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, false);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -7149,21 +6313,14 @@ struct EventRelay {
     uint8_t members[0x10];
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void BSTScatterTableKernel_NoOpFunctor_TargetList(void* member);
 void BSTScatterTableBase_KillTable_TargetList(void* members, void (*destroy)(void*), bool flag);
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 
 void* BSScript_Internal_EventRelay_scalar_deleting_dtor(EventRelay* object, uint32_t flags)
 {
     BSTScatterTableBase_KillTable_TargetList(object->members, BSTScatterTableKernel_NoOpFunctor_TargetList, true);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -7171,10 +6328,6 @@ void* BSScript_Internal_EventRelay_scalar_deleting_dtor(EventRelay* object, uint
 
 // @f4 0x142761350
 namespace ns_BSScript_Internal_FunctionMessage_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSScript_Internal_FunctionMessage_dtor(void*, int);
 
 void* BSScript_Internal_FunctionMessage_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -7182,11 +6335,7 @@ void* BSScript_Internal_FunctionMessage_scalar_deleting_dtor(void* apArg1, int a
     BSScript_Internal_FunctionMessage_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -7195,18 +6344,11 @@ void* BSScript_Internal_FunctionMessage_scalar_deleting_dtor(void* apArg1, int a
 // @f4 0x1427613b0
 namespace ns_BSScript_Internal_IFuncCallQuery_scalar_deleting_dtor {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t BSScript_Internal_IFuncCallQuery_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* BSScript_Internal_IFuncCallQuery_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -7221,18 +6363,11 @@ void* BSScript_Internal_IFuncCallQuery_scalar_deleting_dtor(void** self, uint32_
 // @f4 0x142761400
 namespace ns_BSScript_IObjectProcessor_scalar_deleting_dtor {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t BSScript_IObjectProcessor_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* BSScript_IObjectProcessor_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -7246,10 +6381,6 @@ void* BSScript_IObjectProcessor_scalar_deleting_dtor(void** self, uint32_t flags
 
 // @f4 0x142761450
 namespace ns_BSScript_Internal_VirtualMachine_PendingLatentReturn_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSScript_Variable_Cleanup(void*, int);
 
 void* BSScript_Internal_VirtualMachine_PendingLatentReturn_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -7257,11 +6388,7 @@ void* BSScript_Internal_VirtualMachine_PendingLatentReturn_scalar_deleting_dtor(
     BSScript_Variable_Cleanup((char*)apArg1 + 8, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -7271,10 +6398,6 @@ void* BSScript_Internal_VirtualMachine_PendingLatentReturn_scalar_deleting_dtor(
 namespace ns_BSScript_Internal_VirtualMachine_QueuedUnbindRefs_scalar_deleting_dtor {
 extern "C" int BSScript_Object_DecRef(void* self);
 extern "C" void BSScript_Object_dtor(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" char MemoryManager_Instance_cbuffer;
 
 struct QueuedUnbindRefs {
     void* pObj;
@@ -7286,17 +6409,11 @@ extern "C" QueuedUnbindRefs* BSScript_Internal_VirtualMachine_QueuedUnbindRefs_s
     if (p != nullptr) {
         if (BSScript_Object_DecRef(p) == 0) {
             BSScript_Object_dtor(p);
-            if (MemoryManager_Instance_uiinitFence != 2U) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
+            MemoryManager::Instance().Deallocate(p, false);
         }
     }
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2U) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, false);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -7304,10 +6421,6 @@ extern "C" QueuedUnbindRefs* BSScript_Internal_VirtualMachine_QueuedUnbindRefs_s
 
 // @f4 0x142761560
 namespace ns_BSScript_Internal_RawFuncCallQuery_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSScript_Internal_RawFuncCallQuery_dtor(void*, int);
 
 void* BSScript_Internal_RawFuncCallQuery_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -7315,11 +6428,7 @@ void* BSScript_Internal_RawFuncCallQuery_scalar_deleting_dtor(void* apArg1, int 
     BSScript_Internal_RawFuncCallQuery_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -7327,10 +6436,6 @@ void* BSScript_Internal_RawFuncCallQuery_scalar_deleting_dtor(void* apArg1, int 
 
 // @f4 0x1427615c0
 namespace ns_BSScript_Internal_ScriptNode_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSScript_Internal_ScriptNode_dtor(void*, int);
 
 void* BSScript_Internal_ScriptNode_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -7338,11 +6443,7 @@ void* BSScript_Internal_ScriptNode_scalar_deleting_dtor(void* apArg1, int apArg2
     BSScript_Internal_ScriptNode_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -7350,10 +6451,6 @@ void* BSScript_Internal_ScriptNode_scalar_deleting_dtor(void* apArg1, int apArg2
 
 // @f4 0x142761620
 namespace ns_BSScript_Internal_SuspendedStack_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSScript_Internal_SuspendedStack_dtor(void*, int);
 
 void* BSScript_Internal_SuspendedStack_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -7361,11 +6458,7 @@ void* BSScript_Internal_SuspendedStack_scalar_deleting_dtor(void* apArg1, int ap
     BSScript_Internal_SuspendedStack_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -7378,21 +6471,14 @@ struct TargetList {
     uint8_t members[0x10];
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void BSTScatterTableKernel_NoOpFunctor_Object_BSTSetKeyValuePolicy(void* member);
 void BSTScatterTableBase_KillTable_Object_BSTSetKeyValuePolicy(void* members, void (*destroy)(void*), bool flag);
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 
 void* BSScript_Internal_EventRelay_TargetList_scalar_deleting_dtor(TargetList* object, uint32_t flags)
 {
     BSTScatterTableBase_KillTable_Object_BSTSetKeyValuePolicy(object->members, BSTScatterTableKernel_NoOpFunctor_Object_BSTSetKeyValuePolicy, true);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -7400,10 +6486,6 @@ void* BSScript_Internal_EventRelay_TargetList_scalar_deleting_dtor(TargetList* o
 
 // @f4 0x1427616f0
 namespace ns_BSScript_Internal_VirtualMachine_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSScript_Internal_VirtualMachine_dtor(void*, int);
 
 void* BSScript_Internal_VirtualMachine_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -7411,11 +6493,7 @@ void* BSScript_Internal_VirtualMachine_scalar_deleting_dtor(void* apArg1, int ap
     BSScript_Internal_VirtualMachine_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -8352,14 +7430,8 @@ uint32_t Std_unique_ptrBSScript_Internal_VirtualMachine_PendingLatentReturnArray
 
 // @f4 0x142762360  bscore/bstbtree.h:151
 namespace ns_BSTBTreePolicy_EntryAccum_AdoptNodeEntry_BSScript {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-
 static inline void HeapFree(void* memory) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(memory, false);
+    MemoryManager::Instance().Deallocate(memory, false);
 }
 
 struct Block;
@@ -8396,85 +7468,45 @@ template BSTScatterTableEntry<BSFixedString, BSTSmartPointer<BSScript::ObjectTyp
 
 // @f4 0x1427624b0  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_ScriptNode {
-class MemoryManager;
 class ArrayAllocator;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
 void* BSTScatterTableHeapAllocator_Allocate_ScriptNode(ArrayAllocator*, uint32_t auiCount)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
     const size_t elementSize = 24;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
+    return MemoryManager::Instance().Allocate(auiCount * elementSize, 0, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_ScriptNode
 
 // @f4 0x142762500  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_VirtualMachine {
-class MemoryManager;
 class ArrayAllocator;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
 void* BSTScatterTableHeapAllocator_Allocate_VirtualMachine(ArrayAllocator*, uint32_t auiCount)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
     const size_t elementSize = 32;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
+    return MemoryManager::Instance().Allocate(auiCount * elementSize, 0, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_VirtualMachine
 
 // @f4 0x142762550  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_AttachedScript {
-class MemoryManager;
 class ArrayAllocator;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
 void* BSTScatterTableHeapAllocator_Allocate_AttachedScript(ArrayAllocator*, uint32_t auiCount)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
     const size_t elementSize = 32;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
+    return MemoryManager::Instance().Allocate(auiCount * elementSize, 0, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_AttachedScript
 
 // @f4 0x1427625a0  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_Internal_EventRelay {
-class MemoryManager;
 class ArrayAllocator;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
 void* BSTScatterTableHeapAllocator_Allocate_Internal_EventRelay(ArrayAllocator*, uint32_t auiCount)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
     const size_t elementSize = 24;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
+    return MemoryManager::Instance().Allocate(auiCount * elementSize, 0, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_Internal_EventRelay
 
@@ -8562,10 +7594,6 @@ struct Object;
 uint32_t BSScript_Object_DecRef(Object*) throw();
 void BSScript_Object_dtor(Object*) throw();
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager*, uint32_t*) throw();
-
 struct Entry
 {
     Object* object;
@@ -8596,9 +7624,7 @@ void ObjectArray::BSTArray_Clear_QueuedUnbindRefs(uint8_t abFreeMemory)
                 if (o && BSScript_Object_DecRef(o) == 0)
                 {
                     BSScript_Object_dtor(o);
-                    if (MemoryManager_Instance_uiinitFence != 2)
-                        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                    MemoryManager_Instance_cbuffer.Deallocate(o, false);
+                    MemoryManager::Instance().Deallocate(o, false);
                 }
                 ++e;
                 --i;
@@ -8613,11 +7639,6 @@ void ObjectArray::BSTArray_Clear_QueuedUnbindRefs(uint8_t abFreeMemory)
 
 // @f4 0x142762d30  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSScript_Internal_SuspendedStack_BSScrapArrayAllocator_Clear {
-extern char MemoryManager_Instance_cbuffer;      // the memory manager
-extern int MemoryManager_Instance_uiinitFence;       // its initialization state (2 = ready)
-
-void MemoryManager_UpdateInitState(void* manager, int* state) throw();
-
 // Reference-counted payload with a non-virtual destructor and heap delete.
 struct SharedData_BSScript_Stack_dtor {
     volatile long refCount;
@@ -8625,9 +7646,7 @@ struct SharedData_BSScript_Stack_dtor {
     ~SharedData_BSScript_Stack_dtor() throw();
 
     static void operator delete(void* memory) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        reinterpret_cast<MemoryManager*>(&MemoryManager_Instance_cbuffer)->Deallocate(memory, false);
+        MemoryManager::Instance().Deallocate(memory, false);
     }
 };
 
@@ -8699,10 +7718,6 @@ struct Object4
 };
 
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSTArrayHeapAllocator_Deallocate(BSTArray_BSScript_Internal_SuspendedStack*);
 void* BSScript_Stack_dtor(void*);
 
@@ -8737,11 +7752,7 @@ void BSTArray_BSScript_Internal_SuspendedStack_BSTArrayHeapAllocator_Clear(BSTAr
                     if (_InterlockedDecrement((long*)&cur->m0->m0) == 0)
                     {
                         BSScript_Stack_dtor(value7);
-                        if (MemoryManager_Instance_uiinitFence != 2)
-                        {
-                            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                        }
-                        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value7, 0);
+                        MemoryManager::Instance().Deallocate(value7, false);
                     }
                     value11 = value7;
                 }
@@ -8766,13 +7777,10 @@ namespace ns_BSTArray_Clear_Array {
 extern "C" void BSScript_Array_dtor(void* obj);
 
 // Memory-manager precondition hook.  src: reasoned name
-extern "C" void MemoryManager_UpdateInitState(void* heap, void* state);
 
 // Memory-manager shutdown state.  src: reasoned name
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 
 // Memory-manager singleton.  src: reasoned name
-extern "C" char MemoryManager_Instance_cbuffer[];
 
 // Element holding an atomic reference count at +0.  src: reasoned name
 struct BSScript_Array {
@@ -8797,9 +7805,7 @@ void BSTArray_Clear_Array(BSTArray* self, bool abFreeMemory)
                 if (obj) {
                     if (_InterlockedDecrement(&obj->uiRefCount) == 0) {
                         BSScript_Array_dtor(obj);
-                        if (MemoryManager_Instance_uiinitFence != 2)
-                            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                        ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Deallocate(obj, false);
+                        MemoryManager::Instance().Deallocate(obj, false);
                     }
                 }
                 ++data;
@@ -8877,13 +7883,6 @@ void BSTArray_Clear_ScriptNode(BSTArray* self,char abFreeMemory)
 
 // @f4 0x142763070  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_Struct {
-// The heap instance and its one-time initialisation guard.  src: reasoned names
-extern "C" uint8_t MemoryManager_Instance_cbuffer[];
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-
-// Prepares the heap before its first use.  src: traced callee
-extern "C" void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-
 // Destroys the object once its reference count reaches zero.  src: traced callee
 extern "C" void BSScript_Struct_dtor(void* object);
 
@@ -8914,9 +7913,7 @@ void BSTArray_Clear_Struct(BSTArray* self, bool abFreeMemory)
                 _InterlockedDecrement(&object->uiRefCount) == 0) {
                 BSScript_Struct_dtor(object);
 
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(object, false);
+                MemoryManager::Instance().Deallocate(object, false);
             }
             ++data;
         } while (--remaining != 0);
@@ -8930,18 +7927,6 @@ void BSTArray_Clear_Struct(BSTArray* self, bool abFreeMemory)
 
 // @f4 0x142763120  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_PendingLatentReturn {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-
-// Returns the memory manager, initialising it on first use.
-inline MemoryManager* GetMemoryManager() {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return &MemoryManager_Instance_cbuffer;
-}
-
 struct NameHolder;
 void BSScript_Variable_Cleanup(NameHolder* holder);
 
@@ -8974,7 +7959,7 @@ void NamedItemArray::BSTArray_Clear_PendingLatentReturn(bool abFreeMemory) {
             NamedItem* item = items[i];
             if (item) {
                 item->name.~NameHolder();
-                GetMemoryManager()->Deallocate(item, false);
+                MemoryManager::Instance().Deallocate(item, false);
             }
         }
         if (abFreeMemory) {
@@ -8987,11 +7972,6 @@ void NamedItemArray::BSTArray_Clear_PendingLatentReturn(bool abFreeMemory) {
 
 // @f4 0x1427632d0  bscore/BSTObjectArena.h:367
 namespace ns_BSTObjectArena_Clear_FunctionMessage {
-extern char MemoryManager_Instance_cbuffer;      // the memory manager
-extern int MemoryManager_Instance_uiinitFence;       // its initialization state (2 = ready)
-
-void MemoryManager_UpdateInitState(void* manager, int* state) throw();
-
 // Reference-counted payload with a non-virtual destructor and heap delete.
 struct SharedData_BSScript_Stack_dtor {
     volatile long refCount;
@@ -8999,9 +7979,7 @@ struct SharedData_BSScript_Stack_dtor {
     ~SharedData_BSScript_Stack_dtor() throw();
 
     static void operator delete(void* memory) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        reinterpret_cast<MemoryManager*>(&MemoryManager_Instance_cbuffer)->Deallocate(memory, false);
+        MemoryManager::Instance().Deallocate(memory, false);
     }
 };
 
@@ -9104,9 +8082,8 @@ void BSTObjectArena::BSTObjectArena_Clear_FunctionMessage(bool abFreeMemory) {
 
 // @f4 0x142763480  bscore/bstsmallsharedarray.h:297
 namespace ns_BSTSmallSharedArray_BSScript_Internal_AttachedScript_Clear {
-// src: checked FO4 owned-array teardown reference; target count1 inline storage, low-bit tagging, ownership query/destructor and heap bindings recovered independently.
-extern int MemoryManager_Instance_uiinitFence;struct Heap{void MemoryManager_UpdateInitState(int*);void MemoryManager_Deallocate(void*,bool);};extern Heap MemoryManager_Instance_cbuffer;
-inline void Free(void* p){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);MemoryManager_Instance_cbuffer.MemoryManager_Deallocate(p,false);}struct Item{int BSScript_Object_DecRef();void BSScript_Object_dtor();};struct Storage{uintptr_t* entries;void BSScript_Internal_AttachedScript_scalar_deleting_dtor(unsigned);};struct BSTSmallSharedArray_BSScript_Internal_AttachedScript{unsigned uiSize,field4;Storage storage;void BSTSmallSharedArray_BSScript_Internal_AttachedScript_Clear();};
+struct Heap{void MemoryManager_UpdateInitState(int*);void MemoryManager_Deallocate(void*,bool);};
+inline void Free(void* p){MemoryManager::Instance().Deallocate(p,false);}struct Item{int BSScript_Object_DecRef();void BSScript_Object_dtor();};struct Storage{uintptr_t* entries;void BSScript_Internal_AttachedScript_scalar_deleting_dtor(unsigned);};struct BSTSmallSharedArray_BSScript_Internal_AttachedScript{unsigned uiSize,field4;Storage storage;void BSTSmallSharedArray_BSScript_Internal_AttachedScript_Clear();};
 void BSTSmallSharedArray_BSScript_Internal_AttachedScript::BSTSmallSharedArray_BSScript_Internal_AttachedScript_Clear(){if(uiSize==1){storage.BSScript_Internal_AttachedScript_scalar_deleting_dtor(0);uiSize=0;}else if(uiSize>1){for(unsigned uiindex=0;uiindex<uiSize;++uiindex){uintptr_t& slot=storage.entries[uiindex];slot&=~(uintptr_t)1;Item* p=(Item*)slot;if(p&&p->BSScript_Object_DecRef()==0){p->BSScript_Object_dtor();Free(p);}}Free(storage.entries);uiSize=0;}else uiSize=0;}
 }   // namespace ns_BSTSmallSharedArray_BSScript_Internal_AttachedScript_Clear
 
@@ -9200,8 +8177,6 @@ void BSTBTreePolicy::BSTBTreePolicy_ClearImpl_BSScript(bool abFreeMemory) {
 // @f4 0x1427636e0  bsscript/BSScriptStack.h:392
 namespace ns_BSScript_Stack_ClearNext {
 // Allocator instance used for the block and the lock word that guards it.
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 
 // An object holding a reference-counted block at +0xa0.
 struct Stack
@@ -9212,8 +8187,6 @@ struct Stack
 };
 
 void BSScript_Stack_dtor(RefCountedBlock* object);
-void MemoryManager_UpdateInitState(void* allocator, int* lockState);
-void MemoryManager_Deallocate(void* allocator, void* object, bool aligned);
 
 // Detaches the held block; the last owner runs its finaliser and hands the
 // block to the default allocator.
@@ -9229,10 +8202,7 @@ void Stack::ClearNext()
 
     BSScript_Stack_dtor(object);
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, false);
+    MemoryManager::Instance().Deallocate(object, false);
 }
 }   // namespace ns_BSScript_Stack_ClearNext
 
@@ -9382,20 +8352,9 @@ template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, B
 
 // @f4 0x142763a80  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_ScriptNode {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 void BSTScatterTableHeapAllocator_Deallocate_ScriptNode(void*, void* apBlock)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
+    MemoryManager::Instance().Deallocate(apBlock, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_ScriptNode
 
@@ -9409,58 +8368,25 @@ template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, B
 
 // @f4 0x142763b40  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_VirtualMachine {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 void BSTScatterTableHeapAllocator_Deallocate_VirtualMachine(void*, void* apBlock)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
+    MemoryManager::Instance().Deallocate(apBlock, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_VirtualMachine
 
 // @f4 0x142763b80  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_AttachedScript {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 void BSTScatterTableHeapAllocator_Deallocate_AttachedScript(void*, void* apBlock)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
+    MemoryManager::Instance().Deallocate(apBlock, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_AttachedScript
 
 // @f4 0x142763bc0  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_Internal_EventRelay {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 void BSTScatterTableHeapAllocator_Deallocate_Internal_EventRelay(void*, void* apBlock)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
+    MemoryManager::Instance().Deallocate(apBlock, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_Internal_EventRelay
 
@@ -9560,14 +8486,6 @@ void BSTScatterTableKernel_DestructEntry_BSTSmartPointer_BSScript_StructTypeInfo
 
 // @f4 0x142763f50  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_QueuedUnbindRefs {
-class MemoryManager {
-public:
-    void MemoryManager_UpdateInitState(unsigned*);
-    void Deallocate(void*, bool);
-};
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned MemoryManager_Instance_uiinitFence;
-
 namespace BSScript {
 class Object {
 public:
@@ -9577,9 +8495,7 @@ public:
     ~Object() { BSScript_Object_dtor(); }
     static void operator delete(void* object)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 };
 }
@@ -9650,10 +8566,6 @@ struct BSTArray_BSScript_Internal_SuspendedStack_BSScrapArrayAllocator {
 
 extern "C" void BSScript_Stack_dtor(BSScript_Stack* object);
 
-extern "C" MemoryManager MemoryManager_Instance_cbuffer;
-extern "C" int MemoryManager_Instance_uiinitFence;
-extern "C" void MemoryManager_UpdateInitState(void* manager, int* state);
-
 // Releases the payload and the object of each of the count slots from the given index.
 // src: reasoned name
 void BSTArray_DestructItems_BSScript_Internal_SuspendedStack_BSScrapArrayAllocator(BSTArray_BSScript_Internal_SuspendedStack_BSScrapArrayAllocator* self, uint32_t aiStartIndex, uint32_t aiCount)
@@ -9673,9 +8585,7 @@ void BSTArray_DestructItems_BSScript_Internal_SuspendedStack_BSScrapArrayAllocat
         BSScript_Stack* object = ploc->pStack;
         if (object != NULL && _InterlockedDecrement(&object->uiRefCount) == 0) {
             BSScript_Stack_dtor(object);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(object, false);
+            MemoryManager::Instance().Deallocate(object, false);
         }
 
         ++ploc;
@@ -9685,10 +8595,6 @@ void BSTArray_DestructItems_BSScript_Internal_SuspendedStack_BSScrapArrayAllocat
 
 // @f4 0x142764080  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_BSScript {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager*, int*);
-
 namespace BSScript { class Stack; }
 extern void BSScript_Stack_dtor(BSScript::Stack*);
 
@@ -9715,9 +8621,7 @@ namespace BSScript {
                 if (stack && !_InterlockedDecrement(&stack->uiRefCount))
                 {
                     BSScript_Stack_dtor(stack);
-                    if (MemoryManager_Instance_uiinitFence != 2)
-                        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                    MemoryManager_Instance_cbuffer.Deallocate(stack, false);
+                    MemoryManager::Instance().Deallocate(stack, false);
                 }
             }
         };
@@ -9740,10 +8644,6 @@ void BSTArray<BSScript::Internal::SuspendedStack, BSTArrayHeapAllocator>::Destru
 
 // @f4 0x142764120  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_Array {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-
 // A reference-counted object whose class is not identified yet; the count is its first field.
 struct BSScript_Array {
     long uiRefCount;
@@ -9763,10 +8663,7 @@ void BSTArray_DestructItems_Array(BSTArray* buffer, uint32_t aiStartIndex, uint3
         BSScript_Array* object = *entry;
         if (object && _InterlockedDecrement(&object->uiRefCount) == 0) {
             BSScript_Array_dtor(object);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Instance_cbuffer.Deallocate(object, false);
+            MemoryManager::Instance().Deallocate(object, false);
         }
     }
 }
@@ -9826,10 +8723,6 @@ void BSTArray_DestructItems_ScriptNode(PointerArrayOwner* owner, uint32_t aiStar
 
 // @f4 0x142764230  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_Struct {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-
 // A reference-counted object whose class is not identified yet; the count is its first field.
 struct BSScript_Struct {
     long uiRefCount;
@@ -9849,10 +8742,7 @@ void BSTArray_DestructItems_Struct(BSTArray* buffer, uint32_t aiStartIndex, uint
         BSScript_Struct* object = *entry;
         if (object && _InterlockedDecrement(&object->uiRefCount) == 0) {
             BSScript_Struct_dtor(object);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Instance_cbuffer.Deallocate(object, false);
+            MemoryManager::Instance().Deallocate(object, false);
         }
     }
 }
@@ -9860,11 +8750,6 @@ void BSTArray_DestructItems_Struct(BSTArray* buffer, uint32_t aiStartIndex, uint
 
 // @f4 0x1427642b0  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_PendingLatentReturn {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager*, int*) throw();
-extern void MemoryManager_Deallocate(MemoryManager*, void*, bool) throw();
-
 namespace BSScript {
 class Variable;
 }
@@ -9885,9 +8770,7 @@ public:
         Variable returnValue;
 
         static void operator delete(void* ptr) throw() {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, ptr, false);
+            MemoryManager::Instance().Deallocate(ptr, false);
         }
     };
 };

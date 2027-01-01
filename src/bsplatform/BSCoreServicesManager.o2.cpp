@@ -1591,12 +1591,7 @@ namespace ns_std_Func_class_Reset_alloc_BSExternalServerStatusInfo {
 // src: PDB 1.10.155
 // std::_Func_class<void,enum BSPlatform::BNetResult,unsigned __int64,BSPlatform::BSExternalServerStatusInfo const & __ptr64,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Reset_alloc<<lambda_d63480f72a49d2082d1e27bc3155bb9a>,std::allocator<std::_Func_class<void,enum BSPlatform::BNetResult,unsigned __int64,BSPlatform::BSExternalServerStatusInfo const & __ptr64,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil> > >
 
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
 extern const unsigned char std_Func_impl_vftable_lambda_d63480f7[];
-
-extern void *MemoryManager_Allocate(void *manager, unsigned int size, unsigned int alignment, unsigned int zeroed); // src: PDB 1.10.155 MemoryManager::Allocate
-extern void MemoryManager_UpdateInitState(void *cbuffer, unsigned int *fence); // src: PDB 1.10.155 MemoryManager::UpdateInitState
 
 namespace std {
 	__declspec(dllimport) __declspec(noreturn) void __cdecl _Xbad_alloc();
@@ -1620,11 +1615,7 @@ struct LambdaVal {
 
 void std_Func_class_Reset_alloc_BSExternalServerStatusInfo(std__Func_class *func, LambdaVal *_Val, void *_Ax) // src: PDB 1.10.155
 {
-	if (MemoryManager_Instance_uiinitFence != 2) {
-		MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-
-	FuncImpl *impl = (FuncImpl *)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x20, 0, 0);
+	FuncImpl *impl = (FuncImpl *)MemoryManager::Instance().Allocate(0x20, 0, false);
 	if (impl == nullptr) {
 		std::_Xbad_alloc();
 		__debugbreak();

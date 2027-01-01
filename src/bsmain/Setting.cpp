@@ -269,11 +269,7 @@ void SettingUpdated(const Setting& arSetting) {
 
 // @f4 0x141c91ef0  bsmain/Setting.cpp:31
 namespace ns_Setting_dtor {
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" void* Setting_vftable;
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" char MemoryManager_Instance_cbuffer;
 
 struct Setting {
     void* vtable;
@@ -286,21 +282,13 @@ extern "C" void Setting_dtor(Setting* self)
     char* name = self->pKey;
     self->vtable = &Setting_vftable;
     if (name != nullptr && *name == 'S') {
-        if (MemoryManager_Instance_uiinitFence != 2U) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, name, false);
+        MemoryManager::Instance().Deallocate(name, false);
     }
 }
 }   // namespace ns_Setting_dtor
 
 // @f4 0x141c91f50  bsmain/Setting.cpp:181
 namespace ns_Setting_operator_assign_char {
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern uint64_t MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(uint64_t* manager, unsigned* state);
-void* MemoryManager_Allocate(uint64_t* manager, size_t size, unsigned alignment, bool aligned);
 void SettingHandlerMap_SettingUpdated(const Setting& setting);
 void operator_delete_array(const char* buffer);
 
@@ -316,9 +304,7 @@ Setting& Setting_operator_assign_char(Setting* setting, const char* apString)
             const size_t ilen = strlen(apString) + 1;
             if (key[0] != 'S' || !existing || ilen > strlen(existing) + 1)
             {
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                char* pstr = static_cast<char*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, ilen + ikeyLen, 0, false));
+                char* pstr = static_cast<char*>(MemoryManager::Instance().Allocate(ilen + ikeyLen, 0, false));
                 if (pstr)
                 {
                     char* cp = pstr + ikeyLen;
@@ -572,10 +558,6 @@ template bool BSTDefaultScatterTable<Setting const*, void (__cdecl*)(Setting con
 
 // @f4 0x141c925a0  bscore/BSTScatterTable.h:962
 struct PoolAllocator;
-extern int MemoryManager_Instance_uiinitFence;
-extern PoolAllocator MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(PoolAllocator* allocator, int* state);
-void MemoryManager_Deallocate(PoolAllocator* allocator, void* block, int flags);
 template void BSTDefaultScatterTable<Setting const*, void (__cdecl*)(Setting const&)>::TableBase::KillTable(void (&)(const Setting* const&, void (* const&)(const Setting&)), bool);
 
 // @f4 0x141c92660  bscore/BSTScatterTable.h:438
@@ -589,12 +571,6 @@ template BSTDefaultScatterTable<Setting const*, void (__cdecl*)(Setting const&)>
 
 // @f4 0x141c92ae0
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_Setting_BSTScatterTableDefaultKVStorage {
-extern int MemoryManager_Instance_uiinitFence;           // MemoryManager singleton init state
-extern char MemoryManager_Instance_cbuffer;          // MemoryManager singleton
-
-void MemoryManager_UpdateInitState(void* singleton, int* state);
-void MemoryManager_Deallocate(void* manager, void* block, bool alignedBlock);
-
 // Heap object allocated from the MemoryManager; its destructor clears one pointer.
 class BSTScatterTableEntry_Setting_ptr_void_Setting
 {
@@ -603,9 +579,7 @@ public:
 
     void operator delete(void* block)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+        MemoryManager::Instance().Deallocate(block, false);
     }
 
     void* Key;    // 00

@@ -4172,11 +4172,6 @@ void BSTScatterTableDefaultKVStorage_dtor_InventoryFilter(BSTScatterTableDefault
 
 // @f4 0x14132da60  bssystem/BSTSmartPointer.h:165
 namespace ns_BSTSmartPointer_dtor_InventoryFilter {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 void BSTScatterTableBase_dtor_uint_BSTSetKeyValuePolicy(char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
@@ -4187,10 +4182,7 @@ void BSTSmartPointer_dtor_InventoryFilter(char* self)
         long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>(value1));
         if (interlockedDecrement == 0) {
             BSTScatterTableBase_dtor_uint_BSTSetKeyValuePolicy((value1 + 0x10));
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Instance_cbuffer.Deallocate(value1, false);
+            MemoryManager::Instance().Deallocate(value1, false);
         }
         return;
     }
@@ -5114,11 +5106,6 @@ template void BSTDefaultScatterTable<BSTSmartPointer<BSScript::Object, BSTSmartP
 
 // @f4 0x14132eba0  bssystem/BSTSmartPointer.h:428
 namespace ns_BSTSmartPointerIntrusiveRefCount_Release_InventoryFilter {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 void BSTScatterTableBase_dtor_uint_BSTSetKeyValuePolicy(char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
@@ -5128,10 +5115,7 @@ void BSTSmartPointerIntrusiveRefCount_Release_InventoryFilter(char* apPtr)
         long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>(apPtr));
         if (interlockedDecrement == 0) {
             BSTScatterTableBase_dtor_uint_BSTSetKeyValuePolicy((apPtr + 0x10));
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Instance_cbuffer.Deallocate(apPtr, false);
+            MemoryManager::Instance().Deallocate(apPtr, false);
         }
     }
 }
@@ -6199,10 +6183,6 @@ void BSTThreadScrapSTLAllocator_deallocate_lambda_ce7b2ef8(ScrapAllocator*, void
 
 // @f4 0x14132fba0  bscore/bstscrapstlallocator.h:114
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 class ScrapHeap;
 class ScrapAllocator;
 

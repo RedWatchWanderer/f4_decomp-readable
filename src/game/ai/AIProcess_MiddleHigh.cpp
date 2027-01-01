@@ -394,19 +394,15 @@ struct IOTask
 };
 
 
-extern int MemoryManager_Instance_uiinitFence;
 extern int NiRefObject_ms_uiObjects;
 extern unsigned char NiRefObject_vftable[];
 extern unsigned char EquippedWeaponData_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void* AimModel_dtor(void*);
 void* DeferredDeleter_Add_QueuedFile(void*);
 void* DeferredDeleter_Add_BSCloneReserver(void*);
 void* EquippedWeaponData_StopLoopingFireSounds(EquippedWeaponData*);
 void* BSTArray_dtor_AnimationStanceFireLocationData_NiPoint3(void*);
 void* MuzzleFlash_dtor(void*);
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 
 void* EquippedWeaponData_dtor(EquippedWeaponData* apArg1)
 {
@@ -415,22 +411,14 @@ void* EquippedWeaponData_dtor(EquippedWeaponData* apArg1)
     if (value != 0)
     {
         AimModel_dtor(value);
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value, 0);
+        MemoryManager::Instance().Deallocate(value, false);
     }
     void* value9 = apArg1->pMuzzleFlash;
     if (apArg1->pMuzzleFlash != 0)
     {
         void* oldMuzzleFlash = apArg1->pMuzzleFlash;
         MuzzleFlash_dtor(apArg1->pMuzzleFlash);
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, oldMuzzleFlash, 0);
+        MemoryManager::Instance().Deallocate(oldMuzzleFlash, false);
         value9 = oldMuzzleFlash;
     }
     if (apArg1->spWeaponPreload != 0)

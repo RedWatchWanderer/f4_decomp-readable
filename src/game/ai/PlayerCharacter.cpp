@@ -7690,9 +7690,7 @@ struct Object3
     void* m428;
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern int hPlayer;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 extern void* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 void TESObjectREFR_InitAnimation(PlayerCharacter*);
 int Actor_GetCurrentProcessType(PlayerCharacter*);
@@ -7701,9 +7699,6 @@ void* AIProcess_ctor(void*);
 void* AIProcess_dtor(void*);
 void* AIProcess_MoveToHigh(void*, PlayerCharacter*);
 void* ProcessLists_RemoveReference(void*, void*, int);
-void* MemoryManager_Allocate(void*, int, int, int);
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 
 void PlayerCharacter_Resurrect(PlayerCharacter* apArg1)
 {
@@ -7712,18 +7707,10 @@ void PlayerCharacter_Resurrect(PlayerCharacter* apArg1)
     {
         void* value = apArg1->pCurrentProcess;
         AIProcess_dtor(apArg1->pCurrentProcess);
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value, 0);
+        MemoryManager::Instance().Deallocate(value, false);
         value5 = value;
     }
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0xe8, 0, 0);
+    void* memory = MemoryManager::Instance().Allocate(0xe8, 0, false);
     void* value9 = memory;
     if (memory != 0)
     {

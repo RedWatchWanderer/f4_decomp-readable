@@ -17,20 +17,13 @@ struct NiObject
 	void** pVtable;
 };
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
 extern void* BSDamageStage_vftable[];
-void MemoryManager_UpdateInitState(void*, void*);
 void BSRangeNode_ctor(NiObject*);
 void BSRangeNode_CopyMembers(unsigned __int64, NiObject*, unsigned __int64);
 
 NiObject* BSDamageStage_CreateClone(unsigned __int64 auiArg0, unsigned __int64 arCloneData)
 {
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	NiObject* r1 = static_cast<NiObject*>(MemoryManager_Instance_cbuffer.Allocate(0x150, 0x10, true));
+	NiObject* r1 = static_cast<NiObject*>(MemoryManager::Instance().Allocate(0x150, 0x10, true));
 	NiObject* result;
 	if (r1)
 	{

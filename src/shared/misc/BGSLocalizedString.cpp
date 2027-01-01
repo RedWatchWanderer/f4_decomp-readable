@@ -487,15 +487,9 @@ void BGSLocalizedStrings_InitSDM()
 namespace ns_BGSLocalizedStrings_KillSDM {
 struct BSTScatterTableDefaultKVStorage {};
 template <class Entry> struct BSTScatterTableHeapAllocator {};
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer[];
-extern void MemoryManager_UpdateInitState(char* apInstanceBuffer, unsigned int* apuiInitFence) throw();
-extern void MemoryManager_Deallocate(MemoryManager* self, void* apMem, bool abAlignmentRequired) throw();
 
 static __forceinline void Free(void* p) throw() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer), p, false);
+    MemoryManager::Instance().Deallocate(p, false);
 }
 
 class BSFixedString {

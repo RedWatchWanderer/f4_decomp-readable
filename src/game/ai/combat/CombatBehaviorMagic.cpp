@@ -2187,11 +2187,7 @@ struct TreeBuilder;
 // --- Forward declarations ---
 
 extern const unsigned char CombatBehaviorTreeValueNodeT_vftable_MagicSystem_CastingType[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
 
-void MemoryManager_UpdateInitState(char* pInitialized, uint32_t* puiinitFence);
-void* MemoryManager_Allocate(void* pBuffer, uint32_t size, uint32_t alignment, bool zeroInit);
 void CombatBehaviorTreeNode_ctor(CombatBehaviorTreeNode* thisptr);
 BSFixedString* BSFixedString_ctor_char(BSFixedString* thisptr, const char* apName);
 void BSFixedString_dtor(BSFixedString* thisptr);
@@ -2204,11 +2200,7 @@ TreeBuilder* CombatBehaviorTree_AddValueNodeT_unsigned_int_MagicSystem_CastingTy
 {
     char pname[272];
 
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState((char*)&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-
-    void* pAlloc = MemoryManager_Allocate((void*)&MemoryManager_Instance_cbuffer, 0x38, 0, false);
+    void* pAlloc = MemoryManager::Instance().Allocate(0x38, 0, false);
     CombatBehaviorTreeNode* node = (CombatBehaviorTreeNode*)pAlloc;
 
     if (pAlloc != nullptr) {

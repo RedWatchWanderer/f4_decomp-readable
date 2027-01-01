@@ -3931,11 +3931,6 @@ void* BGSAnimationSubGraphDataSingleton_scalar_deleting_dtor(void* object, uint3
 
 // @f4 0x140806100
 namespace ns_AnimationGraphData_WeightedClipData_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // Original: AnimationGraphData::WeightedClipData::scalar deleting destructor. src: reasoned name. An object seen only as the parts its destructor destroys.
 struct WeightedClipData {
     char unk000[0x8];
@@ -3952,10 +3947,7 @@ void* AnimationGraphData_WeightedClipData_scalar_deleting_dtor(WeightedClipData*
     BSFixedString_dtor(object->AnimationFilename);
     BSFixedString_dtor(object->ClipGeneratorName);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }

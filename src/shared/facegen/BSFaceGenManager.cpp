@@ -173,11 +173,7 @@ void* BSFaceGenManager_dtor(BSFaceGenManager* apThis)
         if (_InterlockedDecrement((long*)&apThis->spCachedFaceGenData_pPtr->uiRefCount) == 0)
         {
             BSFaceGenUtils_FaceGenData_dtor(oldCachedFaceGenData);
-            if (MemoryManager_Instance_uiinitFence != 2)
-            {
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, oldCachedFaceGenData, 0);
+            MemoryManager::Instance().Deallocate(oldCachedFaceGenData, false);
         }
         value14 = oldCachedFaceGenData;
     }

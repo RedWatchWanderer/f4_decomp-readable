@@ -611,11 +611,7 @@ void Sky::InitMoons()
             {
                 return;
             }
-            if (MemoryManager_Instance_uiinitFence != 2)
-            {
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            result7 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0xd8, 0, 0);
+            result7 = MemoryManager::Instance().Allocate(0xd8, 0, false);
             value11 = 0;
             if (result7 != 0)
             {

@@ -409,19 +409,11 @@ struct IPathSmootherTracker
 extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_GetThreadScrapHeap(void*);
-void* MemoryManager_UpdateInitState(void*, void*);
 Object* ScrapHeap_Allocate(void*, int, int);
 
 void BSPathSmootherPOVSearch::AddStartPOV()
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* threadScrapHeap = MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer);
+    void* threadScrapHeap = MemoryManager::Instance().GetThreadScrapHeap();
     Object* result3 = ScrapHeap_Allocate(threadScrapHeap, 0x40, 0x40 - 0x38);
     Object* value4;
     if (result3 != 0)
@@ -455,28 +447,10 @@ void BSPathSmootherPOVSearch::AddStartPOV()
 
 // @f4 0x1424ce500  bspathfinding/BSPathSmootherPOV.cpp:212
 namespace ns_BSPathSmootherPOVSearch_AddGoalPOV {
-extern char     MemoryManager_Instance_cbuffer[];  // MemoryManager instance
-extern uint32_t MemoryManager_Instance_uiinitFence;    // MemoryManager init state
-
 class ScrapHeap
 {
 public:
 	void* Allocate(size_t aSize, size_t aAlignment) throw();
-};
-
-class MemoryManager
-{
-public:
-	static MemoryManager& GetSingleton() throw()
-	{
-		if (MemoryManager_Instance_uiinitFence != 2)
-			UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-	}
-	ScrapHeap* GetThreadScrapHeap() throw();
-
-protected:
-	static void UpdateInitState(char* a_instance, uint32_t* a_state) throw();
 };
 
 extern const NiPoint3 NiPoint3_ZERO;  // NiPoint3::ZERO
@@ -485,7 +459,7 @@ struct BSPathSmootherPOV
 {
 	BSPathSmootherPOV() : eType(0xFFFFFFFF), SphereData_Center(NiPoint3_ZERO), SphereData_fRadius(0), fCostFactor(1.0f), pAvoidNode(0) {}
 
-	static void* operator new(size_t aSize) { return MemoryManager::GetSingleton().GetThreadScrapHeap()->Allocate(aSize, 8); }
+	static void* operator new(size_t aSize) { return MemoryManager::Instance().GetThreadScrapHeap()->Allocate(aSize, 8); }
 	static void operator delete(void*) {}
 
 	uint32_t eType;        // 00
@@ -3463,7 +3437,6 @@ void* BSPathSmootherPOV_operator_new(size_t aiSize)
 }   // namespace ns_BSPathSmootherPOV_operator_new
 
 // @f4 0x1424d4190  bspathfinding/bspathsmootherpovdata.h:93
-class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;

@@ -2642,13 +2642,8 @@ struct RefInWater
     InnerArray array;
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern uint64_t MemoryManager_Instance_cbuffer;
-
 void BSTSmallArrayHeapAllocatorCore_Deallocate(RefInWater*);
 void BSTArrayBase_dtor(InnerArray*);
-void MemoryManager_UpdateInitState(uint64_t*,int*);
-void MemoryManager_Deallocate(uint64_t*,OwnedObject*,int);
 
 RefInWater* BGSWaterCollisionManager_RefInWater_scalar_deleting_dtor(RefInWater* object, uint32_t flags)
 {
@@ -2660,9 +2655,7 @@ RefInWater* BGSWaterCollisionManager_RefInWater_scalar_deleting_dtor(RefInWater*
     BSTArrayBase_dtor(&object->array);
 
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, (OwnedObject*)object, false);
+        MemoryManager::Instance().Deallocate((OwnedObject*)object, false);
     }
 
     return object;

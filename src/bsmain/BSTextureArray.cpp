@@ -331,14 +331,10 @@ struct Info
     int uiUserKey;
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char NiTexture_vftable[];
 extern unsigned char BSTextureArray_Texture_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
 extern unsigned char BSGraphics_gRenderer[];
 void BSsprintf_char_uint64(char* a, uint64_t b, const char* c, ...);
-void* MemoryManager_Allocate(void*, int, int, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSFixedString_ctor(void*);
 void* BSFixedString_ctor_char(void*, void*);
 void BSFixedString_dtor(void*);
@@ -362,11 +358,7 @@ Texture* BSTextureArray_Texture_ctor(Texture* apArg1, Info* arInfo)
     NiTexture_AddTextureToList(apArg1);
     apArg1->bDirty = 1;
     apArg1->m0 = BSTextureArray_Texture_vftable;
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x800, 0, 0);
+    void* memory = MemoryManager::Instance().Allocate(0x800, 0, false);
     apArg1->pfLODLevel = memory;
     memset(memory, 0, 0x800);
     void* structuredBuffer = BSGraphics_Renderer_CreateStructuredBuffer(BSGraphics_gRenderer, 0 + 4, 0x200, 0, 0, apArg1->pfLODLevel, 0, 0);

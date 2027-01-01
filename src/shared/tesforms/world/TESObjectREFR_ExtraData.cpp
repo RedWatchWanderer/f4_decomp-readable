@@ -7287,24 +7287,12 @@ struct SubMap {
     uint64_t lock;
 };
 
-extern "C" uint8_t MemoryManager_Instance_cbuffer;
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" void MemoryManager_UpdateInitState(void* mgr, uint32_t* state);
-extern "C" void* MemoryManager_Allocate(void* mgr, size_t size, uint32_t align, bool zero);
-extern "C" void MemoryManager_Deallocate(void* mgr, void* ptr, bool zero);
 extern "C" SubMap* NiExtraDataContainer_ctor(void* ptr, uint32_t arg);
 extern "C" void BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_dtor(SubMap* sub);
 extern "C" void BSReadWriteLock_LockForWrite(void* lock);
 extern "C" void BSReadWriteLock_UnlockWrite(void* lock);
 extern "C" void NiExtraDataContainer_GetOrCreate_lambda_24564d09(SubMap* sub, void* a2, void* a3);
 extern "C" __declspec(thread) uint32_t etMemContextS;
-
-static inline void* GetMemMgr() {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return &MemoryManager_Instance_cbuffer;
-}
 
 struct AutoWriteLock {
     void* lock;
@@ -7341,14 +7329,14 @@ struct NiObjectNET {
 void NiObjectNET::Dispatch(void* arKey, void* arFunc) {
     AutoTag tag(0x3c);
     if (!pExtra) {
-        void* mem = MemoryManager_Allocate(GetMemMgr(), sizeof(SubMap), 0, false);
+        void* mem = MemoryManager::Instance().Allocate(sizeof(SubMap), 0, false);
         SubMap* created = mem ? NiExtraDataContainer_ctor(mem, 1) : NULL;
         if (_InterlockedCompareExchange64(reinterpret_cast<long long*>(&pExtra), reinterpret_cast<long long>(created), 0) != 0 && created) {
             {
                 AutoWriteLock guard(&created->lock);
             }
             BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_dtor(created);
-            MemoryManager_Deallocate(GetMemMgr(), created, false);
+            MemoryManager::Instance().Deallocate(created, false);
         }
     }
     NiExtraDataContainer_GetOrCreate_lambda_24564d09(pExtra, arKey, arFunc);

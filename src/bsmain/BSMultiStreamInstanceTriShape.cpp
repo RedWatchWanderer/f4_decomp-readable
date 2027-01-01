@@ -21,7 +21,7 @@
 #include "NiAVObject.h"
 #include "fields/BSMultiStreamInstanceTriShape.h"
 #include "types/ScrapHeap.h"
-#include "types/MemoryManager.h"
+#include "MemoryManager.h"
 #include "types/NiTimeController.h"
 #include "types/NiExtraDataContainer.h"
 #include "types/NiNode.h"
@@ -127,17 +127,6 @@ int BSMultiStreamInstanceTriShape_GetRenderableTris(int64_t self)
 namespace ns_BSMultiStreamInstanceTriShape_BeginAddingInstances {
 // The engine's heap.  src: modding community (MemoryManager)
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-
-inline MemoryManager& GetMemoryManager() {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
-
 void* ScrapHeap_Allocate(ScrapHeap* heap, size_t size, uint32_t alignment);
 
 struct BSMultiStreamInstanceTriShape {
@@ -153,7 +142,7 @@ struct BSMultiStreamInstanceTriShape {
 void BSMultiStreamInstanceTriShape::BSMultiStreamInstanceTriShape_BeginAddingInstances(uint32_t auiFloatsPerInstance) {
     uiCurrentGroupFloatsPerInstance = auiFloatsPerInstance;
     uiCurrentGroupInstanceCount = 0;
-    pfInstanceDataBuffer = ScrapHeap_Allocate(GetMemoryManager().GetThreadScrapHeap(), 0x40000, 8);
+    pfInstanceDataBuffer = ScrapHeap_Allocate(MemoryManager::Instance().GetThreadScrapHeap(), 0x40000, 8);
 }
 }   // namespace ns_BSMultiStreamInstanceTriShape_BeginAddingInstances
 
@@ -503,14 +492,7 @@ void BSMultiStreamInstanceTriShape::ProcessGroupAttachQueue() {
 namespace ns_BSMultiStreamInstanceTriShape_RemoveFromGroupAttachQueue {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
-// MemoryManager::UpdateInitState  // src: PDB 1.10.155
-void MemoryManager_UpdateInitState(void* cbuffer, unsigned int* initFence);
-// MemoryManager::Deallocate  // src: PDB 1.10.155
-void MemoryManager_Deallocate(void* cbuffer, void* ptr, bool zero);
-
 extern const unsigned char NiRefObject_vftable[];  // NiRefObject vtable
-extern unsigned char MemoryManager_Instance_cbuffer[];        // MemoryManager instance buffer
-extern unsigned int MemoryManager_Instance_uiinitFence;           // MemoryManager init fence
 extern unsigned int NiRefObject_ms_uiObjects;           // live object count
 extern void* BSMultiStreamInstanceTriShape_GroupAttachQueue;                  // queue data
 extern unsigned int BSMultiStreamInstanceTriShape_GroupAttachQueue_iSize;           // queue size
@@ -573,11 +555,7 @@ void BSMultiStreamInstanceTriShape::RemoveFromGroupAttachQueue()
                 IRendererResourceManager_pInstance->DecRefVertexBuffer(pGroup->pVertexStream);
                 pGroup->__vftable = NiRefObject_vftable;
                 _InterlockedDecrement((long*)&NiRefObject_ms_uiObjects);
-                if (MemoryManager_Instance_uiinitFence != 2)
-                {
-                    MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                }
-                MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, pGroup, false);
+                MemoryManager::Instance().Deallocate(pGroup, false);
                 iSize = BSMultiStreamInstanceTriShape_GroupAttachQueue_iSize;
             }
 
@@ -853,7 +831,6 @@ extern "C" void BSMultiStreamInstanceTriShape_InstanceGroup_dtor(InstanceGroup* 
 // @f4 0x141cc54d0
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, unsigned char);
 void MemoryManager_UpdateInitState(void*, void*);
 void BSTriShape_dtor(void*, int);
 
@@ -862,21 +839,13 @@ void* BSInstanceTriShape_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSTriShape_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 1);
+        MemoryManager::Instance().Deallocate(apArg1, true);
     }
     return apArg1;
 }
 
 // @f4 0x141cc5530
 namespace ns_BSMultiStreamInstanceTriShape_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, unsigned char);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSMultiStreamInstanceTriShape_dtor(void*, int);
 
 void* BSMultiStreamInstanceTriShape_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -884,11 +853,7 @@ void* BSMultiStreamInstanceTriShape_scalar_deleting_dtor(void* apArg1, int apArg
     BSMultiStreamInstanceTriShape_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 1);
+        MemoryManager::Instance().Deallocate(apArg1, true);
     }
     return apArg1;
 }
@@ -954,12 +919,8 @@ struct InstanceGroup
 
 
 extern IRendererResourceManager* IRendererResourceManager_pInstance;
-extern int MemoryManager_Instance_uiinitFence;
 extern int NiRefObject_ms_uiObjects;
 extern unsigned char NiRefObject_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 
 void* BSMultiStreamInstanceTriShape_InstanceGroup_scalar_deleting_dtor(InstanceGroup* apArg1, int apArg2)
 {
@@ -968,11 +929,7 @@ void* BSMultiStreamInstanceTriShape_InstanceGroup_scalar_deleting_dtor(InstanceG
     _InterlockedDecrement((long*)&NiRefObject_ms_uiObjects);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

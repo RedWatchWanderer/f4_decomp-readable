@@ -14585,23 +14585,13 @@ namespace std {
     __declspec(dllimport) __declspec(noreturn) void _Xbad_alloc(void);
 }
 
-extern "C" {
-    extern void MemoryManager_UpdateInitState(void* allocator, void* state);
-    extern void* MemoryManager_Allocate(void* allocator, size_t bytes, unsigned int a3, unsigned int a4);
-    extern char MemoryManager_Instance_cbuffer;
-    extern int MemoryManager_Instance_uiinitFence;
-}
-
 // src: reasoned name; allocates a block of 32-byte records from the engine global allocator.
 void* AllocateRecordBlock(size_t _Count)
 {
     void* _Ptr = nullptr;
     if (_Count != 0) {
         if (_Count <= 0x7ffffffffffffffull) {
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            _Ptr = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, _Count * 32, 0, 0);
+            _Ptr = MemoryManager::Instance().Allocate(_Count * 32, 0, false);
         }
         if (_Ptr == nullptr) {
             std::_Xbad_alloc();
@@ -14855,12 +14845,6 @@ Item* std_Allocate_lambda_c29ad068(size_t _Count)
 
 // @f4 0x14022d010  VC/xmemory0:22
 namespace ns_std_Allocate_lambda_e0e04721 {
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* manager, int* state);
-void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned);
-
 namespace std
 {
     __declspec(dllimport) __declspec(noreturn) void __cdecl _Xbad_alloc();
@@ -14878,9 +14862,7 @@ Element* std_Allocate_lambda_e0e04721(size_t _Count)
     {
         if (_Count <= 0xfffffffffffffffULL)
         {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            _Ptr = (Element*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, _Count * sizeof(Element), 0, false);
+            _Ptr = (Element*)MemoryManager::Instance().Allocate(_Count * sizeof(Element), 0, false);
         }
         if (!_Ptr)
             std::_Xbad_alloc();

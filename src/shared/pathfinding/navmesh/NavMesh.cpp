@@ -1944,10 +1944,6 @@ bool Lambda::NavMesh_lambda_280e6e12_operator_call(const BSTSmartPointer_NavMesh
 
 // @f4 0x1407421b0  shared/pathfinding/navmesh/NavMesh.cpp:2063
 namespace ns_NavMesh_lambda_5553ead6_operator_call {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
 void BSCRC32_GenerateCRC_2(uint32_t& crc, uint32_t key, uint32_t seed);
@@ -1999,9 +1995,7 @@ int IndexMapUpdater::NavMesh_lambda_5553ead6_operator_call(uint32_t aFormID, Ind
 {
     if (source && source->base.size > 0) {
         uint32_t id = aFormID;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        IndexArray* copy = static_cast<IndexArray*>(MemoryManager_Instance_cbuffer.Allocate(sizeof(IndexArray), 0, false));
+        IndexArray* copy = static_cast<IndexArray*>(MemoryManager::Instance().Allocate(sizeof(IndexArray), 0, false));
         if (copy) {
             BSTArrayHeapAllocator_ctor(&copy->allocator);
             BSTArrayBase_ctor(&copy->base);
@@ -4397,18 +4391,8 @@ int Ref::Transformer_operator_call(NiPoint3* aVert)
 
 // @f4 0x140745d40
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_NavMesh {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_NavMesh(void** self, uint32_t flags) {
@@ -4423,10 +4407,6 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_NavMesh(void** self, uint32_t fl
 // @f4 0x140745d90
 namespace ns_ConcreteFormFactory_NavMesh_76_scalar_deleting_dtor {
 struct HeapManager;
-extern HeapManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(HeapManager* manager, int* state);
-void MemoryManager_Deallocate(HeapManager* manager, void* block, bool aligned);
 
 // The vtable of ConcreteFormFactory<NavMesh, 76>.  src: RTTI
 extern const void* ConcreteFormFactory_NavMesh_76_vftable[];
@@ -4451,10 +4431,7 @@ NavMeshFormFactory* NavMeshFormFactory::ConcreteFormFactory_NavMesh_76_scalar_de
     IFormFactory_UnregisterFormFactory(76);
     IFormFactory_dtor(this);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -4464,18 +4441,8 @@ NavMeshFormFactory* NavMeshFormFactory::ConcreteFormFactory_NavMesh_76_scalar_de
 namespace ns_NiPointer_BSNavmeshObstacleUndoData_scalar_deleting_dtor {
 struct NiPointer_BSNavmeshObstacleUndoData { BSNavmeshObstacleUndoData* m_pObject; };   // the members used here
 
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* NiPointer_BSNavmeshObstacleUndoData_scalar_deleting_dtor(NiPointer_BSNavmeshObstacleUndoData* self, uint32_t flags) {
@@ -4492,18 +4459,8 @@ void* NiPointer_BSNavmeshObstacleUndoData_scalar_deleting_dtor(NiPointer_BSNavme
 
 // @f4 0x140745e70
 namespace ns_BSNavmeshClosedDoorInfo_scalar_deleting_dtor {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* BSNavmeshClosedDoorInfo_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -4520,18 +4477,8 @@ void* BSNavmeshClosedDoorInfo_scalar_deleting_dtor(void** self, uint32_t flags) 
 
 // @f4 0x140745ee0
 namespace ns_BSNavmeshTriangleDoorPortal_scalar_deleting_dtor {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* BSNavmeshTriangleDoorPortal_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -4548,22 +4495,14 @@ void* BSNavmeshTriangleDoorPortal_scalar_deleting_dtor(void** self, uint32_t fla
 
 // @f4 0x140745f50
 namespace ns_NavMesh_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void NavMesh_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* NavMesh_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     NavMesh_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -5092,7 +5031,6 @@ template BSTScatterTableEntry<unsigned short, unsigned short, BSTScatterTableDef
 template BSTScatterTableEntry<unsigned short, NiPointer<BSNavmeshObstacleData>, BSTScatterTableDefaultKVStorage>* BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned short, NiPointer<BSNavmeshObstacleData>, BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 
 // @f4 0x140746980  bscore/BSTScatterTable.h:1665
-class MemoryManager;
 class ArrayAllocator;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;

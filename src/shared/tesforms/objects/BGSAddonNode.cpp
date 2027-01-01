@@ -1340,18 +1340,7 @@ bool BSTScatterTableKernel_GetAt_BGSAddonNode(HashTableHeader* table, HashEntry*
 namespace ns_BSTScatterTableBase_KillTable_BGSAddonNodeSoundHandleExtra {
 typedef uint64_t vfunc_t(...);
 
-class MemoryManager;
 void BSTScatterTableBase_KillTable_BGSAddonNodeSoundHandleExtra(int64_t a1,vfunc_t *a2,char a3);
-class MemoryManager {
-    friend void BSTScatterTableBase_KillTable_BGSAddonNodeSoundHandleExtra(int64_t a1,vfunc_t *a2,char a3);
-public:
-    void Deallocate(void *, bool);
-protected:
-    static void UpdateInitState(char *, unsigned int *);
-};
-
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
 
 inline uint32_t decref_21(int64_t * v1, int64_t * v3)
 {
@@ -1386,10 +1375,7 @@ void BSTScatterTableBase_KillTable_BGSAddonNodeSoundHandleExtra(int64_t self,vfu
                             v1 = v3 + 1;
                             decref_21(v1, v3);
                         }
-                        if (MemoryManager_Instance_uiinitFence != 2) {
-                            MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-                        }
-                        ((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Deallocate((void *)((uint8_t *)(v2)), false);
+                        MemoryManager::Instance().Deallocate((void *)((uint8_t *)(v2)), false);
                     }
                 }
             }
@@ -1397,10 +1383,7 @@ void BSTScatterTableBase_KillTable_BGSAddonNodeSoundHandleExtra(int64_t self,vfu
         }
         if (abFreeMemory != '\0') {
             v4 = *(uint8_t **)(self + 0x20);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-            }
-            ((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Deallocate((void *)(v4), false);
+            MemoryManager::Instance().Deallocate((void *)(v4), false);
             *(uint32_t *)(self + 4) = 0;
             *(uint64_t *)(self + 0x20) = 0;
         }

@@ -309,14 +309,10 @@ namespace ns_TESImageSpace_GetImagespaceLUTTexture {
 // src: PC_PDB_2019 0x140399c70 (declaration types; members are read and written at byte offsets)
 
 extern uint8_t str_Textures[];
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t MemoryManager_Instance_uiinitFence[];
 bool BSStringT_char_1_DynamicMemoryManagementPol_Set(uint8_t*, uint8_t*, uint64_t);
 uint32_t BSFixedString_QLength(uint8_t*);
 uint8_t* BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign(uint8_t*, uint8_t*);
 uint8_t* BSFixedString_QString(uint8_t*);
-void MemoryManager_Deallocate(uint8_t*, uint8_t*, bool);
-void MemoryManager_UpdateInitState(uint8_t*, uint8_t*);
 void BSFixedString_ctor(uint8_t*);
 void BSFixedString_ctor_char(uint8_t*, uint8_t*);
 
@@ -339,10 +335,7 @@ uint8_t* TESImageSpace_GetImagespaceLUTTexture(uint8_t* self, uint8_t* a1)
         t2 = *strfilename;
         BSFixedString_ctor_char(a1, (uint8_t*)((t2 != (uint64_t)0) ? t2 : (uint64_t)""));
         if (t2 != (uint64_t)0) {
-            if (*(uint32_t*)MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, (uint8_t*)t2, false);
+            MemoryManager::Instance().Deallocate((uint8_t*)t2, false);
             v0 = t2;
         } else {
             v0 = (uint64_t)0;

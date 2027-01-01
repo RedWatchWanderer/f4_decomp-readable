@@ -6288,12 +6288,6 @@ void* bnet_impl_UniquePtrFactory_StaticCast_UgcPagedContentListResult_BSCreation
 
 // @f4 0x1425ce330  VC/xmemory0:22
 namespace ns_std_Allocate_lambda_0334f482 {
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* manager, int* state);
-void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned);
-
 namespace std
 {
     __declspec(dllimport) __declspec(noreturn) void __cdecl _Xbad_alloc();
@@ -6311,9 +6305,7 @@ Element* std_Allocate_lambda_0334f482(size_t _Count)
     {
         if (_Count <= 0x7ffffffffffffffULL)
         {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            _Ptr = (Element*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, _Count * sizeof(Element), 0, false);
+            _Ptr = (Element*)MemoryManager::Instance().Allocate(_Count * sizeof(Element), 0, false);
         }
         if (!_Ptr)
             std::_Xbad_alloc();

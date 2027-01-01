@@ -223,7 +223,6 @@ void BGSSaveLoadHeader_LoadHeaderData(BGSSaveLoadFile* apFile, BGSSaveLoadFileEn
 // @f4 0x140ce94c0  game/savegame/BGSSaveLoadHeader.cpp:332
 namespace ns_BGSSaveLoadHeader_LoadScreenshot {
 struct HeapManager;
-struct ScrapHeap;
 struct BGSSaveLoadFile;
 struct RendererTextures;
 
@@ -294,9 +293,7 @@ void BGSSaveLoadHeader_LoadScreenshot(NiPointer_NiTexture* out, BGSSaveLoadFile*
     }
     psrctex->pRendererTexture = BSGraphics_Renderer_CreateTextureFromBuffer(&BSGraphics_gRenderer, aiWidth, aiHeight, pixels, false, false, aeUsage, BSGraphics::FORMAT_R8G8B8A8_UNORM, false);
     *out = psrctex;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    ScrapHeap_Deallocate(MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer), pixels);
+    ScrapHeap_Deallocate(MemoryManager::Instance().GetThreadScrapHeap(), pixels);
 }
 }   // namespace ns_BGSSaveLoadHeader_LoadScreenshot
 

@@ -5724,12 +5724,8 @@ void BSTScatterTableEntry_BSFixedString_BSScript_Variable::BSTScatterTableEntry_
 // @f4 0x141323cd0  bssystem/BSTSmartPointer.h:165
 namespace ns_BSTSmartPointer_BSScript_Struct_BSTSmartPointerIntrusiveRefCount_dtor {
 // Allocator instance used for the block and the lock word that guards it.
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
 
 void BSScript_Struct_dtor(RefCountedBlock* object);
-void MemoryManager_UpdateInitState(void*,uint32_t*);
-void MemoryManager_Deallocate(void* allocator, void* object, bool aligned);
 
 // Drops the count of the held block; the last owner runs its finaliser and
 // hands the block to the default allocator.
@@ -5744,10 +5740,7 @@ void BSTSmartPointer_BSScript_Struct_BSTSmartPointerIntrusiveRefCount_dtor(RefCo
 
     BSScript_Struct_dtor(object);
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, false);
+    MemoryManager::Instance().Deallocate(object, false);
 }
 }   // namespace ns_BSTSmartPointer_BSScript_Struct_BSTSmartPointerIntrusiveRefCount_dtor
 
@@ -6601,11 +6594,6 @@ template void BSTArray<unsigned __int64, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x141324da0  bscore/bstsmallsharedarray.h:297
 namespace ns_BSTSmallSharedArray_GameScript_ObjectBindPolicy_QueuedObject_Clear {
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* manager, int* state) throw();
-
 namespace BSScript {
 struct Object;
 }
@@ -6623,9 +6611,7 @@ void BSScript_Object_dtor(BSScript::Object* p) throw();
 
 inline void Free(void* memory)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Deallocate(memory, false);
+    MemoryManager::Instance().Deallocate(memory, false);
 }
 
 struct BSTSmallSharedArray_GameScript_ObjectBindPolicy_QueuedObject

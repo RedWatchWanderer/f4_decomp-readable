@@ -79,12 +79,8 @@ struct Object6
 };
 
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MovementPathManagerAgentAvoidBox_vftable_MovementAgent[];
 extern unsigned char MovementPathManagerAgentAvoidBox_vftable_IMovementPathManagerAgent[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSPathingLocation_dtor(void*);
 void* BSPathingSolution_dtor(void*);
 void MovementPathManagerAgent_dtor(void*);
@@ -108,11 +104,7 @@ MovementPathManagerAgentAvoidBox::~MovementPathManagerAgentAvoidBox()
         if (_InterlockedDecrement((long*)&this->spPathingSolution_pPtr->uiRefCount) == 0)
         {
             BSPathingSolution_dtor(oldPathingSolution);
-            if (MemoryManager_Instance_uiinitFence != 2)
-            {
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, oldPathingSolution, 0);
+            MemoryManager::Instance().Deallocate(oldPathingSolution, false);
         }
         value7 = oldPathingSolution;
     }

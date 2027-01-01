@@ -9,7 +9,7 @@
 #include "shared/Texture.h"
 #include "shared/Shader.h"
 #include "types/ImageSpaceEffectModMenu.h"
-#include "types/MemoryManager.h"
+#include "MemoryManager.h"
 #include "enums/BSGraphics.h"
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 
@@ -152,11 +152,6 @@ void ImageSpaceEffectModMenu_dtor(ImageSpaceEffectModMenu* apArg1)
 
 // @f4 0x1428901d0  bsshader/ImageSpaceEffectModMenu.cpp:64
 namespace ns_ImageSpaceEffectModMenu_Setup {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager*, int* state);
-void* MemoryManager_Allocate(MemoryManager*, size_t size, unsigned alignment, bool aligned);
-
 struct ShaderPass;
 struct ShaderBase {
     char shaderState[0x118];
@@ -210,9 +205,7 @@ void ImageSpaceEffect_SetEffect(ImageSpaceEffectModMenu*, unsigned index, ImageS
 
 
 static inline ShaderPass* NewShaderPass() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x90, 0, false);
+    void* storage = MemoryManager::Instance().Allocate(0x90, 0, false);
     return storage ? ImageSpaceShaderParam_ctor(storage) : 0;
 }
 
@@ -225,9 +218,7 @@ struct ImageSpaceTexture {
     unsigned iFilterMode, iClampMode;
     bool AcquiredTarget;
     static void* operator new(size_t size) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer,&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer,size,0,false);
+        return MemoryManager::Instance().Allocate(size,0,false);
     }
     ImageSpaceTexture() : bForceAniso(false), pTexture(0), iRenderTarget(-1), iDepthBuffer(-1), iStencilBuffer(-1),
                      iFilterMode(0), iClampMode(0), AcquiredTarget(false) {}
@@ -420,10 +411,6 @@ bool ImageSpaceEffectModMenu_lambda_2f188e25_helper_func_cdecl(void* apArg)
 
 // @f4 0x142890b80
 namespace ns_ImageSpaceEffectModMenu_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void ImageSpaceEffectModMenu_dtor(void*, int);
 
 void* ImageSpaceEffectModMenu_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -431,11 +418,7 @@ void* ImageSpaceEffectModMenu_scalar_deleting_dtor(void* apArg1, int apArg2)
     ImageSpaceEffectModMenu_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

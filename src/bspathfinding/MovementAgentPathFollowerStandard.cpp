@@ -834,7 +834,6 @@ struct Object10
 };
 
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char IMovementQueryPathFollowing_vftable[];
 extern unsigned char IMovementSetPathFollowing_vftable[];
 extern unsigned char CheckParameterReachedFunctor_vftable[];
@@ -848,11 +847,8 @@ extern unsigned char MovementAgentPathFollowerStandard_vftable_IMovementSetPathF
 extern unsigned char MovementAgentPathFollowerStandard_vftable_IMovementPlayIdleResult[];
 extern unsigned char MovementAgentPathFollowerStandard_vftable_IMovementHandlerAgent[];
 extern unsigned char MovementAgentPathFollowerStandard_vftable_IMovementTweenerAgent[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
 extern unsigned char IMovementSetPathFollowing_TypeString[];
 extern unsigned char IMovementQueryPathFollowing_TypeString[];
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSFixedString_dtor(void*);
 void* BSPathingSolution_dtor(void*);
 void MovementAgent_dtor(void*);
@@ -908,11 +904,7 @@ void MovementAgentPathFollowerStandard_dtor(MovementAgentPathFollowerStandard* a
         {
             BSFixedString_dtor(&value7->IdleData_DynamicAnimationFilename);
             MovementCorrection_dtor(&value7->m4);
-            if (MemoryManager_Instance_uiinitFence != 2)
-            {
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value7, 0);
+            MemoryManager::Instance().Deallocate(value7, false);
         }
         value12 = value7;
     }
@@ -923,11 +915,7 @@ void MovementAgentPathFollowerStandard_dtor(MovementAgentPathFollowerStandard* a
         if (_InterlockedDecrement((long*)&apArg1->spPath->uiRefCount) == 0)
         {
             BSPathingSolution_dtor(oldPath);
-            if (MemoryManager_Instance_uiinitFence != 2)
-            {
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, oldPath, 0);
+            MemoryManager::Instance().Deallocate(oldPath, false);
         }
         value17 = oldPath;
     }

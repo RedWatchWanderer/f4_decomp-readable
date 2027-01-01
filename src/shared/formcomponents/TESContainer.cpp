@@ -143,7 +143,6 @@ bool TESContainer_lambda_4b841932_operator_call(void* context, ManagedObject* co
 
 // @f4 0x14014e2b0  shared/formcomponents/TESContainer.cpp:59
 namespace ns_ContainerObject_dtor {
-struct MemoryManager;
 struct ContainerItemExtra;
 
 class TESBoundObject;
@@ -154,12 +153,7 @@ struct ContainerObject
     ContainerItemExtra* pItemExtra;
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
 void ContainerItemExtra_dtor(ContainerItemExtra* record);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
 void ContainerObject_dtor(ContainerObject* holder)
 {
@@ -167,9 +161,7 @@ void ContainerObject_dtor(ContainerObject* holder)
     if (record)
     {
         ContainerItemExtra_dtor(record);
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, record, false);
+        MemoryManager::Instance().Deallocate(record, false);
     }
 }
 }   // namespace ns_ContainerObject_dtor

@@ -241,15 +241,11 @@ struct SetQuickkeyCommand
     unsigned char m38; // +0x38
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 extern void* BSTSingletonSDMBase_pinstanceS_FavoritesManager;
 void* InventoryInterface_Handle_ctor_uint(void*, void*);
 void* InventoryInterface_Handle_dtor(void*);
 void* PipboyCommandResult_ctor(void*, int, unsigned char, int);
 void* FavoritesManager_SetQuickkeyItem_BSTArray(void*, void*, void*, int);
-void* MemoryManager_Allocate(void*, int, int, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 
 void* SetQuickkeyCommand_DoExecute(SetQuickkeyCommand* apArg1)
 {
@@ -259,11 +255,7 @@ void* SetQuickkeyCommand_DoExecute(SetQuickkeyCommand* apArg1)
         FavoritesManager_SetQuickkeyItem_BSTArray(BSTSingletonSDMBase_pinstanceS_FavoritesManager, &tmp, &apArg1->m38, apArg1->iQuickkeySlot);
         InventoryInterface_Handle_dtor(&tmp);
     }
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x10, 0, 0);
+    void* memory = MemoryManager::Instance().Allocate(0 + 0x10, 0, false);
     if (memory != 0)
     {
         return PipboyCommandResult_ctor(memory, apArg1->uiId, 1, 0);

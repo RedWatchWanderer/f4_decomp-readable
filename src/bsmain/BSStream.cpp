@@ -424,9 +424,6 @@ void BSStream_Save_NiBinaryStream(void)
 namespace ns_BSStream_RegisterLoadersINI {
 class CreatorMap;
 
-extern int MemoryManager_Instance_uiinitFence;
-extern uint64_t MemoryManager_Instance_cbuffer;
-
 typedef void* (*LoaderFactory)();
 
 struct LoaderNode
@@ -447,8 +444,6 @@ struct LoaderRegistry
 
 extern CreatorMap* NiStream_ms_pkLoaders;
 
-void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
-void* MemoryManager_Allocate(uint64_t* heap, size_t size, uint32_t alignment, bool aligned);
 int NiStream_RegisterLoader(const char* name, LoaderFactory factory);
 
 void BSStream_RegisterLoadersINI(const char* apINIFilePath)
@@ -487,9 +482,7 @@ void BSStream_RegisterLoadersINI(const char* apINIFilePath)
                     if (factory)
                     {
                         size_t uilen = strlen(ptPtr);
-                        if (MemoryManager_Instance_uiinitFence != 2)
-                            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                        char* pdude = (char*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, uilen + 1, 0, false);
+                        char* pdude = (char*)MemoryManager::Instance().Allocate(uilen + 1, 0, false);
                         strcpy_s(pdude, uilen + 1, ptPtr);
                         NiStream_RegisterLoader(pdude, factory);
                     }

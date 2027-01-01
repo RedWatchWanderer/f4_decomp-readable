@@ -19,15 +19,9 @@
 
 // @f4 0x141bd1ca0  gamebryo/corelibs/nimain/NiFogProperty.cpp:29
 namespace ns_NiFogProperty_CreateClone {
-struct MemoryManager;
 struct NiCloningProcess;
 struct NiFogProperty;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 NiFogProperty* NiFogProperty_ctor(void* storage);
 void NiProperty_CopyMembers(NiFogProperty* source, NiFogProperty* copy, NiCloningProcess* process);
 void NiObject_CopyMembers(NiFogProperty* source, NiFogProperty* copy, NiCloningProcess* process);
@@ -55,11 +49,7 @@ struct NiFogProperty
 
 inline void* AllocateFogProperty()
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(NiFogProperty), 0, false);
+    return MemoryManager::Instance().Allocate(sizeof(NiFogProperty), 0, false);
 }
 
 NiFogProperty* NiFogProperty::NiFogProperty_CreateClone(NiCloningProcess* kCloning)

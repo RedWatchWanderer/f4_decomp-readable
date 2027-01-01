@@ -744,10 +744,6 @@ IBSTCreator<BShkNonTransformController>* IBSTCreator_BShkNonTransformController_
 
 // @f4 0x140667490
 namespace ns_BGShkPhonemeController_scalar_deleting_dtor {
-extern "C" MemoryManager MemoryManager_Instance_cbuffer;
-extern "C" int MemoryManager_Instance_uiinitFence;
-extern "C" void MemoryManager_UpdateInitState(void* manager, void* state);
-
 // Destroys the interned string at +0x18.  Original: BGShkPhonemeController::scalar deleting destructor. src: reasoned name
 extern "C" void BSFixedString_dtor(void* string);
 
@@ -783,9 +779,7 @@ void* DestroyPhonemeController(BGShkPhonemeController* self, unsigned int flags)
         ref->DeleteThis();
 
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(self, false);
+        MemoryManager::Instance().Deallocate(self, false);
     }
 
     return self;

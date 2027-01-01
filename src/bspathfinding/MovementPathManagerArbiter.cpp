@@ -318,23 +318,13 @@ MovementPathManagerArbiter::MovementPathManagerArbiter()
 
 // @f4 0x1424ff000  bspathfinding/MovementPathManagerArbiter.cpp:145
 namespace ns_MovementPathManagerArbiter_dtor {
-class MemoryManager;
 void MovementPathManagerArbiter_dtor(uint8_t *self);
-class MemoryManager {
-    friend void MovementPathManagerArbiter_dtor(uint8_t *self);
-public:
-    void Deallocate(void *, bool);
-protected:
-    static void UpdateInitState(char *, unsigned int *);
-};
 
 extern uint8_t IMovementSetGoal_vftable;
 extern uint8_t IMovementQueryPathingState_vftable;
 extern uint8_t MovementPathManagerArbiter_vftable_MovementArbiter;
 extern uint8_t MovementPathManagerArbiter_vftable_IMovementSetGoal;
 extern uint8_t MovementPathManagerArbiter_vftable_IMovementQueryPathingState;
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t IMovementSetGoal_TypeString;
 extern uint8_t IMovementQueryPathingState_TypeString;
 uint8_t * BSActorPathingMessageQueue_scalar_deleting_dtor(uint8_t *, uint32_t);
@@ -375,10 +365,7 @@ void MovementPathManagerArbiter_dtor(uint8_t *self)
     if (this_02 != nullptr) {
         if (_InterlockedDecrement((long *)&*this_02) == 0) {
             BSPathingSolution_dtor(this_02);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-            }
-            ((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Deallocate((void *)(this_02), false);
+            MemoryManager::Instance().Deallocate((void *)(this_02), false);
         }
     }
     uint64_t *oldRequest = *(uint64_t * *)&((fields::MovementPathManagerArbiter *)self)->spRequest_pPtr;

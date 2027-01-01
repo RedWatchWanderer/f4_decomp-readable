@@ -191,23 +191,13 @@ typedef uint64_t vfunc_t(...);
 
 class Archive;
 class ArchiveManager;
-class MemoryManager;
 void * AllocateDefaultAlignedBytes(unsigned __int64);
 class ArchiveManager {
 public:
     static Archive * OpenArchive(char const * apArchiveName, unsigned short aiForceArchiveType, bool abInvalidateOtherArchives);
 };
-class MemoryManager {
-    friend class ArchiveManager;
-public:
-    void * Allocate(unsigned __int64, unsigned int, bool);
-protected:
-    static void UpdateInitState(char *, unsigned int *);
-};
 
 extern char ArchiveManager_bUseArchives;
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t * FileFinder_pFinder;
 extern uint8_t * ArchiveManager_pArchiveList;
 
@@ -230,10 +220,7 @@ Archive * ArchiveManager::OpenArchive(char const * apArchiveName, unsigned short
         return (Archive *)((uint8_t *)0x0);
     }
     strcpy_s(pnewPath2,0x104,pnewPath);
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    }
-    uint8_t *v2 = ((uint8_t *)(((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Allocate(0x260, 0, false)));
+    uint8_t *v2 = ((uint8_t *)(MemoryManager::Instance().Allocate(0x260, 0, false)));
     v2 = v2 != 0 ? (uint8_t *)Archive_ctor(v2,pnewPath2,0x40000,false,abInvalidateOtherArchives) : 0;
     if (v2 != nullptr) {
         if ((v2[0x4c] != (uint8_t)0x0) && ((v2[0x238] & 1) == 0)) {

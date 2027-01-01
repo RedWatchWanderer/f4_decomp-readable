@@ -291,7 +291,6 @@ bool BSTextureDB::DBTraits::UserWaitForEntry(BSResource::EntryBase* apEntry, uns
 
 // @f4 0x141c95d60  bsmain/BSTextureDB.cpp:192
 namespace ns_BSTextureDB_InitSDM {
-class MemoryManager;
 namespace BSResource {
 class IEntryDB;
 class Location;
@@ -300,17 +299,8 @@ namespace BSResource { void GetLocationRoot(BSResource::Location *&, bool); }
 namespace BSResource { void RegisterDBForExtension(unsigned int, BSResource::IEntryDB *); }
 namespace BSTextureDB { void InitNullTextures(); }
 namespace BSTextureDB { void InitSDM(); }
-class MemoryManager {
-    friend void BSTextureDB::InitSDM();
-public:
-    void * Allocate(unsigned __int64, unsigned int, bool);
-protected:
-    static void UpdateInitState(char *, unsigned int *);
-};
 
 extern uint8_t BSTextureDB_NiTextureDBForwarded_vftable;
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t * BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern uint64_t * ITextureDB_pHandler;
 extern uint64_t * BSTextureDB_pNiTextureDB;
@@ -347,10 +337,7 @@ void BSTextureDB::InitSDM()
     instance = BSTSingletonImplicit_BSTextureDB_TextureIDs_QInstance();
     BSResource::RegisterDBForExtension(*(uint32_t *)(instance + 0x1c), (BSResource::IEntryDB *)(textureDB));
     if (ITextureDB_pHandler == nullptr) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        }
-        uint64_t *p = (uint64_t *)((uint8_t *)(((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Allocate(8, 0, false)));
+        uint64_t *p = (uint64_t *)((uint8_t *)(MemoryManager::Instance().Allocate(8, 0, false)));
         if (p != nullptr) {
             *p = (uint64_t)(&BSTextureDB_NiTextureDBForwarded_vftable);
         }

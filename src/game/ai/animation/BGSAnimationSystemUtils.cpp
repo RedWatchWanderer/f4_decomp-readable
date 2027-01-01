@@ -4616,19 +4616,13 @@ void* ScalarDeletingDestructor(ResponseDefinitionMissPolicy<BSTSmartPointer<BSRe
 
 // @f4 0x140f98400
 namespace ns_AnimationGraph_scalar_deleting_dtor {
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer;
 extern void AnimationGraph_dtor(void* object);
-extern void MemoryManager_UpdateInitState(void*, unsigned int*);
-extern void MemoryManager_Deallocate(void*, void*, bool);
 // Original: AnimationGraph::scalar deleting destructor. src: reasoned name; destructor clears a singleton and optionally frees its allocation.
 void* DeleteSingletonOwner(void* object, unsigned int flags)
 {
     AnimationGraph_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }

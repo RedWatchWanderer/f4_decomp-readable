@@ -172,18 +172,7 @@ void* PathManagerImpl_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x1424aa510
 namespace ns_PathManagerMessage_scalar_deleting_dtor {
-extern "C" uint8_t MemoryManager_Instance_cbuffer[];
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-
-extern "C" void MemoryManager_UpdateInitState(void* pObject, uint32_t* puiState);
 extern "C" void BSTSmartPointerIntrusiveRefCount_PathingTaskData_Release(void* pObject);
-
-inline MemoryManager* GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return (MemoryManager*)MemoryManager_Instance_cbuffer;
-}
 
 // The refcounted pointer held by the object.  Original: PathManagerMessage::scalar deleting destructor. src: reasoned name
 
@@ -198,7 +187,7 @@ void* PathManagerMessage_scalar_deleting_dtor(PathManagerMessage* pOwner, uint32
 {
     BSTSmartPointerIntrusiveRefCount_PathingTaskData_Release(pOwner->spTaskData);
     if ((uiFlags & 1) != 0)
-        GetMemoryManager()->Deallocate(pOwner, false);
+        MemoryManager::Instance().Deallocate(pOwner, false);
     return pOwner;
 }
 }   // namespace ns_PathManagerMessage_scalar_deleting_dtor

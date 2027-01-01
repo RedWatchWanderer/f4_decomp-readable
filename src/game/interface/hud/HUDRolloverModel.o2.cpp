@@ -3792,11 +3792,6 @@ void* BSTValueEventSink_BSTEventValueData_scalar_deleting_dtor_MultiActivateUseR
 
 // @f4 0x140aca470
 namespace ns_BSTValueEventSink_BSTEventValueData_scalar_deleting_dtor_RolloverSuppressedEvent {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // Original: BSTValueEventSink<RolloverSuppressedEvent>::BSTEventValueData::scalar deleting destructor. src: reasoned name. A heap object whose only non-trivial member is an optional value with its flag at +0x1.
 struct BSTValueEventSink_RolloverSuppressedEvent_BSTEventValueData {
     char unk00[0x1];
@@ -3811,10 +3806,7 @@ BSTValueEventSink_RolloverSuppressedEvent_BSTEventValueData* BSTValueEventSink_B
         holder->OptionalValue_hasValue = false;
     }
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(holder, false);
+        MemoryManager::Instance().Deallocate(holder, false);
     }
     return holder;
 }

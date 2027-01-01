@@ -8,7 +8,7 @@
 #include <intrin.h>
 #include "types/TESRegionPoint.h"
 #include "types/TESRegionPointList.h"
-#include "types/MemoryManager.h"
+#include "MemoryManager.h"
 
 // @f4 0x1402972e0  shared/regions/TESRegionPointList.cpp:203
 namespace ns_TESRegionPointList_Add {
@@ -23,7 +23,6 @@ extern float TESRegionPoint_GetDistanceSquared(const TESRegionPoint *self, const
 extern bool TESRegionPoint_LineSegmentsIntersect(const TESRegionPoint *apP1, const TESRegionPoint *apP2, const TESRegionPoint *apR1, const TESRegionPoint *apR2);
 extern void BSSimpleList_TESRegionPoint_RemoveAll(void *self, void *apDeallocateFn, void *apArg);
 extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned int *apuiInitFence);
-extern void *MemoryManager_Allocate(MemoryManager *self, unsigned __int64 aSize, unsigned int auiAlignment, bool abAlignmentRequired);
 extern void MemoryManager_Deallocate(MemoryManager *self, void *apMem, bool abAlignmentRequired);
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -52,9 +51,7 @@ bool TESRegionPointList::Add(TESRegionPoint *apPoint, float afMaxDelta) {
   if (m_item && m_item->GetDistanceSquared(apPoint) < afMaxDelta * afMaxDelta)
     return false;
   if (m_item) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_UpdateInitState((char *)&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    PointNode *node = (PointNode *)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x10, 0, false);
+    PointNode *node = (PointNode *)MemoryManager::Instance().Allocate(0x10, 0, false);
     PointNode *n;
     if (node) {
       TESRegionPoint *item = m_item;

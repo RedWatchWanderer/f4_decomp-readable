@@ -248,18 +248,8 @@ void CombatBehaviorMovementIdle_Enter()
 
 // @f4 0x14116cdc0  game/ai/combat/CombatBehaviorMisc.cpp:60
 namespace ns_CombatBehaviorTrackTarget_ctor {
-class MemoryManager;
 uint8_t * CombatBehaviorTrackTarget_ctor(uint8_t *self,float a1,bool a2);
-class MemoryManager {
-    friend uint8_t * CombatBehaviorTrackTarget_ctor(uint8_t *self,float a1,bool a2);
-public:
-    void * Allocate(unsigned __int64, unsigned int, bool);
-protected:
-    static void UpdateInitState(char *, unsigned int *);
-};
 
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
 extern __declspec(thread) int64_t CombatBehaviorController_pCurrentThread;
 uint64_t CombatTrackTargetAimController_ctor(uint8_t *, uint8_t *, uint32_t, float, bool);
 
@@ -280,10 +270,7 @@ uint8_t * CombatBehaviorTrackTarget_ctor(uint8_t *self,float afMaxDistance,bool 
 
     int64_t *newAimController = nullptr;
     *(uint64_t *)self = 0;
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
-    }
-    w_this_00.v = ((uint8_t *)(((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Allocate(0x48, 0, false)));
+    w_this_00.v = ((uint8_t *)(MemoryManager::Instance().Allocate(0x48, 0, false)));
     if (w_this_00.v != nullptr) {
         newAimController = (int64_t *) CombatTrackTargetAimController_ctor (w_this_00.v,acc_0x68_0((uint8_t *)(*(int64_t *)(CombatBehaviorController_pCurrentThread + 0x158))),CombatAimController::LOW, afMaxDistance,abTrackLastSeen);
     }
@@ -369,18 +356,8 @@ void CombatBehaviorTrackTarget::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 
 // @f4 0x14116cf30  game/ai/combat/CombatBehaviorMisc.cpp:96
 namespace ns_CombatBehaviorWatchTarget_ctor {
-class MemoryManager;
 uint8_t * CombatBehaviorWatchTarget_ctor(uint8_t *self,float a1,float a2,bool a3);
-class MemoryManager {
-    friend uint8_t * CombatBehaviorWatchTarget_ctor(uint8_t *self,float a1,float a2,bool a3);
-public:
-    void * Allocate(unsigned __int64, unsigned int, bool);
-protected:
-    static void UpdateInitState(char *, unsigned int *);
-};
 
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
 extern __declspec(thread) int64_t CombatBehaviorController_pCurrentThread;
 uint64_t CombatTrackTargetAimController_ctor(uint8_t *, uint8_t *, uint32_t, float, bool);
 uint8_t CombatBehaviorIdle_ctor(uint8_t *, float);
@@ -403,10 +380,7 @@ uint8_t * CombatBehaviorWatchTarget_ctor(uint8_t *self,float afTime,float afMaxD
     CombatBehaviorIdle_ctor(self,afTime);
     int64_t *v2 = nullptr;
     *(uint64_t *)&((fields::CombatBehaviorWatchTarget *)self)->spAimController_m_pObject = 0;
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
-    }
-    w_this_00.v = ((uint8_t *)(((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Allocate(0x48, 0, false)));
+    w_this_00.v = ((uint8_t *)(MemoryManager::Instance().Allocate(0x48, 0, false)));
     if (w_this_00.v != nullptr) {
         v2 = (int64_t *) CombatTrackTargetAimController_ctor (w_this_00.v,acc_0x68_0((uint8_t *)(*(int64_t *)(CombatBehaviorController_pCurrentThread + 0x158))),CombatAimController::LOW, afMaxDistance,abWatchLastSeen);
     }

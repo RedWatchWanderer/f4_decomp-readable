@@ -437,16 +437,10 @@ void BGSStoryEventMember_dtor(BGSStoryEventMember* self)
 
 // @f4 0x1407e6aa0
 namespace ns_BGSStoryEventMember_scalar_deleting_dtor {
-extern "C" MemoryManager MemoryManager_Instance_cbuffer;
-extern "C" int MemoryManager_Instance_uiinitFence;
-extern "C" void MemoryManager_UpdateInitState(void* manager, int* state);
-
 // Returns the block to the engine heap.  Original: BGSStoryEventMember::scalar deleting destructor. src: reasoned name
 static inline void FreeBlock(void* block)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(block, false);
+    MemoryManager::Instance().Deallocate(block, false);
 }
 
 // An object owning one heap block at 0x08.  src: reasoned name

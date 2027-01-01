@@ -2294,10 +2294,6 @@ struct NiNode
 
 
 extern NiNode* BSShaderManager_St;
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Allocate(void*, int, int, unsigned char);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* NiPointLight_ctor(void*);
 Object2* ShadowSceneNode_AddLight_NiLight(void*, void*, unsigned char);
 
@@ -2305,11 +2301,7 @@ void VATS::CreateVATSLight()
 {
     if (spVATSLight == 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        void* result2 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x190, 0x10, 1);
+        void* result2 = MemoryManager::Instance().Allocate(0x190, 0x10, true);
         void* pnewlight;
         if (result2 != 0)
         {

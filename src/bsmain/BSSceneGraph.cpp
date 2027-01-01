@@ -33,7 +33,7 @@
 #include "types/NiExtraDataContainer.h"
 #include "types/NiCullingProcess.h"
 #include "types/BSSceneGraph.h"
-#include "types/MemoryManager.h"
+#include "MemoryManager.h"
 #include "NiPointer.h"
 
 // @f4 0x141cde650  bsmain/BSSceneGraph.cpp:100
@@ -89,11 +89,7 @@ struct BSCullingProcess
 
 
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char BSSceneGraph_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* NiFree_NiMemoryDefines(void*);
 void NiNode_dtor(void*);
 
@@ -119,11 +115,7 @@ void BSSceneGraph_dtor(BSSceneGraph* apArg1)
     {
         void* oldVisArray = apArg1->pVisArray;
         NiFree_NiMemoryDefines(apArg1->pVisArray->m_ppkArray);
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, oldVisArray, 0);
+        MemoryManager::Instance().Deallocate(oldVisArray, false);
         value8 = oldVisArray;
     }
     if (apArg1->spCamera != 0)
@@ -237,10 +229,6 @@ float BSSceneGraph_GetNearDistance()
 }
 
 // @f4 0x141cde9b0
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, unsigned char);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSSceneGraph_dtor(void*, int);
 
 void* BSSceneGraph_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -248,11 +236,7 @@ void* BSSceneGraph_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSSceneGraph_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 1);
+        MemoryManager::Instance().Deallocate(apArg1, true);
     }
     return apArg1;
 }
@@ -261,18 +245,11 @@ void* BSSceneGraph_scalar_deleting_dtor(void* apArg1, int apArg2)
 namespace ns_NiVisibleArray_scalar_deleting_dtor {
 
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
 void NiFree_NiMemoryDefines(void* storage);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, uint32_t options);
 
 inline void ReleaseMemory(void* memory)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, 0);
+    MemoryManager::Instance().Deallocate(memory, false);
 }
 
 NiVisibleArray* NiVisibleArray_scalar_deleting_dtor(NiVisibleArray* owner, uint32_t deleteFlags)
