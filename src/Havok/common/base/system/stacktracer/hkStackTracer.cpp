@@ -896,7 +896,7 @@ void hkStackTracer_operator_delete(int64_t p)
   int64_t value1;
 
   if (p != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 8);
   }
 }
@@ -1183,10 +1183,10 @@ void hkStackTracerImpl::ensureInitialized()
                 v3 = GetProcAddress(*(uint8_t * *)(self + 0x38),"RtlCaptureStackBackTrace");
                 *(vfunc_t * *)(self + 0x90) = v3;
                 if (self[0x29] != (uint8_t)0x0) {
-                    v1 = (uint32_t)((*(vfunc_t *)(*(vfunc_t **)(self + 0x50)))());
-                    (*(vfunc_t *)(*(vfunc_t **)(self + 0x58)))(v1 | 0x80000014);
+                    v1 = (uint32_t)((**(vfunc_t **)(self + 0x50))());
+                    (**(vfunc_t **)(self + 0x58))(v1 | 0x80000014);
                     v4 = GetCurrentProcess();
-                    (*(vfunc_t *)(*(vfunc_t **)(self + 0x40)))(v4,0,1);
+                    (**(vfunc_t **)(self + 0x40))(v4,0,1);
                 }
                 self[0x2a] = (uint8_t)0x1;
             }

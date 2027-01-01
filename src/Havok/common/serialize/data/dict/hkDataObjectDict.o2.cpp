@@ -1126,7 +1126,7 @@ unsigned int hkDataObjectDict::isSet(_hkDataObject_MemberHandle const* handle)
         return 1;
 
     uint64_t index = 0;
-    int64_t count = static_cast<int32_t>((obj->field20));
+    int64_t count = (obj->field20);
     if (count > 0)
     {
         void* key = memberHandle->field00;
@@ -1784,7 +1784,7 @@ void hkSerializeMultiMap_removeKey_hkDataObjectDict_2(hkSerializeMultiMap* self,
 {
     Dummy* found = self->m_indexMap.findKey(key);
     int index = (int)found;
-    int valueIndex = (int)self->m_indexMap.m_data[index].value;
+    int valueIndex = self->m_indexMap.m_data[index].value;
     self->m_indexMap.remove(found);
     if (valueIndex == -1)
         return;
@@ -3591,8 +3591,6 @@ void VariableIntArrayImplementation::setAll(const uint16_t* in, int size) {
 
 // @f4 0x1417d6ed0  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:1550
 namespace ns_VariableIntArrayImplementation_setAll_hkDataObjectDict {
-
-
 struct hkResult hkArrayUtil_reserve(hkMemoryAllocator& allocator, void* array, int capacity, int elemSize);
 void hkString_memCpy(void* dst, const void* src, int size);
 
@@ -3609,7 +3607,7 @@ struct hkArrayBase
         m_size = 0;
         if (flags >= 0)
         {
-            ((hkMemoryAllocator *)&allocator)->bufFree((void *)m_data, (flags & 0x3fffffff) * 8);
+            (&allocator)->bufFree((void *)m_data, (flags & 0x3fffffff) * 8);
         }
     }
 };

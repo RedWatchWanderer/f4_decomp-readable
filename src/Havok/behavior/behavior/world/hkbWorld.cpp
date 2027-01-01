@@ -2288,7 +2288,7 @@ template<class T, class I, class A> struct hkLocalPointerMap {
 typedef hkLocalPointerMap<const hkbCharacter*, int, hkContainerHeapAllocator> Map;
 Map::~hkLocalPointerMap() {
     hkMapBase_clearAndDeallocate_uint64(this, hkContainerHeapAllocator_s_alloc);
-    int n = ((int)m_numData + 0x7f) & 0xffffff80;
+    int n = (m_numData + 0x7f) & 0xffffff80;
     void* p = m_data;
     hkLifoAllocator* a = (hkLifoAllocator*)imp_TlsGetValue(hkMemoryRouter_s_memoryRouter);
     int rounded = (n + 0xf) & 0xfffffff0;
@@ -2325,7 +2325,7 @@ template<class T, class I, class A> struct hkLocalPointerMap {
 typedef hkLocalPointerMap<const hkbCharacter*, hkbEventQueue*, hkContainerHeapAllocator> Map;
 Map::~hkLocalPointerMap() {
     hkMapBase_clearAndDeallocate_uint64(this, hkContainerHeapAllocator_s_alloc);
-    int n = ((int)m_numData + 0x7f) & 0xffffff80;
+    int n = (m_numData + 0x7f) & 0xffffff80;
     void* p = m_data;
     hkLifoAllocator* a = (hkLifoAllocator*)imp_TlsGetValue(hkMemoryRouter_s_memoryRouter);
     int rounded = (n + 0xf) & 0xfffffff0;
@@ -2561,7 +2561,7 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkbAttachmentManager_operator_new(void)
 {
-  int64_t value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
                      (*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x20);
 }
 }   // namespace ns_hkbAttachmentManager_operator_new
@@ -2783,7 +2783,7 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkbSharedEventQueue_operator_new(void)
 {
-  int64_t value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
                      (*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x38);
 }
 }   // namespace ns_hkbSharedEventQueue_operator_new
@@ -2828,7 +2828,7 @@ void hkbAttachmentManager_operator_delete(int64_t p)
   int64_t value1;
 
   if (p != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 0x20);
   }
 }
@@ -2844,7 +2844,7 @@ void hkbContext_operator_delete(int64_t p)
   int64_t value1;
 
   if (p != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 0x60);
   }
 }
@@ -2939,7 +2939,7 @@ void hkbSharedEventQueue_operator_delete(int64_t p)
   int64_t value1;
 
   if (p != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 0x38);
   }
 }
@@ -2994,7 +2994,7 @@ int64_t hkbBehaviorGraph_GenerateWorkingData_scalar_deleting_dtor(int64_t argume
   hkMapBase_clearAndDeallocate_uint64((uint64_t)(argument1), (uint64_t)(hkContainerHeapAllocator_s_alloc));
   hkMapBase_dtor_uint64((uint64_t)(argument1));
   if (((argument2 & 1) != 0) && (argument1 != 0)) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 0x60);
   }
   return argument1;

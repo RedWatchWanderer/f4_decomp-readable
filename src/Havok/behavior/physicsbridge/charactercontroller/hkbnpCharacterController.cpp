@@ -148,7 +148,7 @@ void hkbnpCharacterController_setCollisionFilterInfo(int64_t *self,uint32_t filt
 
   ((Callback2V)(*(uint64_t *)(*self + 0x68)))((uint64_t)(self), (uint64_t)(buffer8));
   uint64_t value1 = reinterpret_cast<hkbnpCharacterController*>(self)->getWorld();
-  hknpWorld_setBodyCollisionFilterInfo((uint64_t)(value1), (uint32_t)(buffer8[0]), (uint32_t)(filterInfo), (uint64_t)(0));
+  hknpWorld_setBodyCollisionFilterInfo(value1, buffer8[0], filterInfo, (uint64_t)(0));
 }
 }   // namespace ns_hkbnpCharacterController_setCollisionFilterInfo
 

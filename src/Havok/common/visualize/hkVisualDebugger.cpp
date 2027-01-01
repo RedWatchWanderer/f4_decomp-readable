@@ -196,7 +196,7 @@ void hkVisualDebugger::shutdown()
     {
         unsigned char reportBuf[512];
         unsigned char ostr[32];
-        if (((int)(this->m_clients_m_size - 1)) >= 0)
+        if ((this->m_clients_m_size - 1) >= 0)
         {
             int value2 = this->m_clients_m_size - 1;
             int cur = value2;
@@ -1334,7 +1334,7 @@ void hkStopwatch_getElapsedSeconds(int64_t *self)
     value3 += (tickCounter - *self);
   }
   uint64_t ticksPerSecond = hkStopwatch_getTicksPerSecond();
-  hkStopwatch_divide64((uint64_t)(value3), (uint64_t)(ticksPerSecond));
+  hkStopwatch_divide64((uint64_t)(value3), ticksPerSecond);
 }
 
 // @f4 0x1419c7c40  Havok/common/base/system/stopwatch/hkStopwatch.inl:84

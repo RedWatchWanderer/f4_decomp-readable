@@ -215,12 +215,12 @@ extern void hkbDampingModifier_ctor(uint64_t, uint64_t);
 
 void hkbDampingModifier_cloneNode(uint64_t self)
 {
-  int64_t value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
   value1 = (uint64_t)(*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0xc0);
   if (value1 == 0) {
     return;
   }
-  hkbDampingModifier_ctor((uint64_t)(value1), (uint64_t)(self));
+  hkbDampingModifier_ctor((uint64_t)(value1), self);
 }
 }   // namespace ns_hkbDampingModifier_cloneNode
 
@@ -261,7 +261,7 @@ hkbDampingModifier* hkbDampingModifier_ctor_hkFinishLoadedObjectFlag(hkbDampingM
     self->vtable = hkbDampingModifier_vftable;
     if (flag.m_finishing != 0)
         self->m_type = HKB_NODE_TYPE_DAMPING_MODIFIER;
-    *(uint64_t *)&((fields::hkbDampingModifier *)self)->m_userData |= 1;
+    *&((fields::hkbDampingModifier *)self)->m_userData |= 1;
     return self;
 }
 }   // namespace ns_hkbDampingModifier_ctor_hkFinishLoadedObjectFlag

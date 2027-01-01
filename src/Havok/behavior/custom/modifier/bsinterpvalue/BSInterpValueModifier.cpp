@@ -229,7 +229,7 @@ BSInterpValueModifier* BSInterpValueModifier_ctor_2(BSInterpValueModifier* apThi
 {
 	hkbNode_ctor();
 	apThis->pVtable = hkbModifier_vftable;
-	apThis->m_enable = (unsigned char)mod->m_enable;
+	apThis->m_enable = mod->m_enable;
 	apThis->pVtable = BSInterpValueModifier_vftable;
 	apThis->m_source = mod->m_source;
 	apThis->m_target = mod->m_target;

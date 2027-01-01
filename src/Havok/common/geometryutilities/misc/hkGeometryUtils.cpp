@@ -529,7 +529,7 @@ namespace ns_hkGeometryUtils_Node_ctor_uint {
 
 struct hkArray_hkGeometryUtils_Node_Edge
 {
-    hkArray_hkGeometryUtils_Node_Edge() : m_data(0), m_size(0), m_capacityAndFlags((uint32_t)0x80000000) {}
+    hkArray_hkGeometryUtils_Node_Edge() : m_data(0), m_size(0), m_capacityAndFlags(0x80000000) {}
 
     uint64_t m_data;   // 00
     uint32_t m_size;   // 08
@@ -549,7 +549,7 @@ public:
 
 
 hkGeometryUtils::Node::Node(unsigned int vertexIndex)
-    : m_vertexIndex((unsigned int)vertexIndex), m_edges()
+    : m_vertexIndex(vertexIndex), m_edges()
 {
 }
 }   // namespace ns_hkGeometryUtils_Node_ctor_uint
@@ -1048,14 +1048,14 @@ void hkGeometryUtils_Node_warnAboutInconsistentWinding(uint32_t *self,int e)
     hkErrStream_ctor((uint64_t)(buffer228), (uint64_t)(buffer208), (uint64_t)(0x200));
     value1 = *(uint32_t **)(value3 + 6);
     value2 = hkOstream_operator_shl_char_2((uint64_t)(buffer228), (uint64_t)("Edge ("));
-    value2 = hkOstream_operator_shl_uint((uint64_t)(value2), (uint64_t)(*value3));
-    value2 = hkOstream_operator_shl_char_2((uint64_t)(value2), (uint64_t)(","));
-    value2 = hkOstream_operator_shl_uint((uint64_t)(value2), (uint64_t)(*self));
-    value2 = hkOstream_operator_shl_char_2((uint64_t)(value2), (uint64_t)(") has inconsistent winding in triangles "));
-    value2 = hkOstream_operator_shl_uint((uint64_t)(value2), (uint64_t)(*value1));
-    value2 = hkOstream_operator_shl_char_2((uint64_t)(value2), (uint64_t)("and"));
-    value2 = hkOstream_operator_shl_uint((uint64_t)(value2), (uint64_t)(value1[1]));
-    hkOstream_operator_shl_char_2((uint64_t)(value2), (uint64_t)("."));
+    value2 = hkOstream_operator_shl_uint(value2, (uint64_t)(*value3));
+    value2 = hkOstream_operator_shl_char_2(value2, (uint64_t)(","));
+    value2 = hkOstream_operator_shl_uint(value2, (uint64_t)(*self));
+    value2 = hkOstream_operator_shl_char_2(value2, (uint64_t)(") has inconsistent winding in triangles "));
+    value2 = hkOstream_operator_shl_uint(value2, (uint64_t)(*value1));
+    value2 = hkOstream_operator_shl_char_2(value2, (uint64_t)("and"));
+    value2 = hkOstream_operator_shl_uint(value2, (uint64_t)(value1[1]));
+    hkOstream_operator_shl_char_2(value2, (uint64_t)("."));
     hkError_messageWarning((uint64_t)(0xabba1daf), (uint64_t)(buffer208), (uint64_t)("Misc\\hkGeometryUtils.cpp"), (uint64_t)(0xfe));
     hkErrStream_dtor((uint64_t)(buffer228));
   }
@@ -1377,7 +1377,7 @@ void hkArrayUtil_constructWithCopy_hkGeometryUtils_Node(int64_t t,uint32_t n,uin
     value1 = (uint64_t)n;
     do {
       if (t != 0) {
-        hkGeometryUtils_Node_ctor((uint64_t)(t), (uint64_t)(tcopy));
+        hkGeometryUtils_Node_ctor((uint64_t)(t), tcopy);
       }
       t += 0x18;
       --value1;
@@ -2320,7 +2320,7 @@ void hkGeometryUtils_Node_Edge_operator_delete(int64_t p)
   int64_t value1;
 
   if (p != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 0x38);
   }
 }

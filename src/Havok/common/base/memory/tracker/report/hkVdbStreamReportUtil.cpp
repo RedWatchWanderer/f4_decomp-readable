@@ -8,9 +8,9 @@ extern uint64_t hkOstream_operator_shl_char_2(uint64_t, uint64_t);
 
 void writeModuleInfo(uint64_t argument1,uint64_t argument2)
 {
-  uint64_t value1 = hkOstream_operator_shl_char_2((uint64_t)(argument2), (uint64_t)("Module( str=r\'\'\'"));
-  value1 = hkOstream_operator_shl_char_2((uint64_t)(value1), (uint64_t)(argument1));
-  hkOstream_operator_shl_char_2((uint64_t)(value1), (uint64_t)("\'\'\' )\n"));
+  uint64_t value1 = hkOstream_operator_shl_char_2(argument2, (uint64_t)("Module( str=r\'\'\'"));
+  value1 = hkOstream_operator_shl_char_2(value1, argument1);
+  hkOstream_operator_shl_char_2(value1, (uint64_t)("\'\'\' )\n"));
 }
 
 // @f4 0x141a9d960  Havok/common/base/memory/tracker/report/hkVdbStreamReportUtil.cpp:32

@@ -562,7 +562,7 @@ void hkAlgorithm_quickSort_hkcdVertexGeometryImpl(uint64_t pArr,int iSize,uint64
     frame28[0] = *cmpLess;
     frame28[1] = cmpLess[1];
     frame28[2] = cmpLess[2];
-    hkAlgorithm_quickSortRecursive_hkcdVertexGeometryImpl((uint64_t)(pArr), (uint64_t)(0), (uint32_t)(iSize - 1), (uint64_t)(frame28));
+    hkAlgorithm_quickSortRecursive_hkcdVertexGeometryImpl(pArr, (uint64_t)(0), (uint32_t)(iSize - 1), (uint64_t)(frame28));
   }
 }
 

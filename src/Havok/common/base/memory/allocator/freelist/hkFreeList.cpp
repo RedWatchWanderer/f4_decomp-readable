@@ -766,7 +766,7 @@ int64_t hkFreeList_calcNumFreeElements(uint64_t *self)
   {
     ++value2;
   }
-  value2 += (uint64_t)(self[9] - self[8]) / (uint64_t)self[1];
+  value2 += (self[9] - self[8]) / self[1];
   for (value1 = (uint64_t *)self[4]; value1 != nullptr;
       value1 = (uint64_t *)*value1) {
     value2 += value1[3];

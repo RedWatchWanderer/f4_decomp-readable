@@ -412,7 +412,7 @@ done:
     value4 = true;
   }
   if ((value3) && (value4)) {
-    hkStringPtr_operator_assign_char((uint64_t)(errorString), (uint64_t)("The animation and the ragdoll bone cannot both be set."));
+    hkStringPtr_operator_assign_char(errorString, (uint64_t)("The animation and the ragdoll bone cannot both be set."));
     value5 = 0;
   }
   else {
@@ -429,12 +429,12 @@ extern void hkbGetHandleOnBoneModifier_ctor(uint64_t, uint64_t);
 
 void hkbGetHandleOnBoneModifier_cloneNode(uint64_t self)
 {
-  int64_t value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
   value1 = (uint64_t)(*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x70);
   if (value1 == 0) {
     return;
   }
-  hkbGetHandleOnBoneModifier_ctor((uint64_t)(value1), (uint64_t)(self));
+  hkbGetHandleOnBoneModifier_ctor((uint64_t)(value1), self);
 }
 }   // namespace ns_hkbGetHandleOnBoneModifier_cloneNode
 

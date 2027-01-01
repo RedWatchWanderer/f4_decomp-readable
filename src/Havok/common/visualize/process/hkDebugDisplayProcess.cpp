@@ -82,7 +82,7 @@ extern uint64_t hkDebugDisplayProcess_ctor(uint64_t);
 
 int64_t hkDebugDisplayProcess_create(void)
 {
-  int64_t value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
   value1 = (uint64_t)(*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x48);
   if (value1 != 0) {
     value1 = hkDebugDisplayProcess_ctor((uint64_t)(value1));
@@ -1187,7 +1187,7 @@ void hkProcess_operator_delete(int64_t p)
   int64_t value1;
 
   if (p != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 0x30);
   }
 }

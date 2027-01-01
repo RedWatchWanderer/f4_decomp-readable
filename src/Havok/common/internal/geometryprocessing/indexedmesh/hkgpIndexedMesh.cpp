@@ -1887,7 +1887,7 @@ void hkgpIndexedMesh_IEdgeCollapse_operator_delete(int64_t p)
   int64_t value1;
 
   if (p != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 8);
   }
 }
@@ -1903,7 +1903,7 @@ void hkgpIndexedMesh_ITriangleRemoval_operator_delete(int64_t p)
   int64_t value1;
 
   if (p != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 8);
   }
 }
@@ -1919,7 +1919,7 @@ void hkgpIndexedMesh_IVertexRemoval_operator_delete(int64_t p)
   int64_t value1;
 
   if (p != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 8);
   }
 }
@@ -1985,7 +1985,7 @@ uint64_t * hkgpIndexedMeshInternals_DefaultEdgeCollapseInterface_scalar_deleting
 
   *argument1 = reinterpret_cast<uint64_t>(hkgpIndexedMesh_IVertexRemoval_vftable);
   if ((argument2 & 1) != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 8);
   }
   return argument1;
@@ -2004,7 +2004,7 @@ uint64_t * hkgpIndexedMesh_IEdgeCollapse_scalar_deleting_dtor(uint64_t *argument
 
   *argument1 = reinterpret_cast<uint64_t>(hkgpIndexedMesh_IVertexRemoval_vftable);
   if ((argument2 & 1) != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 8);
   }
   return argument1;
@@ -2023,7 +2023,7 @@ uint64_t * hkgpIndexedMesh_ITriangleRemoval_scalar_deleting_dtor(uint64_t *argum
 
   *argument1 = reinterpret_cast<uint64_t>(hkgpIndexedMesh_IVertexRemoval_vftable);
   if ((argument2 & 1) != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 8);
   }
   return argument1;
@@ -2042,7 +2042,7 @@ uint64_t * hkgpIndexedMesh_IVertexRemoval_scalar_deleting_dtor(uint64_t *argumen
 
   *argument1 = reinterpret_cast<uint64_t>(hkgpIndexedMesh_IVertexRemoval_vftable);
   if ((argument2 & 1) != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 8);
   }
   return argument1;
@@ -2309,9 +2309,9 @@ void hkArrayUtil_reserve(void*, void*, hkArrayBase*, int, int);
 
 void* hkArrayBase_reserve_hkgpIndexedMesh(hkArrayBase* apArg1, hkResult* apArg2, void* alloc, int n)
 {
-    if (((int)(apArg1->m_capacityAndFlags & 0x3fffffff)) < n)
+    if ((apArg1->m_capacityAndFlags & 0x3fffffff) < n)
     {
-        hkArrayUtil_reserve(apArg2, alloc, apArg1, (n < ((int)((apArg1->m_capacityAndFlags & 0x3fffffff) + (apArg1->m_capacityAndFlags & 0x3fffffff))) ? (apArg1->m_capacityAndFlags & 0x3fffffff) + (apArg1->m_capacityAndFlags & 0x3fffffff) : n), 0x10);
+        hkArrayUtil_reserve(apArg2, alloc, apArg1, (n < ((apArg1->m_capacityAndFlags & 0x3fffffff) + (apArg1->m_capacityAndFlags & 0x3fffffff)) ? (apArg1->m_capacityAndFlags & 0x3fffffff) + (apArg1->m_capacityAndFlags & 0x3fffffff) : n), 0x10);
         return apArg2;
     }
     apArg2->m_enum = 0;
@@ -2506,7 +2506,7 @@ uint8_t* hkgpAbstractMeshDefinitions_List_allocate_hkgpIndexedMeshDefinitions_Tr
     }
     if ((uint64_t)v1 != (uint64_t)0) {
         t3 = v1->m_free;
-        v1->m_free = reinterpret_cast<Item*>(*(uint64_t*)((uint8_t*)(uint8_t*)t3));
+        v1->m_free = reinterpret_cast<Item*>(*(uint64_t*)((uint8_t*)t3));
         t3->m_pool = reinterpret_cast<void*>((uint64_t)v1);
         v1->m_used = (v1->m_used + 1);
         t3->m_data[8] = 0;
@@ -2517,7 +2517,7 @@ uint8_t* hkgpAbstractMeshDefinitions_List_allocate_hkgpIndexedMeshDefinitions_Tr
         t3->m_data[13] = 0;
         t3->m_data[14] = 0;
         t3->m_data[15] = 0;
-        *(uint64_t*)((uint8_t*)(uint8_t*)t3) = reinterpret_cast<uint64_t>(self->m_used);
+        *(uint64_t*)((uint8_t*)t3) = reinterpret_cast<uint64_t>(self->m_used);
         t4 = self->m_used;
         if (t4 != (uint64_t)0) {
             t4->m_prev = reinterpret_cast<Triangle*>(t3);
@@ -2570,7 +2570,7 @@ uint8_t* hkgpAbstractMeshDefinitions_List_allocate_hkgpIndexedMeshDefinitions(hk
     }
     if ((uint64_t)v1 != (uint64_t)0) {
         t3 = v1->m_free;
-        v1->m_free = reinterpret_cast<Item*>(*(uint64_t*)((uint8_t*)(uint8_t*)t3));
+        v1->m_free = reinterpret_cast<Item*>(*(uint64_t*)((uint8_t*)t3));
         t3->m_pool = reinterpret_cast<void*>((uint64_t)v1);
         v1->m_used = (v1->m_used + 1);
         t3->m_data[8] = 0;
@@ -2581,7 +2581,7 @@ uint8_t* hkgpAbstractMeshDefinitions_List_allocate_hkgpIndexedMeshDefinitions(hk
         t3->m_data[13] = 0;
         t3->m_data[14] = 0;
         t3->m_data[15] = 0;
-        *(uint64_t*)((uint8_t*)(uint8_t*)t3) = reinterpret_cast<uint64_t>(self->m_used);
+        *(uint64_t*)((uint8_t*)t3) = reinterpret_cast<uint64_t>(self->m_used);
         t4 = self->m_used;
         if (t4 != (uint64_t)0) {
             t4->m_prev = reinterpret_cast<Vertex*>(t3);

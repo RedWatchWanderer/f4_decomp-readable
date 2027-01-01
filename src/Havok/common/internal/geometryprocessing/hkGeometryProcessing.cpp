@@ -7877,9 +7877,9 @@ int32_t* hkcdTreeQueriesStacks_Dynamic_64_unsigned_int_push(hkcdTreeQueriesStack
     if (array->m_stack_m_size == (int32_t)(array->m_stack_m_capacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, array, 4);
 
-    int64_t index = (int64_t)(int32_t)array->m_stack_m_size;
+    int64_t index = (int64_t)array->m_stack_m_size;
     int32_t* slot = array->m_stack_m_data + index;
-    array->m_stack_m_size = (int32_t)array->m_stack_m_size + 1;
+    ++array->m_stack_m_size;
     return slot;
 }
 }   // namespace ns_hkcdTreeQueriesStacks_Dynamic_64_unsigned_int_push

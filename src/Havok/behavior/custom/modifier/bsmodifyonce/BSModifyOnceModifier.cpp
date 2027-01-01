@@ -618,7 +618,7 @@ BSModifyOnceModifier* BSModifyOnceModifier_ctor_hkbBehaviorGraph(BSModifyOnceMod
 {
 	hkbNode_ctor();
 	apThis->pVtable = hkbModifier_vftable;
-	apThis->m_enable = (unsigned char)arToCopy->m_enable;
+	apThis->m_enable = arToCopy->m_enable;
 	apThis->pVtable = BSModifyOnceModifier_vftable;
 	hkbModifier* p602 = arToCopy->m_pOnActivateModifier;
 	unsigned __int64 v1;

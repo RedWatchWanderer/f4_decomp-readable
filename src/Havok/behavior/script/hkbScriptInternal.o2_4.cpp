@@ -2714,7 +2714,7 @@ struct WeakStack { char pad00[0xc]; unsigned int m_numAllocated; };   // the mem
 
 // src: PC_PDB_2019 0x141a5bae0
 void hkbInternal_hks_MemoryAllocationsByType_pre_WeakStack(layout::hks_MemoryAllocationsByType* self, WeakStack* obj) {
-    unsigned long long count = (unsigned long long)(unsigned int)obj->m_numAllocated << 4;
+    unsigned long long count = (unsigned long long)obj->m_numAllocated << 4;
     if (count) {
         self->m_bytes[7] += count;
         ++self->m_count[7];
@@ -4382,7 +4382,7 @@ extern void hkbInternal_hks_HksDynamicVector_increment_ExpDescription_4(uint64_t
 
 int hkbInternal_hks_HksDynamicVector_push_ExpDescription(int64_t self)
 {
-  hkbInternal_hks_CodeGenerator_ExpDescription_operator_assign((uint64_t)(*(uint64_t *)(self + 0x1f8)));
+  hkbInternal_hks_CodeGenerator_ExpDescription_operator_assign(*(uint64_t *)(self + 0x1f8));
   hkbInternal_hks_HksDynamicVector_increment_ExpDescription_4((uint64_t)(self));
   return *(int *)(self + 0x200) - 1;
 }
@@ -4842,7 +4842,7 @@ void hkbInternal_hks_StructInst_setHksObject(void* self, lua_State* s, StructSlo
     uint8_t low = index & 7;
     uint64_t high = index & 0xFFFFFFFFFFFFFFF8;
     uint8_t tag = *(uint8_t*)obj & 0xF;
-    *(uint8_t*)((uint8_t*)self + low + high * 8 + 0x10) = tag;
+    *((uint8_t*)self + low + high * 8 + 0x10) = tag;
 
     uint8_t index2 = slot->m_slotPosIndex;
     *(uint64_t*)((uint8_t*)self + index2 * 8 + 0x10) = obj->v;
@@ -5831,7 +5831,7 @@ extern void hkbInternal_hks_SimpleCompilerState_signalError_CompilerToken(uint64
 void hkbInternal_hks_Preprocessor_PreprocessorStateProxy_signalError_hkbScriptInternal(int64_t *self,uint64_t message)
 {
   uint64_t value1 = (uint64_t)(&((hkbInternal::hks::SimpleCompilerState *)self)->getCurrentToken());
-  hkbInternal_hks_SimpleCompilerState_signalError_CompilerToken((uint64_t)(self), (uint64_t)(message), (uint64_t)(value1));
+  hkbInternal_hks_SimpleCompilerState_signalError_CompilerToken((uint64_t)(self), message, value1);
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_PreprocessorStateProxy_signalError_hkbScriptInternal
 

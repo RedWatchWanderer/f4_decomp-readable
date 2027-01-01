@@ -260,17 +260,17 @@ void hkStringPtr_operator_assign_char(unsigned __int64, void*);
 
 unsigned char BSEventEveryNEventsModifier_isValid(Object* apThis, void*, unsigned __int64 auiArg2)
 {
-	if ((signed char)((unsigned char)apThis->m_numberOfEventsBeforeSend) <= 0)
+	if ((signed char)(apThis->m_numberOfEventsBeforeSend) <= 0)
 	{
 	hkStringPtr_operator_assign_char(auiArg2, "m_numberOfEventsBeforeSend has to be greater than zero.");
 	return 0;
 	}
-	if ((signed char)((unsigned char)apThis->m_minimumNumberOfEventsBeforeSend) <= 0)
+	if ((signed char)(apThis->m_minimumNumberOfEventsBeforeSend) <= 0)
 	{
 	hkStringPtr_operator_assign_char(auiArg2, "m_minimumNumberOfEventsBeforeSend has to be greater than zero.");
 	return 0;
 	}
-	if ((signed char)((unsigned char)apThis->m_minimumNumberOfEventsBeforeSend) > (signed char)((unsigned char)apThis->m_numberOfEventsBeforeSend))
+	if ((signed char)(apThis->m_minimumNumberOfEventsBeforeSend) > (signed char)(apThis->m_numberOfEventsBeforeSend))
 	{
 	hkStringPtr_operator_assign_char(auiArg2, "m_minimumNumberOfEventsBeforeSend has to be less than or equal to m_numberOfEventsBeforeSend.");
 	return 0;
@@ -315,8 +315,8 @@ void BSEventEveryNEventsModifier_ChooseNewRandomNumber(uint64_t self, uint64_t *
       span = ((int32_t)count - (int)(char)(*(uint8_t *)&((fields::BSEventEveryNEventsModifier *)self)->m_minimumNumberOfEventsBeforeSend)) + 1;
       uint32_t seed = (uint32_t)(*(int *)((uint8_t*)data + 4) * 0x19660d + 0x3c6ef35f);
       *(uint32_t *)((uint8_t*)data + 4) = seed;
-      seed = (uint32_t)(seed >> 0xd);
-      *(char *)&((fields::BSEventEveryNEventsModifier *)self)->m_calculatedNumberOfEventsBeforeSend = (char)(seed % span) + *(int8_t *)&((fields::BSEventEveryNEventsModifier *)self)->m_minimumNumberOfEventsBeforeSend;
+      seed >>= 0xd;
+      *(char *)&((fields::BSEventEveryNEventsModifier *)self)->m_calculatedNumberOfEventsBeforeSend = (char)(seed % span) + *&((fields::BSEventEveryNEventsModifier *)self)->m_minimumNumberOfEventsBeforeSend;
       return;
     }
   }

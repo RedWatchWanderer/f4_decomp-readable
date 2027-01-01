@@ -229,8 +229,8 @@ void hkNativePackfileUtils_getImportsExports(int64_t loadedBuffer,uint64_t expOu
     do {
       value3 = *(int64_t *)(loadedBuffer + 0x18) + index2;
       value1 = *(int *)(value3 + 0x14) + loadedBuffer;
-      hkPackfileSectionHeader_getExports((uint64_t)(value3), (uint64_t)(value1), (uint64_t)(expOut));
-      hkPackfileSectionHeader_getImports((uint64_t)(value3), (uint64_t)(value1), (uint64_t)(impOut));
+      hkPackfileSectionHeader_getExports((uint64_t)(value3), (uint64_t)(value1), expOut);
+      hkPackfileSectionHeader_getImports((uint64_t)(value3), (uint64_t)(value1), impOut);
       ++index;
       index2 += 0x40;
     } while (index < *(int *)(loadedBuffer + 0x20));
@@ -432,12 +432,12 @@ uint8_t* hkNativePackfileUtils_validatePackfileHeader(uint8_t* a0, uint8_t* a1, 
         t0 = *(uint32_t*)(a1);
         *(uint32_t*)(l48) = 0x57e0e057;
         *(uint32_t*)((uint8_t*)l48 + 0x4) = 0x10c0c010;
-        *(uint8_t*)((uint8_t*)l48 + 0x28) = (uint8_t)0x0;
+        *((uint8_t*)l48 + 0x28) = (uint8_t)0x0;
         *(uint32_t*)((uint8_t*)l48 + 0x38) = 0;
         if (t0 == 0x57e0e057) {
             if (*(uint32_t*)(a1 + 0x4) == 0x10c0c010) {
                 t1 = hkStructureLayout_HostLayoutRules;
-                if (*(uint8_t*)(a1 + 0x10) != (uint8_t)t1) {
+                if (*(a1 + 0x10) != t1) {
                     if ((uint64_t)a2 != (uint64_t)0) {
                         *(uint64_t*)(a2) = (uint64_t)"Trying to process a binary file with a different pointer size than this platform.";
                         v1 = a2;
@@ -450,8 +450,8 @@ uint8_t* hkNativePackfileUtils_validatePackfileHeader(uint8_t* a0, uint8_t* a1, 
                     return a0;
                 } else {
                     t2 = hkStructureLayout_HostLayoutRules_m_littleEndian;
-                    t3 = *(uint8_t*)(a1 + 0x11);
-                    if (t3 != (uint8_t)t2) {
+                    t3 = *(a1 + 0x11);
+                    if (t3 != t2) {
                         if ((uint64_t)a2 != (uint64_t)0) {
                             *(uint64_t*)(a2) = (uint64_t)"Trying to process a binary file with a different endian than this platform.";
                             v3 = a2;
@@ -464,8 +464,8 @@ uint8_t* hkNativePackfileUtils_validatePackfileHeader(uint8_t* a0, uint8_t* a1, 
                         return a0;
                     } else {
                         t4 = hkStructureLayout_HostLayoutRules_m_reusePaddingOptimization;
-                        t5 = *(uint8_t*)(a1 + 0x12);
-                        if (t5 != (uint8_t)t4) {
+                        t5 = *(a1 + 0x12);
+                        if (t5 != t4) {
                             if ((uint64_t)a2 != (uint64_t)0) {
                                 *(uint64_t*)(a2) = (uint64_t)"Trying to process a binary file with a different padding optimization than this platform.";
                                 v5 = a2;
@@ -478,8 +478,8 @@ uint8_t* hkNativePackfileUtils_validatePackfileHeader(uint8_t* a0, uint8_t* a1, 
                             return a0;
                         } else {
                             t6 = hkStructureLayout_HostLayoutRules_m_emptyBaseClassOptimization;
-                            t7 = *(uint8_t*)(a1 + 0x13);
-                            if (t7 != (uint8_t)t6) {
+                            t7 = *(a1 + 0x13);
+                            if (t7 != t6) {
                                 if ((uint64_t)a2 != (uint64_t)0) {
                                     *(uint64_t*)(a2) = (uint64_t)"Trying to process a binary file with a different empty base class optimization than this platform.";
                                     v7 = a2;
@@ -503,7 +503,7 @@ uint8_t* hkNativePackfileUtils_validatePackfileHeader(uint8_t* a0, uint8_t* a1, 
                                     *(uint32_t*)(a0) = 1;
                                     return a0;
                                 } else {
-                                    t8 = *(uint8_t*)(a1 + 0x28);
+                                    t8 = *(a1 + 0x28);
                                     if (t8 == (uint8_t)0xff) {
                                         if ((uint64_t)a2 != (uint64_t)0) {
                                             *(uint64_t*)(a2) = (uint64_t)"Packfile file format is too old";

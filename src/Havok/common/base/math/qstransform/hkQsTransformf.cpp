@@ -326,6 +326,6 @@ void hkMatrixDecompositionImpl_float_decompose4x4ColTransform(uint64_t matrixIn,
 {
   uint8_t buffer48 [64];
 
-  hkMatrix4f_set4x4ColumnMajor((uint64_t)(buffer48), (uint64_t)(matrixIn));
-  hkMatrixDecompositionImpl_float_decomposeMatrix((uint64_t)(buffer48), (uint64_t)(decompOut));
+  hkMatrix4f_set4x4ColumnMajor((uint64_t)(buffer48), matrixIn);
+  hkMatrixDecompositionImpl_float_decomposeMatrix((uint64_t)(buffer48), decompOut);
 }

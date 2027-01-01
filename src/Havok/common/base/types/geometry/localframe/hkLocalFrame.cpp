@@ -68,7 +68,7 @@ void hkLocalFrame_getPositionInRoot(int64_t *self,uint64_t position)
   for (value1 = (int64_t *)((hkLocalFrame *)self)->getParentFrame(); value1 != nullptr;
       value1 = (int64_t *)((hkLocalFrame *)value1)->getParentFrame()) {
     ((hkLocalFrame *)value1)->getLocalTransform(*(hkTransformf *)parentTransform);
-    hkVector4f_setTransformedPos_hkTransformf((uint64_t)(position), (uint64_t)(parentTransform), (uint64_t)(position));
+    hkVector4f_setTransformedPos_hkTransformf(position, (uint64_t)(parentTransform), position);
   }
 }
 }   // namespace ns_hkLocalFrame_getPositionInRoot

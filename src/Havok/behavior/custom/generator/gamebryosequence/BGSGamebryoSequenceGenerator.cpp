@@ -803,7 +803,6 @@ class IGamebryoSequenceGeneratorHolderSingleton;
 
 class IGamebryoSequenceGeneratorHolderSingleton
 {
-
 public:
 	virtual void V0();
 	virtual unsigned char ActivateSequenceImpl(unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64);
@@ -817,7 +816,7 @@ unsigned char IGamebryoSequenceGeneratorHolderSingleton_ActivateSequence(unsigne
 	if (v0)
 	{
 	unsigned char r0 = v0->ActivateSequenceImpl(arRootGraphC, arGamebryoSequenceGenerator, arfSequenceLength, arEventA);
-	return (unsigned char)r0;
+	return r0;
 	}
 	return 0;
 }

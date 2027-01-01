@@ -508,7 +508,7 @@ void hkbCharacter_allocateOutputInternal(uint8_t*, uint8_t*);
 void hkbCharacter_allocateOutput(uint8_t* self)
 {
     uint64_t setup[6];
-    *(uint64_t*)(setup) = (uint64_t)1;
+    *setup = (uint64_t)1;
     *(uint32_t*)((uint8_t*)setup + 0x14) = 0x15;
     *(uint32_t*)((uint8_t*)setup + 0x24) = 0x80000000u;
     *(uint64_t*)((uint8_t*)setup + 0x8) = (uint64_t)0;
@@ -877,7 +877,7 @@ void hkbCharacter_clearUnsupportedBits(int64_t self,uint32_t *capabilities,bool 
       *capabilities &= 0xfffffffd;
     }
   }
-  if (ensureDriverSupport != '\0') {
+  if (ensureDriverSupport) {
     hkbCharacter_ensureDriversSupportCapabilities((uint64_t)(self), (uint64_t)(*capabilities));
     return;
   }
@@ -1368,9 +1368,9 @@ void hkbCharacter::computeOutputTracks(OutputSetup* setup) const
     value4->m0->m0 |= 0x7f;
     int value11 = setup->m_numTracks + 0x1f;
     value4->m10 = setup->m_numTracks;
-    if (((int)(value4->mc & 0x3fffffff)) < (value11 >> 5))
+    if ((value4->mc & 0x3fffffff) < (value11 >> 5))
     {
-        hkArrayUtil_reserve(&tmp, hkContainerHeapAllocator_s_alloc, value4, ((value11 >> 5) < ((int)((value4->mc & 0x3fffffff) + (value4->mc & 0x3fffffff))) ? (value4->mc & 0x3fffffff) + (value4->mc & 0x3fffffff) : value11 >> 5), 4);
+        hkArrayUtil_reserve(&tmp, hkContainerHeapAllocator_s_alloc, value4, ((value11 >> 5) < ((value4->mc & 0x3fffffff) + (value4->mc & 0x3fffffff)) ? (value4->mc & 0x3fffffff) + (value4->mc & 0x3fffffff) : value11 >> 5), 4);
     }
     value4->m8 = value11 >> 5;
 }
@@ -2075,7 +2075,7 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkbEventQueue_operator_new(void)
 {
-  int64_t value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
                      (*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x18);
 }
 }   // namespace ns_hkbEventQueue_operator_new

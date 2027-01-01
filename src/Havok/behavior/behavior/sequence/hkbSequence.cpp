@@ -42,7 +42,7 @@ public:
 
 struct hkArray_hkbEventSequencedData_ptr
 {
-    hkArray_hkbEventSequencedData_ptr() : m_data(0), m_size(0), m_capacityAndFlags((uint32_t)0x80000000) {}
+    hkArray_hkbEventSequencedData_ptr() : m_data(0), m_size(0), m_capacityAndFlags(0x80000000) {}
 
     uint64_t m_data;   // 00
     uint32_t m_size;   // 08
@@ -51,7 +51,7 @@ struct hkArray_hkbEventSequencedData_ptr
 
 struct hkArray_hkbRealVariableSequencedData_ptr
 {
-    hkArray_hkbRealVariableSequencedData_ptr() : m_data(0), m_size(0), m_capacityAndFlags((uint32_t)0x80000000) {}
+    hkArray_hkbRealVariableSequencedData_ptr() : m_data(0), m_size(0), m_capacityAndFlags(0x80000000) {}
 
     uint64_t m_data;   // 00
     uint32_t m_size;   // 08
@@ -60,7 +60,7 @@ struct hkArray_hkbRealVariableSequencedData_ptr
 
 struct hkArray_hkbBoolVariableSequencedData_ptr
 {
-    hkArray_hkbBoolVariableSequencedData_ptr() : m_data(0), m_size(0), m_capacityAndFlags((uint32_t)0x80000000) {}
+    hkArray_hkbBoolVariableSequencedData_ptr() : m_data(0), m_size(0), m_capacityAndFlags(0x80000000) {}
 
     uint64_t m_data;   // 00
     uint32_t m_size;   // 08
@@ -69,7 +69,7 @@ struct hkArray_hkbBoolVariableSequencedData_ptr
 
 struct hkArray_hkbIntVariableSequencedData_ptr
 {
-    hkArray_hkbIntVariableSequencedData_ptr() : m_data(0), m_size(0), m_capacityAndFlags((uint32_t)0x80000000) {}
+    hkArray_hkbIntVariableSequencedData_ptr() : m_data(0), m_size(0), m_capacityAndFlags(0x80000000) {}
 
     uint64_t m_data;   // 00
     uint32_t m_size;   // 08
@@ -99,7 +99,7 @@ struct hkRefPtr_hkbSymbolIdMap_B0
 
 struct hkArray_int
 {
-    hkArray_int() : m_data(0), m_size(0), m_capacityAndFlags((uint32_t)0x80000000) {}
+    hkArray_int() : m_data(0), m_size(0), m_capacityAndFlags(0x80000000) {}
 
     uint64_t m_data;   // 00
     uint32_t m_size;   // 08
@@ -108,7 +108,7 @@ struct hkArray_int
 
 struct hkArray_int_hkContainerHeapAllocator_C8
 {
-    hkArray_int_hkContainerHeapAllocator_C8() : m_data(0), m_size(0), m_capacityAndFlags((uint32_t)0x80000000) {}
+    hkArray_int_hkContainerHeapAllocator_C8() : m_data(0), m_size(0), m_capacityAndFlags(0x80000000) {}
 
     uint64_t m_data;   // 00
     uint32_t m_size;   // 08
@@ -117,7 +117,7 @@ struct hkArray_int_hkContainerHeapAllocator_C8
 
 struct hkArray_int_hkContainerHeapAllocator_D8
 {
-    hkArray_int_hkContainerHeapAllocator_D8() : m_data(0), m_size(0), m_capacityAndFlags((uint32_t)0x80000000) {}
+    hkArray_int_hkContainerHeapAllocator_D8() : m_data(0), m_size(0), m_capacityAndFlags(0x80000000) {}
 
     uint64_t m_data;   // 00
     uint32_t m_size;   // 08
@@ -126,7 +126,7 @@ struct hkArray_int_hkContainerHeapAllocator_D8
 
 struct hkArray_int_hkContainerHeapAllocator_E8
 {
-    hkArray_int_hkContainerHeapAllocator_E8() : m_data(0), m_size(0), m_capacityAndFlags((uint32_t)0x80000000) {}
+    hkArray_int_hkContainerHeapAllocator_E8() : m_data(0), m_size(0), m_capacityAndFlags(0x80000000) {}
 
     uint64_t m_data;   // 00
     uint32_t m_size;   // 08
@@ -352,12 +352,12 @@ extern void hkbSequence_ctor(uint64_t, uint64_t);
 
 void hkbSequence_cloneNode(uint64_t self)
 {
-  int64_t value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
   value1 = (uint64_t)(*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x100);
   if (value1 == 0) {
     return;
   }
-  hkbSequence_ctor((uint64_t)(value1), (uint64_t)(self));
+  hkbSequence_ctor((uint64_t)(value1), self);
 }
 }   // namespace ns_hkbSequence_cloneNode
 

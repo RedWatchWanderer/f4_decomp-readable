@@ -778,7 +778,7 @@ extern void hkStringBuf_appendJoin(uint64_t, uint64_t, uint64_t, uint64_t, uint6
 uint64_t hkStringBuf_setJoin(uint64_t self,uint64_t s0,uint64_t s1,uint64_t s2, uint64_t s3,uint64_t s4,uint64_t s5)
 {
   hkStringBuf_clear();
-  hkStringBuf_appendJoin((uint64_t)(self), (uint64_t)(s0), (uint64_t)(s1), (uint64_t)(s2), (uint64_t)(s3), (uint64_t)(s4), (uint64_t)(s5));
+  hkStringBuf_appendJoin(self, s0, s1, s2, s3, s4, s5);
   return self;
 }
 

@@ -38,7 +38,7 @@ public:
 };
 
 hkUuid::hkUuid(unsigned int d0, unsigned int d1, unsigned int d2, unsigned int d3)
-    : m_data((uint32_t)d0, (uint32_t)d1, (uint32_t)d2, (uint32_t)d3)
+    : m_data(d0, d1, d2, d3)
 {
 }
 }   // namespace ns_hkUuid_ctor_uint
@@ -402,7 +402,7 @@ extern void hkUuidPseudoRandomGenerator_ctor(uint64_t);
 
 void hkUuidPseudoRandomGeneratorcreate(void)
 {
-  int64_t value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
   value1 = (uint64_t)(*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x20);
   if (value1 == 0) {
     return;

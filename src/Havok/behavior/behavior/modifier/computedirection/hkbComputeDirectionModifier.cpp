@@ -156,12 +156,12 @@ extern void hkbComputeDirectionModifier_ctor_2(uint64_t, uint64_t);
 
 void hkbComputeDirectionModifier_cloneNode(uint64_t self)
 {
-  int64_t value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
   value1 = (uint64_t)(*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0xa0);
   if (value1 == 0) {
     return;
   }
-  hkbComputeDirectionModifier_ctor_2((uint64_t)(value1), (uint64_t)(self));
+  hkbComputeDirectionModifier_ctor_2((uint64_t)(value1), self);
 }
 }   // namespace ns_hkbComputeDirectionModifier_cloneNode
 

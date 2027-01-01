@@ -177,8 +177,8 @@ extern uint64_t hkString_strCmp(uint64_t, uint64_t);
 
 bool hasRootLevelContainer(int64_t top)
 {
-  uint64_t name = hkClass_getName((uint64_t)(*(uint64_t *)(top + 8)));
-  int strCmp = (int)hkString_strCmp((uint64_t)(name), (uint64_t)("hkRootLevelContainer"));
+  uint64_t name = hkClass_getName(*(uint64_t *)(top + 8));
+  int strCmp = (int)hkString_strCmp(name, (uint64_t)("hkRootLevelContainer"));
   return strCmp == 0;
 }
 

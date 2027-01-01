@@ -709,7 +709,7 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkAllocateChunk_unsigned_char(uint32_t numberOfObjects)
 {
-  int64_t value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
                      (*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(numberOfObjects);
 }
 }   // namespace ns_hkAllocateChunk_unsigned_char
@@ -721,7 +721,7 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkDeallocateChunk_unsigned_char(uint64_t ptr,uint32_t numberOfObjects)
 {
-  int64_t value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
                      (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)ptr, numberOfObjects);
 }
 }   // namespace ns_hkDeallocateChunk_unsigned_char

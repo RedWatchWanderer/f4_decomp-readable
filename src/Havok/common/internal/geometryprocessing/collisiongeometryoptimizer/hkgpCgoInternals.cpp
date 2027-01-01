@@ -1006,7 +1006,7 @@ void computeUnionOfSortedArray_hkgpCgoInternal_HTriangle(void*, void*, void*);
 // src: PC_PDB_2019 0x1419f3ce0
 void hkgpCgoInternal::getRing(int v0, int v1, void* ring) const
 {
-    computeUnionOfSortedArray_hkgpCgoInternal_HTriangle((uint8_t*)&this->m_vertices_m_data->m10 + ((__int64)v0 << 6), (uint8_t*)&this->m_vertices_m_data->m10 + ((__int64)v1 << 6), ring);
+    computeUnionOfSortedArray_hkgpCgoInternal_HTriangle(&this->m_vertices_m_data->m10 + ((__int64)v0 << 6), &this->m_vertices_m_data->m10 + ((__int64)v1 << 6), ring);
 }
 }   // namespace ns_hkgpCgoInternal_getRing
 
@@ -1764,7 +1764,7 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkgpJobQueue_Box_hkgpCgoInternal_UpdateJob_operator_new(void)
 {
-  int64_t value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
                      (*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x58);
 }
 }   // namespace ns_hkgpJobQueue_Box_hkgpCgoInternal_UpdateJob_operator_new
@@ -1813,7 +1813,7 @@ void hkgpIndexedMesh_EdgeBarrier_operator_delete(int64_t p)
   int64_t value1;
 
   if (p != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 8);
   }
 }
@@ -1995,7 +1995,7 @@ uint64_t * hkgpIndexedMesh_EdgeBarrier_scalar_deleting_dtor(uint64_t *argument1,
 
   *argument1 = reinterpret_cast<uint64_t>(hkgpIndexedMesh_EdgeBarrier_vftable);
   if ((argument2 & 1) != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 8);
   }
   return argument1;
@@ -2014,7 +2014,7 @@ uint64_t * hkgpCgoInternal_ICollapse_scalar_deleting_dtor(uint64_t *argument1,ui
 
   *argument1 = reinterpret_cast<uint64_t>(hkgpIndexedMesh_IVertexRemoval_vftable);
   if ((argument2 & 1) != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 0x18);
   }
   return argument1;

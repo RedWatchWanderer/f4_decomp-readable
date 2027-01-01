@@ -243,12 +243,12 @@ extern void hkbDelayedModifier_ctor_2(uint64_t, uint64_t);
 
 void hkbDelayedModifier_cloneNode(uint64_t self)
 {
-  int64_t value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
   value1 = (uint64_t)(*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x70);
   if (value1 == 0) {
     return;
   }
-  hkbDelayedModifier_ctor_2((uint64_t)(value1), (uint64_t)(self));
+  hkbDelayedModifier_ctor_2((uint64_t)(value1), self);
 }
 }   // namespace ns_hkbDelayedModifier_cloneNode
 
@@ -292,7 +292,7 @@ void hkbDelayedModifier_predictiveModify(int64_t self,uint64_t context)
   if (((fields::hkbDelayedModifier *)self)->m_isActive_m_bool == '\0') {
     return;
   }
-  hkbModifierUtils_modify((uint64_t)(context), (uint64_t)(*(uint64_t *)&((fields::hkbDelayedModifier *)self)->m_modifier_m_pntr));
+  hkbModifierUtils_modify(context, *(uint64_t *)&((fields::hkbDelayedModifier *)self)->m_modifier_m_pntr);
 }
 
 // @f4 0x141ecef90  Havok/behavior/behavior/modifier/delayed/hkbDelayedModifier.cpp:97
@@ -382,7 +382,7 @@ void hkbDelayedModifier_modifySyncInfo(hkbDelayedModifier* apArg1, hkbContext* _
     if (apArg1->m_isActive != 0 && apArg1->m_modifier->m_enable != 0)
     {
         auto t2 = apArg1->m_modifier;
-        result = (Object6*)(hkbBehaviorGraph_getNodeClone(0 != context->m_rootBehavior ? (context->m_rootBehavior) : (context->m_character->m_behaviorGraph), t2, syncInfo));
+        result = hkbBehaviorGraph_getNodeClone(0 != context->m_rootBehavior ? (context->m_rootBehavior) : (context->m_character->m_behaviorGraph), t2, syncInfo);
         result2 = hkStringPtr_ctor(&tmp);
         auto t3 = context->m_character->m_behaviorGraph;
         value4 = context->m_rootBehavior != 0 ? context->m_rootBehavior : t3;

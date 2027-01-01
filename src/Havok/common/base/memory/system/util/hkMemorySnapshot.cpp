@@ -398,7 +398,7 @@ void hkMemorySnapshot_addParentProvider(uint64_t *self,int provider,int parent)
 {
   int64_t value1 = (int64_t)provider * 0x30 + self[3];
   if (*(uint32_t *)(value1 + 0x28) == (*(uint32_t *)(value1 + 0x2c) & 0x3fffffff)) {
-    hkArrayUtil_reserveMore((uint64_t)(*self), (uint64_t)(value1 + 0x20), (uint64_t)(4));
+    hkArrayUtil_reserveMore(*self, (uint64_t)(value1 + 0x20), (uint64_t)(4));
   }
   *(uint32_t *)(*(int64_t *)(value1 + 0x20) + (int64_t)*(int *)(value1 + 0x28) * 4) = parent;
   ++*(int *)(value1 + 0x28);
@@ -706,7 +706,7 @@ int64_t hkMemorySnapshot_Provider_scalar_deleting_dtor(int64_t argument1,uint64_
   int64_t value1;
 
   if (((argument2 & 1) != 0) && (argument1 != 0)) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 0x18);
   }
   return argument1;

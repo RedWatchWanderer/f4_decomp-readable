@@ -62,7 +62,7 @@ void hkBlockStreamBase_Stream_reset(layout::hkBlockStreamBase_Stream* self,uint6
     }
     hkBlockStreamBase_Stream_clear();
   }
-  hkBlockStreamBase_Stream_blockAlloc((uint64_t)(self), (uint64_t)(tlAllocator));
+  hkBlockStreamBase_Stream_blockAlloc((uint64_t)(self), tlAllocator);
 }
 
 // @f4 0x14175db30  Havok/common/base/container/blockstream/hkBlockStreamBaseStream.cpp:54
@@ -360,9 +360,9 @@ int64_t hkBlockStreamBase_Stream_popBack(layout::hkBlockStreamBase_Stream* self,
 {
   int64_t value1 = *(int64_t *)
            (reinterpret_cast<int64_t>(self->m_blocks.m_data) - 0x10 + (int64_t)self->m_blocks.m_size * 8);
-  hkThreadLocalBlockStreamAllocator_blockFree((uint64_t)(tlAllocator), (uint64_t)(*(uint64_t *)
+  hkThreadLocalBlockStreamAllocator_blockFree(tlAllocator, *(uint64_t *)
                          (reinterpret_cast<int64_t>(self->m_blocks.m_data) - 8 +
-                         (int64_t)self->m_blocks.m_size * 8)));
+                         (int64_t)self->m_blocks.m_size * 8));
   *(uint64_t *)(value1 + 8) = 0;
   --self->m_blocks.m_size;
   return value1;
@@ -375,7 +375,7 @@ void hkBlockStreamBase_Stream_freeBlockWithIndex(layout::hkBlockStreamBase_Strea
 {
   *(uint64_t *)(reinterpret_cast<int64_t>(self->m_blocks.m_data) + (int64_t)index * 8) = 0;
   self->m_partiallyFreed.m_bool = 1;
-  hkThreadLocalBlockStreamAllocator_blockFree((uint64_t)(tlAllocator), (uint64_t)(blockPpu));
+  hkThreadLocalBlockStreamAllocator_blockFree(tlAllocator, blockPpu);
 }
 
 // @f4 0x14175e0c0  Havok/common/base/container/array/hkArrayUtil.inl:10

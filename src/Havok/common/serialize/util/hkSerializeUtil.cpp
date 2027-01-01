@@ -499,7 +499,7 @@ void hkSerializeUtil_saveTagfile(unsigned __int64, unsigned __int64, unsigned __
 
 unsigned __int64 hkSerializeUtil_save(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned int auiArg4)
 {
-	hkSerializeUtil_saveTagfile(auiArg0, auiArg1, auiArg2, auiArg3, 0, (unsigned int)auiArg4);
+	hkSerializeUtil_saveTagfile(auiArg0, auiArg1, auiArg2, auiArg3, 0, auiArg4);
 	return auiArg0;
 }
 
@@ -1208,7 +1208,7 @@ void hkString_memSet(hkPackfileHeader*, unsigned int, unsigned int);
 
 hkPackfileHeader* hkPackfileHeader_ctor(hkPackfileHeader* apThis, unsigned int auiArg1)
 {
-	hkString_memSet(apThis, (unsigned int)auiArg1 | 0xffffffff, 0x40);
+	hkString_memSet(apThis, auiArg1 | 0xffffffff, 0x40);
 	apThis->m_magic[0] = 0x57e0e057;
 	apThis->m_magic[1] = 0x10c0c010;
 	apThis->m_contentsVersion[0] = 0;
@@ -2694,13 +2694,13 @@ void hkTypeInfoRegistry_merge(int64_t self,int64_t mergeFrom)
 
   mergeFrom += 0x10;
   uint64_t value1 = hkCachedHashMap_getIterator_hkContainerHeapAllocator((uint64_t)(mergeFrom));
-  hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid((uint64_t)(mergeFrom), (uint64_t)(buffer10), (uint64_t)(value1));
+  hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid((uint64_t)(mergeFrom), (uint64_t)(buffer10), value1);
   while (buffer10[0] != '\0') {
-    value = hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_getValue((uint64_t)(mergeFrom), (uint64_t)(value1));
-    key = hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_getKey((uint64_t)(mergeFrom), (uint64_t)(value1));
-    hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert((uint64_t)(self + 0x10), (uint64_t)(key), (uint64_t)(value));
-    value1 = hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_getNext((uint64_t)(mergeFrom), (uint64_t)(value1));
-    hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid((uint64_t)(mergeFrom), (uint64_t)(buffer10), (uint64_t)(value1));
+    value = hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_getValue((uint64_t)(mergeFrom), value1);
+    key = hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_getKey((uint64_t)(mergeFrom), value1);
+    hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert((uint64_t)(self + 0x10), key, value);
+    value1 = hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_getNext((uint64_t)(mergeFrom), value1);
+    hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid((uint64_t)(mergeFrom), (uint64_t)(buffer10), value1);
   }
 }
 
@@ -2725,7 +2725,7 @@ extern "C" uint32_t PeekStreamReader_peek(PeekStreamReader* self, const void* bu
     }
     int32_t rax = self->m_curPos;
     int32_t ecx = static_cast<int32_t>(self->m_peekBuffer_m_size) - rax;
-    if (ecx < static_cast<int32_t>(nbytes)) {
+    if (ecx < nbytes) {
         nbytes = ecx;
     }
     if (nbytes != 0) {

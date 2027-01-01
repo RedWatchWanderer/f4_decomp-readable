@@ -432,7 +432,7 @@ void hclObjectSpaceSkinOperator_executeCpu_LocalBlockPNTB_PackedBlockData_FloatC
 
     ReleaseStack(memory, (count * 64 + 127) & 0xffffff80);
 
-    if ((int32_t)flags >= 0)
+    if (flags >= 0)
         hkContainerHeapAllocator_s_alloc.table->bufFree(&hkContainerHeapAllocator_s_alloc, memory, (flags & 0x3fffffff) * 64);
 }
 }   // namespace ns_hclObjectSpaceSkinOperator_executeCpu_LocalBlockPNTB_PackedBlockData_FloatComponent
@@ -533,7 +533,7 @@ void hclObjectSpaceSkinOperator_executeCpu_LocalBlockPNTB_PackedBlockData_SIMDCo
 
     ReleaseStack(memory, (count * 64 + 127) & 0xffffff80);
 
-    if ((int32_t)flags >= 0)
+    if (flags >= 0)
         hkContainerHeapAllocator_s_alloc.table->bufFree(&hkContainerHeapAllocator_s_alloc, memory, (flags & 0x3fffffff) * 64);
 }
 }   // namespace ns_hclObjectSpaceSkinOperator_executeCpu_LocalBlockPNTB_PackedBlockData_SIMDComponent_hclObjectSpaceSkinPNTBOpera
@@ -634,7 +634,7 @@ void hclObjectSpaceSkinOperator_executeCpu_LocalBlockPNTB_PackedBlockData_SIMDCo
 
     ReleaseStack(memory, (count * 64 + 127) & 0xffffff80);
 
-    if ((int32_t)flags >= 0)
+    if (flags >= 0)
         hkContainerHeapAllocator_s_alloc.table->bufFree(&hkContainerHeapAllocator_s_alloc, memory, (flags & 0x3fffffff) * 64);
 }
 }   // namespace ns_hclObjectSpaceSkinOperator_executeCpu_LocalBlockPNTB_PackedBlockData_SIMDComponent_hclObjectSpaceSkinPNTBOpera_2
@@ -735,7 +735,7 @@ void hclObjectSpaceSkinOperator_executeCpu_LocalBlockPNTB_PackedBlockData_SIMDCo
 
     ReleaseStack(memory, (count * 64 + 127) & 0xffffff80);
 
-    if ((int32_t)flags >= 0)
+    if (flags >= 0)
         hkContainerHeapAllocator_s_alloc.table->bufFree(&hkContainerHeapAllocator_s_alloc, memory, (flags & 0x3fffffff) * 64);
 }
 }   // namespace ns_hclObjectSpaceSkinOperator_executeCpu_LocalBlockPNTB_PackedBlockData_SIMDComponent_hclObjectSpaceSkinPNTBOpera_3
@@ -836,7 +836,7 @@ void hclObjectSpaceSkinOperator_executeCpu_LocalBlockPNTB_PackedBlockData_SIMDCo
 
     ReleaseStack(memory, (count * 64 + 127) & 0xffffff80);
 
-    if ((int32_t)flags >= 0)
+    if (flags >= 0)
         hkContainerHeapAllocator_s_alloc.table->bufFree(&hkContainerHeapAllocator_s_alloc, memory, (flags & 0x3fffffff) * 64);
 }
 }   // namespace ns_hclObjectSpaceSkinOperator_executeCpu_LocalBlockPNTB_PackedBlockData_SIMDComponent_hclObjectSpaceSkinPNTBOpera_4
@@ -937,7 +937,7 @@ void hclObjectSpaceSkinOperator_executeCpu_LocalBlockUnpackedPNTB_UnpackedBlockD
 
     ReleaseStack(memory, (count * 64 + 127) & 0xffffff80);
 
-    if ((int32_t)flags >= 0)
+    if (flags >= 0)
         hkContainerHeapAllocator_s_alloc.table->bufFree(&hkContainerHeapAllocator_s_alloc, memory, (flags & 0x3fffffff) * 64);
 }
 }   // namespace ns_hclObjectSpaceSkinOperator_executeCpu_LocalBlockUnpackedPNTB_UnpackedBlockData_FloatComponent
@@ -1038,10 +1038,9 @@ void hclObjectSpaceSkinOperator_executeCpu_hclObjectSpaceSkinPNTBOperatorCpu(Wor
 
     ReleaseStack(memory, (count * 64 + 127) & 0xffffff80);
 
-    if ((int32_t)flags >= 0)
+    if (flags >= 0)
         hkContainerHeapAllocator_s_alloc.table->bufFree(&hkContainerHeapAllocator_s_alloc, memory, (flags & 0x3fffffff) * 64);
 }
-
 }   // namespace ns_hclObjectSpaceSkinOperator_executeCpu_hclObjectSpaceSkinPNTBOperatorCpu
 
 // @f4 0x141e9f4c0  Havok/cloth/cloth/operator/objectspaceskin/hclObjectSpaceSkinOperatorCpu.cxx:18
@@ -1140,10 +1139,9 @@ void hclObjectSpaceSkinOperator_executeCpu_hclObjectSpaceSkinPNTBOperatorCpu_2(W
 
     ReleaseStack(memory, (count * 64 + 127) & 0xffffff80);
 
-    if ((int32_t)flags >= 0)
+    if (flags >= 0)
         hkContainerHeapAllocator_s_alloc.table->bufFree(&hkContainerHeapAllocator_s_alloc, memory, (flags & 0x3fffffff) * 64);
 }
-
 }   // namespace ns_hclObjectSpaceSkinOperator_executeCpu_hclObjectSpaceSkinPNTBOperatorCpu_2
 
 // @f4 0x141e9f680  Havok/cloth/cloth/operator/objectspaceskin/hclObjectSpaceSkinOperatorCpu.cxx:18
@@ -1242,10 +1240,9 @@ void hclObjectSpaceSkinOperator_executeCpu_hclObjectSpaceSkinPNTBOperatorCpu_3(W
 
     ReleaseStack(memory, (count * 64 + 127) & 0xffffff80);
 
-    if ((int32_t)flags >= 0)
+    if (flags >= 0)
         hkContainerHeapAllocator_s_alloc.table->bufFree(&hkContainerHeapAllocator_s_alloc, memory, (flags & 0x3fffffff) * 64);
 }
-
 }   // namespace ns_hclObjectSpaceSkinOperator_executeCpu_hclObjectSpaceSkinPNTBOperatorCpu_3
 
 // @f4 0x141e9f840  Havok/cloth/cloth/operator/objectspaceskin/hclObjectSpaceSkinOperatorCpu.cxx:18
@@ -1344,10 +1341,9 @@ void hclObjectSpaceSkinOperator_executeCpu_hclObjectSpaceSkinPNTBOperatorCpu_4(W
 
     ReleaseStack(memory, (count * 64 + 127) & 0xffffff80);
 
-    if ((int32_t)flags >= 0)
+    if (flags >= 0)
         hkContainerHeapAllocator_s_alloc.table->bufFree(&hkContainerHeapAllocator_s_alloc, memory, (flags & 0x3fffffff) * 64);
 }
-
 }   // namespace ns_hclObjectSpaceSkinOperator_executeCpu_hclObjectSpaceSkinPNTBOperatorCpu_4
 
 // @f4 0x141e9fa00  Havok/cloth/cloth/operator/deformer/objectspacedeformer/hclObjectSpaceDeformer.cxx:366

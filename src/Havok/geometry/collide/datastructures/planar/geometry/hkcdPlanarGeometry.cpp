@@ -323,7 +323,7 @@ protected:
         {
             ++end;
         } while (!(*p++ & PAYLOAD_END));
-        return static_cast<hkUint32>(end - index);
+        return end - index;
     }
 
     hkArray<hkUint32, hkContainerHeapAllocator> m_storage;
@@ -1010,11 +1010,11 @@ uint64_t hkInt128Vector4_dot_3_hkInt64Vector4(int64_t argument1,uint64_t argumen
   uint8_t vy [32];
   uint8_t vz [32];
 
-  hkSimdInt_256_setMul_int64((uint64_t)(argument2), (uint64_t)(argument1), (uint64_t)(*v));
-  hkSimdInt_256_setMul_int64((uint64_t)(vy), (uint64_t)(argument1 + 0x10), (uint64_t)(v[1]));
-  hkSimdInt_256_setMul_int64((uint64_t)(vz), (uint64_t)(argument1 + 0x20), (uint64_t)(v[2]));
-  hkSimdInt_256_setAdd((uint64_t)(argument2), (uint64_t)(argument2), (uint64_t)(vy));
-  hkSimdInt_256_setAdd((uint64_t)(argument2), (uint64_t)(argument2), (uint64_t)(vz));
+  hkSimdInt_256_setMul_int64(argument2, (uint64_t)(argument1), *v);
+  hkSimdInt_256_setMul_int64((uint64_t)(vy), (uint64_t)(argument1 + 0x10), v[1]);
+  hkSimdInt_256_setMul_int64((uint64_t)(vz), (uint64_t)(argument1 + 0x20), v[2]);
+  hkSimdInt_256_setAdd(argument2, argument2, (uint64_t)(vy));
+  hkSimdInt_256_setAdd(argument2, argument2, (uint64_t)(vz));
   return argument2;
 }
 }   // namespace ns_hkInt128Vector4_dot_3_hkInt64Vector4
@@ -1284,9 +1284,9 @@ void hkInt128Vector4_subMul_3(int64_t self,uint64_t sA,uint64_t *vB)
   uint8_t buffer38 [16];
   uint8_t buffer28 [32];
 
-  hkSimdInt_128_setMul((uint64_t)(ab), (uint64_t)(sA), (uint64_t)(*vB));
-  hkSimdInt_128_setMul((uint64_t)(buffer38), (uint64_t)(sA), (uint64_t)(vB[1]));
-  hkSimdInt_128_setMul((uint64_t)(buffer28), (uint64_t)(sA), (uint64_t)(vB[2]));
+  hkSimdInt_128_setMul((uint64_t)(ab), sA, *vB);
+  hkSimdInt_128_setMul((uint64_t)(buffer38), sA, vB[1]);
+  hkSimdInt_128_setMul((uint64_t)(buffer28), sA, vB[2]);
   hkSimdInt_128_setSub((uint64_t)(self), (uint64_t)(self), (uint64_t)(ab));
   hkSimdInt_128_setSub((uint64_t)(self + 0x10), (uint64_t)(self + 0x10), (uint64_t)(buffer38));
   hkSimdInt_128_setSub((uint64_t)(self + 0x20), (uint64_t)(self + 0x20), (uint64_t)(buffer28));
@@ -2069,7 +2069,7 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkcdPlanarGeometryPredicates_OrientationCacheBase_12_operator_new(void)
 {
-  int64_t value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
                      (*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x30);
 }
 }   // namespace ns_hkcdPlanarGeometryPredicates_OrientationCacheBase_12_operator_new
@@ -2555,7 +2555,7 @@ void hkSimdInt_256_addMul(uint64_t self)
   uint8_t tmp [32];
 
   hkSimdInt_256_setMul_hkcdPlanarGeometry((uint64_t)(tmp));
-  hkSimdInt_256_setAdd((uint64_t)(self), (uint64_t)(self), (uint64_t)(tmp));
+  hkSimdInt_256_setAdd(self, self, (uint64_t)(tmp));
 }
 }   // namespace ns_hkSimdInt_256_addMul
 

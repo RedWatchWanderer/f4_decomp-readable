@@ -169,7 +169,7 @@ extern void hkSkinnedMeshShape_BoneSection_operator_assign(uint64_t, uint64_t);
 
 void hkStorageSkinnedMeshShape_getBoneSection(int64_t self,int boneSectionIndex,uint64_t boneSectionOut)
 {
-  hkSkinnedMeshShape_BoneSection_operator_assign((uint64_t)(boneSectionOut), (uint64_t)((int64_t)boneSectionIndex * 0x10 + *(int64_t *)&((fields::hkStorageSkinnedMeshShape *)self)->m_boneSections_m_data));
+  hkSkinnedMeshShape_BoneSection_operator_assign(boneSectionOut, (uint64_t)((int64_t)boneSectionIndex * 0x10 + *(int64_t *)&((fields::hkStorageSkinnedMeshShape *)self)->m_boneSections_m_data));
 }
 
 // @f4 0x141f57eb0  Havok/common/geometryutilities/mesh/skin/hkSkinnedMeshShape.cpp:323

@@ -105,7 +105,7 @@ struct hkFixedBlockStreamAllocator {
 
 uint64_t hkFixedBlockStreamAllocator_getBytesUsed(const hkFixedBlockStreamAllocator* obj)
 {
-    return (uint64_t)(uint32_t)(obj->m_capacity - obj->m_freeList_m_size) << 12;
+    return (uint64_t)(obj->m_capacity - obj->m_freeList_m_size) << 12;
 }
 }   // namespace ns_hkFixedBlockStreamAllocator_getBytesUsed
 
@@ -233,8 +233,8 @@ void hkFixedBlockStreamAllocator_clear(int64_t self)
 
   if (((fields::hkFixedBlockStreamAllocator *)self)->m_dontDeallocate_m_bool == '\0') {
     blocks = *(uint64_t *)&((fields::hkFixedBlockStreamAllocator *)self)->m_blocks;
-    value2 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    hkMemoryRouter_alignedFree((uint64_t)(*(uint64_t *)(value2 + 0x58)), (uint64_t)(blocks));
+    value2 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    hkMemoryRouter_alignedFree(*(uint64_t *)(value2 + 0x58), blocks);
   }
   *(uint8_t *)&((fields::hkFixedBlockStreamAllocator *)self)->m_dontDeallocate_m_bool = 1;
   *(uint32_t *)&((fields::hkFixedBlockStreamAllocator *)self)->m_freeList_m_size = 0;
@@ -497,8 +497,8 @@ extern void hkMemoryRouter_alignedFree(uint64_t, uint64_t);
 
 void hkAlignedDeallocate_hkBlockStreamBase_Block(uint64_t ptr)
 {
-  int64_t value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-  hkMemoryRouter_alignedFree((uint64_t)(*(uint64_t *)(value1 + 0x58)), (uint64_t)(ptr));
+  int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+  hkMemoryRouter_alignedFree(*(uint64_t *)(value1 + 0x58), ptr);
 }
 }   // namespace ns_hkAlignedDeallocate_hkBlockStreamBase_Block
 

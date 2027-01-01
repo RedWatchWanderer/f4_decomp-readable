@@ -105,7 +105,7 @@ void hkDisplayTaperedCapsule::buildGeometry()
         v2 = nullptr;
     }
     *(uint8_t **)(self + 0x10) = v2;
-    hkGeometryUtils_createTaperedCapsuleGeometry ((uint8_t *)(self + 0x70),(uint8_t *)(self + 0x80),*(float *)(self + 0x90), *(float *)(self + 0x94),*(int *)(self + 0x9c),*(int *)(self + 0x98), (uint8_t *)&g_vectorfConstants_29_m128_f32_0,v2);
+    hkGeometryUtils_createTaperedCapsuleGeometry (self + 0x70,self + 0x80,*(float *)(self + 0x90), *(float *)(self + 0x94),*(int *)(self + 0x9c),*(int *)(self + 0x98), &g_vectorfConstants_29_m128_f32_0,v2);
 }
 }   // namespace ns_hkDisplayTaperedCapsule_buildGeometry
 

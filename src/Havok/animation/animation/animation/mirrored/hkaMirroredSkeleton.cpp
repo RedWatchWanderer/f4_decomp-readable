@@ -107,14 +107,14 @@ void hkaMirroredSkeleton_dtor(uint64_t *self)
 {
   uint64_t value1 = self[3];
   *self = reinterpret_cast<uint64_t>(hkaMirroredSkeleton_vftable);
-  int64_t value2 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-  hkMemoryRouter_alignedFree((uint64_t)(*(uint64_t *)(value2 + 0x58)), (uint64_t)(value1));
+  int64_t value2 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+  hkMemoryRouter_alignedFree(*(uint64_t *)(value2 + 0x58), value1);
   value1 = self[2];
-  value2 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-  hkMemoryRouter_alignedFree((uint64_t)(*(uint64_t *)(value2 + 0x58)), (uint64_t)(value1));
+  value2 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+  hkMemoryRouter_alignedFree(*(uint64_t *)(value2 + 0x58), value1);
   value1 = self[7];
-  value2 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-  hkMemoryRouter_alignedFree((uint64_t)(*(uint64_t *)(value2 + 0x58)), (uint64_t)(value1));
+  value2 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+  hkMemoryRouter_alignedFree(*(uint64_t *)(value2 + 0x58), value1);
   hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_dtor((uint64_t)(self + 8));
   *self = reinterpret_cast<uint64_t>(hkBaseObject_vftable);
 }
@@ -312,8 +312,8 @@ extern void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_inser
 
 void hkaMirroredSkeleton_setAnnotationPair(int64_t self,Annotation* ai,Annotation* aj)
 {
-  hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert((uint64_t)(self + 0x40), (uint64_t)(reinterpret_cast<uint64_t>(ai->m_text.m_stringAndFlag) & 0xfffffffffffffffe), (uint64_t)(reinterpret_cast<uint64_t>(aj->m_text.m_stringAndFlag) & 0xfffffffffffffffe));
-  hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert((uint64_t)(self + 0x40), (uint64_t)(reinterpret_cast<uint64_t>(aj->m_text.m_stringAndFlag) & 0xfffffffffffffffe), (uint64_t)(reinterpret_cast<uint64_t>(ai->m_text.m_stringAndFlag) & 0xfffffffffffffffe));
+  hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert((uint64_t)(self + 0x40), reinterpret_cast<uint64_t>(ai->m_text.m_stringAndFlag) & 0xfffffffffffffffe, reinterpret_cast<uint64_t>(aj->m_text.m_stringAndFlag) & 0xfffffffffffffffe);
+  hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert((uint64_t)(self + 0x40), reinterpret_cast<uint64_t>(aj->m_text.m_stringAndFlag) & 0xfffffffffffffffe, reinterpret_cast<uint64_t>(ai->m_text.m_stringAndFlag) & 0xfffffffffffffffe);
 }
 }   // namespace ns_hkaMirroredSkeleton_setAnnotationPair
 
@@ -726,8 +726,8 @@ extern void hkMemoryRouter_alignedFree(uint64_t, uint64_t);
 
 void hkAlignedDeallocate_short(uint64_t ptr)
 {
-  int64_t value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-  hkMemoryRouter_alignedFree((uint64_t)(*(uint64_t *)(value1 + 0x58)), (uint64_t)(ptr));
+  int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+  hkMemoryRouter_alignedFree(*(uint64_t *)(value1 + 0x58), ptr);
 }
 }   // namespace ns_hkAlignedDeallocate_short
 
@@ -739,8 +739,8 @@ extern void hkMemoryRouter_alignedFree(uint64_t, uint64_t);
 
 void hkAlignedDeallocate_hkQuaternionf(uint64_t ptr)
 {
-  int64_t value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-  hkMemoryRouter_alignedFree((uint64_t)(*(uint64_t *)(value1 + 0x58)), (uint64_t)(ptr));
+  int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+  hkMemoryRouter_alignedFree(*(uint64_t *)(value1 + 0x58), ptr);
 }
 }   // namespace ns_hkAlignedDeallocate_hkQuaternionf
 

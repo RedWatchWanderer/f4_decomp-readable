@@ -122,12 +122,12 @@ uint64_t hkProcessFactory_createProcess_char(int64_t self,uint64_t processName,u
 
   uint64_t criticalSection = *(uint64_t *)&((fields::hkProcessFactory *)self)->m_criticalSection;
   EnterCriticalSection((void *)(criticalSection));
-  int processId = (int)hkProcessFactory_getProcessId((uint64_t)(self), (uint64_t)(processName));
+  int processId = (int)hkProcessFactory_getProcessId((uint64_t)(self), processName);
   if (processId < 0) {
     value3 = 0;
   }
   else {
-    value3 = hkProcessFactory_createProcess_int((uint64_t)(self), (uint32_t)(processId), (uint64_t)(contexts));
+    value3 = hkProcessFactory_createProcess_int((uint64_t)(self), (uint32_t)(processId), contexts);
   }
   LeaveCriticalSection((void *)(criticalSection));
   return value3;
@@ -144,7 +144,7 @@ uint64_t hkProcessFactory_createProcess_int(int64_t self,int tag,uint64_t contex
 {
   uint64_t criticalSection = *(uint64_t *)&((fields::hkProcessFactory *)self)->m_criticalSection;
   EnterCriticalSection((void *)(criticalSection));
-  uint64_t value2 = ((Callback1R)(*(uint64_t *)(*(int64_t *)&((fields::hkProcessFactory *)self)->m_name2creationFunction_m_data + 8 + (int64_t)tag * 0x18)))((uint64_t)(contexts));
+  uint64_t value2 = ((Callback1R)(*(uint64_t *)(*(int64_t *)&((fields::hkProcessFactory *)self)->m_name2creationFunction_m_data + 8 + (int64_t)tag * 0x18)))(contexts);
   LeaveCriticalSection((void *)(criticalSection));
   return value2;
 }
@@ -158,7 +158,7 @@ extern void hkProcessFactory_ctor(uint64_t);
 
 void hkProcessFactorycreate(void)
 {
-  int64_t value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
   value1 = (uint64_t)(*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x30);
   if (value1 == 0) {
     return;

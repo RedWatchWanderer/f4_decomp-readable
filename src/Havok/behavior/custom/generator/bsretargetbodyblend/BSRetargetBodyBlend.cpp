@@ -322,7 +322,7 @@ void AddChildInfo(int64_t *arChildrenInfo,int64_t apGenerator)
   if (apGenerator != 0) {
     arChildrenInfo = (int64_t *)*arChildrenInfo;
     if (*(uint32_t *)(arChildrenInfo + 1) == (*(uint32_t *)((int64_t)arChildrenInfo + 0xc) & 0x3fffffff)) {
-      hkArrayUtil_reserveMore((uint64_t)(reinterpret_cast<uintptr_t>(hkContainerHeapAllocator_s_alloc)),(uint64_t)(arChildrenInfo),(uint64_t)(0x18));
+      hkArrayUtil_reserveMore(reinterpret_cast<uintptr_t>(hkContainerHeapAllocator_s_alloc),(uint64_t)(arChildrenInfo),(uint64_t)(0x18));
     }
     destination1 = (uint64_t *)(*arChildrenInfo + (int64_t)(int)arChildrenInfo[1] * 0x18);
     if (destination1 != nullptr) {

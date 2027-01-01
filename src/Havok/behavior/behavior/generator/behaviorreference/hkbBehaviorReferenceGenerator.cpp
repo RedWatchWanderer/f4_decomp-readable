@@ -302,7 +302,7 @@ extern void hkStringPtr_operator_assign_char(uint64_t, uint64_t);
 uint8_t hkbBehaviorReferenceGenerator_isValid(int64_t self,uint64_t character,uint64_t errorString)
 {
   if (*(int64_t *)&((fields::hkbBehaviorReferenceGenerator *)self)->m_behavior == 0) {
-    hkStringPtr_operator_assign_char((uint64_t)(errorString), (uint64_t)("You must provide a behavior."));
+    hkStringPtr_operator_assign_char(errorString, (uint64_t)("You must provide a behavior."));
     return 0;
   }
   return 1;
@@ -316,12 +316,12 @@ extern void hkbBehaviorReferenceGenerator_ctor_2(uint64_t, uint64_t);
 
 void hkbBehaviorReferenceGenerator_cloneNode(uint64_t self)
 {
-  int64_t value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
   value1 = (uint64_t)(*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x98);
   if (value1 == 0) {
     return;
   }
-  hkbBehaviorReferenceGenerator_ctor_2((uint64_t)(value1), (uint64_t)(self));
+  hkbBehaviorReferenceGenerator_ctor_2((uint64_t)(value1), self);
 }
 }   // namespace ns_hkbBehaviorReferenceGenerator_cloneNode
 
@@ -433,7 +433,7 @@ void hkbBehaviorReferenceGenerator_updateSync(hkbBehaviorReferenceGenerator* apA
     {
         value = context.m_character->m_behaviorGraph;
     }
-    Object4* result = (Object4*)(hkbBehaviorGraph_getNodeClone(value, apArg1->m_behavior));
+    Object4* result = hkbBehaviorGraph_getNodeClone(value, apArg1->m_behavior);
     void* value8 = result->m78;
     if (apArg1->m_syncInfo == 0)
     {

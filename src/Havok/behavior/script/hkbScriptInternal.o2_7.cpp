@@ -128,16 +128,16 @@ void hkbInternal_hks_HeapAssertions_run(uint8_t* self)
     uint64_t t0 = *(uint64_t*)(self);
     if (t0 != (uint64_t)0) {
         t1 = ((hkbInternal::lua_State*)t0)->m_global;
-        if ((int32_t)*(uint32_t*)((uint8_t*)(uint8_t*)t1 + 0x590) > 0) {
-            *(uint32_t*)((uint8_t*)(uint8_t*)t1 + 0x594) = (((uint32_t*)((uint8_t*)(uint8_t*)t1 + 0x594))[0] + 1);
-            if (*(uint32_t*)((uint8_t*)(uint8_t*)t1 + 0x594) == *(uint32_t*)((uint8_t*)(uint8_t*)t1 + 0x590)) {
+        if ((int32_t)*(uint32_t*)((uint8_t*)t1 + 0x590) > 0) {
+            *(uint32_t*)((uint8_t*)t1 + 0x594) = (((uint32_t*)((uint8_t*)t1 + 0x594))[0] + 1);
+            if (*(uint32_t*)((uint8_t*)t1 + 0x594) == *(uint32_t*)((uint8_t*)t1 + 0x590)) {
                 t2 = *(uint64_t*)(self);
                 *(uint64_t*)((uint8_t*)l28 + 0x8) = (uint64_t)0;
-                *(uint64_t*)(l28) = (uint64_t)hkbInternal_hks_ReachableChunksAreValid_vftable;
+                *l28 = (uint64_t)hkbInternal_hks_ReachableChunksAreValid_vftable;
                 *(uint64_t*)((uint8_t*)l28 + 0x10) = t2;
                 hkbInternal_hks_Visitor_visit(((uint8_t*)l28), (uint8_t*)t2);
-                *(uint64_t*)(l28) = (uint64_t)hkbInternal_hks_Visitor_vftable;
-                *(uint32_t*)((uint8_t*)(uint8_t*)t1 + 0x594) = 0;
+                *l28 = (uint64_t)hkbInternal_hks_Visitor_vftable;
+                *(uint32_t*)((uint8_t*)t1 + 0x594) = 0;
                 hkbInternal_hks_Visitor_reset(((uint8_t*)l28));
             }
         }
@@ -1405,7 +1405,7 @@ extern void hkbInternal_hks_HksCharacterBuffer_ctor(uint64_t, uint64_t, uint64_t
 uint64_t * hkbInternal_hks_CompilerLexer_ctor(uint64_t *self,uint64_t s,uint64_t *reader,uint64_t sourceName, int64_t *stateInterface)
 {
   *self = s;
-  hkbInternal_hks_HksCharacterBuffer_ctor((uint64_t)(self + 1), (uint64_t)(s), (uint64_t)(0x400));
+  hkbInternal_hks_HksCharacterBuffer_ctor((uint64_t)(self + 1), s, (uint64_t)(0x400));
   self[5] = *reader;
   self[6] = reader[1];
   self[7] = reader[2];

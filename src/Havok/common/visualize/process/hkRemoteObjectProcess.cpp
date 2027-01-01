@@ -241,7 +241,7 @@ extern uint64_t hkRemoteObjectProcess_ctor(uint64_t);
 
 int64_t hkRemoteObjectProcess_create(void)
 {
-  int64_t value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
   value1 = (uint64_t)(*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x50);
   if (value1 != 0) {
     value1 = hkRemoteObjectProcess_ctor((uint64_t)(value1));

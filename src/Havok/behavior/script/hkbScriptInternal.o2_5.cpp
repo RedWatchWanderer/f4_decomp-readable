@@ -419,8 +419,8 @@ struct vc0 {
 
 void hkbInternal_hks_Debugger_OnFileLoad(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(self))));
-    ((vc0*)((__int64)(self)))->OnFileLoadCallback();
+    (*(__int64*)((char*)(self)));
+    ((vc0*)(self))->OnFileLoadCallback();
 }
 
 // @f4 0x141a12b20  Havok/script/vm/debugger/Debugger.cpp:136
@@ -1171,8 +1171,8 @@ unsigned char hkbInternal_LuaPlus_LuaState_DumpGlobals_LuaStateOutFile(__int64 v
     locals.second = -10002;
     hkbInternal_LuaPlus_LuaObject_ctor_LuaStackObject(fourth2, value5);
     hkbInternal_LuaPlus_LuaObject_ctor_hkbScriptInternal((__int64)&locals.tenth, (__int64)&locals.fourth);
-    hkbInternal_LuaPlus_LuaObject_ctor_LuaState((__int64)&locals.item15, (__int64)locals.fourth);
-    hkbInternal_LuaPlus_LuaObject_ctor_LuaState((__int64)&locals.item20, (__int64)locals.fourth);
+    hkbInternal_LuaPlus_LuaObject_ctor_LuaState((__int64)&locals.item15, locals.fourth);
+    hkbInternal_LuaPlus_LuaObject_ctor_LuaState((__int64)&locals.item20, locals.fourth);
     __int64 tenth2 = locals.tenth;
     __int64 item152 = (__int64)&locals.item15;
     locals.item25 = 0;
@@ -1180,7 +1180,7 @@ unsigned char hkbInternal_LuaPlus_LuaState_DumpGlobals_LuaStateOutFile(__int64 v
     hkbInternal_LuaPlus_LuaTableIterator_Next((__int64)&locals.tenth);
     if (locals.item25 != 0) {
         do {
-            if ((unsigned int)hkbInternal_LuaPlus_LuaState_Equal((__int64)locals.item20, (__int64)&locals.item20, (__int64)&locals.fourth) == 0) {
+            if ((unsigned int)hkbInternal_LuaPlus_LuaState_Equal(locals.item20, (__int64)&locals.item20, (__int64)&locals.fourth) == 0) {
                 hkbInternal_LuaPlus_LuaState_DumpObject(value, value2, (__int64)&locals.item15, (__int64)&locals.item20, (unsigned int)value3, 0, (unsigned int)value4);
             }
             hkbInternal_LuaPlus_LuaTableIterator_Next((__int64)&locals.tenth);
@@ -3618,7 +3618,7 @@ void hkbInternal_hks_BytecodeReader_Reader_dtor(int64_t self)
   if (*(int64_t *)(self + 0x40) == 0) {
     return;
   }
-  hkbInternal_hks_MemoryManager_release((uint64_t)(*(uint64_t *)(*(int64_t *)(self + 8) + 0x10)), (uint64_t)(*(int64_t *)(self + 0x40)), (uint64_t)(*(uint64_t *)(self + 0x48)), (uint64_t)(0xc));
+  hkbInternal_hks_MemoryManager_release(*(uint64_t *)(*(int64_t *)(self + 8) + 0x10), (uint64_t)(*(int64_t *)(self + 0x40)), *(uint64_t *)(self + 0x48), (uint64_t)(0xc));
 }
 
 // @f4 0x141a1ae60  Havok/script/vm/virtualmachine/compiler/BytecodeReader.cpp:170
@@ -4251,7 +4251,6 @@ namespace ns_hkbInternal_hks_HashTable_Create {
 extern "C" const unsigned char s_log_2[];
 
 namespace hkbInternal {
-
 struct HksObject {
     uint64_t m_raw[2];
 };
@@ -4272,7 +4271,6 @@ struct lua_State : hks::ChunkHeader {
 };
 
 namespace hks {
-
 class HashTable : ChunkHeader {
 public:
     class Node {
@@ -4330,7 +4328,7 @@ HashTable* HashTable::Create(lua_State* s, unsigned int arraySize, unsigned int 
 
     void* hashAllocation = allocations[1];
     if (hashAllocation) {
-        memset(hashAllocation, 0, (size_t)hashPartBytes);
+        memset(hashAllocation, 0, hashPartBytes);
         t->m_hashPart = t->hashPartAllocationToNodes(hashAllocation);
         t->m_freeNode = t->m_hashPart + (t->m_mask + 1);
     } else {
@@ -4347,7 +4345,6 @@ HashTable* HashTable::Create(lua_State* s, unsigned int arraySize, unsigned int 
     t->m_arraySize = arraySize;
     return t;
 }
-
 }
 }
 }   // namespace ns_hkbInternal_hks_HashTable_Create
@@ -6127,11 +6124,11 @@ void hkbInternal_hks_Parser_parse(uint8_t* self)
     hkbInternal_hks_CompilerLexer_readFirstToken((uint8_t*)*(uint64_t*)(self + 0x18));
     uint64_t t0 = *(uint64_t*)(self + 0x18);
     uint64_t currentToken = hkbInternal_hks_CompilerLexer_getCurrentToken(t0);
-    if (*(uint32_t*)((uint8_t*)(uint8_t*)currentToken) == 0x400026) {
+    if (*(uint32_t*)((uint8_t*)currentToken) == 0x400026) {
         hkbInternal_hks_CompilerLexer_setTextMode((uint8_t*)*(uint64_t*)(self + 0x18), hkbInternal::hks::CompilerLexer_TextModes::UTF8);
         hkbInternal_hks_CompilerLexer_readToken((uint8_t*)*(uint64_t*)(self + 0x18));
     } else {
-        if ((((Vol_0_uint32_t*)((uint8_t*)(uint8_t*)currentToken))->f - 0x400025) <= 5) {
+        if ((((Vol_0_uint32_t*)((uint8_t*)currentToken))->f - 0x400025) <= 5) {
             hkbInternal_hks_Parser_signalError(self, str_Invalid_or_unsupported_file_encoding_Onl);
         }
     }
@@ -6989,14 +6986,14 @@ void hkbInternal::hks::Parser::parseForList(hkbInternal::hks::InternString * fir
     uint8_t *v7;
     int64_t currentToken2;
 
-    (*(vfunc_t *)(*(vfunc_t **)(**(int64_t **)(self + 0x20) + 0x110)))(*(int64_t **)(self + 0x20));
-    (*(vfunc_t *)(*(vfunc_t **)(**(int64_t **)(self + 0x20) + 0x120)))(*(int64_t **)(self + 0x20));
+    (**(vfunc_t **)(**(int64_t **)(self + 0x20) + 0x110))(*(int64_t **)(self + 0x20));
+    (**(vfunc_t **)(**(int64_t **)(self + 0x20) + 0x120))(*(int64_t **)(self + 0x20));
     int64_t *v2 = *(int64_t **)(self + 0x20);
     if (a2 != nullptr) {
-        (*(vfunc_t *)(*(vfunc_t **)(*v2 + 0x440)))(v2,a1,a2);
+        (**(vfunc_t **)(*v2 + 0x440))(v2,a1,a2);
     }
     else {
-        (*(vfunc_t *)(*(vfunc_t **)(*v2 + 0x130)))(v2,a1);
+        (**(vfunc_t **)(*v2 + 0x130))(v2,a1);
     }
     uint8_t *this_00 = *(uint8_t **)(self + 0x18);
     int *currentToken = (int *)hkbInternal_hks_CompilerLexer_getCurrentToken(this_00);
@@ -7017,25 +7014,25 @@ void hkbInternal::hks::Parser::parseForList(hkbInternal::hks::InternString * fir
             v2 = *(int64_t **)(self + 0x20);
             v6 = *v2;
             currentToken2 = hkbInternal_hks_CompilerLexer_getCurrentToken((uint8_t *)(*(uint64_t *)(self + 0x18)));
-            (*(vfunc_t *)(*(vfunc_t **)(v6 + 0x440)))(v2,v3,*(uint64_t *)(currentToken2 + 8));
+            (**(vfunc_t **)(v6 + 0x440))(v2,v3,*(uint64_t *)(currentToken2 + 8));
         }
         else {
-            (*(vfunc_t *)(*(vfunc_t **)(**(int64_t **)(self + 0x20) + 0x130)))(*(int64_t **)(self + 0x20),v3);
+            (**(vfunc_t **)(**(int64_t **)(self + 0x20) + 0x130))(*(int64_t **)(self + 0x20),v3);
         }
         ((hkbInternal::hks::CompilerLexer *)(*(uint8_t **)(self + 0x18)))->readToken();
         this_00 = *(uint8_t **)(self + 0x18);
         currentToken = (int *)hkbInternal_hks_CompilerLexer_getCurrentToken(this_00);
         v1 = *currentToken;
     }
-    (*(vfunc_t *)(*(vfunc_t **)(**(int64_t **)(self + 0x20) + 0x128)))(*(int64_t **)(self + 0x20));
+    (**(vfunc_t **)(**(int64_t **)(self + 0x20) + 0x128))(*(int64_t **)(self + 0x20));
     ((hkbInternal::hks::Parser *)(self))->checkExpectedToken(0x40000b);
-    (*(vfunc_t *)(*(vfunc_t **)(**(int64_t **)(self + 0x20) + 0x138)))(*(int64_t **)(self + 0x20));
+    (**(vfunc_t **)(**(int64_t **)(self + 0x20) + 0x138))(*(int64_t **)(self + 0x20));
     v6 = **(int64_t **)(self + 0x20);
     uint32_t v4 = ((hkbInternal::hks::Parser *)(self))->parseExpressionList();
-    (*(vfunc_t *)(*(vfunc_t **)(v6 + 0x140)))(*(uint64_t *)(self + 0x20),v4);
+    (**(vfunc_t **)(v6 + 0x140))(*(uint64_t *)(self + 0x20),v4);
     ((hkbInternal::hks::Parser *)(self))->parseForBody();
 
-    (*(vfunc_t *)(*(vfunc_t **)(**(int64_t **)(self + 0x20) + 0x118)))(*(int64_t **)(self + 0x20));
+    (**(vfunc_t **)(**(int64_t **)(self + 0x20) + 0x118))(*(int64_t **)(self + 0x20));
 }
 }   // namespace ns_hkbInternal_hks_Parser_parseForList
 
@@ -7950,7 +7947,7 @@ void hkbInternal::hks::Parser::parseLocalDefinition()
     uint8_t *v6;
     uint8_t *currentToken2;
 
-    (*(vfunc_t *)(*(vfunc_t **)(**(int64_t **)(self + 0x20) + 0x1f8)))(*(int64_t **)(self + 0x20));
+    (**(vfunc_t **)(**(int64_t **)(self + 0x20) + 0x1f8))(*(int64_t **)(self + 0x20));
     while(true) {
         currentToken = (int *)hkbInternal_hks_CompilerLexer_getCurrentToken(*(uint8_t **)(self + 0x18));
         if (*currentToken != 0x400022) {
@@ -7966,10 +7963,10 @@ void hkbInternal::hks::Parser::parseLocalDefinition()
             v2 = *(int64_t **)(self + 0x20);
             v5 = (uint8_t *)*v2;
             currentToken2 = hkbInternal_hks_CompilerLexer_getCurrentToken(*(uint8_t **)(self + 0x18));
-            (*(vfunc_t *)(*(vfunc_t **)(v5 + 0x450)))(v2,v1,*(uint64_t *)(currentToken2 + 8));
+            (**(vfunc_t **)(v5 + 0x450))(v2,v1,*(uint64_t *)(currentToken2 + 8));
         }
         else {
-            (*(vfunc_t *)(*(vfunc_t **)(**(int64_t **)(self + 0x20) + 0x208)))(*(int64_t **)(self + 0x20),v1);
+            (**(vfunc_t **)(**(int64_t **)(self + 0x20) + 0x208))(*(int64_t **)(self + 0x20),v1);
         }
         ((hkbInternal::hks::CompilerLexer *)(*(uint8_t **)(self + 0x18)))->readToken();
         this_00 = *(uint8_t **)(self + 0x18);
@@ -7980,15 +7977,15 @@ void hkbInternal::hks::Parser::parseLocalDefinition()
     currentToken = (int *)hkbInternal_hks_CompilerLexer_getCurrentToken(this_00);
     if (*currentToken == 0x3d) {
         ((hkbInternal::hks::CompilerLexer *)(this_00))->readToken();
-        (*(vfunc_t *)(*(vfunc_t **)(**(int64_t **)(self + 0x20) + 0x210)))(*(int64_t **)(self + 0x20));
+        (**(vfunc_t **)(**(int64_t **)(self + 0x20) + 0x210))(*(int64_t **)(self + 0x20));
         v3 = ((hkbInternal::hks::Parser *)(self))->parseExpressionList();
-        (*(vfunc_t *)(*(vfunc_t **)(**(int64_t **)(self + 0x20) + 0x218)))(*(int64_t **)(self + 0x20),v3);
+        (**(vfunc_t **)(**(int64_t **)(self + 0x20) + 0x218))(*(int64_t **)(self + 0x20),v3);
     }
     else {
-        (*(vfunc_t *)(*(vfunc_t **)(**(int64_t **)(self + 0x20) + 0x220)))(*(int64_t **)(self + 0x20));
+        (**(vfunc_t **)(**(int64_t **)(self + 0x20) + 0x220))(*(int64_t **)(self + 0x20));
     }
 
-    (*(vfunc_t *)(*(vfunc_t **)(**(int64_t **)(self + 0x20) + 0x200)))(*(int64_t **)(self + 0x20));
+    (**(vfunc_t **)(**(int64_t **)(self + 0x20) + 0x200))(*(int64_t **)(self + 0x20));
 }
 }   // namespace ns_hkbInternal_hks_Parser_parseLocalDefinition
 
@@ -10564,7 +10561,7 @@ void hkbInternal_hks_Parser_signalTokenExpectedError(uint64_t self,uint32_t expe
   buffer118[0] = expected;
   hkbInternal_hks_CompilerToken_toString((uint64_t)(buffer118), (uint64_t)(buffer108), (uint64_t)(0x80));
   hkbInternal_hkss_stringPrint((uint64_t)(buffer88), (uint64_t)(0x80), (uint64_t)("%s expected"), (uint64_t)(buffer108));
-  hkbInternal_hks_Parser_signalError((uint64_t)(self), (uint64_t)(buffer88));
+  hkbInternal_hks_Parser_signalError(self, (uint64_t)(buffer88));
 }
 
 // @f4 0x141a22000  Havok/script/vm/virtualmachine/compiler/compilerparser.cpp:73
@@ -12289,7 +12286,7 @@ void hkbInternal_hks_CodeGenerator_onForListIterSourceEnd(void* self, unsigned i
     uint16_t* field = world->unk1798;
     field[7] = (uint16_t)(field[7] + 0xFFFD);
 
-    hkbInternal_hks_HksDynamicVector_decrement_ExpDescription((Object*)(hkbInternal_hks_CodeGenerator_getExpStack(self)));
+    hkbInternal_hks_HksDynamicVector_decrement_ExpDescription(hkbInternal_hks_CodeGenerator_getExpStack(self));
 
     World* world2 = (World*)hkbInternal_hks_CodeGenerator_getTopFun((Target*)self);
     void* target = world2->m_expListStack_m_bufferCurrentPlace;
@@ -12517,7 +12514,7 @@ extern void hkbInternal_hks_HksDynamicVector_increment_ExpDescription_8(uint64_t
 void hkbInternal_hks_CodeGenerator_onFunctionStart(void)
 {
   uint64_t expStack = hkbInternal_hks_CodeGenerator_getExpStack();
-  hkbInternal_hks_HksDynamicVector_increment_ExpDescription_8((uint64_t)(expStack));
+  hkbInternal_hks_HksDynamicVector_increment_ExpDescription_8(expStack);
 }
 
 // @f4 0x141a23300  Havok/script/vm/virtualmachine/compiler/compilersdcodegenerator.cpp:1291
@@ -12675,7 +12672,7 @@ void hkbInternal_hks_CodeGenerator_onFunctionNameField(int64_t self,uint64_t nam
     *(uint32_t *)(value1 + 1) = 1;
   }
   uint64_t topExp = hkbInternal_hks_CodeGenerator_getTopExp((uint64_t)(self));
-  hkbInternal_hks_CodeGenerator_generateField((uint64_t)(self), (uint64_t)(name), (uint64_t)(topExp));
+  hkbInternal_hks_CodeGenerator_generateField((uint64_t)(self), name, topExp);
 }
 
 // @f4 0x141a23440  Havok/script/vm/virtualmachine/compiler/compilersdcodegenerator.cpp:1285
@@ -12685,7 +12682,7 @@ extern void hkbInternal_hks_HksDynamicVector_increment_ExpDescription_8(uint64_t
 void hkbInternal_hks_CodeGenerator_onFunctionNameParsed(void)
 {
   uint64_t expStack = hkbInternal_hks_CodeGenerator_getExpStack();
-  hkbInternal_hks_HksDynamicVector_increment_ExpDescription_8((uint64_t)(expStack));
+  hkbInternal_hks_HksDynamicVector_increment_ExpDescription_8(expStack);
 }
 
 // @f4 0x141a23460  Havok/script/vm/virtualmachine/compiler/compilersdcodegenerator.cpp:1314
@@ -13046,7 +13043,7 @@ hkbInternal_hks_CodeGenerator_ExpDescription* hkbInternal_hks_HksDynamicVector_i
 // src: PC_PDB_2019 0x141a23800
 void CodeGenerator::onLocalFunctionName(void* name)
 {
-    Object2* result = (Object2*)(hkbInternal_hks_HksDynamicVector_increment_NamePart(this->m_functionNameStack, name));
+    Object2* result = hkbInternal_hks_HksDynamicVector_increment_NamePart(this->m_functionNameStack, name);
     if (result != 0)
     {
         result->m0 = name;
@@ -13201,8 +13198,8 @@ extern void hkbInternal_hks_HksDynamicVector_increment_ExpDescription_8(uint64_t
 void hkbInternal_hks_CodeGenerator_onLocalDefStart(uint64_t self)
 {
   uint64_t expStack = hkbInternal_hks_CodeGenerator_getExpStack();
-  hkbInternal_hks_HksDynamicVector_increment_ExpDescription_8((uint64_t)(expStack));
-  int64_t topFun = hkbInternal_hks_CodeGenerator_getTopFun((uint64_t)(self));
+  hkbInternal_hks_HksDynamicVector_increment_ExpDescription_8(expStack);
+  int64_t topFun = hkbInternal_hks_CodeGenerator_getTopFun(self);
   *(uint32_t *)(topFun + 0x17b0) = 0;
 }
 
@@ -13440,7 +13437,7 @@ extern uint64_t hkbInternal_hks_HksDynamicVector_increment_ExpListEntry(uint64_t
 void hkbInternal_hks_CodeGenerator_onReturnListStart(layout::hks_CodeGenerator* self)
 {
   uint64_t expStack = hkbInternal_hks_CodeGenerator_getExpStack();
-  hkbInternal_hks_HksDynamicVector_increment_ExpDescription_8((uint64_t)(expStack));
+  hkbInternal_hks_HksDynamicVector_increment_ExpDescription_8(expStack);
   int64_t value2 = hkbInternal_hks_CodeGenerator_getTopFun((uint64_t)(self));
   value2 = hkbInternal_hks_HksDynamicVector_increment_ExpListEntry((uint64_t)(value2 + 0x17c0));
   if (value2 == 0) {

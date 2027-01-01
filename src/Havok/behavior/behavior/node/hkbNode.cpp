@@ -318,13 +318,13 @@ public:
 
 hkbNode::hkbNode(hkFinishLoadedObjectFlag flag)
 {
-    m_cachedBindables_m_capacityAndFlags = (uint32_t)0x80000000;
+    m_cachedBindables_m_capacityAndFlags = 0x80000000;
     m_cachedBindables_m_data = 0;
     m_cachedBindables_m_size = 0;
     ((void**)this)[0] = hkbNode_vftable;
     hkStringPtr_ctor_hkFinishLoadedObjectFlag(&m_name, flag);
     if (flag.m_finishing) {
-        *(uint8_t*)((uint8_t*)this + 0x43) = 0;
+        *((uint8_t*)this + 0x43) = 0;
     }
 }
 }   // namespace ns_hkbNode_ctor_hkFinishLoadedObjectFlag
@@ -336,7 +336,7 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkAllocateChunk_void(uint32_t numberOfObjects)
 {
-  int64_t value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
                      (*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(numberOfObjects);
 }
 }   // namespace ns_hkAllocateChunk_void
@@ -383,7 +383,7 @@ uint64_t * hkbNode_BoundVariablesCollector_scalar_deleting_dtor(uint64_t *argume
 
   *argument1 = reinterpret_cast<uint64_t>(hkbBindableCollector_vftable);
   if ((argument2 & 1) != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 0x10);
   }
   return argument1;

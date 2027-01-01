@@ -488,10 +488,10 @@ extern "C" void hkbUtils_collectActiveNodesInternal(__int64 context, __int64 nod
         __int64 size = (__int64)*(int*)(clones + 8);
         __int64 data = *(__int64*)(clones);
         *(__int64*)(data + size * 8) = info;
-        *(int*)(clones + 8) += (int)1;
+        *(int*)(clones + 8) += 1;
 
         unsigned int appendedFlags = (unsigned int)*(signed char*)(info + 60);
-        unsigned int appendedShifted = appendedFlags >> (int)1;
+        unsigned int appendedShifted = appendedFlags >> 1;
         unsigned char visit = (unsigned char)((unsigned char)appendedShifted & (unsigned char)1);
         if (visit != (unsigned char)0)
         {

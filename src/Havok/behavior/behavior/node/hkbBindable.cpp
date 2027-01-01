@@ -309,7 +309,7 @@ void hkbBindableCollector_operator_delete(int64_t p)
   int64_t value1;
 
   if (p != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 8);
   }
 }
@@ -352,7 +352,7 @@ uint64_t * hkbBindable_CacheBindablesCollector_scalar_deleting_dtor(uint64_t *ar
 
   *argument1 = reinterpret_cast<uint64_t>(hkbBindableCollector_vftable);
   if ((argument2 & 1) != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 0x10);
   }
   return argument1;
@@ -371,7 +371,7 @@ uint64_t * hkbBindableCollector_scalar_deleting_dtor(uint64_t *argument1,uint64_
 
   *argument1 = reinterpret_cast<uint64_t>(hkbBindableCollector_vftable);
   if ((argument2 & 1) != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 8);
   }
   return argument1;
@@ -399,14 +399,14 @@ void hkbBindable_copyVariableToEnableInternal(uint64_t bindable,uint64_t syncVar
         index = 0;
         value1 = (uint64_t)*(uint32_t *)(variableBindingSet + 0x18);
         do {
-          hkbVariableBindingSet_initMemberOffsetsInternal((uint64_t)(variableBindingSet), (uint64_t)(*(int64_t *)(variableBindingSet + 0x10) + index), (uint64_t)(bindable));
+          hkbVariableBindingSet_initMemberOffsetsInternal((uint64_t)(variableBindingSet), (uint64_t)(*(int64_t *)(variableBindingSet + 0x10) + index), bindable);
           index += 0x28;
           --value1;
         } while (value1 != 0);
       }
       *(uint8_t *)(variableBindingSet + 0x25) = 1;
     }
-    hkbVariableBindingSet_copyVariableToEnable((uint64_t)(variableBindingSet), (uint64_t)(syncVariableSetup), (uint64_t)(bindable), (uint64_t)(rootBehavior));
+    hkbVariableBindingSet_copyVariableToEnable((uint64_t)(variableBindingSet), syncVariableSetup, bindable, rootBehavior);
   }
 }
 
@@ -471,7 +471,7 @@ void hkbVariableBindingSet_initMemberOffsets(int64_t self,uint64_t bindable)
       index = 0;
       value1 = (uint64_t)*(uint32_t *)&((fields::hkbVariableBindingSet *)self)->m_bindings_m_size;
       do {
-        hkbVariableBindingSet_initMemberOffsetsInternal((uint64_t)(self), (uint64_t)(*(int64_t *)&((fields::hkbVariableBindingSet *)self)->m_bindings_m_data + index), (uint64_t)(bindable));
+        hkbVariableBindingSet_initMemberOffsetsInternal((uint64_t)(self), (uint64_t)(*(int64_t *)&((fields::hkbVariableBindingSet *)self)->m_bindings_m_data + index), bindable);
         index += 0x28;
         --value1;
       } while (value1 != 0);

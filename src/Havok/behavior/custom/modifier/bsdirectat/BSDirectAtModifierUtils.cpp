@@ -262,51 +262,51 @@ void ApplyHeuristics(__int64 arMod, unsigned char aDirectAt, float aYawTargetOff
     __m128i t1018;
     __m128 t5011;
     float t5012;
-    float t1004 = (float)((float)(*(float*)real_3c23d70a));
-    unsigned int t1006 = (unsigned int)((unsigned int)0);
-    if ((unsigned char)(aDirectAt) == (unsigned char)0) {
-        t1001 = (float)(*(float*)((char*)((__int64)(arMod)) + 196));
-        v_lh1 = (float)(t1001);
+    float t1004 = *(float*)real_3c23d70a;
+    unsigned int t1006 = (unsigned int)0;
+    if (aDirectAt == (unsigned char)0) {
+        t1001 = *(float*)((char*)(arMod) + 196);
+        v_lh1 = t1001;
         t5001 = _mm_load_ss((float*)((__int64)&v_lh1));
         t1002 = _mm_castps_si128(t5001);
-        t1003 = _mm_slli_epi32(t1002, (int)1);
-        t1005 = _mm_srli_epi32(t1003, (int)1);
+        t1003 = _mm_slli_epi32(t1002, 1);
+        t1005 = _mm_srli_epi32(t1003, 1);
         t5002 = _mm_castsi128_ps(t1005);
         t5003 = _mm_cvtss_f32(t5002);
         if (!(t5003 >= t1004)) {
-            *(int*)((char*)((__int64)(arMod)) + 196) = (int)(t1006);
+            *(int*)((char*)(arMod) + 196) = (int)(t1006);
         }
-        t1007 = (float)(*(float*)((char*)((__int64)(arMod)) + 200));
-        v_lh1 = (float)(t1007);
+        t1007 = *(float*)((char*)(arMod) + 200);
+        v_lh1 = t1007;
         t5004 = _mm_load_ss((float*)((__int64)&v_lh1));
         t1008 = _mm_castps_si128(t5004);
-        t1009 = _mm_slli_epi32(t1008, (int)1);
-        t1010 = _mm_srli_epi32(t1009, (int)1);
+        t1009 = _mm_slli_epi32(t1008, 1);
+        t1010 = _mm_srli_epi32(t1009, 1);
         t5005 = _mm_castsi128_ps(t1010);
         t5006 = _mm_cvtss_f32(t5005);
         if (!(t5006 >= t1004)) {
-            *(int*)((char*)((__int64)(arMod)) + 200) = (int)(t1006);
+            *(int*)((char*)(arMod) + 200) = (int)(t1006);
         }
     }
-    float t1011 = (float)((float)(aYawTargetOffset) - (float)*(float*)((char*)((__int64)(arMod)) + 196));
-    v_lh1 = (float)(t1011);
+    float t1011 = aYawTargetOffset - *(float*)((char*)(arMod) + 196);
+    v_lh1 = t1011;
     t5007 = _mm_load_ss((float*)((__int64)&v_lh1));
     t1012 = _mm_castps_si128(t5007);
-    t1013 = _mm_slli_epi32(t1012, (int)1);
-    t1014 = _mm_srli_epi32(t1013, (int)1);
+    t1013 = _mm_slli_epi32(t1012, 1);
+    t1014 = _mm_srli_epi32(t1013, 1);
     t5008 = _mm_castsi128_ps(t1014);
     float t5009 = _mm_cvtss_f32(t5008);
     if (!(t5009 >= t1004)) {
-        t1015 = (float)((float)(aPitchTargetOffset) - (float)*(float*)((char*)((__int64)(arMod)) + 200));
-        v_lh1 = (float)(t1015);
+        t1015 = aPitchTargetOffset - *(float*)((char*)(arMod) + 200);
+        v_lh1 = t1015;
         t5010 = _mm_load_ss((float*)((__int64)&v_lh1));
         t1016 = _mm_castps_si128(t5010);
-        t1017 = _mm_slli_epi32(t1016, (int)1);
-        t1018 = _mm_srli_epi32(t1017, (int)1);
+        t1017 = _mm_slli_epi32(t1016, 1);
+        t1018 = _mm_srli_epi32(t1017, 1);
         t5011 = _mm_castsi128_ps(t1018);
         t5012 = _mm_cvtss_f32(t5011);
         if (!(t5012 >= t1004)) {
-            *(int*)((char*)((__int64)(arMod)) + 188) = (int)(t1006);
+            *(int*)((char*)(arMod) + 188) = (int)(t1006);
         }
     }
 }

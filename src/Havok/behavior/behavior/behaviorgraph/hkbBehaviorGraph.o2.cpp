@@ -695,7 +695,7 @@ void hkbBehaviorGraph::setActiveGeneratorLocalTime(hkbContext const& context, hk
     int index = 0;
     while (index < (&activeNodes->m_size)[0])
     {
-        *(uint8_t*)((uint8_t*)(*(index + (&activeNodes->m_data)[0])) + 0x3c) &= 0xdf;
+        *((uint8_t*)(*(index + (&activeNodes->m_data)[0])) + 0x3c) &= 0xdf;
         activeNodes = m_activeNodes;
         index++;
     }
@@ -706,7 +706,7 @@ void hkbBehaviorGraph::setActiveGeneratorLocalTime(hkbContext const& context, hk
     index = 0;
     while (index < (&activeNodes->m_size)[0])
     {
-        *(uint8_t*)((uint8_t*)(index[(&activeNodes->m_data)[0]]) + 0x3c) &= 0xdf;
+        *((uint8_t*)(index[(&activeNodes->m_data)[0]]) + 0x3c) &= 0xdf;
         activeNodes = m_activeNodes;
         index++;
     }

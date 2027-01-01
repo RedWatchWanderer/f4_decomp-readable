@@ -869,7 +869,7 @@ extern void hkMapBase_tryInsert_uint64(uint64_t, uint64_t, uint64_t, uint64_t, u
 
 void hkMap_tryInsert_uint64(uint64_t self,uint64_t key,uint64_t val,uint64_t res)
 {
-  hkMapBase_tryInsert_uint64((uint64_t)(self), (uint64_t)(hkContainerHeapAllocator_s_alloc), (uint64_t)(key), (uint64_t)(val), (uint64_t)(res));
+  hkMapBase_tryInsert_uint64(self, (uint64_t)(hkContainerHeapAllocator_s_alloc), key, val, res);
 }
 }   // namespace ns_hkMap_tryInsert_uint64
 

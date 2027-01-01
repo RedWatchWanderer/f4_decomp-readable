@@ -354,7 +354,7 @@ void hkbProceduralBlenderGenerator_precompute(int64_t *self,uint64_t context)
   hkStringPtr_ctor((uint64_t)(buffer8));
   char value1 = (char)(reinterpret_cast<hkbProceduralBlenderGenerator*>(self)->isValid((uint64_t)(0), (uint64_t)(buffer8)));
   if (value1 != '\0') {
-    hkbProceduralBlenderGenerator_createBlender((uint64_t)(self), (uint64_t)(context));
+    hkbProceduralBlenderGenerator_createBlender((uint64_t)(self), context);
   }
   hkStringPtr_dtor((uint64_t)(buffer8));
 }

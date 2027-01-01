@@ -1018,7 +1018,7 @@ int hkaSplineCompressedAnimation_handleEndianKnots(unsigned char mask, Object* d
     {
         hkaSplineCompressedAnimation_reverseEndian(2, dataInOut);
         int value = ((Object2*)((uint8_t*)dataInOut->m0 - 0x2))->m0;
-        dataInOut->m0 = (Object2*)((uint8_t*)(&((Object2*)((uint8_t*)dataInOut->m0 - 0x2))->m3) + ((__int64)(((((Object2*)((uint8_t*)dataInOut->m0 - 0x2))->m2) + 2) + (((Object2*)((uint8_t*)dataInOut->m0 - 0x2))->m0))));
+        dataInOut->m0 = (Object2*)(&((Object2*)((uint8_t*)dataInOut->m0 - 0x2))->m3 + ((__int64)(((((Object2*)((uint8_t*)dataInOut->m0 - 0x2))->m2) + 2) + (((Object2*)((uint8_t*)dataInOut->m0 - 0x2))->m0))));
         return value;
     }
     return -1;

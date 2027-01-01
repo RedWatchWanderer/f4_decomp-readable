@@ -27,7 +27,7 @@ void assign_hkStringPtr(hkStringPtr*, unsigned __int64, unsigned int);
 hkStringPtr* hkStringPtr_ctor_char(hkStringPtr* apThis, unsigned __int64 string, unsigned int auiArg2)
 {
 	apThis->m_stringAndFlag = 0;
-	assign_hkStringPtr(apThis, string, (unsigned int)auiArg2 | 0xffffffff);
+	assign_hkStringPtr(apThis, string, auiArg2 | 0xffffffff);
 	return apThis;
 }
 }   // namespace ns_hkStringPtr_ctor_char
@@ -102,7 +102,7 @@ void assign_hkStringPtr(unsigned __int64, unsigned __int64, unsigned int);
 
 unsigned __int64 hkStringPtr_operator_assign(unsigned __int64 auiArg0, Arg1* string, unsigned int auiArg2)
 {
-	assign_hkStringPtr(auiArg0, string->u0 & 0xfffffffffffffffe, (unsigned int)auiArg2 | 0xffffffff);
+	assign_hkStringPtr(auiArg0, string->u0 & 0xfffffffffffffffe, auiArg2 | 0xffffffff);
 	return auiArg0;
 }
 }   // namespace ns_hkStringPtr_operator_assign

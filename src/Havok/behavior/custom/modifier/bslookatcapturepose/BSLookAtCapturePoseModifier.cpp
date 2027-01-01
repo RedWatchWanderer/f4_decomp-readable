@@ -173,11 +173,11 @@ BSLookAtCapturePoseModifier* BSLookAtCapturePoseModifier_ctor(BSLookAtCapturePos
 {
 	hkbNode_ctor();
 	apThis->pVtable = hkbModifier_vftable;
-	apThis->m_enable = (unsigned char)mod->m_enable;
+	apThis->m_enable = mod->m_enable;
 	apThis->pVtable = BSLookAtCapturePoseModifier_vftable;
 	apThis->m_capturePoseEventId = mod->m_capturePoseEventId;
-	apThis->m_capturePoseOnActivate = (unsigned char)mod->m_capturePoseOnActivate;
-	apThis->m_capturePose = (unsigned char)mod->m_capturePose;
+	apThis->m_capturePoseOnActivate = mod->m_capturePoseOnActivate;
+	apThis->m_capturePose = mod->m_capturePose;
 	return apThis;
 }
 }   // namespace ns_BSLookAtCapturePoseModifier_ctor_2

@@ -10,7 +10,7 @@ namespace ns_hkMemoryMeshTexture_ctor {
 class hkMeshTexture
 {
 public:
-    hkMeshTexture() : unk08((uint32_t)0xffff0001) {}
+    hkMeshTexture() : unk08(0xffff0001) {}
     virtual ~hkMeshTexture();
 
     uint32_t unk08;   // 08
@@ -20,7 +20,7 @@ public:
 
 struct hkArray_unsigned_char
 {
-    hkArray_unsigned_char() : m_data(0), m_size(0), m_capacityAndFlags((uint32_t)0x80000000) {}
+    hkArray_unsigned_char() : m_data(0), m_size(0), m_capacityAndFlags(0x80000000) {}
 
     uint64_t m_data;   // 00
     uint32_t m_size;   // 08

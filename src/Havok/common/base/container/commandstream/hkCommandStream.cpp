@@ -76,9 +76,9 @@ void hkBlockStreamCommandWriter_exec(hkBlockStreamCommandWriter* apThis, hkComma
     Object3* sub = (Object3*)&apThis->m10;
     void* value5;
     int value6;
-    if (((int)(sub->m10 + (&command->m_sizePaddedTo16)[0])) <= 0xfe0)
+    if ((sub->m10 + (&command->m_sizePaddedTo16)[0]) <= 0xfe0)
     {
-        value5 = (uint8_t*)&sub->m8->m20 + (__int64)sub->m10;
+        value5 = &sub->m8->m20 + (__int64)sub->m10;
         value6 = command->m_sizePaddedTo16;
     }
     else
@@ -140,9 +140,9 @@ void hkBlockStreamCommandWriter::append(hkCommand* command)
     Object3* sub = (Object3*)&m10;
     void* value5;
     int value6;
-    if (((int)(sub->m10 + (&command->m_sizePaddedTo16)[0])) <= 0xfe0)
+    if ((sub->m10 + (&command->m_sizePaddedTo16)[0]) <= 0xfe0)
     {
-        value5 = (uint8_t*)&sub->m8->m20 + (__int64)sub->m10;
+        value5 = &sub->m8->m20 + (__int64)sub->m10;
         value6 = command->m_sizePaddedTo16;
     }
     else

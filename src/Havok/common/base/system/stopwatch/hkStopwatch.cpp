@@ -30,7 +30,7 @@ extern uint64_t hkSystemClock_getTicksPerSecond(void);
 void hkStopwatch_secondsFromTicks(uint64_t ticks)
 {
   uint64_t ticksPerSecond = hkSystemClock_getTicksPerSecond();
-  hkStopwatch_divide64((uint64_t)(ticks), (uint64_t)(ticksPerSecond));
+  hkStopwatch_divide64(ticks, ticksPerSecond);
 }
 
 // @f4 0x141a77340  Havok/common/base/system/stopwatch/hkStopwatch.cpp:13

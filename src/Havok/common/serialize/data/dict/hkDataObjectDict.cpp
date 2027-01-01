@@ -108,7 +108,7 @@ void hkDataWorldDict_dtor(uint64_t *self)
   *self = reinterpret_cast<uint64_t>(hkDataWorldDict_vftable);
   if (value1 != 0) {
     hkDataWorldDict_ObjectTracker_dtor((uint64_t)(value1));
-    value2 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+    value2 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     (*(hkMemoryAllocator **)(value2 + 0x58))->blockFree((void *)value1, 0xb8);
   }
   hkTypeManager_dtor((uint64_t)(self + 4));
@@ -997,7 +997,7 @@ extern "C" void hkDataWorldDict_ObjectTracker_findTrackedObjectsByBase(void* tra
 
 void hkDataWorldDict_findObjectsByBaseClass(const hkDataWorldDict* self, const char* className, hkArray_hkDataObjectImpl_ptr_hkContainerTempAllocator* objectsOut)
 {
-    void* tracker = *(void* *)&((fields::hkDataWorldDict *)self)->m_tracker;
+    void* tracker = *&((fields::hkDataWorldDict *)self)->m_tracker;
     objectsOut->m_size = 0;
     hkDataWorldDict_ObjectTracker_findTrackedObjectsByBase(tracker, className, 1, 1, objectsOut);
 }
@@ -2558,7 +2558,7 @@ void hkSerializeMultiMap_dtor_hkDataClassDict(hkSerializeMultiMap* self)
     int capacity = self->m_valueChain_m_capacityAndFlags;
     self->m_valueChain_m_size = 0;
     if (capacity >= 0) {
-        ((hkMemoryAllocator *)((void*)&hkContainerHeapAllocator_s_alloc))->bufFree((void *)self->m_valueChain_m_data, (unsigned int)((capacity & 0x3FFFFFFF) * 16));
+        ((hkMemoryAllocator *)((void*)&hkContainerHeapAllocator_s_alloc))->bufFree(self->m_valueChain_m_data, (unsigned int)((capacity & 0x3FFFFFFF) * 16));
     }
     self->m_valueChain_m_data = nullptr;
     self->m_valueChain_m_capacityAndFlags = (int)0x80000000;
@@ -4066,7 +4066,7 @@ unsigned __int64 hkPointerMap_scalar_deleting_dtor_hkDataArrayImpl(unsigned __in
 {
 	hkMapBase_clearAndDeallocate_uint64(auiArg0, hkContainerHeapAllocator_s_alloc);
 	hkMapBase_dtor_uint64(auiArg0);
-	if ((unsigned char)((unsigned int)auiArg1) & 1)
+	if ((unsigned char)(auiArg1) & 1)
 	{
 	if (auiArg0)
 	{
@@ -4364,13 +4364,13 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 InternedStringRefCounted* InternedStringRefCounted_scalar_deleting_dtor(InternedStringRefCounted* apThis, unsigned char auiArg1)
 {
 	apThis->pVtable = hkBaseObject_vftable;
-	if ((unsigned char)auiArg1 & 1)
+	if (auiArg1 & 1)
 	{
 	unsigned short v0 = apThis->ua;
 	unsigned int v1 = 0x18;
-	if ((unsigned short)v0 != 0xffff)
+	if (v0 != 0xffff)
 	{
-	v1 = (unsigned short)v0;
+	v1 = v0;
 	}
 	Result0* r0 = (Result0*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
 	r0->p58->blockFree(apThis, v1);
@@ -4456,7 +4456,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 unsigned __int64 hkDataWorldDict_ObjectTracker_scalar_deleting_dtor(unsigned __int64 auiArg0, unsigned int auiArg1)
 {
 	hkDataWorldDict_ObjectTracker_dtor();
-	if ((unsigned char)((unsigned int)auiArg1) & 1)
+	if ((unsigned char)(auiArg1) & 1)
 	{
 	if (auiArg0)
 	{
@@ -4610,13 +4610,13 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 RealArrayView* RealArrayView_scalar_deleting_dtor(RealArrayView* apThis, unsigned char auiArg1)
 {
 	apThis->pVtable = hkDataRefCounted_vftable;
-	if ((unsigned char)auiArg1 & 1)
+	if (auiArg1 & 1)
 	{
 	unsigned short v0 = apThis->ua;
 	unsigned int v1 = 0x28;
-	if ((unsigned short)v0 != 0xffff)
+	if (v0 != 0xffff)
 	{
-	v1 = (unsigned short)v0;
+	v1 = v0;
 	}
 	Result0* r0 = (Result0*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
 	r0->p58->blockFree(apThis, v1);
@@ -8243,7 +8243,7 @@ void StructArrayImplementation_Object_assign_int(Object* self,uint64_t handle,ui
             (reinterpret_cast<int64_t>(self->m_impl->m_memberData.m_data) + 8 + (int64_t)findOrAdd * 0x10);
 
 
-  (*reinterpret_cast<const StoredCallback1*>((*value1 + 0x90)))((uint64_t)(value1), (uint64_t)static_cast<uint32_t>(static_cast<uint32_t>(self->m_index)), (uint64_t)(valueIn));
+  (*reinterpret_cast<const StoredCallback1*>((*value1 + 0x90)))((uint64_t)(value1), (uint64_t)static_cast<uint32_t>(self->m_index), (uint64_t)(valueIn));
 }
 }   // namespace ns_StructArrayImplementation_Object_assign_int
 
@@ -8325,7 +8325,7 @@ void StructArrayImplementation_Object_assign_hkDataObjectImpl(Object* self,uint6
             (reinterpret_cast<int64_t>(self->m_impl->m_memberData.m_data) + 8 + (int64_t)findOrAdd * 0x10);
 
 
-  (*reinterpret_cast<const StoredCallback1*>((*value1 + 0xb0)))((uint64_t)(value1), (uint64_t)static_cast<uint32_t>(static_cast<uint32_t>(self->m_index)), (uint64_t)(valueIn));
+  (*reinterpret_cast<const StoredCallback1*>((*value1 + 0xb0)))((uint64_t)(value1), (uint64_t)static_cast<uint32_t>(self->m_index), valueIn);
 }
 }   // namespace ns_StructArrayImplementation_Object_assign_hkDataObjectImpl
 
@@ -8397,12 +8397,12 @@ uint64_t StructArrayImplementation_findOrAdd(uint64_t);
 void StructArrayImplementation_Object_assign_float_int(int64_t self,uint64_t handle,uint64_t valueIn)
 
 {
-  int findOrAdd = (int)(StructArrayImplementation_findOrAdd((uint64_t)(*(uint64_t *)(self + 0x10))));
+  int findOrAdd = (int)(StructArrayImplementation_findOrAdd(*(uint64_t *)(self + 0x10)));
   int64_t *value1 = *(int64_t **)
             (*(int64_t *)(*(int64_t *)(self + 0x10) + 0x10) + 8 + (int64_t)findOrAdd * 0x10);
 
 
-  (*reinterpret_cast<const StoredCallback1*>((*value1 + 0x60)))((uint64_t)(value1), (uint64_t)(*(uint32_t *)(self + 0x18)), (uint64_t)(valueIn));
+  (*reinterpret_cast<const StoredCallback1*>((*value1 + 0x60)))((uint64_t)(value1), (uint64_t)(*(uint32_t *)(self + 0x18)), valueIn);
 }
 }   // namespace ns_StructArrayImplementation_Object_assign_float_int
 
@@ -11405,7 +11405,7 @@ uint64_t ArrayOfTuplesImplementation_View_getClass(View* self)
     value3 = hkTypeManager_Type_getTypeName((uint64_t)(destination2));
 
 
-    value3 = (*reinterpret_cast<const StoredCallback2*>((value1 + 0x50)))((uint64_t)(self->m_owner->m_world), (uint64_t)(value3));
+    value3 = (*reinterpret_cast<const StoredCallback2*>((value1 + 0x50)))((uint64_t)(self->m_owner->m_world), value3);
     return value3;
   }
   return 0;

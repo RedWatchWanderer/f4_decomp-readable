@@ -134,9 +134,9 @@ void hkxVertexBuffer::copy(hkxVertexBuffer const & other, bool resize)
     uint8_t * a1 = (uint8_t *)&other;
     uint32_t v2;
 
-    bool v1 = hkxVertexDescription_operator_eq((uint8_t *)(self + 0x78),(uint8_t *)(a1 + 0x78)) ;
+    bool v1 = hkxVertexDescription_operator_eq(self + 0x78,a1 + 0x78) ;
     if (resize) {
-        ((hkxVertexBuffer *)(self))->setNumVertices(*(int *)(a1 + 0x60), *(hkxVertexDescription const *)((uint8_t *)(self + 0x78)));
+        ((hkxVertexBuffer *)(self))->setNumVertices(*(int *)(a1 + 0x60), *(hkxVertexDescription const *)(self + 0x78));
     }
     if (v1) {
         v2 = *(uint32_t *)(self + 0x60);

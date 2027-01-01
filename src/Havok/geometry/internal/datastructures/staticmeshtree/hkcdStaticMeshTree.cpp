@@ -622,7 +622,7 @@ void hkcdStaticMeshTreeBase::setSectionFilter(hkArray<unsigned int, hkContainerH
 {
     int off = section * 8;
     unsigned int* data = filter.m_data + (long long)off;
-    int n = *(uint8_t*)((uint8_t*)m_sections.m_data + (uint64_t)section * 96 + 0x50);
+    int n = *((uint8_t*)m_sections.m_data + (uint64_t)section * 96 + 0x50);
     unsigned int value = enable ? 3u : 0u;
     for (int i = 0; i < n; i++)
     {

@@ -101,8 +101,8 @@ uint64_t hkXmlTagfileReader_readHeader(uint64_t argument1,uint64_t argument2,uin
 {
   uint8_t buffer148 [320];
 
-  Reader_ctor_hkXmlTagfileReader((uint64_t)(buffer148), (uint64_t)(argument3), (uint64_t)(0));
-  Reader_readHeader_hkXmlTagfile((uint64_t)(buffer148), (uint64_t)(argument2), (uint64_t)(argument4));
+  Reader_ctor_hkXmlTagfileReader((uint64_t)(buffer148), argument3, (uint64_t)(0));
+  Reader_readHeader_hkXmlTagfile((uint64_t)(buffer148), argument2, argument4);
   Reader_dtor_hkXmlTagfileReader((uint64_t)(buffer148));
   return argument2;
 }
@@ -2149,7 +2149,7 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void ReferenceInfo_operator_new(void)
 {
-  int64_t value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
                      (*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x28);
 }
 }   // namespace ns_ReferenceInfo_operator_new

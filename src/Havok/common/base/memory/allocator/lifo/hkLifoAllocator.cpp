@@ -223,7 +223,7 @@ void hkLifoAllocator_blockFree(hkLifoAllocator* allocator, void* p, int numBytes
 {
     int32_t alignedSize = (int32_t)((numBytesIn + 0xF) & 0xFFFFFFF0);
 
-    if ((int32_t)numBytesIn <= allocator->m_slabSize)
+    if (numBytesIn <= allocator->m_slabSize)
     {
         if ((char*)p + alignedSize == allocator->m_cur && allocator->m_firstNonLifoEnd != p)
         {

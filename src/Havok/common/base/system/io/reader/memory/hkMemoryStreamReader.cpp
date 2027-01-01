@@ -52,7 +52,7 @@ int hkMemoryStreamReader_read(int64_t self,uint64_t buf,int nbytes)
   if (bufCurrent < nbytes) {
     value2 = bufCurrent;
   }
-  hkString_memCpy((uint64_t)(buf), (uint64_t)((int64_t)((fields::hkMemoryStreamReader *)self)->m_bufCurrent + *(int64_t *)&((fields::hkMemoryStreamReader *)self)->m_buf), (uint32_t)(value2));
+  hkString_memCpy(buf, (uint64_t)((int64_t)((fields::hkMemoryStreamReader *)self)->m_bufCurrent + *(int64_t *)&((fields::hkMemoryStreamReader *)self)->m_buf), (uint32_t)(value2));
   ((fields::hkMemoryStreamReader *)self)->m_bufCurrent += value2;
   if ((value2 == 0) && (nbytes != 0)) {
     *(uint8_t *)&((fields::hkMemoryStreamReader *)self)->m_hitEof_m_bool = 1;

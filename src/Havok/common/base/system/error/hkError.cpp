@@ -200,7 +200,7 @@ void Object::hkReferenceCountError(void* why)
     void* result11 = hkOstream_operator_shl_char_2(result10, " * In a multithreaded environment, what is the hkReferencedObject lock mode you use (see setLockMode())?\n");
     void* result12 = hkOstream_operator_shl_char_2(result11, " * Is this a valid object?\n");
     hkOstream_operator_shl_char_2(result12, " * Do you have more than 32768 references? (unlikely)\n");
-    int result14 = hkError_messageError(0x2c66f2d8, assertBuf, (const char *)("System\\Error\\hkError.cpp"), 0x26);
+    int result14 = hkError_messageError(0x2c66f2d8, assertBuf, "System\\Error\\hkError.cpp", 0x26);
     if (result14)
     {
         __debugbreak();

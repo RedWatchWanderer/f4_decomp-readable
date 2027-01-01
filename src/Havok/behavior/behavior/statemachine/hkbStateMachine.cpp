@@ -252,12 +252,12 @@ void hkbStateMachine::deactivate(void* context)
         this->m_delayedTransitions_m_size = 0;
         hkbStateMachine_sendCurrentStateOnExit(this, context);
         Object3* sub = (Object3*)&this->m100;
-        if ((int)(sub->mc & 0x3fffffff) < 0)
+        if ((sub->mc & 0x3fffffff) < 0)
         {
             hkArrayUtil_reserve(&tmp, hkContainerHeapAllocator_s_alloc, sub, 0, 1);
         }
         Object4* sub2 = (Object4*)&this->m110;
-        if ((int)(sub2->mc & 0x3fffffff) < 0)
+        if ((sub2->mc & 0x3fffffff) < 0)
         {
             hkArrayUtil_reserve(&tmp, hkContainerHeapAllocator_s_alloc, sub2, 0, 1);
         }
@@ -1162,7 +1162,7 @@ namespace ns_hkbStateMachine_TransitionInfoArray_ctor {
 
 struct hkArray_hkbStateMachine_TransitionInfo
 {
-    hkArray_hkbStateMachine_TransitionInfo() : m_data(0), m_size(0), m_capacityAndFlags((uint32_t)0x80000000) {}
+    hkArray_hkbStateMachine_TransitionInfo() : m_data(0), m_size(0), m_capacityAndFlags(0x80000000) {}
 
     uint64_t m_data;   // 00
     uint32_t m_size;   // 08
@@ -2188,7 +2188,7 @@ void hkbStateMachine::StateInfo::onEnter(const hkbContext& context, hkbStateMach
 	}
 	for (int i = 0; i < m_listeners.getSize(); i++)
 	{
-		m_listeners[(int)i]->onEnterImplementation(context, sm);
+		m_listeners[i]->onEnterImplementation(context, sm);
 	}
 }
 }   // namespace ns_hkbStateMachine_StateInfo_onEnter
@@ -2940,7 +2940,7 @@ void hkbStateMachine::StateInfo::onExit(const hkbContext& context, hkbStateMachi
 	}
 	for (int i = 0; i < m_listeners.getSize(); i++)
 	{
-		m_listeners[(int)i]->onExitImplementation(context, sm);
+		m_listeners[i]->onExitImplementation(context, sm);
 	}
 }
 }   // namespace ns_hkbStateMachine_StateInfo_onExit
@@ -5194,9 +5194,9 @@ const hkbBehaviorGraph::StateMachineInfo* hkbStateMachine::getNestedStateMachine
 uint8_t* hkbStateMachine_getCurrentActiveChild(uint8_t* self)
 {
     if ((int32_t)*(uint32_t *)&((fields::hkbStateMachine *)self)->m_activeTransitions_m_size > 0) {
-        return (uint8_t*)*(uint64_t*)(((uint8_t*)(uint8_t*)*(uint64_t *)&((fields::hkbStateMachine *)self)->m_activeTransitions_m_data + ((uint64_t)(int64_t)(int32_t)(*(uint32_t *)&((fields::hkbStateMachine *)self)->m_activeTransitions_m_size - 1) + ((uint64_t)(int64_t)(int32_t)(*(uint32_t *)&((fields::hkbStateMachine *)self)->m_activeTransitions_m_size - 1) * (uint64_t)4)) * 8));
+        return (uint8_t*)*(uint64_t*)(((uint8_t*)*(uint64_t *)&((fields::hkbStateMachine *)self)->m_activeTransitions_m_data + ((uint64_t)(int64_t)(int32_t)(*(uint32_t *)&((fields::hkbStateMachine *)self)->m_activeTransitions_m_size - 1) + ((uint64_t)(int64_t)(int32_t)(*(uint32_t *)&((fields::hkbStateMachine *)self)->m_activeTransitions_m_size - 1) * (uint64_t)4)) * 8));
     } else {
-        return (uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(((uint8_t*)(uint8_t*)*(uint64_t *)&((fields::hkbStateMachine *)self)->m_states_m_data + ((uint64_t)(uint32_t)((fields::hkbStateMachine *)self)->m_sCurrentStateIndexAndEntered >> (uint8_t)0x1) * 8)) + 0x58);
+        return (uint8_t*)*(uint64_t*)((uint8_t*)*(uint64_t*)(((uint8_t*)*(uint64_t *)&((fields::hkbStateMachine *)self)->m_states_m_data + ((uint64_t)(uint32_t)((fields::hkbStateMachine *)self)->m_sCurrentStateIndexAndEntered >> (uint8_t)0x1) * 8)) + 0x58);
     }
 }
 
@@ -6162,7 +6162,7 @@ template<class T, class I, class A> struct hkLocalPointerMap {
 typedef hkLocalPointerMap<hkbStateMachine::TransitionInfo*, int, hkContainerHeapAllocator> Map;
 Map::~hkLocalPointerMap() {
     hkMapBase_clearAndDeallocate_uint64(this, hkContainerHeapAllocator_s_alloc);
-    int n = ((int)m_numData + 0x7f) & 0xffffff80;
+    int n = (m_numData + 0x7f) & 0xffffff80;
     void* p = m_data;
     hkLifoAllocator* a = (hkLifoAllocator*)imp_TlsGetValue(hkMemoryRouter_s_memoryRouter);
     int rounded = (n + 0xf) & 0xfffffff0;
@@ -8031,7 +8031,7 @@ uint64_t hkMapBase_getWithDefault_uint64(uint64_t, uint64_t, uint64_t);
 uint64_t hkbBehaviorGraph_getBehaviorTemplateFromStateMachineTemplate(int64_t self,uint64_t stateMachineTemplate)
 
 {
-  int uint = (int)(hkMapBase_getWithDefault_uint64((uint64_t)(*(int64_t *)&((fields::hkbBehaviorGraph *)self)->m_globalTransitionData_m_pntr + 0x30),(uint64_t)(stateMachineTemplate),(uint64_t)(0xffffffffffffffff)));
+  int uint = (int)(hkMapBase_getWithDefault_uint64((uint64_t)(*(int64_t *)&((fields::hkbBehaviorGraph *)self)->m_globalTransitionData_m_pntr + 0x30),stateMachineTemplate,0xffffffffffffffff));
   return *(uint64_t *)
           (*(int64_t *)(*(int64_t *)&((fields::hkbBehaviorGraph *)self)->m_globalTransitionData_m_pntr + 0x10) + 8 + (int64_t)uint * 0x30);
 }

@@ -370,13 +370,13 @@ void hknpHBPUpdateTreeTask::process()
     void* body = *(void**)(bp + index * 8 + 0x10);
     if (*(int*)((uint8_t*)body + 0x28) > 0)
     {
-        if (*(uint8_t*)(bp + index + 0x50) != 0)
+        if (*(bp + index + 0x50) != 0)
         {
             hknpHybridBroadPhase_updateVolatileTree(bp, *(void**)((uint8_t*)tree + 0x10), index);
         }
         else
         {
-            if (*(uint8_t*)(bp + index + 0x58) != 0)
+            if (*(bp + index + 0x58) != 0)
             {
                 hknpHybridBroadPhase_updateNonVolatileTree(bp, *(void**)((uint8_t*)tree + 0x10), index, 0);
             }
@@ -1507,7 +1507,7 @@ void hknpHBPTreeVsTreeTask_getName(int64_t self,uint64_t nameOut)
 {
   int64_t value2 = (int64_t)(((fields::hknpHBPTreeVsTreeTask *)self)->m_treePairIndex * 2);
   int64_t value1 = *(int64_t *)(*(int64_t *)(*(int64_t *)&((fields::hknpHBPTreeVsTreeTask *)self)->m_context + 8) + 0x68);
-  hkStringBuf_printf((uint64_t)(nameOut), (uint64_t)("Broad phase: Collide layers %i vs %i"), (uint64_t)(*(uint32_t *)(value1 + value2 * 4)), (uint64_t)(*(uint32_t *)(value1 + 4 + value2 * 4)));
+  hkStringBuf_printf(nameOut, (uint64_t)("Broad phase: Collide layers %i vs %i"), (uint64_t)(*(uint32_t *)(value1 + value2 * 4)), (uint64_t)(*(uint32_t *)(value1 + 4 + value2 * 4)));
 }
 
 // @f4 0x14191cad0  Havok/physics/internal/collide/broadphase/hybrid/hknpHybridBroadPhaseTasks.cpp:34

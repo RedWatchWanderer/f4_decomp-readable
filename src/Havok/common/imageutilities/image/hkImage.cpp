@@ -19,7 +19,7 @@ namespace ns_hkImage_Descriptor_ctor {
 
 struct hkArray_hkImage_ChannelInfo
 {
-    hkArray_hkImage_ChannelInfo() : m_data(0), m_size(0), m_capacityAndFlags((uint32_t)0x80000000) {}
+    hkArray_hkImage_ChannelInfo() : m_data(0), m_size(0), m_capacityAndFlags(0x80000000) {}
 
     uint64_t m_data;   // 00
     uint32_t m_size;   // 08
@@ -182,12 +182,12 @@ extern void hkDefaultImage_ctor(uint64_t, uint64_t);
 
 void hkImage_createImage(uint64_t imageInfo)
 {
-  int64_t value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
   value1 = (uint64_t)(*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x38);
   if (value1 == 0) {
     return;
   }
-  hkDefaultImage_ctor((uint64_t)(value1), (uint64_t)(imageInfo));
+  hkDefaultImage_ctor((uint64_t)(value1), imageInfo);
 }
 }   // namespace ns_hkImage_createImage
 

@@ -203,12 +203,12 @@ extern void hkbEventDrivenModifier_ctor_2(uint64_t, uint64_t);
 
 void hkbEventDrivenModifier_cloneNode(uint64_t self)
 {
-  int64_t value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
   value1 = (uint64_t)(*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x70);
   if (value1 == 0) {
     return;
   }
-  hkbEventDrivenModifier_ctor_2((uint64_t)(value1), (uint64_t)(self));
+  hkbEventDrivenModifier_ctor_2((uint64_t)(value1), self);
 }
 }   // namespace ns_hkbEventDrivenModifier_cloneNode
 
@@ -270,7 +270,7 @@ void hkbEventDrivenModifier_predictiveModify(int64_t self,uint64_t context)
   if (((fields::hkbEventDrivenModifier *)self)->m_isActive_m_bool == '\0') {
     return;
   }
-  hkbModifierUtils_modify((uint64_t)(context), (uint64_t)(*(uint64_t *)&((fields::hkbEventDrivenModifier *)self)->m_modifier_m_pntr));
+  hkbModifierUtils_modify(context, *(uint64_t *)&((fields::hkbEventDrivenModifier *)self)->m_modifier_m_pntr);
 }
 
 // @f4 0x141ed3ab0  Havok/behavior/behavior/modifier/eventdriven/hkbEventDrivenModifier.cpp:41

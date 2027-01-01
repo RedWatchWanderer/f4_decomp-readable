@@ -1707,7 +1707,7 @@ int hknpHybridAabbTree<unsigned int,unsigned int,hkAabb16>::leafLeafCollision(Le
 #ifdef __clang__
 	_mm_store_sd((double*)&intersectionAabb, _mm_castsi128_pd(vmax));   // the lower half only: the upper one keeps the smaller maximum
 #else
-	*(__m128i*)&intersectionAabb = _mm_castpd_si128(_mm_load_sd((const double*)&vmax));
+	*&intersectionAabb = _mm_castpd_si128(_mm_load_sd((const double*)&vmax));
 #endif
 	hkAabb16 reducedA[31];
 	const unsigned short* im = (const uint16_t*)&intersectionAabb;

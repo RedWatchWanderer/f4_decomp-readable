@@ -45,7 +45,7 @@ void hkbBehaviorGraph_updateActiveNodes(int64_t self,int64_t *context)
   }
   if ((HK_flyingcolors_behavior != '\0') || (hkbProcessFlyingColors_hkbBehaviorInternal((uint64_t)(&HK_flyingcolors_behavior)), HK_flyingcolors_behavior != '\0')) {
     *(uint32_t *)(*(int64_t *)&((fields::hkbBehaviorGraph *)self)->m_activeNodes + 8) = 0;
-    hkbUtils_collectActiveNodes((uint64_t)(context), (uint64_t)(*(uint64_t *)&((fields::hkbBehaviorGraph *)self)->m_activeNodes));
+    hkbUtils_collectActiveNodes((uint64_t)(context), *(uint64_t *)&((fields::hkbBehaviorGraph *)self)->m_activeNodes);
     hkbBehaviorGraph_cleanupOrphanedNodes((uint64_t)(self));
     *(uint8_t *)&((fields::hkbBehaviorGraph *)self)->m_updateActiveNodes_m_bool = 0;
     hkbBehaviorGraph_discardUnusedStateListenerClones((uint64_t)(self));
@@ -140,7 +140,7 @@ extern "C" int hkbProcessFlyingColors(hkBool& flyingColors) {
         return 1;
     }
 
-    bool isEval = (static_cast<uint32_t>(rawVal) >> 31) & 1;
+    bool isEval = (rawVal >> 31) & 1;
 
     const char* dot = findChar(keycode, '.');
     if (!dot) {
@@ -155,7 +155,7 @@ extern "C" int hkbProcessFlyingColors(hkBool& flyingColors) {
     }
 
     const char* clientID = dot + 1;
-    int expiryVal = static_cast<int>((static_cast<uint32_t>(rawVal) ^ 0xeeb647bdu) & 0x7fffffffu);
+    int expiryVal = static_cast<int>((rawVal ^ 0xeeb647bdu) & 0x7fffffffu);
 
     if (isEval) {
         int64_t currentTime = hkGetSystemTime() >> 8;
@@ -212,7 +212,7 @@ extern "C" int hkbProcessFlyingColors(hkBool& flyingColors) {
         }
         total ^= 0xeeb647bdu;
         total &= 0x7fffffffu;
-        if (static_cast<uint32_t>(clientHash) != total) {
+        if (clientHash != total) {
             hkErrorMessage("Product:hkb Key Code is invalid or is for a different product version.\nPlease contact Havok.com\nNo simulation possible.");
             return 1;
         }

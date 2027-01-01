@@ -106,7 +106,7 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 void hkReferencedObject_lockAll(void)
 {
   int64_t value1 = hkSingleton_hkReferencedObjectLock_s_instance;
-  int64_t value2 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  int64_t value2 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
   if (*(int *)(value2 + 0x78) == 0x23df4554) {
     ++*(int *)(value1 + 0x14);
     return;

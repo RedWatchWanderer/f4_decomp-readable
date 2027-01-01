@@ -28,7 +28,7 @@ uint64_t hkTrackerSnapshotUtil_createSnapshot_hkMemoryAllocator(uint64_t mem)
 {
   uint8_t buffer98 [144];
 
-  hkTrackerSnapshot_ctor_hkMemoryAllocator((uint64_t)(buffer98), (uint64_t)(mem));
+  hkTrackerSnapshot_ctor_hkMemoryAllocator((uint64_t)(buffer98), mem);
   uint64_t value1 = makeSnapshot((uint64_t)(buffer98));
   hkTrackerSnapshot_dtor((uint64_t)(buffer98));
   return value1;

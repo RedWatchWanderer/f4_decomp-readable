@@ -42,8 +42,8 @@ hkClass* hkClass_ctor(hkClass* apThis, unsigned __int64 className, unsigned __in
 	apThis->m_numDeclaredMembers = (unsigned int)numMembers;
 	apThis->m_defaults = defaults;
 	apThis->m_attributes = attrs;
-	apThis->m_flags = (unsigned int)flags;
-	apThis->m_describedVersion = (unsigned int)version;
+	apThis->m_flags = flags;
+	apThis->m_describedVersion = version;
 	return apThis;
 }
 }   // namespace ns_hkClass_ctor

@@ -21,10 +21,10 @@ extern uint64_t hkInspectProcess_ctor(uint64_t, uint64_t);
 
 int64_t hkInspectProcess_create(uint64_t contexts)
 {
-  int64_t value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
   value1 = (uint64_t)(*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x60);
   if (value1 != 0) {
-    value1 = hkInspectProcess_ctor((uint64_t)(value1), (uint64_t)(contexts));
+    value1 = hkInspectProcess_ctor((uint64_t)(value1), contexts);
     if (value1 != 0) {
       return value1 + 0x10;
     }
@@ -371,7 +371,7 @@ uint64_t hkInspectProcess_addTopLevelObject(int64_t self,uint64_t ptr,int64_t kl
   char *value2;
   uint8_t buffer8 [8];
 
-  hkOArchive_write32u((uint64_t)(*(uint64_t *)&((fields::hkInspectProcess *)self)->m_outStream), (uint64_t)(0x19));
+  hkOArchive_write32u(*(uint64_t *)&((fields::hkInspectProcess *)self)->m_outStream, (uint64_t)(0x19));
   int64_t value3 = klass;
   if ((*(int64_t *)(*(int64_t *)&((fields::hkInspectProcess *)self)->m_vdb + 0x70) != 0) &&
      (value2 = (char *)hkClass_hasVtable((uint64_t)(klass), (uint64_t)(buffer8)), *value2 != '\0')) {
@@ -381,10 +381,10 @@ uint64_t hkInspectProcess_addTopLevelObject(int64_t self,uint64_t ptr,int64_t kl
       value3 = klass;
     }
   }
-  hkOArchive_write8u((uint64_t)(*(uint64_t *)&((fields::hkInspectProcess *)self)->m_outStream), (uint8_t)(0x21));
-  hkOArchive_write64u((uint64_t)(*(uint64_t *)&((fields::hkInspectProcess *)self)->m_outStream), (uint64_t)(ptr));
-  hkOArchive_write64u((uint64_t)(*(uint64_t *)&((fields::hkInspectProcess *)self)->m_outStream), (uint64_t)(value3));
-  hkOArchive_write64u((uint64_t)(*(uint64_t *)&((fields::hkInspectProcess *)self)->m_outStream), (uint64_t)(tag));
+  hkOArchive_write8u(*(uint64_t *)&((fields::hkInspectProcess *)self)->m_outStream, (uint8_t)(0x21));
+  hkOArchive_write64u(*(uint64_t *)&((fields::hkInspectProcess *)self)->m_outStream, ptr);
+  hkOArchive_write64u(*(uint64_t *)&((fields::hkInspectProcess *)self)->m_outStream, (uint64_t)(value3));
+  hkOArchive_write64u(*(uint64_t *)&((fields::hkInspectProcess *)self)->m_outStream, tag);
   return 0x19;
 }
 }   // namespace ns_hkInspectProcess_addTopLevelObject

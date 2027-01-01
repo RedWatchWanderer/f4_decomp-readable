@@ -17,8 +17,8 @@ struct hkbAssetLoader {
 
 void hkbAssetLoader_loadUniqueAsset(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(self))));
-    ((hkbAssetLoader*)((__int64)(self)))->loadAsset();
+    (*(__int64*)((char*)(self)));
+    ((hkbAssetLoader*)(self))->loadAsset();
 }
 }   // namespace ns_hkbAssetLoader_loadUniqueAsset
 
@@ -36,7 +36,7 @@ struct hkbAssetLoader {
 
 void hkbAssetLoader_unloadUniqueAsset(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(self))));
-    ((hkbAssetLoader*)((__int64)(self)))->unloadAsset();
+    (*(__int64*)((char*)(self)));
+    ((hkbAssetLoader*)(self))->unloadAsset();
 }
 }   // namespace ns_hkbAssetLoader_unloadUniqueAsset

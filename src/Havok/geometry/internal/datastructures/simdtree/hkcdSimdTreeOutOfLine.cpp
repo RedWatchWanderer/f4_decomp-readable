@@ -1463,7 +1463,7 @@ namespace hkcdSimdTreeUtils
         static __forceinline int compactAndCount(hkIntVectorParameter data, hkVector4ComparisonMask::Mask mask, hkIntVector& out)
         {
             out.m_quad = _mm_shuffle_epi8(data.m_quad, hkcdSimdTreeUtils_CompactAndCount_SSE_Base_g_compactVectorTable[mask]);
-            return static_cast<int>(_mm_popcnt_u32(mask));
+            return _mm_popcnt_u32(mask);
         }
 
         static __forceinline int compactAndCount(hkIntVectorParameter data, hkVector4fComparisonParameter cmp, hkIntVector& out)
@@ -1658,7 +1658,7 @@ namespace hkcdSimdTreeUtils
         static __forceinline int compactAndCount(hkIntVectorParameter data, hkVector4ComparisonMask::Mask mask, hkIntVector& out)
         {
             out.m_quad = _mm_shuffle_epi8(data.m_quad, hkcdSimdTreeUtils_CompactAndCount_SSE_Base_g_compactVectorTable[mask]);
-            return static_cast<int>(_mm_popcnt_u32(mask));
+            return _mm_popcnt_u32(mask);
         }
 
         static __forceinline int compactAndCount(hkIntVectorParameter data, hkVector4fComparisonParameter cmp, hkIntVector& out)
@@ -1853,7 +1853,7 @@ namespace hkcdSimdTreeUtils
         static __forceinline int compactAndCount(hkIntVectorParameter data, hkVector4ComparisonMask::Mask mask, hkIntVector& out)
         {
             out.m_quad = _mm_shuffle_epi8(data.m_quad, hkcdSimdTreeUtils_CompactAndCount_SSE_Base_g_compactVectorTable[mask]);
-            return static_cast<int>(_mm_popcnt_u32(mask));
+            return _mm_popcnt_u32(mask);
         }
 
         static __forceinline int compactAndCount(hkIntVectorParameter data, hkVector4fComparisonParameter cmp, hkIntVector& out)
@@ -2048,7 +2048,7 @@ namespace hkcdSimdTreeUtils
         static __forceinline int compactAndCount(hkIntVectorParameter data, hkVector4ComparisonMask::Mask mask, hkIntVector& out)
         {
             out.m_quad = _mm_shuffle_epi8(data.m_quad, hkcdSimdTreeUtils_CompactAndCount_SSE_Base_g_compactVectorTable[mask]);
-            return static_cast<int>(_mm_popcnt_u32(mask));
+            return _mm_popcnt_u32(mask);
         }
 
         static __forceinline int compactAndCount(hkIntVectorParameter data, hkVector4fComparisonParameter cmp, hkIntVector& out)
@@ -2235,7 +2235,7 @@ namespace hkcdSimdTreeUtils
         static __forceinline int compactAndCount(hkIntVectorParameter data, hkVector4ComparisonMask::Mask mask, hkIntVector& out)
         {
             out.m_quad = _mm_shuffle_epi8(data.m_quad, hkcdSimdTreeUtils_CompactAndCount_SSE_Base_g_compactVectorTable[mask]);
-            return static_cast<int>(_mm_popcnt_u32(mask));
+            return _mm_popcnt_u32(mask);
         }
 
         static __forceinline int compactAndCount(hkIntVectorParameter data, hkVector4fComparisonParameter cmp, hkIntVector& out)
@@ -2378,7 +2378,7 @@ namespace hkcdSimdTreeUtils
         static __forceinline int compactAndCount(hkIntVectorParameter data, hkVector4ComparisonMask::Mask mask, hkIntVector& out)
         {
             out.m_quad = _mm_shuffle_epi8(data.m_quad, hkcdSimdTreeUtils_CompactAndCount_SSE_Base_g_compactVectorTable[mask]);
-            return static_cast<int>(_mm_popcnt_u32(mask));
+            return _mm_popcnt_u32(mask);
         }
 
         static __forceinline int compactAndCount(hkIntVectorParameter data, hkVector4fComparisonParameter cmp, hkIntVector& out)
@@ -2521,7 +2521,7 @@ namespace hkcdSimdTreeUtils
         static __forceinline int compactAndCount(hkIntVectorParameter data, hkVector4ComparisonMask::Mask mask, hkIntVector& out)
         {
             out.m_quad = _mm_shuffle_epi8(data.m_quad, hkcdSimdTreeUtils_CompactAndCount_SSE_Base_g_compactVectorTable[mask]);
-            return static_cast<int>(_mm_popcnt_u32(mask));
+            return _mm_popcnt_u32(mask);
         }
 
         static __forceinline int compactAndCount(hkIntVectorParameter data, hkVector4fComparisonParameter cmp, hkIntVector& out)
@@ -2664,7 +2664,7 @@ namespace hkcdSimdTreeUtils
         static __forceinline int compactAndCount(hkIntVectorParameter data, hkVector4ComparisonMask::Mask mask, hkIntVector& out)
         {
             out.m_quad = _mm_shuffle_epi8(data.m_quad, hkcdSimdTreeUtils_CompactAndCount_SSE_Base_g_compactVectorTable[mask]);
-            return static_cast<int>(_mm_popcnt_u32(mask));
+            return _mm_popcnt_u32(mask);
         }
 
         static __forceinline int compactAndCount(hkIntVectorParameter data, hkVector4fComparisonParameter cmp, hkIntVector& out)

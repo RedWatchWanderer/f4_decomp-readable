@@ -89,7 +89,7 @@ hkOArchive* hkOArchive_ctor_hkArray(hkOArchive* apArg1, void* arr, unsigned char
     apArg1->m0 = hkOArchive_vftable;
     (&apArg1->m_writer)[0] = 0;
     apArg1->m_byteSwap = bs;
-    Object2* result = (Object2*)(TlsGetValue(hkMemoryRouter_s_memoryRouter, arr, bs));
+    Object2* result = TlsGetValue(hkMemoryRouter_s_memoryRouter, arr, bs);
     void* result2 = result->m58->blockAlloc(0 + 0x28);
     void* value4 = 0;
     if (result2 != 0)

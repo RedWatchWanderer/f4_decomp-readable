@@ -485,12 +485,12 @@ extern void hkbEvaluateExpressionModifier_ctor(uint64_t, uint64_t);
 
 void hkbEvaluateExpressionModifier_cloneNode(uint64_t self)
 {
-  int64_t value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
   value1 = (uint64_t)(*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x78);
   if (value1 == 0) {
     return;
   }
-  hkbEvaluateExpressionModifier_ctor((uint64_t)(value1), (uint64_t)(self));
+  hkbEvaluateExpressionModifier_ctor((uint64_t)(value1), self);
 }
 }   // namespace ns_hkbEvaluateExpressionModifier_cloneNode
 
@@ -661,8 +661,8 @@ int hkbEvaluateExpressionModifier_getEventId(int64_t behavior,uint64_t name)
   int64_t value4 = (int64_t)*(int *)(value1 + 0x18);
   if (0 < value4) {
     do {
-      strCmp = (int)hkString_strCmp((uint64_t)(name), (uint64_t)(*(uint64_t *)(*(int64_t *)(value1 + 0x10) + index2 * 8) &
-                                    0xfffffffffffffffe));
+      strCmp = (int)hkString_strCmp(name, *(uint64_t *)(*(int64_t *)(value1 + 0x10) + index2 * 8) &
+                                    0xfffffffffffffffe);
       if (strCmp == 0) {
         return index;
       }

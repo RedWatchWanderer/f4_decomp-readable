@@ -118,8 +118,8 @@ public:
 class hkbVariableValue {
 public:
   int m_value;
-  template <typename T> T get() const { return static_cast<T>(m_value); }
-  template <typename T> void set(T v) { m_value = static_cast<int>(v); }
+  template <typename T> T get() const { return m_value; }
+  template <typename T> void set(T v) { m_value = v; }
 };
 
 struct hkbVariableInfo {
@@ -302,7 +302,6 @@ void hkbVariableBindingSetUtils::copyVariablesToMembersInternal(hkbSyncVariableS
         variableValues->m_variantVariableValues[variableValues->m_wordVariableValues[variableIndex].m_value];
     hkVtableClassRegistry *reg = hkSingleton_hkVtableClassRegistry_s_instance;
     if (hkString_strCmp(hkClass_getName(reg->getClassFromVirtualInstance(object)), hkClass_getName(b.m_memberClass)) == 0) {
-
       hkReferencedObject **member = static_cast<hkReferencedObject **>(memberDataPtr);
       if (*member != object) {
         if (object) {
@@ -328,7 +327,6 @@ void hkbVariableBindingSetUtils::copyVariablesToMembersInternal(hkbSyncVariableS
       } else {
         *static_cast<hkVector4f *>(memberDataPtr) = variableValues->m_quadVariableValues[value.m_value];
       }
-
     }
     break;
   }
@@ -654,7 +652,7 @@ namespace ns_hkbVariableBindingSetUtils_copyVariableToMemberInternal_int {
 class hkbVariableValue {
 public:
   int m_value;
-  template <typename T> T get() const { return static_cast<T>(m_value); }
+  template <typename T> T get() const { return m_value; }
   template <typename T> void set(T v) { m_value = v; }
 };
 struct hkbVariableBounds { hkbVariableValue m_min, m_max; };

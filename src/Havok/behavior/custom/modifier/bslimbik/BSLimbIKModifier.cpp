@@ -399,12 +399,12 @@ BSLimbIKModifier* BSLimbIKModifier_ctor(BSLimbIKModifier* apThis, Arg1* mod)
 {
 	hkbNode_ctor();
 	apThis->pVtable = hkbModifier_vftable;
-	apThis->m_enable = (unsigned char)mod->m_enable;
+	apThis->m_enable = mod->m_enable;
 	apThis->pVtable = BSLimbIKModifier_vftable;
 	apThis->m_limitAngleDegrees = mod->m_limitAngleDegrees;
 	apThis->m_currentAngle = mod->m_currentAngle;
-	apThis->m_startBoneIndex = (unsigned short)mod->m_startBoneIndex;
-	apThis->m_endBoneIndex = (unsigned short)mod->m_endBoneIndex;
+	apThis->m_startBoneIndex = mod->m_startBoneIndex;
+	apThis->m_endBoneIndex = mod->m_endBoneIndex;
 	apThis->m_gain = mod->m_gain;
 	apThis->m_boneRadius = mod->m_boneRadius;
 	apThis->m_castOffset = mod->m_castOffset;

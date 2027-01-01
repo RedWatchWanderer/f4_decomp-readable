@@ -257,7 +257,7 @@ void hkResourceContainer_tryToResolveLinks(hkResourceContainer* source, void* ma
     uint32_t capacity = handles.m_capacityAndFlags;
     handles.m_size = 0;
     if ((int)capacity >= 0) {
-        hkMemoryAllocator* allocator = reinterpret_cast<hkMemoryAllocator*>(reinterpret_cast<uint8_t*>(&hkContainerHeapAllocator_s_alloc));
+        hkMemoryAllocator* allocator = reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc);
         allocator->bufFree(handles.m_data, (capacity & 0x3fffffff) * 8);
     }
 }
@@ -1117,7 +1117,7 @@ void hkContainerResourceMap_operator_delete(int64_t p)
   int64_t value1;
 
   if (p != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 0x20);
   }
 }
@@ -1208,7 +1208,7 @@ void hkResourceMap_operator_delete(int64_t p)
   int64_t value1;
 
   if (p != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 8);
   }
 }
@@ -1459,7 +1459,7 @@ uint64_t * hkResourceMap_scalar_deleting_dtor(uint64_t *argument1,uint64_t argum
 
   *argument1 = reinterpret_cast<uint64_t>(hkResourceMap_vftable);
   if ((argument2 & 1) != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 8);
   }
   return argument1;

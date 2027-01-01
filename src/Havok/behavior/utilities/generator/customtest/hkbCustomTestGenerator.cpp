@@ -356,12 +356,12 @@ extern void hkbCustomTestGenerator_ctor(uint64_t, uint64_t);
 
 void hkbCustomTestGenerator_cloneNode(uint64_t self)
 {
-  int64_t value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
   value1 = (uint64_t)(*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x690);
   if (value1 == 0) {
     return;
   }
-  hkbCustomTestGenerator_ctor((uint64_t)(value1), (uint64_t)(self));
+  hkbCustomTestGenerator_ctor((uint64_t)(value1), self);
 }
 }   // namespace ns_hkbCustomTestGenerator_cloneNode
 
@@ -782,7 +782,7 @@ struct hkRefPtr_hkbCustomIdSelector
 
 struct hkArray_bool
 {
-    hkArray_bool() : m_data(0), m_size(0), m_capacityAndFlags((uint32_t)0x80000000) {}
+    hkArray_bool() : m_data(0), m_size(0), m_capacityAndFlags(0x80000000) {}
 
     uint64_t m_data;   // 00
     uint32_t m_size;   // 08
@@ -791,7 +791,7 @@ struct hkArray_bool
 
 struct hkArray_hkBool
 {
-    hkArray_hkBool() : m_data(0), m_size(0), m_capacityAndFlags((uint32_t)0x80000000) {}
+    hkArray_hkBool() : m_data(0), m_size(0), m_capacityAndFlags(0x80000000) {}
 
     uint64_t m_data;   // 00
     uint32_t m_size;   // 08
@@ -800,7 +800,7 @@ struct hkArray_hkBool
 
 struct hkArray_char_ptr
 {
-    hkArray_char_ptr() : m_data(0), m_size(0), m_capacityAndFlags((uint32_t)0x80000000) {}
+    hkArray_char_ptr() : m_data(0), m_size(0), m_capacityAndFlags(0x80000000) {}
 
     uint64_t m_data;   // 00
     uint32_t m_size;   // 08
@@ -809,7 +809,7 @@ struct hkArray_char_ptr
 
 struct hkArray_hkStringPtr
 {
-    hkArray_hkStringPtr() : m_data(0), m_size(0), m_capacityAndFlags((uint32_t)0x80000000) {}
+    hkArray_hkStringPtr() : m_data(0), m_size(0), m_capacityAndFlags(0x80000000) {}
 
     uint64_t m_data;   // 00
     uint32_t m_size;   // 08
@@ -818,7 +818,7 @@ struct hkArray_hkStringPtr
 
 struct hkArray_signed_char
 {
-    hkArray_signed_char() : m_data(0), m_size(0), m_capacityAndFlags((uint32_t)0x80000000) {}
+    hkArray_signed_char() : m_data(0), m_size(0), m_capacityAndFlags(0x80000000) {}
 
     uint64_t m_data;   // 00
     uint32_t m_size;   // 08
@@ -827,7 +827,7 @@ struct hkArray_signed_char
 
 struct hkArray_short
 {
-    hkArray_short() : m_data(0), m_size(0), m_capacityAndFlags((uint32_t)0x80000000) {}
+    hkArray_short() : m_data(0), m_size(0), m_capacityAndFlags(0x80000000) {}
 
     uint64_t m_data;   // 00
     uint32_t m_size;   // 08
@@ -836,7 +836,7 @@ struct hkArray_short
 
 struct hkArray_int
 {
-    hkArray_int() : m_data(0), m_size(0), m_capacityAndFlags((uint32_t)0x80000000) {}
+    hkArray_int() : m_data(0), m_size(0), m_capacityAndFlags(0x80000000) {}
 
     uint64_t m_data;   // 00
     uint32_t m_size;   // 08
@@ -845,7 +845,7 @@ struct hkArray_int
 
 struct hkArray_unsigned_char
 {
-    hkArray_unsigned_char() : m_data(0), m_size(0), m_capacityAndFlags((uint32_t)0x80000000) {}
+    hkArray_unsigned_char() : m_data(0), m_size(0), m_capacityAndFlags(0x80000000) {}
 
     uint64_t m_data;   // 00
     uint32_t m_size;   // 08
@@ -854,7 +854,7 @@ struct hkArray_unsigned_char
 
 struct hkArray_unsigned_short
 {
-    hkArray_unsigned_short() : m_data(0), m_size(0), m_capacityAndFlags((uint32_t)0x80000000) {}
+    hkArray_unsigned_short() : m_data(0), m_size(0), m_capacityAndFlags(0x80000000) {}
 
     uint64_t m_data;   // 00
     uint32_t m_size;   // 08
@@ -863,7 +863,7 @@ struct hkArray_unsigned_short
 
 struct hkArray_unsigned_int
 {
-    hkArray_unsigned_int() : m_data(0), m_size(0), m_capacityAndFlags((uint32_t)0x80000000) {}
+    hkArray_unsigned_int() : m_data(0), m_size(0), m_capacityAndFlags(0x80000000) {}
 
     uint64_t m_data;   // 00
     uint32_t m_size;   // 08
@@ -872,7 +872,7 @@ struct hkArray_unsigned_int
 
 struct hkArray_float
 {
-    hkArray_float() : m_data(0), m_size(0), m_capacityAndFlags((uint32_t)0x80000000) {}
+    hkArray_float() : m_data(0), m_size(0), m_capacityAndFlags(0x80000000) {}
 
     uint64_t m_data;   // 00
     uint32_t m_size;   // 08
@@ -881,7 +881,7 @@ struct hkArray_float
 
 struct hkArray_hkbGenerator_ptr
 {
-    hkArray_hkbGenerator_ptr() : m_data(0), m_size(0), m_capacityAndFlags((uint32_t)0x80000000) {}
+    hkArray_hkbGenerator_ptr() : m_data(0), m_size(0), m_capacityAndFlags(0x80000000) {}
 
     uint64_t m_data;   // 00
     uint32_t m_size;   // 08
@@ -890,7 +890,7 @@ struct hkArray_hkbGenerator_ptr
 
 struct hkArray_hkRefPtr_hkbGenerator
 {
-    hkArray_hkRefPtr_hkbGenerator() : m_data(0), m_size(0), m_capacityAndFlags((uint32_t)0x80000000) {}
+    hkArray_hkRefPtr_hkbGenerator() : m_data(0), m_size(0), m_capacityAndFlags(0x80000000) {}
 
     uint64_t m_data;   // 00
     uint32_t m_size;   // 08
@@ -899,7 +899,7 @@ struct hkArray_hkRefPtr_hkbGenerator
 
 struct hkArray_hkbModifier_ptr
 {
-    hkArray_hkbModifier_ptr() : m_data(0), m_size(0), m_capacityAndFlags((uint32_t)0x80000000) {}
+    hkArray_hkbModifier_ptr() : m_data(0), m_size(0), m_capacityAndFlags(0x80000000) {}
 
     uint64_t m_data;   // 00
     uint32_t m_size;   // 08
@@ -908,7 +908,7 @@ struct hkArray_hkbModifier_ptr
 
 struct hkArray_hkRefPtr_hkbModifier
 {
-    hkArray_hkRefPtr_hkbModifier() : m_data(0), m_size(0), m_capacityAndFlags((uint32_t)0x80000000) {}
+    hkArray_hkRefPtr_hkbModifier() : m_data(0), m_size(0), m_capacityAndFlags(0x80000000) {}
 
     uint64_t m_data;   // 00
     uint32_t m_size;   // 08
@@ -917,7 +917,7 @@ struct hkArray_hkRefPtr_hkbModifier
 
 struct hkArray_hkbCustomIdSelector_ptr
 {
-    hkArray_hkbCustomIdSelector_ptr() : m_data(0), m_size(0), m_capacityAndFlags((uint32_t)0x80000000) {}
+    hkArray_hkbCustomIdSelector_ptr() : m_data(0), m_size(0), m_capacityAndFlags(0x80000000) {}
 
     uint64_t m_data;   // 00
     uint32_t m_size;   // 08
@@ -926,7 +926,7 @@ struct hkArray_hkbCustomIdSelector_ptr
 
 struct hkArray_hkRefPtr_hkbCustomIdSelector
 {
-    hkArray_hkRefPtr_hkbCustomIdSelector() : m_data(0), m_size(0), m_capacityAndFlags((uint32_t)0x80000000) {}
+    hkArray_hkRefPtr_hkbCustomIdSelector() : m_data(0), m_size(0), m_capacityAndFlags(0x80000000) {}
 
     uint64_t m_data;   // 00
     uint32_t m_size;   // 08
