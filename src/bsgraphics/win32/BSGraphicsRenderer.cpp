@@ -23079,6 +23079,7 @@ struct RendererData {
 extern __declspec(thread) RendererData* BSGraphics_pCurContext;
 extern __declspec(thread) ID3D11DeviceContext* BSGraphics_pContext;
 extern RendererData* BSGraphics_pDefaultContext;
+inline RendererShadowState& GetRendererShadowState() { return BSGraphics_pCurContext ? BSGraphics_pCurContext->shadowState : BSGraphics_pDefaultContext->shadowState; }
 
 class Renderer {
 public:
@@ -23089,7 +23090,7 @@ public:
 void Renderer::ApplyConstantGroupVS(ConstantGroup* apConstantGroup, ConstantGroupLevel aeLevel)
 {
     // Q14: Select the shadow-state reference rather than the enclosing data pointer.
-    RendererShadowState& rshadowState = BSGraphics_pCurContext ? BSGraphics_pCurContext->shadowState : BSGraphics_pDefaultContext->shadowState;
+    RendererShadowState& rshadowState = GetRendererShadowState();
     if (aeLevel >= CachedGroupCount || apConstantGroup->pBuffer != rshadowState.pVertexConstantBuffer[aeLevel]) {
         BSGraphics_pContext->VSSetConstantBuffers(aeLevel, 1, &apConstantGroup->pBuffer);
         if (aeLevel < CachedGroupCount)

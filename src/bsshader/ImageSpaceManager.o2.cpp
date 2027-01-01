@@ -3205,7 +3205,7 @@ extern ShaderContext* BSGraphics_pDefaultContext;
 
 void BSShader_EndTechnique(BSImagespaceShaderDownsampleDepth* shader);
 
-inline ShaderState& GetShaderState() {
+inline ShaderState& GetRendererShadowState() {
     ShaderContext* context = BSGraphics_pCurContext;
     if (context) {
         return context->state;
@@ -3214,13 +3214,13 @@ inline ShaderState& GetShaderState() {
 }
 
 void BSImagespaceShaderDownsampleDepth_RestoreTechnique(BSImagespaceShaderDownsampleDepth* shader) {
-    ShaderState& samplerState = GetShaderState();
+    ShaderState& samplerState = GetRendererShadowState();
     if (samplerState.samplerMode != 1) {
         samplerState.dirtyFlags |= 0x10;
         samplerState.samplerMode = 1;
     }
 
-    ShaderState& blendState = GetShaderState();
+    ShaderState& blendState = GetRendererShadowState();
     if (blendState.blendMode != 3) {
         blendState.dirtyFlags |= 4;
         blendState.blendMode = 3;
@@ -3262,7 +3262,7 @@ public:
     virtual void RestoreTechnique(uint32_t);
 };
 
-static inline ShaderRenderState& GetState()
+static inline ShaderRenderState& GetRendererShadowState()
 {
     return BSGraphics_pCurContext ? BSGraphics_pCurContext->state : BSGraphics_pDefaultContext->state;
 }
@@ -3271,12 +3271,12 @@ static inline ShaderRenderState& GetState()
 void BSImagespaceShaderSSLRBlurH::RestoreTechnique(uint32_t)
 {
     EndTechnique();
-    ShaderRenderState& a = GetState();
+    ShaderRenderState& a = GetRendererShadowState();
     if (a.depthMode != 1) {
         a.dirtyFlags |= 0x10;
         a.depthMode = 1;
     }
-    ShaderRenderState& b = GetState();
+    ShaderRenderState& b = GetRendererShadowState();
     if (b.blendMode != 3) {
         b.dirtyFlags |= 4;
         b.blendMode = 3;
@@ -3301,18 +3301,19 @@ struct Context {
 
 extern __declspec(thread) Context* BSGraphics_pCurContext;
 extern Context* BSGraphics_pDefaultContext;
+inline RenderState& GetRendererShadowState() { return BSGraphics_pCurContext ? BSGraphics_pCurContext->state : BSGraphics_pDefaultContext->state; }
 
 void BSShader_EndTechnique(void* self);
 
 void BSImagespaceShaderSSLRBlurV_RestoreTechnique(void* self)
 {
     BSShader_EndTechnique(self);
-    RenderState& a = BSGraphics_pCurContext ? BSGraphics_pCurContext->state : BSGraphics_pDefaultContext->state;
+    RenderState& a = GetRendererShadowState();
     if (a.value_d0 != 1) {
         a.dirty |= 0x10;
         a.value_d0 = 1;
     }
-    RenderState& b = BSGraphics_pCurContext ? BSGraphics_pCurContext->state : BSGraphics_pDefaultContext->state;
+    RenderState& b = GetRendererShadowState();
     if (b.value_a8 != 3) {
         b.dirty |= 4;
         b.value_a8 = 3;
@@ -4378,7 +4379,7 @@ struct NiFrustumPlanes {
 };
 extern void BSShadowLight_QClipPlanes(const BSShadowLight *self, unsigned auiMapIndex, NiFrustumPlanes &akPlanes);
 
-static inline DrawState &drawState() {
+static inline DrawState &GetRendererShadowState() {
     return BSGraphics_pCurContext ? BSGraphics_pCurContext->state : BSGraphics_pDefaultContext->state;
 }
 static inline void setConstant(ConstantGroup &group, unsigned slot, const ShaderVector &value) {
@@ -4422,16 +4423,16 @@ void BSImagespaceShaderVLSScatterAccum::SetupGeometry(BSRenderPass *__formal) {
     _mm_store_ps(&proj.rows[2].x, shape->m_kLocal.rows[2]);
     _mm_store_ps(&proj.rows[3].x, shape->m_kLocal.rows[3]);
     __m128 position = light->base.bPointPosition;
-    NiTransform view = drawState().view.transpose();
+    NiTransform view = GetRendererShadowState().view.transpose();
     NiTransform pmat;
-    const __m128 eye = drawState().eye.simd;
+    const __m128 eye = GetRendererShadowState().eye.simd;
     pmat.rows[0] = _mm_load_ps(trans.rows[0].m128_f32);
     pmat.rows[1] = trans.rows[1];
     pmat.rows[2] = trans.rows[2];
     pmat.rows[3] = trans.rows[3];
     pmat.rows[3] = pmat.point(eye);
     proj.storeProduct(view, pmat);
-    const ShaderVector &GlobalViewOrigin = drawState().eye.values;
+    const ShaderVector &GlobalViewOrigin = GetRendererShadowState().eye.values;
     ShaderVector relative = {position.m128_f32[0] - GlobalViewOrigin.x, position.m128_f32[1] - GlobalViewOrigin.y,
                              position.m128_f32[2] - GlobalViewOrigin.z, shape->m_kSpec.r};
     ShaderVector positionType = {relative.x, relative.y, relative.z, 2.0f};
@@ -4486,7 +4487,7 @@ void BSImagespaceShaderVLSScatterAccum::SetupGeometry(BSRenderPass *__formal) {
     if (group.pBuffer)
         BSGraphics_pContext->methods->Unmap(BSGraphics_pContext, group.pBuffer, 0);
     BSGraphics_CheckCurrentThread();
-    DrawState &state = drawState();
+    DrawState &state = GetRendererShadowState();
     if (group.pBuffer != state.pixelConstants) {
         BSGraphics_pContext->methods->PSSetConstantBuffers(BSGraphics_pContext, 2, 1, &group.pBuffer);
         state.pixelConstants = group.pBuffer;
@@ -5126,7 +5127,7 @@ extern void* BSShader_pCurrentPixelShader;
 extern char BSGraphics_gRenderer;
 extern float BSGraphics_Renderer_GetShaderConstantPointer_tmp[];
 
-inline RenderPassState& CurrentPassState()
+inline RenderPassState& GetRendererShadowState()
 {
     return BSGraphics_pCurContext ? BSGraphics_pCurContext->state : BSGraphics_pDefaultContext->state;
 }
@@ -5153,21 +5154,21 @@ bool BSImagespaceShaderSSLRBlurH::SetupTechnique(unsigned int)
         return bok;
     {
         {
-            RenderPassState& state = CurrentPassState();
+            RenderPassState& state = GetRendererShadowState();
             if (state.depthMode != 0) {
                 state.dirty |= 4;
                 state.depthMode = 0;
             }
         }
         {
-            RenderPassState& state = CurrentPassState();
+            RenderPassState& state = GetRendererShadowState();
             if (state.blendMode != 0) {
                 state.dirty |= 0x10;
                 state.blendMode = 0;
             }
         }
         {
-            RenderPassState& state = CurrentPassState();
+            RenderPassState& state = GetRendererShadowState();
             if (state.writeMode != 2) {
                 state.dirty |= 0x10;
                 state.writeMode = 2;
@@ -5184,7 +5185,7 @@ bool BSImagespaceShaderSSLRBlurH::SetupTechnique(unsigned int)
             if (pvertexGroup->pBuffer)
                 BSGraphics_pContext->methods->Unmap(BSGraphics_pContext, pvertexGroup->pBuffer, 0);
             BSGraphics_CheckCurrentThread();
-            RenderPassState& state = CurrentPassState();
+            RenderPassState& state = GetRendererShadowState();
             if (pvertexGroup->pBuffer != state.geometryConstantBuffer) {
                 BSGraphics_pContext->methods->VSSetConstantBuffers(BSGraphics_pContext, 0, 1, &pvertexGroup->pBuffer);
                 state.geometryConstantBuffer = pvertexGroup->pBuffer;
@@ -5192,7 +5193,7 @@ bool BSImagespaceShaderSSLRBlurH::SetupTechnique(unsigned int)
         }
         BSGraphics_RenderTargetManager_SetTextureRenderTarget_BSGraphicsRenderTargetManager(&BSGraphics_gRenderTargetManager, 1, 5, false);
         {
-            RenderPassState& state = CurrentPassState();
+            RenderPassState& state = GetRendererShadowState();
             if (state.addressMode[0] != 0) {
                 state.samplerDirty |= 1;
                 state.addressMode[0] = 0;
@@ -5203,7 +5204,7 @@ bool BSImagespaceShaderSSLRBlurH::SetupTechnique(unsigned int)
             }
         }
         {
-            RenderPassState& state = CurrentPassState();
+            RenderPassState& state = GetRendererShadowState();
             if (state.addressMode[1] != 0) {
                 state.samplerDirty |= 2;
                 state.addressMode[1] = 0;
@@ -5247,7 +5248,7 @@ extern __declspec(thread) RenderPassContext* BSGraphics_pCurContext;
 extern RenderPassContext* BSGraphics_pDefaultContext;
 extern void* BSShader_pCurrentPixelShader;
 
-inline RenderPassState& CurrentPassState()
+inline RenderPassState& GetRendererShadowState()
 {
     return BSGraphics_pCurContext ? BSGraphics_pCurContext->state : BSGraphics_pDefaultContext->state;
 }
@@ -5270,21 +5271,21 @@ bool BSImagespaceShaderSSLRBlurV::SetupTechnique(unsigned int)
         return bok;
     {
         {
-            RenderPassState& state = CurrentPassState();
+            RenderPassState& state = GetRendererShadowState();
             if (state.depthMode != 0) {
                 state.dirty |= 4;
                 state.depthMode = 0;
             }
         }
         {
-            RenderPassState& state = CurrentPassState();
+            RenderPassState& state = GetRendererShadowState();
             if (state.blendMode != 0) {
                 state.dirty |= 0x10;
                 state.blendMode = 0;
             }
         }
         {
-            RenderPassState& state = CurrentPassState();
+            RenderPassState& state = GetRendererShadowState();
             if (state.writeMode != 2) {
                 state.dirty |= 0x10;
                 state.writeMode = 2;
@@ -5293,7 +5294,7 @@ bool BSImagespaceShaderSSLRBlurV::SetupTechnique(unsigned int)
         BSGraphics_RenderTargetManager_SetTextureRenderTarget_BSGraphicsRenderTargetManager(&BSGraphics_gRenderTargetManager, 0, 6, false);
         BSGraphics_RenderTargetManager_SetTextureRenderTarget_BSGraphicsRenderTargetManager(&BSGraphics_gRenderTargetManager, 1, 5, false);
         {
-            RenderPassState& state = CurrentPassState();
+            RenderPassState& state = GetRendererShadowState();
             if (state.addressMode[0] != 0) {
                 state.samplerDirty |= 1;
                 state.addressMode[0] = 0;
@@ -5304,7 +5305,7 @@ bool BSImagespaceShaderSSLRBlurV::SetupTechnique(unsigned int)
             }
         }
         {
-            RenderPassState& state = CurrentPassState();
+            RenderPassState& state = GetRendererShadowState();
             if (state.addressMode[1] != 0) {
                 state.samplerDirty |= 2;
                 state.addressMode[1] = 0;
@@ -5457,7 +5458,7 @@ void BSGraphics_RenderTargetManager_SetTextureDepth_BSGraphicsRenderTargetManage
 void BSGraphics_RenderTargetManager_SetTextureRenderTarget_BSGraphicsRenderTargetManager(void* target, uint32_t slot, uint32_t id, uint32_t flags);
 void BSGraphics_RenderTargetManager_SetCurrentViewportDefault(void* target);
 
-static inline RenderState& State()
+static inline RenderState& GetRendererShadowState()
 {
     if (BSGraphics_pCurContext)
         return BSGraphics_pCurContext->state;
@@ -5468,7 +5469,7 @@ bool BSImagespaceShaderSSLRPrepass_SetupTechnique(void* pass)
 {
     bool bok = BSShader_BeginTechnique(pass, 0, 0, 0, 0);
     if (bok)
-        State().SetRasterMode(BSImagespaceShader_kAlphaBlendWriteMode);
+        GetRendererShadowState().SetRasterMode(BSImagespaceShader_kAlphaBlendWriteMode);
     if (BSShader_pCurrentPixelShader) {
         ConstantGroup* ppixelGroup = BSGraphics_Renderer_GetShaderConstantGroup_PixelShader(&BSGraphics_gRenderer, BSShader_pCurrentPixelShader, BSGraphics::CONSTANT_GROUP_LEVEL_TECHNIQUE);
         if (BSShader_pCurrentPixelShader->sizeSlot != 0xff) {
@@ -5497,23 +5498,23 @@ bool BSImagespaceShaderSSLRPrepass_SetupTechnique(void* pass)
         if (ppixelGroup->pBuffer)
             BSGraphics_pContext->ops->unmap(BSGraphics_pContext, ppixelGroup->pBuffer, 0);
         BSGraphics_CheckCurrentThread();
-        RenderState& state = State();
+        RenderState& state = GetRendererShadowState();
         if (ppixelGroup->pBuffer != state.pixelBuffers[0]) {
             BSGraphics_pContext->ops->pixelBuffer(BSGraphics_pContext, 0, 1, ppixelGroup);
             state.pixelBuffers[0] = ppixelGroup->pBuffer;
         }
-        State().SetDepthMode(0);
-        State().SetAlphaBlend(0);
-        State().SetRasterMode(2);
+        GetRendererShadowState().SetDepthMode(0);
+        GetRendererShadowState().SetAlphaBlend(0);
+        GetRendererShadowState().SetRasterMode(2);
         BSGraphics_RenderTargetManager_SetTextureDepth_BSGraphicsRenderTargetManager(&BSGraphics_gRenderTargetManager, 0, 1);
         BSGraphics_RenderTargetManager_SetTextureRenderTarget_BSGraphicsRenderTargetManager(&BSGraphics_gRenderTargetManager, 1, 0x1b, 0);
         BSGraphics_RenderTargetManager_SetTextureRenderTarget_BSGraphicsRenderTargetManager(&BSGraphics_gRenderTargetManager, 2, 0x1d, 0);
-        State().SetSampler(0, 0, 0);
-        State().SetSampler(1, 0, 0);
-        State().SetSampler(2, 0, 2);
+        GetRendererShadowState().SetSampler(0, 0, 0);
+        GetRendererShadowState().SetSampler(1, 0, 0);
+        GetRendererShadowState().SetSampler(2, 0, 2);
         BSGraphics_RenderTargetManager_SetCurrentViewportDefault(&BSGraphics_gRenderTargetManager);
-        State().SetDepthMode(0);
-        State().SetStencil(0xc, 0);
+        GetRendererShadowState().SetDepthMode(0);
+        GetRendererShadowState().SetStencil(0xc, 0);
     }
     return bok;
 }

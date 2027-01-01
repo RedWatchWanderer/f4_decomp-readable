@@ -2067,10 +2067,11 @@ struct Context {
 
 extern __declspec(thread) Context* BSGraphics_pCurContext;
 extern Context* BSGraphics_pDefaultContext;
+inline RenderState& GetRendererShadowState() { return BSGraphics_pCurContext ? BSGraphics_pCurContext->state : BSGraphics_pDefaultContext->state; }
 
 void BSShaderUtil_GetD3DTransposeFromNi_NiMatrix3(float* kD3D, const float* kNiRot, const NiPoint3* kNiTrans, float fNiScale)
 {
-    RenderState& s = BSGraphics_pCurContext ? BSGraphics_pCurContext->state : BSGraphics_pDefaultContext->state;
+    RenderState& s = GetRendererShadowState();
     kD3D[0] = fNiScale * kNiRot[0];
     kD3D[1] = fNiScale * kNiRot[4];
     kD3D[2] = fNiScale * kNiRot[8];

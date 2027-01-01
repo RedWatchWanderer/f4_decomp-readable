@@ -3053,13 +3053,14 @@ struct Context {
 
 extern __declspec(thread) Context* BSGraphics_pCurContext;
 extern Context* BSGraphics_pDefaultContext;
+inline RenderState& GetRendererShadowState() { return BSGraphics_pCurContext ? BSGraphics_pCurContext->state : BSGraphics_pDefaultContext->state; }
 extern char BSGraphics_gRenderer[];
 
 void BSGraphics_Renderer_UpdateViewPort(void* a, void* state, uint64_t b, uint64_t c, bool flag);
 
 void BSGraphics_RenderTargetManager_SetCurrentViewportForceToRenderTargetDimensions()
 {
-    RenderState& rshadowState = BSGraphics_pCurContext ? BSGraphics_pCurContext->state : BSGraphics_pDefaultContext->state;
+    RenderState& rshadowState = GetRendererShadowState();
     BSGraphics_Renderer_UpdateViewPort(BSGraphics_gRenderer, &rshadowState, 0, 0, true);
 }
 }   // namespace ns_BSGraphics_RenderTargetManager_SetCurrentViewportForceToRenderTargetDimensions

@@ -602,7 +602,7 @@ struct ShaderContext {
 extern __declspec(thread) ShaderContext *BSGraphics_pCurContext;
 extern ShaderContext *BSGraphics_pDefaultContext;
 
-inline TexturePipelineState &CurrentTextureState() {
+inline TexturePipelineState &GetRendererShadowState() {
     return BSGraphics_pCurContext ? BSGraphics_pCurContext->state : BSGraphics_pDefaultContext->state;
 }
 
@@ -618,33 +618,33 @@ void BSDFPrePassShader::SetupMaterial(const MaterialTextures *apMaterial) {
         {
             const TextureResource *resource = apMaterial->slot9 ? apMaterial->slot9->resource : 0;
             void *view = resource ? resource->view : 0;
-            TexturePipelineState &bindings = CurrentTextureState();
+            TexturePipelineState &bindings = GetRendererShadowState();
             bindings.vertex.setResource(9, resource, view, bindings.vertexViewsDirty, bindings.vertexSamplersDirty);
-            TexturePipelineState &samplers = CurrentTextureState();
+            TexturePipelineState &samplers = GetRendererShadowState();
             samplers.vertex.setSampler(9, 3, 1, samplers.vertexSamplersDirty);
         }
         {
             const TextureResource *resource = apMaterial->slot10 ? apMaterial->slot10->resource : 0;
             void *view = resource ? resource->view : 0;
-            TexturePipelineState &bindings = CurrentTextureState();
+            TexturePipelineState &bindings = GetRendererShadowState();
             bindings.vertex.setResource(10, resource, view, bindings.vertexViewsDirty, bindings.vertexSamplersDirty);
-            TexturePipelineState &samplers = CurrentTextureState();
+            TexturePipelineState &samplers = GetRendererShadowState();
             samplers.vertex.setSampler(10, 3, 1, samplers.vertexSamplersDirty);
         }
         {
             const TextureResource *resource = apMaterial->slot11 ? apMaterial->slot11->resource : 0;
             void *view = resource ? resource->view : 0;
-            TexturePipelineState &bindings = CurrentTextureState();
+            TexturePipelineState &bindings = GetRendererShadowState();
             bindings.vertex.setResource(11, resource, view, bindings.vertexViewsDirty, bindings.vertexSamplersDirty);
-            TexturePipelineState &samplers = CurrentTextureState();
+            TexturePipelineState &samplers = GetRendererShadowState();
             samplers.vertex.setSampler(11, 3, 1, samplers.vertexSamplersDirty);
         }
         {
             const TextureResource *resource = apMaterial->slot7 ? apMaterial->slot7->resource : 0;
             void *view = resource ? resource->view : 0;
-            TexturePipelineState &bindings = CurrentTextureState();
+            TexturePipelineState &bindings = GetRendererShadowState();
             bindings.pixel.setResource(7, resource, view, bindings.pixelViewsDirty, bindings.pixelSamplersDirty);
-            TexturePipelineState &samplers = CurrentTextureState();
+            TexturePipelineState &samplers = GetRendererShadowState();
             samplers.pixel.setSampler(7, 3, 1, samplers.pixelSamplersDirty);
         }
     }

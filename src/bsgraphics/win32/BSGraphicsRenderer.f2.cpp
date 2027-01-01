@@ -169,7 +169,7 @@ extern BSGraphics::State BSGraphics_gState;
 extern ShadowSceneNode *BSShaderManager_St;
 extern float fHairPrimSpecScale_uValue_str, fHairPrimSpecPow_uValue_str, fHairPrimSpecShift_uValue_str, fHairSecSpecScale_uValue_str, fHairSecSpecPow_uValue_str, fHairSecSpecShift_uValue_str;
 
-static inline BSGraphics::RendererShadowState &GetShadowState() {
+static inline BSGraphics::RendererShadowState &GetRendererShadowState() {
     return BSGraphics_pCurContext ? BSGraphics_pCurContext->ShadowState : BSGraphics_pDefaultContext->ShadowState;
 }
 static inline NiColor GammaColor(const NiColor &akColor) {
@@ -184,7 +184,7 @@ void BSGraphics::Renderer::SetPerFrameConstants() {
     D3D11_MAPPED_SUBRESOURCE mappedData;
     BSGraphics_pContext->Map(BSGraphics_pCurContext->PerFrameConstantBuffer, 0, D3D11_MAP_WRITE_DISCARD, 0, &mappedData);
     char *pCur = static_cast<char *>(mappedData.pData);
-    RendererShadowState &kState = GetShadowState();
+    RendererShadowState &kState = GetRendererShadowState();
 
     XMMATRIX mtranspose = XMMatrixTranspose(kState.CameraData.kViewMat);
     memcpy_s(pCur, sizeof(XMMATRIX), &mtranspose, sizeof(XMMATRIX));
@@ -225,9 +225,9 @@ void BSGraphics::Renderer::SetPerFrameConstants() {
     mtranspose = XMMatrixTranspose(kState.CameraData.kPreviousViewProjUnjittered);
     memcpy_s(pCur, sizeof(XMMATRIX), &mtranspose, sizeof(XMMATRIX));
     pCur += sizeof(XMMATRIX);
-    memcpy_s(pCur, sizeof(NiPoint3), &GetShadowState().PosAdjust, sizeof(NiPoint3));
+    memcpy_s(pCur, sizeof(NiPoint3), &GetRendererShadowState().PosAdjust, sizeof(NiPoint3));
     pCur += sizeof(NiPoint4);
-    memcpy_s(pCur, sizeof(NiPoint3), &GetShadowState().PreviousPosAdjust, sizeof(NiPoint3));
+    memcpy_s(pCur, sizeof(NiPoint3), &GetRendererShadowState().PreviousPosAdjust, sizeof(NiPoint3));
     pCur += sizeof(NiPoint4);
     mtranspose = XMMatrixTranspose(kState.CameraData.kViewProjUnjittered);
     memcpy_s(pCur, sizeof(XMMATRIX), &mtranspose, sizeof(XMMATRIX));

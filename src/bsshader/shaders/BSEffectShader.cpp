@@ -175,7 +175,7 @@ struct RenderPassContext {
 extern __declspec(thread) RenderPassContext* BSGraphics_pCurContext;
 extern RenderPassContext* BSGraphics_pDefaultContext;
 
-inline RenderPassState& CurrentPassState()
+inline RenderPassState& GetRendererShadowState()
 {
     return BSGraphics_pCurContext ? BSGraphics_pCurContext->state : BSGraphics_pDefaultContext->state;
 }
@@ -191,69 +191,69 @@ void BSEffectShader_RestoreGeometry(BSEffectShader* shader, BSRenderPass* apCurr
 {
     const BSShaderProperty* material = apCurrentPass->pShaderProperty;
     if (((material->ulFlags & (1ULL << 32)) <= 0) && apCurrentPass->eAccumulationHint != 3) {
-        RenderPassState& depth = CurrentPassState();
+        RenderPassState& depth = GetRendererShadowState();
         if (depth.depthMode != 3) {
             depth.dirty |= 4;
             depth.depthMode = 3;
         }
     }
     if (((material->ulFlags & (1ULL << 31)) <= 0)) {
-        RenderPassState& depth = CurrentPassState();
+        RenderPassState& depth = GetRendererShadowState();
         if (depth.depthMode != 3) {
             depth.dirty |= 4;
             depth.depthMode = 3;
         }
     }
     if ((material->ulFlags & (1ULL << 48)) > 0) {
-        RenderPassState& raster = CurrentPassState();
+        RenderPassState& raster = GetRendererShadowState();
         if (raster.rasterState != 0) {
             raster.dirty |= 8;
             raster.rasterState = 0;
         }
     }
     if (shader->uiCurrentTechniqueID & (1u << 9)) {
-        RenderPassState& blend = CurrentPassState();
+        RenderPassState& blend = GetRendererShadowState();
         if (blend.blendMode != 0) {
             blend.dirty |= 16;
             blend.blendMode = 0;
         }
-        RenderPassState& raster = CurrentPassState();
+        RenderPassState& raster = GetRendererShadowState();
         if (raster.depthBias != 0) {
             raster.dirty |= 8;
             raster.depthBias = 0;
         }
-        RenderPassState& depth = CurrentPassState();
+        RenderPassState& depth = GetRendererShadowState();
         if (depth.depthMode != 3) {
             depth.dirty |= 4;
             depth.depthMode = 3;
         }
     }
     if ((apCurrentPass->pShaderProperty->ulFlags & (1ULL << 45)) > 0) {
-        RenderPassState& raster = CurrentPassState();
+        RenderPassState& raster = GetRendererShadowState();
         if (raster.depthBias != 0) {
             raster.dirty |= 8;
             raster.depthBias = 0;
         }
-        RenderPassState& blend = CurrentPassState();
+        RenderPassState& blend = GetRendererShadowState();
         if (blend.blendMode != 0) {
             blend.dirty |= 16;
             blend.blendMode = 0;
         }
     }
     if (shader->uiCurrentTechniqueID & (1u << 30)) {
-        RenderPassState& blend = CurrentPassState();
+        RenderPassState& blend = GetRendererShadowState();
         if (blend.blendMode != 0) {
             blend.dirty |= 16;
             blend.blendMode = 0;
         }
     }
     if (shader->uiCurrentTechniqueID & (3u << 24)) {
-        RenderPassState& blend = CurrentPassState();
+        RenderPassState& blend = GetRendererShadowState();
         if (blend.blendMode != 0) {
             blend.dirty |= 16;
             blend.blendMode = 0;
         }
-        RenderPassState& raster = CurrentPassState();
+        RenderPassState& raster = GetRendererShadowState();
         if (raster.cullMode != 1) {
             raster.dirty |= 8;
             raster.cullMode = 1;

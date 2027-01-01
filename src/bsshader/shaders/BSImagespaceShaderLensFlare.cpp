@@ -446,7 +446,7 @@ extern __declspec(thread) BSGraphics::RendererContext* BSGraphics_pCurContext;
 }
 
 namespace BSGraphics {
-inline RendererShadowState& GetShadowState()
+inline RendererShadowState& GetRendererShadowState()
 {
     RendererContext* context = BSGraphics_pCurContext;
     return context ? context->shadowState : BSGraphics_pDefaultContext->shadowState;
@@ -456,7 +456,7 @@ class Renderer {
 public:
     void AlphaBlendStateSetWriteMode(AlphaBlendWriteMode mode)
     {
-        RendererShadowState& state = GetShadowState();
+        RendererShadowState& state = GetRendererShadowState();
         if (state.colorWriteMode != mode) {
             state.dirtyFlags |= kAlphaBlendStateDirty;
             state.colorWriteMode = mode;
@@ -465,7 +465,7 @@ public:
 
     void RasterStateSetCullMode(RasterStateCullMode mode)
     {
-        RendererShadowState& state = GetShadowState();
+        RendererShadowState& state = GetRendererShadowState();
         if (state.cullMode != mode) {
             state.dirtyFlags |= kRasterStateDirty;
             state.cullMode = mode;
@@ -474,7 +474,7 @@ public:
 
     void AlphaBlendStateSetMode(AlphaBlendMode mode)
     {
-        RendererShadowState& state = GetShadowState();
+        RendererShadowState& state = GetRendererShadowState();
         if (state.blendMode != mode) {
             state.dirtyFlags |= kAlphaBlendStateDirty;
             state.blendMode = mode;
