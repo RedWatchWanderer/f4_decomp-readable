@@ -51016,16 +51016,16 @@ extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 // Frees the buffer's block and marks the buffer empty.
 void hkcdStaticTree_DynamicStorage_hkcdStaticTree_Codec3Axis4_dtor(ValueBuffer* buffer)
 {
-    int32_t count = buffer->count;
-    buffer->unk08 = 0;
+    int32_t count = buffer->m_capacityAndFlags;
+    buffer->m_size = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 4;
         hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->bufFree(buffer->data, bytes);
+        allocator->bufFree(buffer->m_data, bytes);
     }
-    buffer->data = 0;
-    buffer->count = static_cast<int32_t>(0x80000000u);
+    buffer->m_data = 0;
+    buffer->m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
 }
 }   // namespace ns_hkcdStaticTree_DynamicStorage_hkcdStaticTree_Codec3Axis4_dtor
 
@@ -53985,15 +53985,15 @@ public:
 
 void hkArrayBase_clearAndDeallocate_DynamicTree(ValueBuffer* buffer, hkMemoryAllocator* alloc)
 {
-    int32_t count = buffer->count;
-    buffer->unk08 = 0;
+    int32_t count = buffer->m_capacityAndFlags;
+    buffer->m_size = 0;
     if (count >= 0)
     {
         int numBytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
-        alloc->bufFree(buffer->data, numBytes);
+        alloc->bufFree(buffer->m_data, numBytes);
     }
-    buffer->data = 0;
-    buffer->count = static_cast<int32_t>(0x80000000u);
+    buffer->m_data = 0;
+    buffer->m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
 }
 }   // namespace ns_hkArrayBase_clearAndDeallocate_DynamicTree
 
@@ -54013,15 +54013,15 @@ public:
 
 void hkArrayBase_clearAndDeallocate_hknpCompressedMeshShapeInternals(ValueBuffer* buffer, hkMemoryAllocator* alloc)
 {
-    int32_t count = buffer->count;
-    buffer->unk08 = 0;
+    int32_t count = buffer->m_capacityAndFlags;
+    buffer->m_size = 0;
     if (count >= 0)
     {
         int numBytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
-        alloc->bufFree(buffer->data, numBytes);
+        alloc->bufFree(buffer->m_data, numBytes);
     }
-    buffer->data = 0;
-    buffer->count = static_cast<int32_t>(0x80000000u);
+    buffer->m_data = 0;
+    buffer->m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
 }
 }   // namespace ns_hkArrayBase_clearAndDeallocate_hknpCompressedMeshShapeInternals
 
@@ -54192,15 +54192,15 @@ public:
 
 void hkArrayBase_InternalEdgeSortingStruct_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* alloc)
 {
-    int32_t count = buffer->count;
-    buffer->unk08 = 0;
+    int32_t count = buffer->m_capacityAndFlags;
+    buffer->m_size = 0;
     if (count >= 0)
     {
         int numBytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
-        alloc->bufFree(buffer->data, numBytes);
+        alloc->bufFree(buffer->m_data, numBytes);
     }
-    buffer->data = 0;
-    buffer->count = static_cast<int32_t>(0x80000000u);
+    buffer->m_data = 0;
+    buffer->m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
 }
 }   // namespace ns_hkArrayBase_InternalEdgeSortingStruct_clearAndDeallocate
 
@@ -54640,15 +54640,15 @@ public:
 
 void hkArrayBase_clearAndDeallocate_hkcdStaticMeshTreeBase(ValueBuffer* buffer, hkMemoryAllocator* alloc)
 {
-    int32_t count = buffer->count;
-    buffer->unk08 = 0;
+    int32_t count = buffer->m_capacityAndFlags;
+    buffer->m_size = 0;
     if (count >= 0)
     {
         int numBytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
-        alloc->bufFree(buffer->data, numBytes);
+        alloc->bufFree(buffer->m_data, numBytes);
     }
-    buffer->data = 0;
-    buffer->count = static_cast<int32_t>(0x80000000u);
+    buffer->m_data = 0;
+    buffer->m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
 }
 }   // namespace ns_hkArrayBase_clearAndDeallocate_hkcdStaticMeshTreeBase
 
@@ -54724,15 +54724,15 @@ public:
 
 void hkArrayBase_clearAndDeallocate_VertexMap(ValueBuffer* buffer, hkMemoryAllocator* alloc)
 {
-    int32_t count = buffer->count;
-    buffer->unk08 = 0;
+    int32_t count = buffer->m_capacityAndFlags;
+    buffer->m_size = 0;
     if (count >= 0)
     {
         int numBytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
-        alloc->bufFree(buffer->data, numBytes);
+        alloc->bufFree(buffer->m_data, numBytes);
     }
-    buffer->data = 0;
-    buffer->count = static_cast<int32_t>(0x80000000u);
+    buffer->m_data = 0;
+    buffer->m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
 }
 }   // namespace ns_hkArrayBase_clearAndDeallocate_VertexMap
 

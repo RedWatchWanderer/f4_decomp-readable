@@ -11617,7 +11617,7 @@ InitObject* BSTHashMapBase_ctor_SavedLayerGeneratorData(InitObject* self)
     self->vtable = &BSTScatterTableKernel_deadbeef_SavedLayerGeneratorData;
     self->unk0c = 0;
     self->unk10 = 0;
-    self->unk14 = 0;
+    self->uiLastFree = 0;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -11728,7 +11728,7 @@ InitObject* BSTHashMapBase_ctor_BSFixedString_bool(InitObject* self)
     self->vtable = &BSTScatterTableKernel_deadbeef_BSFixedString_bool_BSTScatterTableScrapAllocator;
     self->unk0c = 0;
     self->unk10 = 0;
-    self->unk14 = 0;
+    self->uiLastFree = 0;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -14302,7 +14302,7 @@ InitObject* BSTScrapHashMap_BSFixedString_BShkbUtils_SavedLayerGeneratorData_cto
     self->vtable = &BSTScatterTableKernel_deadbeef_SavedLayerGeneratorData;
     self->unk0c = 0;
     self->unk10 = 0;
-    self->unk14 = 0;
+    self->uiLastFree = 0;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -14411,7 +14411,7 @@ InitObject* BSTScrapHashMap_BSFixedString_bool_ctor_BShkbAnimationGraph(InitObje
     self->vtable = &BSTScatterTableKernel_deadbeef_BSFixedString_bool_BSTScatterTableScrapAllocator;
     self->unk0c = 0;
     self->unk10 = 0;
-    self->unk14 = 0;
+    self->uiLastFree = 0;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);

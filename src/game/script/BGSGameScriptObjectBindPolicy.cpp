@@ -4818,7 +4818,7 @@ InitObject* BSTHashMapBase_ctor_BSFixedString_BSScript_BoundScript_BGSGameScript
     self->vtable = &BSTScatterTableKernel_deadbeef_SimpleValue;
     self->unk0c = 0;
     self->unk10 = 0;
-    self->unk14 = 0;
+    self->uiLastFree = 0;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, (uint32_t*)&MemoryManager_Instance_uiinitFence);
@@ -5226,7 +5226,7 @@ InitObject* BSTScrapHashMap_BSFixedString_BSScript_BoundScript_SimpleValue_ctor_
     self->vtable = &BSTScatterTableKernel_deadbeef_SimpleValue;
     self->unk0c = 0;
     self->unk10 = 0;
-    self->unk14 = 0;
+    self->uiLastFree = 0;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, (uint32_t*)&MemoryManager_Instance_uiinitFence);
@@ -5264,7 +5264,7 @@ InitObject* BSTScrapHashMap_BSFixedString_BSScript_Variable_ctor_BGSGameScriptOb
     self->vtable = &BSTScatterTableKernel_deadbeef_Variable;
     self->unk0c = 0;
     self->unk10 = 0;
-    self->unk14 = 0;
+    self->uiLastFree = 0;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, (uint32_t*)&MemoryManager_Instance_uiinitFence);

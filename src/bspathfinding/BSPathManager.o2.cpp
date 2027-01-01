@@ -1046,7 +1046,7 @@ void BSTObjectArena_RemoveHeadPage_PathingTaskData(NodeQueue* queue, bool releas
 	if (node == queue->tail)
 	{
 		queue->tailLink = &queue->head;
-		queue->unk28 = NULL;
+		queue->pCurrAddPos = NULL;
 		queue->cursor = NULL;
 		queue->tail = NULL;
 	}

@@ -1269,7 +1269,7 @@ void BSTScatterTableKernel_ConstructEntry_BSFixedStringCS_TESObjectREFR(ChainTar
         return;
     BSFixedStringCS_ctor_2(apEntry, aKey);
     apEntry->unk08 = *aValue;
-    apEntry->unk10 = apNext;
+    apEntry->pNext = apNext;
 }
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_BSFixedStringCS_TESObjectREFR
 

@@ -7352,7 +7352,7 @@ void BSTScatterTableKernel_ConstructEntry_InventoryInterface(ChainTarget* apEntr
         return;
     InventoryInterface_Handle_ctor_BGSInventoryInterface(apEntry, aKey);
     apEntry->unk08 = *aValue;
-    apEntry->unk10 = apNext;
+    apEntry->pNext = apNext;
 }
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_InventoryInterface
 

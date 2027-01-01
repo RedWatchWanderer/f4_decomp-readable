@@ -4096,7 +4096,7 @@ InitObject* BSTHashMapBase_ctor_uint_BSTDefaultScrapScatterTable(InitObject* sel
     self->vtable = &BSTScatterTableKernel_deadbeef_uint_BSTScatterTableScrapAllocator;
     self->unk0c = 0;
     self->unk10 = 0;
-    self->unk14 = 0;
+    self->uiLastFree = 0;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);

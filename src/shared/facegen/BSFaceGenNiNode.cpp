@@ -1990,7 +1990,7 @@ void BSTScatterTableKernel_ConstructEntry_NiAVObject_BSTScatterTableScrapAllocat
         return;
     BSFixedString_ctor_2(target, key);
     target->unk08 = *link;
-    target->unk10 = payload;
+    target->pNext = payload;
 }
 
 // @f4 0x1406870c0  bscore/BSTScatterTable.h:301

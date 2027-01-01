@@ -8063,7 +8063,7 @@ InitObject* BSTHashMapBase_ctor_bool_BSTDefaultScrapScatterTable(InitObject* sel
     self->vtable = &BSTScatterTableKernel_deadbeef_uint_bool_BSTScatterTableScrapAllocator;
     self->unk0c = 0;
     self->unk10 = 0;
-    self->unk14 = 0;
+    self->uiLastFree = 0;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -8089,7 +8089,7 @@ InitObject* BSTHashMapBase_ctor_TESObjectREFR_bool(InitObject* self)
     self->vtable = &BSTScatterTableKernel_deadbeef_TESObjectREFR_bool_BSTScatterTableScrapAllocator;
     self->unk0c = 0;
     self->unk10 = 0;
-    self->unk14 = 0;
+    self->uiLastFree = 0;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -8211,7 +8211,7 @@ InitObject* BSTScrapHashMap_unsigned_int_bool_ctor(InitObject* self)
     self->vtable = &BSTScatterTableKernel_deadbeef_uint_bool_BSTScatterTableScrapAllocator;
     self->unk0c = 0;
     self->unk10 = 0;
-    self->unk14 = 0;
+    self->uiLastFree = 0;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);

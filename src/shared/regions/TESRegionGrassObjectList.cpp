@@ -447,7 +447,7 @@ void BSSimpleList_TESRegionGrassObject_dtor(ListNode* list)
         }
         list->next = next;
     }
-    list->field_0 = 0;
+    list->m_item = 0;
 }
 
 // @f4 0x140291cf0

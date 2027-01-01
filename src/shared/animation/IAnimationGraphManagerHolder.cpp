@@ -4060,7 +4060,7 @@ void BSTObjectArena_RemoveHeadPage_BShkbAnimationGraph_BSTSmartPointerIntrusiveR
 	if (node == queue->tail)
 	{
 		queue->tailLink = &queue->head;
-		queue->unk28 = NULL;
+		queue->pCurrAddPos = NULL;
 		queue->cursor = NULL;
 		queue->tail = NULL;
 	}

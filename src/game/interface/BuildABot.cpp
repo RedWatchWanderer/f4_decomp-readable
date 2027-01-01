@@ -14301,7 +14301,7 @@ void BSTObjectArena_RemoveHeadPage_BSConnectPoint(NodeQueue* queue, bool abFreeM
 	if (node == queue->tail)
 	{
 		queue->tailLink = &queue->head;
-		queue->unk28 = NULL;
+		queue->pCurrAddPos = NULL;
 		queue->cursor = NULL;
 		queue->tail = NULL;
 	}
@@ -14387,7 +14387,7 @@ void BSTObjectArena_RemoveHeadPage_BSFadeNode(NodeQueue* queue, bool abFreeMemor
 	if (node == queue->tail)
 	{
 		queue->tailLink = &queue->head;
-		queue->unk28 = NULL;
+		queue->pCurrAddPos = NULL;
 		queue->cursor = NULL;
 		queue->tail = NULL;
 	}
@@ -14422,7 +14422,7 @@ void BSTObjectArena_RemoveHeadPage_BSGeometry(NodeQueue* queue, bool abFreeMemor
 	if (node == queue->tail)
 	{
 		queue->tailLink = &queue->head;
-		queue->unk28 = NULL;
+		queue->pCurrAddPos = NULL;
 		queue->cursor = NULL;
 		queue->tail = NULL;
 	}

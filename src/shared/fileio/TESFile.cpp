@@ -5671,7 +5671,7 @@ void BSSimpleList_char_dtor_TESFile(ListNode* list)
         }
         list->next = next;
     }
-    list->field_0 = 0;
+    list->m_item = 0;
 }
 }   // namespace ns_BSSimpleList_char_dtor_TESFile
 
@@ -5741,7 +5741,7 @@ void BSSimpleList_FORM_GROUP_dtor(ListNode* list)
         }
         list->next = next;
     }
-    list->field_0 = 0;
+    list->m_item = 0;
 }
 
 // @f4 0x140134820  bscore/BSTArray.inl:155

@@ -122,16 +122,16 @@ extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 ValueBuffer* hkcdStaticTree_Tree_hkcdStaticTree_DynamicStorage32_scalar_deleting_dtor(ValueBuffer* buffer)
 {
-    int32_t count = buffer->count;
-    buffer->unk08 = 0;
+    int32_t count = buffer->m_capacityAndFlags;
+    buffer->m_size = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 32;
         hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->bufFree(buffer->data, bytes);
+        allocator->bufFree(buffer->m_data, bytes);
     }
-    buffer->data = 0;
-    buffer->count = static_cast<int32_t>(0x80000000u);
+    buffer->m_data = 0;
+    buffer->m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
     return buffer;
 }
 }   // namespace ns_hkcdStaticTree_Tree_hkcdStaticTree_DynamicStorage32_scalar_deleting_dtor
@@ -151,16 +151,16 @@ extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 ValueBuffer* hkcdStaticTree_Tree_hkcdStaticTree_DynamicStorage4_scalar_deleting_dtor(ValueBuffer* buffer)
 {
-    int32_t count = buffer->count;
-    buffer->unk08 = 0;
+    int32_t count = buffer->m_capacityAndFlags;
+    buffer->m_size = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 4;
         hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->bufFree(buffer->data, bytes);
+        allocator->bufFree(buffer->m_data, bytes);
     }
-    buffer->data = 0;
-    buffer->count = static_cast<int32_t>(0x80000000u);
+    buffer->m_data = 0;
+    buffer->m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
     return buffer;
 }
 }   // namespace ns_hkcdStaticTree_Tree_hkcdStaticTree_DynamicStorage4_scalar_deleting_dtor

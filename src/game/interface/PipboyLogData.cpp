@@ -743,7 +743,7 @@ void BSTScatterTableKernel_ConstructEntry_PipboyObject(ChainTarget* apEntry, voi
         return;
     BSFixedString_ctor_2(apEntry, aKey);
     apEntry->unk08 = *aValue;
-    apEntry->unk10 = apNext;
+    apEntry->pNext = apNext;
 }
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_PipboyObject
 

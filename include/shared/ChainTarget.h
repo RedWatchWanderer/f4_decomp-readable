@@ -8,5 +8,5 @@ struct ChainTarget
     uint32_t unk00;
     uint32_t unk04;
     void* unk08;
-    void* unk10;
+    void* pNext;
 };

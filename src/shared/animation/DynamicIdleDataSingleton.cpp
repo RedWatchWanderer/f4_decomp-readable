@@ -3078,7 +3078,7 @@ void BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_RemoveHeadPage(Nod
 	if (node == queue->tail)
 	{
 		queue->tailLink = &queue->head;
-		queue->unk28 = NULL;
+		queue->pCurrAddPos = NULL;
 		queue->cursor = NULL;
 		queue->tail = NULL;
 	}

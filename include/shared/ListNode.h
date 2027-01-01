@@ -2,6 +2,6 @@
 #include "f4_common.h"
 
 struct ListNode {
-    void* field_0;
+    void* m_item;
     ListNode* next;
 };

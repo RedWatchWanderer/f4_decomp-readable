@@ -444,19 +444,19 @@ void hkGeometryUtils_getGeometryInsideAabb_hkArray(void* obj, void* arg2, void* 
 void* hkGeometryUtils_getGeometryInsideAabb(void* obj, void* geometryIn, void* geometryOut, void* aabb, uint32_t mode)
 {
     ValueBuffer vertexRemap;
-    vertexRemap.data = 0;
-    vertexRemap.unk08 = 0;
-    vertexRemap.count = static_cast<int32_t>(0x80000000u);
+    vertexRemap.m_data = 0;
+    vertexRemap.m_size = 0;
+    vertexRemap.m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
 
     hkGeometryUtils_getGeometryInsideAabb_hkArray(obj, geometryIn, geometryOut, aabb, &vertexRemap, mode);
 
-    int32_t count = vertexRemap.count;
-    vertexRemap.unk08 = 0;
+    int32_t count = vertexRemap.m_capacityAndFlags;
+    vertexRemap.m_size = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 4;
         hkMemoryAllocator* allocator = reinterpret_cast<hkMemoryAllocator*>(reinterpret_cast<Allocator*>(hkContainerHeapAllocator_s_alloc));
-        allocator->bufFree(vertexRemap.data, bytes);
+        allocator->bufFree(vertexRemap.m_data, bytes);
     }
     return obj;
 }

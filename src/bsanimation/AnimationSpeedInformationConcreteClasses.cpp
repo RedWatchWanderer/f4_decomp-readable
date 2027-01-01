@@ -2646,7 +2646,7 @@ void BSTScatterTableKernel_ConstructEntry_AnimationSpeedContour_32(ChainTarget* 
         return;
     BSFixedString_ctor_2(apEntry, aKey);
     apEntry->unk08 = *aValue;
-    apEntry->unk10 = apNext;
+    apEntry->pNext = apNext;
 }
 
 // @f4 0x1416f2800  bssystem/bstcreatefactory.h:110

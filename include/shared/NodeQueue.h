@@ -9,6 +9,6 @@ struct NodeQueue
 	QueueNode** tailLink;
 	QueueNode* tail;
 	QueueNode* freeList;
-	QueueNode* unk28;
+	QueueNode* pCurrAddPos;
 	QueueNode* cursor;
 };
