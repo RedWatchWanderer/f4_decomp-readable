@@ -6107,7 +6107,7 @@ struct HandlerObject;
 
 struct HandlerTable {
     void* slots[13];
-    void (*slot_68)(HandlerObject* handler, void* argument);
+    void (*DoWritePathingSolution)(HandlerObject* handler, void* argument);
 };
 
 struct HandlerObject {
@@ -6149,7 +6149,7 @@ void CombatPathT_SaveGame_CombatCoveredPath_CombatPathingGoalPolicyFindValidLoca
         PathingStreamSaveGame_ctor(&stream, apSaveGameBuffer);
         BSPathingSolution* counted = 0;
         CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, object, &counted);
-        stream.table->slot_68(&stream, &counted);
+        stream.table->DoWritePathingSolution(&stream, &counted);
         BSPathingSolution* result = counted;
         if (result != 0) {
             if (_InterlockedDecrement(&result->uiRefCount) == 0) {

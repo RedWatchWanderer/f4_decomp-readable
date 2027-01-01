@@ -4077,7 +4077,7 @@ struct Context;
 
 struct NodeVtable {
     void* slots_00_1f[4];
-    Node* (*getOwner)(Node* self);
+    Node* (*IsNode)(Node* self);
     void* slots_28_c7[20];
     void* (*IsbhkNPCollisionObject)(Node* self);
 };
@@ -4107,7 +4107,7 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_1c064025(Node* apAVObject, Cont
         if (econtrol == 2) {
             econtrol = 0;
         } else {
-            Node* pnode = apAVObject->vtable->getOwner(apAVObject);
+            Node* pnode = apAVObject->vtable->IsNode(apAVObject);
             if (pnode) {
                 unsigned int icount = pnode->itemCount;
                 for (; i < icount && econtrol != 1; ++i) {

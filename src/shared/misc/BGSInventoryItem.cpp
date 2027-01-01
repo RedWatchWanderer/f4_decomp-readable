@@ -2557,7 +2557,7 @@ struct VisitorVtbl {
 struct BGSInventoryItem_CheckStackIDFunctor { const VisitorVtbl* vtbl; int uiTargetIndex; };
 
 struct Applier;
-struct ApplierVtbl { void (*Apply)(Applier*, __int64, Stack*); };
+struct ApplierVtbl { void (*WriteDataImpl)(Applier*, __int64, Stack*); };
 struct Applier {
     const ApplierVtbl* vtbl;
     bool bShouldSplitStacks;                  // +0x08
@@ -2590,7 +2590,7 @@ void BGSInventoryItem::SetQuickkeyIndex(unsigned int auiStackID, char arg)
         for (Stack* n = spStackData; n; n = n->spNextStack) {
             __int64 owner = this->pObject;
             imp_EnterCriticalSection(BGSInventoryItem_InventoryCS);
-            comparitor.ap.vtbl->Apply(&comparitor.ap, owner, n);
+            comparitor.ap.vtbl->WriteDataImpl(&comparitor.ap, owner, n);
             imp_LeaveCriticalSection(BGSInventoryItem_InventoryCS);
         }
         BGSInventoryItem_MergeStacks(this);

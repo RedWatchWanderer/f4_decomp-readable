@@ -6954,7 +6954,7 @@ void CombatSpellApplySuccessCallback(MagicItem& arSpell, TESObjectREFR* apTarget
 namespace ns_ReviveEssentialActor {
 struct Vtbl {
     uint8_t unk00[0x600];
-    bool (*fn600)(void*, int);
+    bool (*IsDead)(void*, int);
 };
 
 struct Obj {
@@ -6969,7 +6969,7 @@ extern "C" void ReviveEssentialActor(Obj* arActor)
     if (!Actor_GetEssential(arActor, true)) {
         return;
     }
-    if (arActor->vtable->fn600(arActor, 0)) {
+    if (arActor->vtable->IsDead(arActor, 0)) {
         return;
     }
     Actor_RestoreFullHealthAndConditions(arActor);

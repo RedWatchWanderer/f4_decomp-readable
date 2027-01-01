@@ -110,7 +110,7 @@ struct MagicItem {
 
 struct VTable {
     void* unk00[0x3c0 / 8];
-    float (*getFloat)(MagicItem* obj);
+    float (*GetChargeTime)(MagicItem* obj);
 };
 
 float CombatAIFormulas_CalcCastOffensiveConcentrationMagicWaitTime(float apActor, MagicItem* apMagic)
@@ -119,7 +119,7 @@ float CombatAIFormulas_CalcCastOffensiveConcentrationMagicWaitTime(float apActor
     float blended = LerpByFactor(start, fCombatCastConcentrationOffensiveMagicWaitTimeMax_uValue_str, fCombatCastConcentrationOffensiveMagicWaitTimeMin_uValue_str);
     float target = BSRandom_Float(fCombatCastConcentrationOffensiveMagicWaitTimeMin_uValue_str, blended);
     VTable* vtable = (VTable*)apMagic->vtable;
-    float current = vtable->getFloat(apMagic);
+    float current = vtable->GetChargeTime(apMagic);
     float diff = target - current;
     if (diff > fCombatCastConcentrationOffensiveMagicWaitTimeMin_uValue_str)
         return diff;

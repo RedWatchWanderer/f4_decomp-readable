@@ -246,7 +246,7 @@ struct SelfVtbl {
     void (*unknown00)(SelfObject*);       // +0x00
     void (*DeleteThis)(SelfObject*);         // +0x08
     char pad10[0x140 - 0x10];
-    void (*adopted)(SelfObject*, UserObject*);  // +0x140
+    void (*SetSceneGraphObject)(SelfObject*, UserObject*);  // +0x140
 };
 
 // The ref-counted object that is registered with a user.  src: reasoned name
@@ -281,7 +281,7 @@ void NiCollisionObject_SetSceneGraphObject(SelfObject* self, UserObject* user)
         previous->vtbl->DeleteThis(previous);
 
     if (user->m_spCollisionObject != NULL && user->m_spCollisionObject->m_pkSceneObject != user)
-        return user->m_spCollisionObject->vtbl->adopted(user->m_spCollisionObject, user);
+        return user->m_spCollisionObject->vtbl->SetSceneGraphObject(user->m_spCollisionObject, user);
 }
 
 // @f4 0x142971eb0  gamebryo/corelibs/nimain/NiCollisionObject.cpp:30

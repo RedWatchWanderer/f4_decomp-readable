@@ -669,7 +669,7 @@ public:
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void Unk18();
-    virtual Node* AsNode();
+    virtual Node* IsNode();
     virtual void IsSwitchNode();
     virtual void IsFadeNode();
     virtual void IsMultiBoundNode();
@@ -693,7 +693,7 @@ int BSVisit_TraverseScenegraphGeometries_lambda_c3b424f4(NiAVObject* apAVObject,
     if (apAVObject) {
         if (Leaf* leaf = apAVObject->IsGeometry()) {
             result = BGSModelMaterialSwap_lambda_c3b424f4_operator_call(visitor, leaf);
-        } else if (Node* node = apAVObject->AsNode()) {
+        } else if (Node* node = apAVObject->IsNode()) {
             uint32_t count = node->count;
             for (uint32_t i = 0; i < count; ++i) {
                 if (result == 1)

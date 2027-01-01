@@ -619,7 +619,7 @@ public:
     virtual void ReservedSlot29() = 0;
     virtual void ReservedSlot30() = 0;
     virtual void ReservedSlot31() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t ProcessClone(uint64_t) = 0;
 };
 
 uint64_t NiPSysEmitterCtlr_ProcessClone(uint64_t self, uint64_t kCloning)
@@ -629,7 +629,7 @@ uint64_t NiPSysEmitterCtlr_ProcessClone(uint64_t self, uint64_t kCloning)
     if (value2 == 0) {
         return callResult1;
     }
-    const uint64_t callResult2 = reinterpret_cast<DispatchInterface_24*>(value2)->Invoke(kCloning);
+    const uint64_t callResult2 = reinterpret_cast<DispatchInterface_24*>(value2)->ProcessClone(kCloning);
     return callResult2;
 }
 

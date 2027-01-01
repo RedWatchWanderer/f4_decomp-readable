@@ -3490,7 +3490,7 @@ class DispatchInterface_78 {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
-    virtual uint64_t Invoke(uint32_t, uint64_t) = 0;
+    virtual uint64_t getVertex(uint32_t, uint64_t) = 0;
 };
 
 uint64_t hkcdStaticMeshTree_BuildGeometryProvider_getVertices(uint64_t self, uint64_t ti, uint64_t verticesOut, uint64_t arg4)
@@ -3519,7 +3519,7 @@ uint64_t hkcdStaticMeshTree_BuildGeometryProvider_getVertices(uint64_t self, uin
     const uint32_t value23 = localState1.value2;
     reinterpret_cast<DispatchInterface_67*>(self)->getVertex(value23, verticesOut + 0x10);
     const uint32_t value33 = localState1.value3;
-    const uint64_t callResult4 = reinterpret_cast<DispatchInterface_78*>(self)->Invoke(value33, verticesOut + 0x20);
+    const uint64_t callResult4 = reinterpret_cast<DispatchInterface_78*>(self)->getVertex(value33, verticesOut + 0x20);
     return callResult4;
 }
 

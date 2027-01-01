@@ -3016,7 +3016,7 @@ struct DispatchEvent
 struct DispatchVtbl
 {
     void* m_pSlot0;
-    bool (*m_pfnDispatch)(void* self, DispatchEvent* event);
+    bool (*Push)(void* self, DispatchEvent* event);
 };
 
 struct BSPackedTaskQueue
@@ -3053,7 +3053,7 @@ void TaskQueueInterface::QueueUpdate3D(TESObjectREFR* apRef, uint32_t aiFlags)
         {
             BSSpinLock_Lock(&ActiveQueueLock, 0);
 
-            bool handled = pActiveQueue->m_pVtable->m_pfnDispatch(pActiveQueue, &task);
+            bool handled = pActiveQueue->m_pVtable->Push(pActiveQueue, &task);
 
             uint32_t count = ActiveQueueLock.uiLockCount;
             uint32_t next = count - 1;

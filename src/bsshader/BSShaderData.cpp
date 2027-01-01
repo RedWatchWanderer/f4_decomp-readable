@@ -349,7 +349,7 @@ struct NiTriShape;
 struct BSTriShape;
 struct ShapeDispatch {
   void (*baseMethods[10])();
-  BSTriShape *(*asTriShape)(void *);
+  BSTriShape *(*IsTriShape)(void *);
   void (*geometryMethods[5])();
   NiTriShape *(*IsNiTriShape)(void *);
 };
@@ -387,7 +387,7 @@ void BSShaderData_SetupShaderFlags(BSShaderData &options, BSShaderProperty *apSh
       bskinned = geometry->skin != 0;
       if (abCheckVertexColors)
         options.bVertexColors = geometry->data->colors != 0;
-    } else if (apObject->dispatch->asTriShape(apObject)) {
+    } else if (apObject->dispatch->IsTriShape(apObject)) {
       BSTriShape *geometry = static_cast<BSTriShape *>(apObject);
       bskinned = geometry->skin != 0;
       if (abCheckVertexColors)

@@ -16676,7 +16676,7 @@ struct ManagerVtable
 {
     void* unk00;
     void* unk08;
-    void (*unk10)(void* object, void* arg, uint32_t size);
+    void (*blockFree)(void* object, void* arg, uint32_t size);
 };
 
 void* hknpDeactivationManager_scalar_deleting_dtor(void* object, int flags)
@@ -16688,7 +16688,7 @@ void* hknpDeactivationManager_scalar_deleting_dtor(void* object, int flags)
         ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         void* manager = data->manager;
         ManagerVtable* vtable = *(ManagerVtable**)manager;
-        vtable->unk10(manager, object, 0xc8);
+        vtable->blockFree(manager, object, 0xc8);
     }
 
     return object;

@@ -664,7 +664,7 @@ struct PreviewDispatch {
     void (*otherMethods[40])();
     void (*StartAccumulating)(BSShaderAccumulator*, PreviewObject*);
     void (*windowMethods[5])();
-    void (*refresh)(BSShaderAccumulator*);
+    void (*FinishAccumulatingPreResolveDepth)(BSShaderAccumulator*);
 };
 
 struct BSShaderAccumulator {
@@ -684,7 +684,7 @@ void BSShaderUtil_RenderScenePreResolveDepth(PreviewObject* apCamera, BSShaderAc
         BSShaderManager_spCamera = apCamera;
         BSShaderManager_SetCurrentAccumulator(apAccumulator);
         apAccumulator->dispatch->StartAccumulating(apAccumulator, apCamera);
-        apAccumulator->dispatch->refresh(apAccumulator);
+        apAccumulator->dispatch->FinishAccumulatingPreResolveDepth(apAccumulator);
     }
 }
 }   // namespace ns_BSShaderUtil_RenderScenePreResolveDepth
@@ -1119,7 +1119,7 @@ struct BSTriShape;
 struct NiProperty;
 struct NiPropertyMethods {
     void* destructor;
-    void (*deleteThis)(NiProperty*);
+    void (*DeleteThis)(NiProperty*);
     void* inherited[40];
     void (*attach)(NiProperty*, BSTriShape*);
 };
@@ -1287,7 +1287,7 @@ BSTriShape* BSShaderUtil_GenerateHemisphere(float afRadius, const NiColorA& akSp
     if (old != property) {
         if (property) _InterlockedIncrement(&property->refCount);
         ptrishape->spProperties[1] = property;
-        if (old && _InterlockedDecrement(&old->refCount) == 0) old->methods->deleteThis(old);
+        if (old && _InterlockedDecrement(&old->refCount) == 0) old->methods->DeleteThis(old);
     }
     return ptrishape;
 }
@@ -1312,7 +1312,7 @@ struct BSTriShape;
 struct NiProperty;
 struct NiPropertyMethods {
     void* destructor;
-    void (*deleteThis)(NiProperty*);
+    void (*DeleteThis)(NiProperty*);
     void* inherited[40];
     void (*attach)(NiProperty*, BSTriShape*);
 };
@@ -1403,7 +1403,7 @@ BSTriShape* BSShaderUtil_GenerateBox(float afLength, float afWidth, float afHeig
     if (old != property) {
         if (property) _InterlockedIncrement(&property->refCount);
         ptrishape->spProperties[1] = property;
-        if (old && _InterlockedDecrement(&old->refCount) == 0) old->methods->deleteThis(old);
+        if (old && _InterlockedDecrement(&old->refCount) == 0) old->methods->DeleteThis(old);
     }
     return ptrishape;
 }
@@ -5058,7 +5058,7 @@ struct NiAVObject;
 
 struct NiAVObjectVtbl {
     uint8_t pad00[0x40];
-    NiAVObject* (*GetParent)(NiAVObject* object);
+    NiAVObject* (*IsGeometry)(NiAVObject* object);
 };
 
 struct NiAVObject {
@@ -5080,7 +5080,7 @@ public:
 // src: PC_PDB_2019 0x142824490
 BSVisit::BSVisitControl DoSetAlphaTestRef::operator()(NiAVObject* apAVObject)
 {
-    NiAVObject* pgeom = apAVObject->vtable->GetParent(apAVObject);
+    NiAVObject* pgeom = apAVObject->vtable->IsGeometry(apAVObject);
     if (pgeom) {
         NiAVObject* pprop = *(NiAVObject**)((uint8_t*)pgeom + 0x130);
         if (pprop && fpGeometryTest(pgeom) && (!BlendedGeomOnly || (*(uint16_t*)((uint8_t*)pprop + 0x28) & 1))) {

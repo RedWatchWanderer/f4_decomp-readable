@@ -402,7 +402,7 @@ struct BGSProcedureBase {
 
 struct ProcedureVTable {
     void* slots[5];
-    bool (*accept)(void* self, BGSPackageDataValidationContext* param);
+    bool (*Validate)(void* self, BGSPackageDataValidationContext* param);
 };
 
 struct ResolvedProcedure {
@@ -433,7 +433,7 @@ bool BGSProcedureBase_Validate(BGSProcedureBase* self, ProcedureContext** arCont
         else
             ppackData = (ResolvedProcedure*)BGSPackageDataList_GetByUID(arPackageDataList, p->id);
 
-        if (ppackData && ppackData->vtable->accept(ppackData, &validateContext)) {
+        if (ppackData && ppackData->vtable->Validate(ppackData, &validateContext)) {
             ok = true;
         } else {
             ok = false;

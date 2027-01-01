@@ -3623,7 +3623,7 @@ struct Vtable {
     void* unk08;
     void* unk10;
     void* unk18;
-    int (*unk20)(void* self, int count);
+    int (*setSize)(void* self, int count);
 };
 
 struct hkDataArrayNative {
@@ -3642,7 +3642,7 @@ void hkDataArrayNative_setAll_hkDataObjectNative(hkDataArrayNative* object, void
         return;
 
     Vtable* vtable = object->vtable;
-    vtable->unk20(object, n);
+    vtable->setSize(object, n);
 
     FormatInfo* info = (FormatInfo*)hkClassMember_getClassMemberTypeProperties(hkClassMember::TYPE_INT32);
     int size = info->elementSize * n;

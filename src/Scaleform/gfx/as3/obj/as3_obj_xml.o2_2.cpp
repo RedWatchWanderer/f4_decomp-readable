@@ -13603,7 +13603,7 @@ struct XML {
     virtual void unk198();
     virtual void unk1a0();
     virtual void unk1a8();
-    virtual void unk1b0(bool* result, Multiname* flags, Scaleform_GFx_AS3_Instances_fl_XMLList* other);
+    virtual void GetProperty(bool* result, Multiname* flags, Scaleform_GFx_AS3_Instances_fl_XMLList* other);
 };
 
 struct XMLList {
@@ -13642,7 +13642,7 @@ bool* Scaleform_GFx_AS3_Instances_fl_XMLList_GetProperty(XMLList* context, bool*
         uint64_t count = context->List_Data_Size;
         __declspec(align(16)) bool local;
         for (uint64_t i = 0; count > i; ++i) {
-            (*(i + (context->List_Data_Data)))->unk1b0(&local, flags, list);
+            (*(i + (context->List_Data_Data)))->GetProperty(&local, flags, list);
         }
         result = list->List_Data_Size != 0;
     } else {

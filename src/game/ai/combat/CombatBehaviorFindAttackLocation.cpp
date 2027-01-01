@@ -437,7 +437,7 @@ struct AimQuery {
 struct CombatActor {
   struct Methods {
     void *objectMethods[0x898 / 8];
-    NiPoint3 *(*getPoint)(CombatActor *, NiPoint3 *, unsigned);
+    NiPoint3 *(*CalculateLOSLocation)(CombatActor *, NiPoint3 *, unsigned);
   } *methods;
   char form[0x18];
   NiRefObject references;
@@ -546,7 +546,7 @@ void CombatPathingGoalPolicyFindAttackLocation::Setup(CombatNavmeshSearch *apSea
       CombatActor *actor = spAttacker.actor;
       NiPoint3 point;
       LOSLocationOffset =
-          *actor->methods->getPoint(actor, &point, true) - actor->position;
+          *actor->methods->CalculateLOSLocation(actor, &point, true) - actor->position;
     }
   }
 }

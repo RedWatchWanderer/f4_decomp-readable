@@ -15660,7 +15660,7 @@ public:
     virtual void AddWornItem();
     virtual void Unk112();
     virtual void Unk113();
-    virtual void PrepareItemChange(TESForm* item, void* unk);  // 114
+    virtual void SetEquipStateLocked(TESForm* item, void* unk);  // 114
 };
 
 // Shared, reference-counted instance data of an object (count at +8); the last release deletes it.
@@ -15728,7 +15728,7 @@ bool Cmd_UnequipItem_Execute(const SCRIPT_PARAMETER* apParameters, const char* a
         if (object && pactor) {
             uint32_t uiequippedStackIdx = 0;
             if (TESObjectREFR_WearingObject(apRefObject, object, &uiequippedStackIdx)) {
-                reinterpret_cast<TESObjectREFRVirtuals114*>(apRefObject)->PrepareItemChange(object, NULL);
+                reinterpret_cast<TESObjectREFRVirtuals114*>(apRefObject)->SetEquipStateLocked(object, NULL);
                 BGSEquipSlot* pslot = Actor_GetMagicEquipSlot(pactor, uihand);
                 BSStringT_char_1 msg;
                 BGSObjectInstance instance;

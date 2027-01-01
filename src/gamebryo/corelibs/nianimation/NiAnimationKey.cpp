@@ -24,7 +24,7 @@ struct AccumTarget {
     virtual void vf02() = 0;
     virtual void vf03() = 0;
     virtual void vf04() = 0;
-    virtual uint64_t accum(uint64_t value, uint32_t kind) = 0;
+    virtual uint64_t DoRead(uint64_t value, uint32_t kind) = 0;
 
     uint64_t total;
 };
@@ -32,7 +32,7 @@ struct AccumTarget {
 void NiAnimationKey_LoadBinary(uint64_t value, layout::NiStream* stream)
 {
     AccumTarget* target = reinterpret_cast<AccumTarget*>(stream->m_pkIstr);
-    uint64_t delta = target->accum(value, 4);
+    uint64_t delta = target->DoRead(value, 4);
     target->total += delta;
 }
 

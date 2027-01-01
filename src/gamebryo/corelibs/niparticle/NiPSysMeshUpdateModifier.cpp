@@ -366,7 +366,7 @@ public:
     virtual void ReservedSlot29() = 0;
     virtual void ReservedSlot30() = 0;
     virtual void ReservedSlot31() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t ProcessClone(uint64_t) = 0;
 };
 
 void NiPSysMeshUpdateModifier_ProcessClone(NiPSysMeshUpdateModifier* self, uint64_t kCloning)
@@ -383,7 +383,7 @@ void NiPSysMeshUpdateModifier_ProcessClone(NiPSysMeshUpdateModifier* self, uint6
             if (!(value381 == 0)) {
                 const uint64_t value471 = *reinterpret_cast<const uint64_t*>(value381);
                 loopValue1 = value471;
-                const uint64_t callResult531 = reinterpret_cast<DispatchInterface_35*>(value381)->Invoke(kCloning);
+                const uint64_t callResult531 = reinterpret_cast<DispatchInterface_35*>(value381)->ProcessClone(kCloning);
                 loopValue1 = callResult531;
             }
             const uint16_t value591 = self->m_kMeshes.m_usSize;

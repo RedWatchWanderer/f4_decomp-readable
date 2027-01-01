@@ -1683,7 +1683,7 @@ int BGSObjectInstanceExtra_lambda_b66542e9_operator_call(Self* self, Obj* arMod)
 
 // @f4 0x14003e0a0  shared/extradata/BGSObjectInstanceExtra.cpp:400
 namespace ns_BGSObjectInstanceExtra_lambda_c56f24c2_operator_call {
-struct VT { char pad[0x38]; void* (*fn)(void*); };
+struct VT { char pad[0x38]; void* (*GetModel)(void*); };
 struct Obj { char pad[0x48]; VT* vt; };
 struct Self { uint8_t* a; uint8_t* b; uint8_t* c; };
 
@@ -1691,7 +1691,7 @@ extern "C" void BGSMod_Attachment_Mod_Demand3D(void* p, void* q, uint8_t x, uint
 
 int BGSObjectInstanceExtra_lambda_c56f24c2_operator_call(Self* self, Obj* arMod)
 {
-    void* r = arMod->vt->fn(&arMod->vt);
+    void* r = arMod->vt->GetModel(&arMod->vt);
     if (r && *(char*)r)
         BGSMod_Attachment_Mod_Demand3D(arMod, self->a, *self->b, *self->c);
     return 1;

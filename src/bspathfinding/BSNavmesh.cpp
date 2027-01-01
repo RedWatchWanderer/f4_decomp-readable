@@ -1915,7 +1915,7 @@ public:
     virtual bool WriteByte(uint8_t) = 0;
     virtual bool WriteShort(uint16_t) = 0;
     virtual bool WriteInt(uint32_t) = 0;
-    virtual bool WriteVersion(uint32_t) = 0;
+    virtual bool DoWrite(uint32_t) = 0;
 };
 
 class BSPathingCell {
@@ -2006,7 +2006,7 @@ static void WriteArray(BSPathingStreamWrite& stream, const BSTArray<T>& array)
 // src: PC_PDB_2019 0x1424af810
 void BSNavmesh::Write(BSPathingStreamWrite& aStream)
 {
-    aStream.WriteVersion(15);
+    aStream.DoWrite(15);
     if (spParentCell) {
         const uint32_t extensionType = spParentCell->GetType();
         aStream.WriteInt(extensionType);

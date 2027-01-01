@@ -168,7 +168,7 @@ struct ActorActionContext;
 struct ActorDispatch
 {
     void (*otherOperations[140])();
-    SceneObject* (*getModel)(Actor* actor);
+    SceneObject* (*Get3D)(Actor* actor);
 };
 
 struct Actor
@@ -187,7 +187,7 @@ void PlayAnimSound(Actor* actor, ActorActionContext* context, const FixedString*
 void BGSAnimSoundStateManager_StartSavedSound(Actor* arSourceRef, ActorActionContext* arSoundKey, const FixedString* arNodeName, uint32_t aDescriptorID)
 {
     Form* psound = BGSAudio_GetSoundDescriptor_uint(aDescriptorID);
-    SceneObject* ptoFollow = arSourceRef->dispatch->getModel(arSourceRef);
+    SceneObject* ptoFollow = arSourceRef->dispatch->Get3D(arSourceRef);
     if (BSFixedString_QLength(arNodeName) && ptoFollow)
     {
         ptoFollow = BSUtilities_GetObjectByName(ptoFollow, arNodeName, true, true);

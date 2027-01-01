@@ -4075,7 +4075,7 @@ struct CombatStaticBlackboardMemberBase;
 struct FieldDispatch
 {
     void* metadataMethods[4];
-    void (*visit)(CombatStaticBlackboardMemberBase* descriptor, void* field);
+    void (*DestroyObject)(CombatStaticBlackboardMemberBase* descriptor, void* field);
 };
 
 struct CombatStaticBlackboardMemberBase
@@ -4108,7 +4108,7 @@ void FieldOwner::CombatStaticBlackboard_dtor_CombatBehaviorContextGrenade()
         for (uint32_t i = 0; i < fields->count; ++i)
         {
             CombatStaticBlackboardMemberBase* pmember = fields->entries[i];
-            pmember->dispatch->visit(pmember, this + pmember->uiOffset);
+            pmember->dispatch->DestroyObject(pmember, this + pmember->uiOffset);
         }
     }
 }

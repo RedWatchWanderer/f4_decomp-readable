@@ -1674,7 +1674,7 @@ struct ResultObject
 {
     virtual void unknown000();
     virtual void unknown008();
-    virtual void unknown010(void* target, int first, int second, float third, bool fourth, float fifth, void* sixth);
+    virtual void CastSpellImmediate(void* target, int first, int second, float third, bool fourth, float fifth, void* sixth);
 };
 
 struct Owner
@@ -1691,7 +1691,7 @@ bool TESWaterForm_Activate(Owner* owner, void* context, SourceObject* source)
     ResultObject* pmc = source->GetMagicCaster(3);
     if (pmc == NULL)
         return false;
-    pmc->unknown010(owner->unknown1c0, 0, 0, 1.0f, true, 0.0f, NULL);
+    pmc->CastSpellImmediate(owner->unknown1c0, 0, 0, 1.0f, true, 0.0f, NULL);
     return true;
 }
 

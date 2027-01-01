@@ -5751,7 +5751,7 @@ namespace ns_BSTArray_NiPointer_BSTriShape_BSTArrayHeapAllocator_Clear {
 struct BSTriShape
 {
     virtual void FirstVirtual() {}
-    virtual void ReleaseRef() {}
+    virtual void DeleteThis() {}
     long uiRefCount;
 };
 
@@ -5783,7 +5783,7 @@ void BSTArray_NiPointer_BSTriShape_BSTArrayHeapAllocator_Clear(BSTArray_NiPointe
                 {
                     long oldCount = _InterlockedDecrement(&pObject->uiRefCount);
                     if (oldCount == 0)
-                        pObject->ReleaseRef();
+                        pObject->DeleteThis();
                 }
                 ++pBuffer;
             } while (--i != 0);

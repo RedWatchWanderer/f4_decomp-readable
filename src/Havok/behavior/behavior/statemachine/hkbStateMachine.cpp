@@ -57,7 +57,7 @@ struct StateInfo {
     virtual void unk08();
     virtual void unk10();
     virtual void unk18();
-    virtual void accept(hkbBindableCollector* visitor);
+    virtual void collectBindables(hkbBindableCollector* visitor);
 };
 
 struct hkbStateMachine {
@@ -73,7 +73,7 @@ void hkbStateMachine_collectBindables(hkbStateMachine* container, hkbBindableCol
     int count = container->m_states_m_size;
     for (int i = 0; i < count; ++i) {
         StateInfo* child = container->m_states_m_data[i];
-        child->accept(&collector);
+        child->collectBindables(&collector);
     }
 }
 }   // namespace ns_hkbStateMachine_collectBindables

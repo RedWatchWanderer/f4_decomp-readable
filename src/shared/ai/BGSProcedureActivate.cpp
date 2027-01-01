@@ -1935,7 +1935,7 @@ struct BSPointerHandleSmartPointer {
 
 struct ActorVtable {
     unsigned char unk00[0x488];
-    TESRace* (*getRace)(Actor* self);
+    TESRace* (*GetVisualsRace)(Actor* self);
 };
 
 struct Actor {
@@ -2022,7 +2022,7 @@ bool NeedToExitPowerArmorToUseTarget(Actor* arActor, Handle* ahTarget)
             sptarget.m_pObject = (NiPointerHolder*)zero;
             BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(*ahTarget, sptarget);
 
-            TESRace* actorRace = arActor->vtable->getRace(arActor);
+            TESRace* actorRace = arActor->vtable->GetVisualsRace(arActor);
             TESRace* powerRace = PowerArmor_GetPowerArmorRace();
             TESRace* palternateRace;
             if (actorRace == powerRace)

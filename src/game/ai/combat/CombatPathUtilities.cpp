@@ -2659,7 +2659,7 @@ struct RefObject;
 // The virtual table of the ref-counted payload.  src: reasoned name
 struct RefObjectVtbl {
     void (*unknown0)(RefObject*);  // +0x00
-    void (*release)(RefObject*);   // +0x08
+    void (*DeleteThis)(RefObject*);   // +0x08
 };
 
 // The ref-counted payload embedded in the object at +0x20.  src: reasoned name
@@ -2703,7 +2703,7 @@ void CombatPathingGoalPolicyFollow::Update()
         RefObject* ref = reinterpret_cast<RefObject*>(static_cast<char*>(object) + 0x20);
         long count = _InterlockedDecrement(&ref->refCount);
         if ((count & 0x3ff) == 0)
-            ref->vtbl->release(ref);
+            ref->vtbl->DeleteThis(ref);
     }
 }
 }   // namespace ns_CombatPathingGoalPolicyFollow_Update

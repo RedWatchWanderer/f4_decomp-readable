@@ -9292,7 +9292,7 @@ extern "C" void ExtraDataList_SetRagDollData(void* self, void* arg);
 
 struct VTable {
     uint64_t unk_field_1[140];
-    void* (*func460)(void* self);
+    void* (*Get3D)(void* self);
 };
 
 class ExtraDataList;
@@ -9304,7 +9304,7 @@ struct TESObjectREFR {
 
 extern "C" void TESObjectREFR_SaveRagDollData(TESObjectREFR* self)
 {
-    void* result = self->vtable->func460(self);
+    void* result = self->vtable->Get3D(self);
     if (result != nullptr) {
         ExtraDataList_SetRagDollData(self->spExtraList, self);
     }

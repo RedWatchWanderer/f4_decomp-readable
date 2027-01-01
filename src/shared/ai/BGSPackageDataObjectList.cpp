@@ -402,13 +402,13 @@ public:
     virtual void ReservedSlot2() = 0;
     virtual void ReservedSlot3() = 0;
     virtual void ReservedSlot4() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t GetObjectA() = 0;
 };
 
 bool ObjectListItem_IsValidTarget(uint64_t self, uint64_t arTargContext, layout::TESObjectREFR* apRef)
 {
     TESBoundObject* value2 = apRef->data.pObjectReference;
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_10*>(self)->Invoke();
+    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_10*>(self)->GetObjectA();
     return reinterpret_cast<uint64_t>(value2) == callResult1;
 }
 

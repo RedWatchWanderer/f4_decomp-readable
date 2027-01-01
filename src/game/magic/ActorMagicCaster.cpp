@@ -806,7 +806,7 @@ public:
     virtual void d136() {}
     virtual void d137() {}
     virtual void d138() {}
-    virtual void* Get458(bool flag);
+    virtual void* Get3D(bool flag);
     virtual NiNode* Get460();
     virtual bool Get468();
     virtual bool Is3rdPersonVisible();
@@ -842,7 +842,7 @@ NiNode* ActorMagicCaster::GetMagicNode()
         bfirstPerson = false;
     const BSFixedString& name = GetMagicCastingNodeName(eCastingSource);
     bool create = true;
-    NiNode* found = BSUtilities_GetObjectByName(pCasterActor->Get458(bfirstPerson), name, create, create);
+    NiNode* found = BSUtilities_GetObjectByName(pCasterActor->Get3D(bfirstPerson), name, create, create);
     pMagicNode = found ? found->GetNode() : 0;
     return pMagicNode;
 }

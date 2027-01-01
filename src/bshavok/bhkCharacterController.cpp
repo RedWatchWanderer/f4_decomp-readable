@@ -2478,7 +2478,7 @@ typedef void* (*bhkCharacterController_IsRBController_Method210)(bhkCharacterCon
 struct bhkCharacterController_IsRBController_VTable {
     uint8_t unk000[0x208];
     bhkCharacterController_IsRBController_Method208 GetBodyIdImpl;
-    bhkCharacterController_IsRBController_Method210 method210;
+    bhkCharacterController_IsRBController_Method210 GetBodyImpl;
 };
 
 struct bhkCharacterController {
@@ -2490,7 +2490,7 @@ extern "C" bool bhkCharacterController_IsRBController(bhkCharacterController* se
     uint32_t value;
     self->vtable->GetBodyIdImpl(self, &value);
     if (value != 0x7FFFFFFF) {
-        void* result = self->vtable->method210(self);
+        void* result = self->vtable->GetBodyImpl(self);
         if (*(reinterpret_cast<uint8_t*>(result) + 0x72) == 0x10) {
             return true;
         }

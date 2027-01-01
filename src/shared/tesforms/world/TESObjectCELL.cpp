@@ -4582,7 +4582,7 @@ namespace ns_TESObjectCELL_AttachToPortalGraph {
 struct NiNode;
 struct NodeMethods {
   void *destructor;
-  void (*deleteThis)(NiNode *);
+  void (*DeleteThis)(NiNode *);
   void *sceneMethods[56];
   void (*attachChild)(NiNode *, NiNode *, bool);
 };
@@ -4667,7 +4667,7 @@ void TESObjectCELL::AttachToPortalGraph() {
         BSPrecomputedVisibility_MultiCellVisibilityData_RegisterDynamicObject(BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData, node);
         long remaining = _InterlockedDecrement(&node->m_uiRefCount);
         if (!remaining)
-          node->methods->deleteThis(node);
+          node->methods->DeleteThis(node);
       }
     }
   }

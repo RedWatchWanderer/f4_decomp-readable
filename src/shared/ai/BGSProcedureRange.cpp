@@ -9084,14 +9084,14 @@ namespace ns_IMovementState_GetPathingLocation {
 struct IMovementState {
     virtual void s0();
     virtual void s1();
-    virtual void s2();
+    virtual void DoGetPathingLocation();
 };
 
 
 void IMovementState_GetPathingLocation(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((IMovementState*)((__int64)(self)))->s2();
+    ((IMovementState*)((__int64)(self)))->DoGetPathingLocation();
     return;
 }
 }   // namespace ns_IMovementState_GetPathingLocation
@@ -10429,14 +10429,14 @@ struct BSPathingStreamRead {
     virtual void s10();
     virtual void s11();
     virtual void s12();
-    virtual void s13();
+    virtual void DoReadPathingRequest();
 };
 
 
 void BSPathingStream_Trait_Read_BSPathingRequest(__int64 arStream)
 {
     (*(__int64*)((char*)((__int64)(arStream))));
-    ((BSPathingStreamRead*)((__int64)(arStream)))->s13();
+    ((BSPathingStreamRead*)((__int64)(arStream)))->DoReadPathingRequest();
     return;
 }
 }   // namespace ns_BSPathingStream_Trait_Read_BSPathingRequest

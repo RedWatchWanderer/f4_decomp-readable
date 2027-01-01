@@ -10374,7 +10374,7 @@ struct FlagObject {
 struct VTable58 {
     void* unk0;
     float (*GetActorValue)(void* self, void* arg);
-    float (*func10)(void* self, void* arg);
+    float (*GetPermanentActorValue)(void* self, void* arg);
 };
 
 struct Obj58 {
@@ -10413,7 +10413,7 @@ void AIProcess_CheckCachedValueFlags(ThisType* self, Param2* param) {
     void* rdi = BSTSingletonImplicit_ActorValue_QInstance()->pHEALTH;
 
     float first = param->obj58.vtbl->GetActorValue(&param->obj58, rbx);
-    float second = param->obj58.vtbl->func10(&param->obj58, rdi);
+    float second = param->obj58.vtbl->GetPermanentActorValue(&param->obj58, rdi);
 
     bool bhealthDamaged = second > first;
 

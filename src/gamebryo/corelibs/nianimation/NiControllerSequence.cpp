@@ -3908,7 +3908,7 @@ namespace ns_NiPointer_NiTextKeyExtraData_operator_assign_NiControllerSequence_2
 // with 1 in edx to free).
 struct NiRefObject {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -3929,7 +3929,7 @@ NiPointer_NiTextKeyExtraData* NiPointer_NiTextKeyExtraData_operator_assign_NiCon
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }

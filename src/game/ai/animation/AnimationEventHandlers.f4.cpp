@@ -2482,7 +2482,7 @@ namespace ns_AttachReferenceHandler_executeHandler {
 class Actor;
 class TESObjectREFR;
 class TESForm;
-struct FormVirtuals { void* entries[51]; TESObjectREFR* (*IsReference)(TESForm*); void* referenceEntries[88]; NiAVObject* (*get3D)(TESObjectREFR*); };
+struct FormVirtuals { void* entries[51]; TESObjectREFR* (*IsReference)(TESForm*); void* referenceEntries[88]; NiAVObject* (*Get3D)(TESObjectREFR*); };
 class TESForm { public: FormVirtuals* methods; };
 class TESBoundObject : public TESForm {};
 class TBO_InstanceData { public: virtual ~TBO_InstanceData(); long uiRefCount; };
@@ -2519,7 +2519,7 @@ bool AttachReferenceHandler::executeHandler(Actor& arActor,const BSFixedString&)
                 if (pkeywordForm->Keywords()->HasKeyword(keyword,data)) return true;
             }
             {
-                NiAVObject* pobj=pref->methods->get3D(pref);
+                NiAVObject* pobj=pref->methods->Get3D(pref);
                 int icount=static_cast<short>(GetExtraDataStackCount(pref->Extras()));
                 if (pobj) {
                     TESBoundObject* base=pref->Base();
