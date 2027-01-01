@@ -1312,24 +1312,32 @@ extern "C" bool HUDTargetHealthModel_lambda_1dcd6e1e_operator_call(void* source)
 // src: PC_PDB_2019 0x140adb250
 bool lambda_0decbe5db9670466415220d42eed41b6_operator(LambdaContext* self)
 {
-    if (BSTCachedCalculation_lambda_c5b5acc7_operator_call(self->copyActivateEvent)->data.OptionalValue_hasValue == 0 ||
-            *(void**)BSTCachedCalculation_lambda_ba986178_operator_call(self->spActivateTarget) == nullptr) return false;
+    if (BSTCachedCalculation_lambda_c5b5acc7_operator_call(self->copyActivateEvent)->data.OptionalValue_hasValue == 0)
+        goto fail;
+
+    if (*(void**)BSTCachedCalculation_lambda_ba986178_operator_call(self->spActivateTarget) == nullptr)
+        goto fail;
 
     TargetNode* node = (TargetNode*)*(void**)BSTCachedCalculation_lambda_ba986178_operator_call(self->spActivateTarget);
     TargetNode* matched = node->kind == 0x41 ? node : nullptr;
-    if (matched != nullptr)
-    {
-        TargetCache* cache = self->cache;
-        if (cache->hasValue == 0)
-        {
-            bool result = HUDTargetHealthModel_lambda_1dcd6e1e_operator_call(&cache->source);
-            cache->AlignedBuffer = result;
-            if (cache->hasValue == 0)
-                cache->hasValue = 1;
-        }
+    if (matched == nullptr)
+        goto fail;
 
-        if (cache->AlignedBuffer != 0) return true;
+    TargetCache* cache = self->cache;
+    if (cache->hasValue == 0)
+    {
+        bool result = HUDTargetHealthModel_lambda_1dcd6e1e_operator_call(&cache->source);
+        cache->AlignedBuffer = result;
+        if (cache->hasValue == 0)
+            cache->hasValue = 1;
     }
+
+    if (cache->AlignedBuffer == 0)
+        goto fail;
+
+    return true;
+
+fail:
     return false;
 }
 }   // namespace ns_HUDTargetHealthModel_lambda_0decbe5d_operator_call

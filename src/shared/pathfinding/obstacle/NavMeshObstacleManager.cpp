@@ -6088,21 +6088,28 @@ void NavMeshObstacleManager_GatherObstaclesForReference_BSScrapArrayAllocator(__
     int interlockedDecrement;
     flag2 = TESObjectREFR_GetWorldSpace() != 0;
     BSFixedString_ctor_char((__int64)&value, TESObjectREFR_GetModel(obj));
-    if ((unsigned char)(unsigned int)flag == 0 &&
-            ((Callback)*(__int64*)((char*)*(__int64*)(obj + 0x50) + 8))(obj + 80, PowerArmor_GetFurnitureKeyword(), 0) == 0 &&
-            ((Callback)*(__int64*)((char*)*(__int64*)(obj + 0x50) + 8))(obj + 80, InteractionUtils_GetCutNavmeshWhenLandedKeyword(), 0) == 0 &&
-            TESForm_IsCreated(obj) == 0) {
-        isExternallyControlled = 0;
-    } else {
-        isExternallyControlled = 1;
+    if ((unsigned char)(unsigned int)flag == 0) {
+        if (((Callback)*(__int64*)((char*)*(__int64*)(obj + 0x50) + 8))(obj + 80, PowerArmor_GetFurnitureKeyword(), 0) == 0) {
+            if (((Callback)*(__int64*)((char*)*(__int64*)(obj + 0x50) + 8))(obj + 80, InteractionUtils_GetCutNavmeshWhenLandedKeyword(), 0) == 0) {
+                if (TESForm_IsCreated(obj) == 0) {
+                    isExternallyControlled = 0;
+                    goto done;
+                }
+            }
+        }
     }
+    isExternallyControlled = 1;
+    done:
     value2 = (__int64)((TESObjectREFR *)obj)->Get3D();
     if (value2 != 0) {
-        if (isExternallyControlled != 0 && HasNavmmeshObstacleCollider_Recursive_NiAVObject(value2) == 0) {
-            flag4 = 1;
-        } else {
-            flag4 = 0;
+        if (isExternallyControlled != 0) {
+            if (HasNavmmeshObstacleCollider_Recursive_NiAVObject(value2) == 0) {
+                flag4 = 1;
+                goto done2;
+            }
         }
+        flag4 = 0;
+        done2:
         NavMeshObstacleManager_GatherObstaclesFor3DRecursive_BSScrapArrayAllocator(value2, flag4, arOUTspObstaclesA);
     }
     value3 = (unsigned int)arOUTspObstaclesA->iSize;
@@ -6179,21 +6186,28 @@ void NavMeshObstacleManager_GatherObstaclesForReference_BSTArrayHeapAllocator(__
     int interlockedDecrement;
     flag2 = TESObjectREFR_GetWorldSpace() != 0;
     BSFixedString_ctor_char((__int64)&value, TESObjectREFR_GetModel(obj));
-    if ((unsigned char)(unsigned int)flag == 0 &&
-            ((Callback)*(__int64*)((char*)*(__int64*)(obj + 0x50) + 8))(obj + 80, PowerArmor_GetFurnitureKeyword(), 0) == 0 &&
-            ((Callback)*(__int64*)((char*)*(__int64*)(obj + 0x50) + 8))(obj + 80, InteractionUtils_GetCutNavmeshWhenLandedKeyword(), 0) == 0 &&
-            TESForm_IsCreated(obj) == 0) {
-        isExternallyControlled = 0;
-    } else {
-        isExternallyControlled = 1;
+    if ((unsigned char)(unsigned int)flag == 0) {
+        if (((Callback)*(__int64*)((char*)*(__int64*)(obj + 0x50) + 8))(obj + 80, PowerArmor_GetFurnitureKeyword(), 0) == 0) {
+            if (((Callback)*(__int64*)((char*)*(__int64*)(obj + 0x50) + 8))(obj + 80, InteractionUtils_GetCutNavmeshWhenLandedKeyword(), 0) == 0) {
+                if (TESForm_IsCreated(obj) == 0) {
+                    isExternallyControlled = 0;
+                    goto done;
+                }
+            }
+        }
     }
+    isExternallyControlled = 1;
+    done:
     value2 = (__int64)((TESObjectREFR *)obj)->Get3D();
     if (value2 != 0) {
-        if (isExternallyControlled != 0 && HasNavmmeshObstacleCollider_Recursive_NiAVObject(value2) == 0) {
-            flag4 = 1;
-        } else {
-            flag4 = 0;
+        if (isExternallyControlled != 0) {
+            if (HasNavmmeshObstacleCollider_Recursive_NiAVObject(value2) == 0) {
+                flag4 = 1;
+                goto done2;
+            }
         }
+        flag4 = 0;
+        done2:
         NavMeshObstacleManager_GatherObstaclesFor3DRecursive(value2, flag4, arOUTspObstaclesA);
     }
     value3 = (unsigned int)arOUTspObstaclesA->iSize;

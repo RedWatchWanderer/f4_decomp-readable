@@ -1139,38 +1139,47 @@ void ActorEquipManager_RestoreLastOneHandItem(__int64 self, Actor* apEquipper, l
         v1008 = (__int64)((__int64)(apSlot));
         v1009 = arLastHandItem;
         v1010 = (__int64)((__int64)(self));
-        if (v1007 != (__int64)0 && (__int64)(apSlot) != (__int64)0) {
-            if ((unsigned char)v1007->cFormType == (unsigned char)25) {
-                v1011 = (__int64)((__int64)(apSlot));
-                v1012 = v1006;
-                esource = (int)Actor_GetMagicCastingSource_BGSEquipSlot((__int64)(v1012), (__int64)(v1011));
-                v1026 = v1009->pObject;
-                v1027 = v1006;
-                v1028 = (unsigned int)(esource);
-                v1029 = (__int64)(v1010);
-                ActorEquipManager_EquipSpell_MagicSystem((__int64)(v1029), (__int64)(v1027), (__int64)(v1026), (int)((int)(v1028)));
-            } else if ((__int64)v1006->pInventoryList != (__int64)0) {
-                v1043 = (unsigned int)((unsigned int)0);
-                v1044 = v1006;
-                bequipped = (unsigned char)TESObjectREFR_WearingObject((__int64)(v1044), (__int64)(v1007), (int)((int)(v1043)));
-                v1058 = v1009->pObject;
-                v1059 = v1006;
-                v1060 = (unsigned int)(bequipped);
-                iitemCount = (int)TESObjectREFR_GetInventoryObjectCount((__int64)(v1059), (__int64)(v1058));
-                if ((int)(iitemCount) > (int)0 && ((unsigned char)(v1060) == (unsigned char)0 || !((int)(iitemCount) <= (int)1))) {
-                    v1074 = v1009;
-                    v1075 = v1006;
-                    uistack = (int)TESObjectREFR_GetInventoryItemStack((__int64)(v1075), (__int64)(v1074));
-                    v1089 = (unsigned int)((unsigned int)0);
-                    v1090 = v1009;
-                    v1091 = (unsigned int)((uistack == (unsigned int)(-1)) ? v1089 : uistack);
-                    v1092 = v1006;
-                    v1093 = (__int64)(v1010);
-                    v1094 = (unsigned int)(v1091);
-                    ActorEquipManager_EquipObject((__int64)(v1093), (__int64)(v1092), (__int64)(v1090), (int)((int)(v1094)), (int)((int)1), (__int64)(v1008), (unsigned char)((unsigned char)(v1089)), (unsigned char)((unsigned char)(v1089)), (unsigned char)((unsigned char)1), (unsigned char)((unsigned char)(v1089)), (unsigned char)((unsigned char)(v1089)));
+        if (v1007 != (__int64)0) {
+            if ((__int64)(apSlot) != (__int64)0) {
+                if ((unsigned char)v1007->cFormType == (unsigned char)25) {
+                    v1011 = (__int64)((__int64)(apSlot));
+                    v1012 = v1006;
+                    esource = (int)Actor_GetMagicCastingSource_BGSEquipSlot((__int64)(v1012), (__int64)(v1011));
+                    v1026 = v1009->pObject;
+                    v1027 = v1006;
+                    v1028 = (unsigned int)(esource);
+                    v1029 = (__int64)(v1010);
+                    ActorEquipManager_EquipSpell_MagicSystem((__int64)(v1029), (__int64)(v1027), (__int64)(v1026), (int)((int)(v1028)));
+                    goto LCopy;
+                }
+                if ((__int64)v1006->pInventoryList != (__int64)0) {
+                    v1043 = (unsigned int)((unsigned int)0);
+                    v1044 = v1006;
+                    bequipped = (unsigned char)TESObjectREFR_WearingObject((__int64)(v1044), (__int64)(v1007), (int)((int)(v1043)));
+                    v1058 = v1009->pObject;
+                    v1059 = v1006;
+                    v1060 = (unsigned int)(bequipped);
+                    iitemCount = (int)TESObjectREFR_GetInventoryObjectCount((__int64)(v1059), (__int64)(v1058));
+                    if ((int)(iitemCount) > (int)0) {
+                        if ((unsigned char)(v1060) != (unsigned char)0) {
+                            if ((int)(iitemCount) <= (int)1) goto LocalL;
+                        }
+                        v1074 = v1009;
+                        v1075 = v1006;
+                        uistack = (int)TESObjectREFR_GetInventoryItemStack((__int64)(v1075), (__int64)(v1074));
+                        v1089 = (unsigned int)((unsigned int)0);
+                        v1090 = v1009;
+                        v1091 = (unsigned int)((uistack == (unsigned int)(-1)) ? v1089 : uistack);
+                        v1092 = v1006;
+                        v1093 = (__int64)(v1010);
+                        v1094 = (unsigned int)(v1091);
+                        ActorEquipManager_EquipObject((__int64)(v1093), (__int64)(v1092), (__int64)(v1090), (int)((int)(v1094)), (int)((int)1), (__int64)(v1008), (unsigned char)((unsigned char)(v1089)), (unsigned char)((unsigned char)(v1089)), (unsigned char)((unsigned char)1), (unsigned char)((unsigned char)(v1089)), (unsigned char)((unsigned char)(v1089)));
+                    }
+                    LocalL:;
                 }
             }
         }
+        LCopy:;
         v1109 = (__int64)((__int64)&lframe);
         v1110 = (__int64)(*(__int64*)((char*)(v1109) + 24));
         v1111 = (__int64)(*(__int64*)((char*)(v1109) + 32));

@@ -3318,12 +3318,21 @@ bool HUDQuickContainerDataModel_lambda_8f1d8f8f_operator_call(RunOwner* self)
 {
     bool result;
 
-    if (Evaluate(self->refreshQuickContainer, HUDQuickContainerDataModel_lambda_c31f32b3_operator_call) == 0 &&
-            ((Evaluate(self->showingQuickContainer, HUDQuickContainerDataModel_lambda_af2669b5_operator_call) != 0 && BSTCachedCalculation_lambda_b5a70c2f_operator_call(self->currentState)->ContainerActivated != 0) || self->__this->NextContainerActivated != 0)) {
-        result = true;
-    } else {
-        result = false;
-    }
+    if (Evaluate(self->refreshQuickContainer, HUDQuickContainerDataModel_lambda_c31f32b3_operator_call) != 0)
+        goto fail;
+    if (Evaluate(self->showingQuickContainer, HUDQuickContainerDataModel_lambda_af2669b5_operator_call) != 0 && BSTCachedCalculation_lambda_b5a70c2f_operator_call(self->currentState)->ContainerActivated != 0)
+        goto succeed;
+    if (self->__this->NextContainerActivated == 0)
+        goto fail;
+
+succeed:
+    result = true;
+    goto done;
+
+fail:
+    result = false;
+
+done:
     self->__this->NextContainerActivated = 0;
     return result;
 }

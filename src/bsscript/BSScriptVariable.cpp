@@ -630,13 +630,13 @@ void Variable::ClearRefVariables()
     int32_t erawType = BSScript_TypeInfo_GetRawType(this);
     uint32_t VarType_uData_eRawType = this->VarType_uData_eRawType;
 
-    if ((uint32_t)(VarType_uData_eRawType - 0xb) <= 6 ||
-            (VarType_uData_eRawType >= 0x12 && (VarType_uData_eRawType & 1) != 0) ||
-            erawType == 1 ||
-            erawType == 7) {
-        BSScript_Variable_Cleanup(this);
-        return;
-    }
+    if ((uint32_t)(VarType_uData_eRawType - 0xb) <= 6)
+        goto cleanup;
+    if (VarType_uData_eRawType >= 0x12 && (VarType_uData_eRawType & 1) != 0)
+        goto cleanup;
+
+    if (erawType == 1 || erawType == 7)
+        goto cleanup;
     if (erawType != 6)
         return;
 
@@ -657,6 +657,9 @@ void Variable::ClearRefVariables()
         BSScript_Variable_Cleanup((Variable*)&local);
     }
     return;
+
+cleanup:
+    BSScript_Variable_Cleanup(this);
 }
 }   // namespace ns_BSScript_Variable_ClearRefVariables
 

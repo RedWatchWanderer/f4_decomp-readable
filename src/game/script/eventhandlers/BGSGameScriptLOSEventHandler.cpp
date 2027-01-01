@@ -479,41 +479,51 @@ bool GameScript_Internal_LOSEventData_Save(LOSEventData* apThis, BSStorage& arSt
     {
         if (BSStorage_PrepareStreamBuffer(&arStorage, 1) != BSStorageDefs::NONE)
         {
-            return false;
+            goto fail;
         }
         StreamBuffer* buf = arStorage.upStreamBuffer;
         *buf->pHead = tmp.b;
         buf->pHead = buf->pHead + 1;
     }
     else
-    if (((int(*)(BSStorage*, unsigned __int64, unsigned char*))arStorage.vtbl[5])(&arStorage, 1, &tmp.b) != 0)
     {
-        return false;
+        if (((int(*)(BSStorage*, unsigned __int64, unsigned char*))arStorage.vtbl[5])(&arStorage, 1, &tmp.b) != 0)
+        {
+            goto fail;
+        }
     }
     tmp.q = ((unsigned __int64(*)(IVMSaveLoadInterface*, StreamBuffer*))aSaveLoadInterface->vtbl[8])(aSaveLoadInterface, apThis->pObject);
     if (arStorage.UseStreamBuffer != 0 && arStorage.upStreamBuffer != 0)
     {
         if (BSStorage_PrepareStreamBuffer(&arStorage, 8) != BSStorageDefs::NONE)
         {
-            return false;
+            goto fail;
         }
         StreamBuffer* buf = arStorage.upStreamBuffer;
         *(unsigned __int64*)buf->pHead = tmp.q;
         buf->pHead = buf->pHead + 8;
     }
     else
-    if (((int(*)(BSStorage*, unsigned __int64, unsigned __int64*))arStorage.vtbl[5])(&arStorage, 8, &tmp.q) != 0)
     {
-        return false;
+        if (((int(*)(BSStorage*, unsigned __int64, unsigned __int64*))arStorage.vtbl[5])(&arStorage, 8, &tmp.q) != 0)
+        {
+            goto fail;
+        }
     }
-    if (((bool(*)(IHandleReaderWriter*, BSStorage*, void*))aHandleReaderWriter->vtbl[2])(aHandleReaderWriter, &arStorage, (void*)apThis->ViewerHandle) == false ||
-            ((bool(*)(IHandleReaderWriter*, BSStorage*, void*))aHandleReaderWriter->vtbl[2])(aHandleReaderWriter, &arStorage, (void*)apThis->TargetHandle) == false) return false;
+    if (((bool(*)(IHandleReaderWriter*, BSStorage*, void*))aHandleReaderWriter->vtbl[2])(aHandleReaderWriter, &arStorage, (void*)apThis->ViewerHandle) == false)
+    {
+        goto fail;
+    }
+    if (((bool(*)(IHandleReaderWriter*, BSStorage*, void*))aHandleReaderWriter->vtbl[2])(aHandleReaderWriter, &arStorage, (void*)apThis->TargetHandle) == false)
+    {
+        goto fail;
+    }
     tmp.b = apThis->eEventType;
     if (arStorage.UseStreamBuffer != 0 && arStorage.upStreamBuffer != 0)
     {
         if (BSStorage_PrepareStreamBuffer(&arStorage, 1) != BSStorageDefs::NONE)
         {
-            return false;
+            goto fail;
         }
         StreamBuffer* buf = arStorage.upStreamBuffer;
         *buf->pHead = tmp.b;
@@ -524,11 +534,13 @@ bool GameScript_Internal_LOSEventData_Save(LOSEventData* apThis, BSStorage& arSt
     {
         if (((int(*)(BSStorage*, unsigned __int64, unsigned char*))arStorage.vtbl[5])(&arStorage, 1, &tmp.b) != 0)
         {
-            return false;
+            goto fail;
         }
         ok = true;
     }
     return ok;
+fail:
+    return false;
 }
 }   // namespace ns_GameScript_Internal_LOSEventData_Save
 

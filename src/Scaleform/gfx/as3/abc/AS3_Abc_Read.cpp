@@ -2810,13 +2810,21 @@ bool Reader::Read(File* obj)
     (&obj->MajorVersion)[0] = minor;
     if (minor == 0x2e && obj->MinorVersion == 0x10)
     {
-        if (!Scaleform_GFx_AS3_Abc_Reader_Read_ConstPool(this, &obj->m28) ||
-                !Scaleform_GFx_AS3_Abc_Reader_Read_MethodTable(this, &obj->me0) ||
-                !Scaleform_GFx_AS3_Abc_Reader_Read_MetadataTable(this, &obj->m28, &obj->mf8)) return false;
-        if (Scaleform_GFx_AS3_Abc_Reader_Read_ClassTable(this, &obj->m110, &obj->m128) &&
-                Scaleform_GFx_AS3_Abc_Reader_Read_ScriptTable(this, &obj->m110, &obj->m140) &&
-                Scaleform_GFx_AS3_Abc_Reader_Read_MethodBodyTable(this, &obj->m110, &obj->me0, &obj->m158)) return true;
+        if (!Scaleform_GFx_AS3_Abc_Reader_Read_ConstPool(this, &obj->m28))
+            goto fail;
+        if (!Scaleform_GFx_AS3_Abc_Reader_Read_MethodTable(this, &obj->me0))
+            goto fail;
+        if (!Scaleform_GFx_AS3_Abc_Reader_Read_MetadataTable(this, &obj->m28, &obj->mf8))
+            goto fail;
+        if (!Scaleform_GFx_AS3_Abc_Reader_Read_ClassTable(this, &obj->m110, &obj->m128))
+            goto fail;
+        if (!Scaleform_GFx_AS3_Abc_Reader_Read_ScriptTable(this, &obj->m110, &obj->m140))
+            goto fail;
+        if (!Scaleform_GFx_AS3_Abc_Reader_Read_MethodBodyTable(this, &obj->m110, &obj->me0, &obj->m158))
+            goto fail;
+        return true;
     }
+fail:
     return false;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Abc_Reader_Read_File

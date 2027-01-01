@@ -231,9 +231,19 @@ struct hkbExtrapolatingTransitionEffect
 
 bool hkbExtrapolatingTransitionEffect_isDone(hkbExtrapolatingTransitionEffect* effect)
 {
-    if (effect->m_timeInTransition <= 0.0f ||
-            (effect->m_fromGenerator != effect->m_toGenerator && (!(effect->m_timeRemaining <= 0.0f) || effect->m_isFromGeneratorActive != 0))) return false;
+    if (effect->m_timeInTransition <= 0.0f)
+        goto LABEL_FALSE;
+    if (effect->m_fromGenerator != effect->m_toGenerator)
+    {
+        if (!(effect->m_timeRemaining <= 0.0f))
+            goto LABEL_FALSE;
+        if (effect->m_isFromGeneratorActive != 0)
+            goto LABEL_FALSE;
+    }
     return true;
+
+LABEL_FALSE:
+    return false;
 }
 }   // namespace ns_hkbExtrapolatingTransitionEffect_isDone
 

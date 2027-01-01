@@ -28260,14 +28260,19 @@ __int64 hkbInternal_hks_base_assert(lua_State* s)
     void* result2;
     int result3;
     result = hkbInternal_luaL_checkany(s, 1);
-    if (s->m_apistack_base < s->m_apistack_top && (s->m_apistack_base->t & 0xf) != 0 && !((s->m_apistack_base->t & 0xf) == 1 && s->m_apistack_base->m8 == 0))
+    if (s->m_apistack_base < s->m_apistack_top)
     {
-        value2 = 1;
+        if ((s->m_apistack_base->t & 0xf) != 0)
+        {
+            if (!((s->m_apistack_base->t & 0xf) == 1 && s->m_apistack_base->m8 == 0))
+            {
+                value2 = 1;
+                goto L_3b;
+            }
+        }
     }
-    else
-    {
-        value2 = 0;
-    }
+    value2 = 0;
+    L_3b: ;
     result2 = hkbInternal_luaL_optlstring(s, 0 + 2, "assertion failed", 0);
     if (value2 == 0)
     {

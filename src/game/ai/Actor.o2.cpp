@@ -1257,14 +1257,21 @@ extern "C" char Actor_IsInvulnerable(char* thisptr)
 	subObj = *(char**)(thisptr - 0x30);
 	vtbl = *(void***)(subObj + 0x68);
 	if (((VFunc48)vtbl[9])(subObj + 0x68) != 0) {
-		return 1;
+		goto ret1;
 	}
 
 	actor = thisptr - 0x110;
-	if (Actor_GetGhost(actor) == 0) {
-	    vtbl = *(void***)actor;
-	    if (((VFunc3F0)vtbl[0x3F0 / 8])(actor) == 0) return 0;
+	if (Actor_GetGhost(actor) != 0) {
+		goto ret1;
 	}
+
+	vtbl = *(void***)actor;
+	if (((VFunc3F0)vtbl[0x3F0 / 8])(actor) != 0) {
+		goto ret1;
+	}
+
+	return 0;
+ret1:
 	return 1;
 }
 

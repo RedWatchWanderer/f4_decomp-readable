@@ -413,21 +413,23 @@ extern "C" char BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_8_vftable;
 bool Actor::AddSpell(SpellItem* apSpellIn)
 {
     if (!apSpellIn)
-        return false;
+        goto fail;
 
     {
         Scratch scratch;
-        if (MagicItem_IsPermanent(apSpellIn) && !MagicTarget_IsSpellTarget((MagicTarget*)((char*)this + 0x110), apSpellIn)) {
-            void* (__thiscall **vt)(Actor*, int) = (void* (__thiscall **)(Actor*, int))this->m_vtable;
-            void* caster = vt[0x3e0 / 8](this, 3);
-            if (caster) {
-                scratch.functor.bFlags = 0;
-                scratch.functor.rCaster = caster;
-                scratch.functor.pSuccessCallback = (void*)&AddSpellPermanentMagicSuccessCallback;
-                scratch.functor.pDesiredTarget = this;
-                scratch.functor.ucSingleInclusion = 0xff;
-                scratch.functor.ucSingleExclusion = MICN_ID;
-                CastPermanentMagicFunctor_operator_call(&scratch.functor, apSpellIn);
+        if (MagicItem_IsPermanent(apSpellIn)) {
+            if (!MagicTarget_IsSpellTarget((MagicTarget*)((char*)this + 0x110), apSpellIn)) {
+                void* (__thiscall **vt)(Actor*, int) = (void* (__thiscall **)(Actor*, int))this->m_vtable;
+                void* caster = vt[0x3e0 / 8](this, 3);
+                if (caster) {
+                    scratch.functor.bFlags = 0;
+                    scratch.functor.rCaster = caster;
+                    scratch.functor.pSuccessCallback = (void*)&AddSpellPermanentMagicSuccessCallback;
+                    scratch.functor.pDesiredTarget = this;
+                    scratch.functor.ucSingleInclusion = 0xff;
+                    scratch.functor.ucSingleExclusion = MICN_ID;
+                    CastPermanentMagicFunctor_operator_call(&scratch.functor, apSpellIn);
+                }
             }
         }
 
@@ -435,39 +437,47 @@ bool Actor::AddSpell(SpellItem* apSpellIn)
         scratch.visitor.spell = apSpellIn;
         scratch.visitor.found = false;
         Actor_ForEachSpell(this, (ForEachSpellVisitor*)&scratch.visitor);
-        if (!scratch.visitor.found) {
-            BSTSmallArrayHeapAllocator<8>* alloc = &AddedSpellsA;
-            scratch.array[0] = (void*)&BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_8_vftable;
-            scratch.array[1] = alloc;
-            unsigned int index = BSTArrayBase_AddUninitialized(
-                &alloc->array,
-                &*(BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<8> >*)scratch.array,
-                alloc->capacity & 0x7fffffffu, 8);
-            if (index != (unsigned int)-1) {
-                SpellItem** item = (SpellItem**)alloc->Data() + index;
-                if (item)
-                    *item = apSpellIn;
-            }
+        if (scratch.visitor.found)
+            goto fail;
 
-            if (pCombatController)
-                CombatController_SetInventoryDirty(pCombatController, true);
+        BSTSmallArrayHeapAllocator<8>* alloc = &AddedSpellsA;
+        scratch.array[0] = (void*)&BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_8_vftable;
+        scratch.array[1] = alloc;
+        unsigned int index = BSTArrayBase_AddUninitialized(
+            &alloc->array,
+            &*(BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<8> >*)scratch.array,
+            alloc->capacity & 0x7fffffffu, 8);
+        if (index != (unsigned int)-1) {
+            SpellItem** item = (SpellItem**)alloc->Data() + index;
+            if (item)
+                *item = apSpellIn;
+        }
 
-            unsigned int formType = ((unsigned int (__thiscall *)(MagicItem*))apSpellIn->m_vtable[0x338 / 8])(apSpellIn);
-            if (formType == 0xb) {
-                BGSNewVoicePowerEvent_ctor(scratch.event, this, apSpellIn);
-                BGSStoryEventManager_AddEvent(BSTSingletonImplicit_BGSStoryEventManager_QInstance(), BGSNewVoicePowerEvent_uiIndex, scratch.event);
-                return true;
-            }
+        if (pCombatController)
+            CombatController_SetInventoryDirty(pCombatController, true);
 
-            if ((this != TESObjectREFR_pPlayerRefr || ((unsigned int (__thiscall *)(MagicItem*))apSpellIn->m_vtable[0x338 / 8])(apSpellIn) != 0) &&
-                    ((unsigned int (__thiscall *)(MagicItem*))apSpellIn->m_vtable[0x338 / 8])(apSpellIn) != 9) return true;
-            {
-                SpellsLearnedEvent ev;
-                BSTEventSource_SpellsLearned_Event_Notify(SpellsLearned_QEventSource(), ev);
-            }
+        unsigned int formType = ((unsigned int (__thiscall *)(MagicItem*))apSpellIn->m_vtable[0x338 / 8])(apSpellIn);
+        if (formType == 0xb) {
+            BGSNewVoicePowerEvent_ctor(scratch.event, this, apSpellIn);
+            BGSStoryEventManager_AddEvent(BSTSingletonImplicit_BGSStoryEventManager_QInstance(), BGSNewVoicePowerEvent_uiIndex, scratch.event);
             return true;
         }
+
+        if (this == TESObjectREFR_pPlayerRefr) {
+            if (((unsigned int (__thiscall *)(MagicItem*))apSpellIn->m_vtable[0x338 / 8])(apSpellIn) == 0)
+                goto notify;
+        }
+        if (((unsigned int (__thiscall *)(MagicItem*))apSpellIn->m_vtable[0x338 / 8])(apSpellIn) != 9)
+            return true;
+
+    notify:
+        {
+            SpellsLearnedEvent ev;
+            BSTEventSource_SpellsLearned_Event_Notify(SpellsLearned_QEventSource(), ev);
+        }
+        return true;
     }
+fail:
     return false;
 }
 }   // namespace ns_Actor_AddSpell

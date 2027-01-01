@@ -7440,7 +7440,13 @@ void* TESObjectCELL::GetImageSpaceLUTData(ImageSpaceLUTData* apInteriorOut)
     void* result2;
     void* result3;
     void* result4;
-    if (((m40 & 1) == 0 || (m41 & 1) != 0) && !(((m40 & 1) == 0 && mc8 != 0) && mc8->pLightingTemplate != 0)) return TESWeather_kImageSpaceLUTData;
+    if ((m40 & 1) == 0 || (m41 & 1) != 0)
+    {
+        if (!(((m40 & 1) == 0 && mc8 != 0) && mc8->pLightingTemplate != 0))
+        {
+            goto L_7d;
+        }
+    }
     result = ExtraDataList_GetImageSpace(spExtraList_pPtr, apInteriorOut);
     value4 = result;
     if (result == 0)
@@ -7451,6 +7457,8 @@ void* TESObjectCELL::GetImageSpaceLUTData(ImageSpaceLUTData* apInteriorOut)
     }
     result4 = TESImageSpace_GetImageSpaceLUTData(value4, apInteriorOut);
     return apInteriorOut;
+    L_7d: ;
+    return TESWeather_kImageSpaceLUTData;
 }
 }   // namespace ns_TESObjectCELL_GetImageSpaceLUTData
 

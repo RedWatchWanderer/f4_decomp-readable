@@ -7141,18 +7141,26 @@ bool Actor::IsJumping()
         bool bState = false;
         if (spactor->pCurrentProcess != 0)
         {
-                ControllerContext* pcon = AIProcess_GetCharController(spactor->pCurrentProcess);
-                if (pcon == 0)
-                    goto L_false;
-                void* stateContext = &pcon->stateContext;
-                if (hknpCharacterContext_getState(stateContext) == hknpCharacterState::HK_CHARACTER_IN_AIR ||
-                        hknpCharacterContext_getState(stateContext) == hknpCharacterState::HK_CHARACTER_JUMPING ||
-                        (hknpCharacterContext_getState(stateContext) == hknpCharacterState::HK_CHARACTER_USER_STATE_1 && !((ActorVTable*)*(void**)this)->check(this)))
-                {
-                    bState = true;
-                    goto L_after;
-                }
+            ControllerContext* pcon = AIProcess_GetCharController(spactor->pCurrentProcess);
+            if (pcon == 0)
+                goto L_false;
+            void* stateContext = &pcon->stateContext;
+            if (hknpCharacterContext_getState(stateContext) == hknpCharacterState::HK_CHARACTER_IN_AIR)
+                goto L_true;
+            if (hknpCharacterContext_getState(stateContext) == hknpCharacterState::HK_CHARACTER_JUMPING)
+                goto L_true;
+            if (hknpCharacterContext_getState(stateContext) != hknpCharacterState::HK_CHARACTER_USER_STATE_1)
+                goto L_false;
+            if (((ActorVTable*)*(void**)this)->check(this))
+                goto L_false;
         }
+        else
+        {
+            goto L_false;
+        }
+    L_true:
+        bState = true;
+        goto L_after;
     L_false:
         bState = false;
     L_after:
