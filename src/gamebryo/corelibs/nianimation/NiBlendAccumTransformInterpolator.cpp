@@ -306,12 +306,12 @@ namespace ns_NiBlendAccumTransformInterpolator_InterpolatorIsCorrectType {
 struct NiBlendAccumTransformInterpolator {
     uint64_t unk00;  // 00
 
-    void NiBlendAccumTransformInterpolator_InterpolatorIsCorrectType(NiInterpolator* a_object);
+    bool NiBlendAccumTransformInterpolator_InterpolatorIsCorrectType(NiInterpolator* a_object);
 };
 
-void NiBlendAccumTransformInterpolator::NiBlendAccumTransformInterpolator_InterpolatorIsCorrectType(NiInterpolator* pkInterpolator)
+bool NiBlendAccumTransformInterpolator::NiBlendAccumTransformInterpolator_InterpolatorIsCorrectType(NiInterpolator* pkInterpolator)
 {
-    pkInterpolator->IsTransformValueSupported();
+    return pkInterpolator->IsTransformValueSupported();
 }
 }   // namespace ns_NiBlendAccumTransformInterpolator_InterpolatorIsCorrectType
 

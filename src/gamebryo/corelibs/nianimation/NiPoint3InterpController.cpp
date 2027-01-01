@@ -426,12 +426,12 @@ public:
 struct Object {
     uint64_t unk00;  // 00
 
-    void NiPoint3InterpController_InterpolatorIsCorrectType(Inner* a_object);
+    bool NiPoint3InterpController_InterpolatorIsCorrectType(Inner* a_object);
 };
 
-void Object::NiPoint3InterpController_InterpolatorIsCorrectType(Inner* a_object)
+bool Object::NiPoint3InterpController_InterpolatorIsCorrectType(Inner* a_object)
 {
-    a_object->IsPoint3ValueSupported();
+    return a_object->IsPoint3ValueSupported();
 }
 
 // @f4 0x141c56390

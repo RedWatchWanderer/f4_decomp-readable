@@ -601,12 +601,12 @@ namespace ns_NiFloatsExtraDataPoint3Controller_InterpolatorIsCorrectType {
 struct NiFloatsExtraDataPoint3Controller {
     uint64_t unk00;  // 00
 
-    void NiFloatsExtraDataPoint3Controller_InterpolatorIsCorrectType(NiInterpolator* a_object);
+    bool NiFloatsExtraDataPoint3Controller_InterpolatorIsCorrectType(NiInterpolator* a_object);
 };
 
-void NiFloatsExtraDataPoint3Controller::NiFloatsExtraDataPoint3Controller_InterpolatorIsCorrectType(NiInterpolator* pkInterpolator)
+bool NiFloatsExtraDataPoint3Controller::NiFloatsExtraDataPoint3Controller_InterpolatorIsCorrectType(NiInterpolator* pkInterpolator)
 {
-    pkInterpolator->IsPoint3ValueSupported();
+    return pkInterpolator->IsPoint3ValueSupported();
 }
 }   // namespace ns_NiFloatsExtraDataPoint3Controller_InterpolatorIsCorrectType
 

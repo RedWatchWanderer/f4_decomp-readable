@@ -156,12 +156,12 @@ namespace ns_BSBlendTreadTransfInterpolator_InterpolatorIsCorrectType {
 struct BSBlendTreadTransfInterpolator {
     uint64_t unk00;  // 00
 
-    void BSBlendTreadTransfInterpolator_InterpolatorIsCorrectType(NiInterpolator* a_object);
+    bool BSBlendTreadTransfInterpolator_InterpolatorIsCorrectType(NiInterpolator* a_object);
 };
 
-void BSBlendTreadTransfInterpolator::BSBlendTreadTransfInterpolator_InterpolatorIsCorrectType(NiInterpolator* pkInterpolator)
+bool BSBlendTreadTransfInterpolator::BSBlendTreadTransfInterpolator_InterpolatorIsCorrectType(NiInterpolator* pkInterpolator)
 {
-    pkInterpolator->IsTransformValueSupported();
+    return pkInterpolator->IsTransformValueSupported();
 }
 }   // namespace ns_BSBlendTreadTransfInterpolator_InterpolatorIsCorrectType
 

@@ -235,12 +235,12 @@ public:
 struct Object {
     uint64_t unk00;  // 00
 
-    void NiBoolInterpController_InterpolatorIsCorrectType(Inner* a_object);
+    bool NiBoolInterpController_InterpolatorIsCorrectType(Inner* a_object);
 };
 
-void Object::NiBoolInterpController_InterpolatorIsCorrectType(Inner* a_object)
+bool Object::NiBoolInterpController_InterpolatorIsCorrectType(Inner* a_object)
 {
-    a_object->IsBoolValueSupported();
+    return a_object->IsBoolValueSupported();
 }
 
 // @f4 0x141c55870

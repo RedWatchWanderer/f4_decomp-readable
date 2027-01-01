@@ -464,12 +464,12 @@ public:
 struct Object {
     uint64_t unk00;  // 00
 
-    void NiColorExtraDataController_InterpolatorIsCorrectType(Inner* a_object);
+    bool NiColorExtraDataController_InterpolatorIsCorrectType(Inner* a_object);
 };
 
-void Object::NiColorExtraDataController_InterpolatorIsCorrectType(Inner* a_object)
+bool Object::NiColorExtraDataController_InterpolatorIsCorrectType(Inner* a_object)
 {
-    a_object->IsColorAValueSupported();
+    return a_object->IsColorAValueSupported();
 }
 
 // @f4 0x141c3a1e0  gamebryo/corelibs/nianimation/NiColorExtraDataController.cpp:122

@@ -248,12 +248,12 @@ namespace ns_NiBlendQuaternionInterpolator_InterpolatorIsCorrectType {
 struct NiBlendQuaternionInterpolator {
     uint64_t unk00;  // 00
 
-    void NiBlendQuaternionInterpolator_InterpolatorIsCorrectType(NiInterpolator* a_object);
+    bool NiBlendQuaternionInterpolator_InterpolatorIsCorrectType(NiInterpolator* a_object);
 };
 
-void NiBlendQuaternionInterpolator::NiBlendQuaternionInterpolator_InterpolatorIsCorrectType(NiInterpolator* pkInterpolator)
+bool NiBlendQuaternionInterpolator::NiBlendQuaternionInterpolator_InterpolatorIsCorrectType(NiInterpolator* pkInterpolator)
 {
-    pkInterpolator->IsQuaternionValueSupported();
+    return pkInterpolator->IsQuaternionValueSupported();
 }
 }   // namespace ns_NiBlendQuaternionInterpolator_InterpolatorIsCorrectType
 

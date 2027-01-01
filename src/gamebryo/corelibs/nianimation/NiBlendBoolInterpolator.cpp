@@ -407,12 +407,12 @@ public:
 struct Object_141c316a0 {
     uint64_t unk00;  // 00
 
-    void NiBlendBoolInterpolator_InterpolatorIsCorrectType(Inner_141c316a0* a_object);
+    bool NiBlendBoolInterpolator_InterpolatorIsCorrectType(Inner_141c316a0* a_object);
 };
 
-void Object_141c316a0::NiBlendBoolInterpolator_InterpolatorIsCorrectType(Inner_141c316a0* a_object)
+bool Object_141c316a0::NiBlendBoolInterpolator_InterpolatorIsCorrectType(Inner_141c316a0* a_object)
 {
-    a_object->IsBoolValueSupported();
+    return a_object->IsBoolValueSupported();
 }
 
 // @f4 0x141c318b0  gamebryo/corelibs/nianimation/NiBlendBoolInterpolator.cpp:169

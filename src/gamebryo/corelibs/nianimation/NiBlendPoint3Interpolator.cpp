@@ -204,12 +204,12 @@ namespace ns_NiBlendPoint3Interpolator_InterpolatorIsCorrectType {
 struct NiBlendPoint3Interpolator {
     uint64_t unk00;  // 00
 
-    void NiBlendPoint3Interpolator_InterpolatorIsCorrectType(NiInterpolator* a_object);
+    bool NiBlendPoint3Interpolator_InterpolatorIsCorrectType(NiInterpolator* a_object);
 };
 
-void NiBlendPoint3Interpolator::NiBlendPoint3Interpolator_InterpolatorIsCorrectType(NiInterpolator* pkInterpolator)
+bool NiBlendPoint3Interpolator::NiBlendPoint3Interpolator_InterpolatorIsCorrectType(NiInterpolator* pkInterpolator)
 {
-    pkInterpolator->IsPoint3ValueSupported();
+    return pkInterpolator->IsPoint3ValueSupported();
 }
 }   // namespace ns_NiBlendPoint3Interpolator_InterpolatorIsCorrectType
 

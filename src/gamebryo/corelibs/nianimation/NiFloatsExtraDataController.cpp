@@ -523,12 +523,12 @@ public:
 struct Object {
     uint64_t unk00;  // 00
 
-    void NiFloatsExtraDataController_InterpolatorIsCorrectType(Inner* a_object);
+    bool NiFloatsExtraDataController_InterpolatorIsCorrectType(Inner* a_object);
 };
 
-void Object::NiFloatsExtraDataController_InterpolatorIsCorrectType(Inner* a_object)
+bool Object::NiFloatsExtraDataController_InterpolatorIsCorrectType(Inner* a_object)
 {
-    a_object->IsFloatValueSupported();
+    return a_object->IsFloatValueSupported();
 }
 
 // @f4 0x141c3a940  gamebryo/corelibs/nianimation/NiFloatsExtraDataController.cpp:151
