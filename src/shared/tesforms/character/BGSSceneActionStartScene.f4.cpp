@@ -18,6 +18,7 @@
 #include "types/STARTSCENEACTIONDATA.h"
 #include "types/TESTopicInfo.h"
 #include "NiPointer.h"
+#include "Actor.h"
 
 // @f4 0x1402c8460  shared/tesforms/character/BGSSceneActionStartScene.cpp:31
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -490,7 +491,6 @@ void BGSSceneActionStartScene::FindScene()
 
 // @f4 0x1402c8af0  shared/tesforms/character/BGSSceneActionStartScene.cpp:137
 namespace ns_BGSSceneActionStartScene_StartAction {
-class Actor;
 class BGSScene;
 class BGSSceneActionStartScene;
 
@@ -513,12 +513,6 @@ struct BSHandleEntry
 };
 
 extern BSHandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
-
-class Actor : public TESObjectREFR
-{
-public:
-    bool StartGreetingPlayer(TESTopicInfo* apTopicInfo, bool abGreeting);
-};
 
 template <unsigned int IndexBits, unsigned int AgeBits>
 class BSUntypedPointerHandle

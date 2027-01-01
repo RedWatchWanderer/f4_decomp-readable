@@ -18874,15 +18874,8 @@ void CachedUtils_SetCachedRadius(const Actor& arOwner, float afRadius)
 // @f4 0x140dc5d40  game/ai/Actor.cpp:477
 namespace ns_CachedUtils_SetCachedWidth {
 
-struct Actor;
 struct AIProcess;
 struct Type2_58;
-
-struct Actor
-{
-	char pad00[0x300];
-	AIProcess* pCurrentProcess;
-};
 
 struct AIProcess
 {
@@ -18913,15 +18906,8 @@ void CachedUtils_SetCachedWidth(const Actor& arOwner, float afWidth)
 // @f4 0x140dc5d70  game/ai/Actor.cpp:483
 namespace ns_CachedUtils_SetCachedLength {
 
-struct Actor;
 struct AIProcess;
 struct Type2_58;
-
-struct Actor
-{
-	char pad00[0x300];
-	AIProcess* pCurrentProcess;
-};
 
 struct AIProcess
 {
@@ -18952,15 +18938,8 @@ void CachedUtils_SetCachedLength(const Actor& arOwner, float afLength)
 // @f4 0x140dc5da0  game/ai/Actor.cpp:489
 namespace ns_CachedUtils_SetCachedForwardLength {
 
-struct Actor;
 struct AIProcess;
 struct Type2_58;
-
-struct Actor
-{
-	char pad00[0x300];
-	AIProcess* pCurrentProcess;
-};
 
 struct AIProcess
 {
@@ -18991,15 +18970,8 @@ void CachedUtils_SetCachedForwardLength(const Actor& arOwner, float afLength)
 // @f4 0x140dc5dd0  game/ai/Actor.cpp:495
 namespace ns_CachedUtils_SetCachedEyeLevel {
 
-struct Actor;
 struct AIProcess;
 struct Type2_58;
-
-struct Actor
-{
-	char pad00[0x300];
-	AIProcess* pCurrentProcess;
-};
 
 struct AIProcess
 {
@@ -20535,7 +20507,6 @@ int32_t Handler::Actor_lambda_a33f43eb_operator_call(EquippedWeapon* arEquippedW
 // @f4 0x140dc76e0  game/ai/Actor.cpp:11564
 namespace ns_Actor_lambda_aaae007d_operator_call {
 struct EquippedItem;
-struct TESForm;
 struct BGSObjectInstance;
 struct Object;
 class TBO_InstanceData;
@@ -20545,12 +20516,6 @@ struct EquippedItem
 	TESForm* Item_pObject;
 	char pad08[0x8];
 	unsigned __int64 pEquipSlot;
-};
-
-struct TESForm
-{
-	char pad00[0x1a];
-	unsigned char cFormType;
 };
 
 struct BGSObjectInstance
@@ -20909,13 +20874,6 @@ struct TESObjectCELL {
     uint8_t cCellState;   // +0x44
 };
 
-// The object whose position is looked up: the float pair at +0xd0.
-// src: reasoned name
-struct Actor {
-    char pad00[0xd0];
-    float m_fX;   // +0xd0
-    float data_Location_y;   // +0xd4
-};
 
 // Resolves the lookup source for the object.  src: reasoned name
 extern "C" LookupSource* TESObjectREFR_GetWorldSpace(void* pObject);
@@ -20933,7 +20891,7 @@ bool Actor_lambda_4e2f16ef_operator_call(void* unused, Actor* apRider)
     if (pworld == NULL)
         return false;
 
-    TESObjectCELL* pnewCell = TESWorldSpace_GetCellFromWorldCoord(pworld, &apRider->m_fX);
+    TESObjectCELL* pnewCell = TESWorldSpace_GetCellFromWorldCoord(pworld, &apRider->data.Location.x);
     if (pnewCell != NULL && pnewCell->cCellState == 8) return true;
     return false;
 }
@@ -20951,13 +20909,6 @@ struct TESObjectCELL {
 // Lookup source returned by TESObjectREFR_GetWorldSpace.
 struct LookupSource;
 
-// Owner of the position tested by the lookup; the position sits at +0xD0.
-// src: reasoned (staging file, no RTTI available)
-struct Actor {
-    uint8_t unknown_00[0xD0];
-    float   data_Location_x;   // +0xD0
-    float   data_Location_y;   // +0xD4
-};
 
 LookupSource* TESObjectREFR_GetWorldSpace(Actor* owner);
 TESObjectCELL* TESWorldSpace_GetCellFromWorldCoord(LookupSource* source, float* position);
@@ -20967,7 +20918,7 @@ bool Actor_lambda_4e2f16ef_helper_func_cdecl(Actor* apRider)
     if (apRider != 0) {
         LookupSource* source = TESObjectREFR_GetWorldSpace(apRider);
         if (source != 0) {
-            TESObjectCELL* record = TESWorldSpace_GetCellFromWorldCoord(source, &apRider->data_Location_x);
+            TESObjectCELL* record = TESWorldSpace_GetCellFromWorldCoord(source, &apRider->data.Location.x);
             if (record != 0 && record->cCellState == 8)
                 return true;
         }

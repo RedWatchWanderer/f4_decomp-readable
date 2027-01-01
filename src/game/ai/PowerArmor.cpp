@@ -12563,13 +12563,6 @@ public:
     virtual bool HasKeyword(const BGSKeyword* apKeyword, const TBO_InstanceData* apData) const;
 };
 
-class TESForm : public BaseFormComponent
-{
-public:
-    unsigned char pad08[0x12];
-    unsigned char formType;  // 0x1a
-};
-
 class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase
 {
 public:
@@ -12605,7 +12598,7 @@ struct FindFrameArmorFunctor
         for (BSTArray<TESForm*, BSTArrayHeapAllocator>::const_iterator it = pItems->begin(), itEnd = pItems->end(); it != itEnd; ++it)
         {
             TESForm* pItem = *it;
-            if (pItem->formType == 0x1d && static_cast<TESObjectARMO*>(pItem)->keywordForm.HasKeyword(apKeyword, 0))
+            if (pItem->cFormType == 0x1d && static_cast<TESObjectARMO*>(pItem)->keywordForm.HasKeyword(apKeyword, 0))
             {
                 bFound = true;
                 break;

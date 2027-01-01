@@ -328,19 +328,6 @@ struct OBJ_LAND {
     uint32_t unk04;    // 0x04
 };
 
-class TESForm {
-public:
-    virtual void SetFormID(uint32_t aiID, bool abUpdateFile);
-    bool IsCreated() const;
-
-    uint32_t unk08;    // 0x08
-    uint32_t unk0c;    // 0x0C
-    uint32_t iFormFlags;    // 0x10
-    uint32_t iFormID;   // 0x14
-    uint32_t unk18;    // 0x18
-    uint32_t unk1c;    // 0x1C
-};
-
 class TESObjectCELL {
 public:
     NiNode* Get3D() const;

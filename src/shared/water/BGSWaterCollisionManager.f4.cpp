@@ -34,25 +34,10 @@
 #include "types/hknpEventSignal.h"
 #include "types/hknpEventType.h"
 #include "NiPointer.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1407d7ee0  shared/water/BGSWaterCollisionManager.cpp:961
 namespace ns_BGSWaterCollisionManager_BGSWaterUpdateI_ResetAllWaterRefData {
-// An object that handles can point at; the low 10 bits of its count are references.  src: PC_PDB_2019 (BSHandleRefObject)
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&uiRefCount)); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount)) & 0x3ff) == 0) {
-            DeleteThis();
-        }
-    }
-
-    uint32_t uiRefCount;
-};
 
 class TESObjectCELL;
 class TESBoundObject;
@@ -159,7 +144,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
         BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
         spSmartPointerOut = rEntry.spPointer;
         if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge
-            || (spSmartPointerOut->uiRefCount >> 11) != iIndex) {
+            || (spSmartPointerOut->m_uiRefCount >> 11) != iIndex) {
             aHandle.iBits = 0;
             spSmartPointerOut = nullptr;
         }
@@ -181,7 +166,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
         BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
         spSmartPointerOut = static_cast<T*>(rEntry.spPointer.getPtr());
         if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge
-            || (spSmartPointerOut->uiRefCount >> 11) != iIndex) {
+            || (spSmartPointerOut->m_uiRefCount >> 11) != iIndex) {
             spSmartPointerOut = nullptr;
         }
     } else {

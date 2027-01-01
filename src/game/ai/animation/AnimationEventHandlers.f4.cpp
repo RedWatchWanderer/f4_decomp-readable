@@ -2739,7 +2739,6 @@ namespace ns_FurnitureExitHelper {
 // (Actor) and the TESObjectREFR base list seen in the vtable symbols. Names marked "guess" are reasoned.
 
 class TBO_InstanceData;
-class TESForm;
 struct BSTSmartPointerIntrusiveRefCount;
 
 template <int INDEX_BITS, int AGE_BITS>
@@ -2852,17 +2851,6 @@ public:
 };
 
 class TESFileArray;
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    TESFileArray* SourceFiles;  // +08 a TESFileContainer, not used here
-    uint32_t iFormFlags;
-    uint32_t iFormID;
-    uint16_t sInGameFormFlags;
-    uint8_t cFormType;
-};
 
 class __declspec(align(16)) NiPoint3A : public NiPoint3
 {

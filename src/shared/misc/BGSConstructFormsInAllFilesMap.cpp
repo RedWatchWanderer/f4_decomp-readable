@@ -1429,11 +1429,6 @@ bool IsReferencePersistent(TESObjectREFR* apRef)
 
 // @f4 0x1401798f0  shared/misc/BGSConstructFormsInAllFilesMap.cpp:1135
 namespace ns_FindFormID {
-struct TESForm
-{
-    uint8_t  unk00[0x14];
-    uint32_t iFormID; // 0x14
-};
 
 // Reasoned: whether the referenced data has the id.
 struct ConstructFormData

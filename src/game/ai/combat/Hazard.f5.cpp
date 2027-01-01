@@ -34,6 +34,7 @@
 #include "BSTSingletonSDM.h"
 #include "types/DialogueResponse.h"
 #include "NiPointer.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140fbcf20  game/ai/ProcessLists.h:413
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -129,21 +130,6 @@ struct OBJ_REFR
 };
 
 
-// src: PDB 1.10.155 (base NiRefObject, IncRefCount, DecRefCount and QHandleEntryIndex with their bodies as the
-// game's copies have them): a private stand-in for the flag-only BSHandleRefObject header, which lacks
-// QHandleEntryIndex
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-    unsigned int QHandleEntryIndex() const { return m_uiRefCount >> 11; }
-};
 
 // src: PDB 1.10.155 (the class template, its nested class Entry: the members, IsValid, QAge and IsInUse)
 template <class TUntyped>
@@ -639,21 +625,6 @@ struct OBJ_REFR
 };
 
 
-// src: PDB 1.10.155 (base NiRefObject, IncRefCount, DecRefCount and QHandleEntryIndex with their bodies as the
-// game's copies have them): a private stand-in for the flag-only BSHandleRefObject header, which lacks
-// QHandleEntryIndex
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-    unsigned int QHandleEntryIndex() const { return m_uiRefCount >> 11; }
-};
 
 // src: PDB 1.10.155 (the class template, its nested class Entry: the members, IsValid, QAge and IsInUse)
 template <class TUntyped>

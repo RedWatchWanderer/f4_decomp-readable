@@ -1,12 +1,7 @@
 #include "f4_common.h"
+#include "Actor.h"
 typedef uint64_t vfunc_t(...);
 
-class Actor;
-class Actor {
-public:
-    float GetLooking() const;
-    bool GetCurrentAimAngles(float & arfHeading, float & arfLooking) const;
-};
 
 extern uint8_t * TESObjectREFR_pPlayerRefr;
 extern int64_t * pPlayer;

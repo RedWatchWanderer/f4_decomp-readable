@@ -41,6 +41,7 @@
 #include "enums/EXTRA_DATA_TYPE.h"
 #include "enums/LOCK_LEVEL.h"
 #include "BSFixedString.h"
+#include "Actor.h"
 
 // @f4 0x140bc94d0  game/interface/menus/TerminalMenu.cpp:2141
 #pragma push_macro("SF_INLINE")
@@ -2743,10 +2744,6 @@ public:
 };
 extern void TESObjectREFR_UnLock(TESObjectREFR *self);
 
-class Actor {
-public:
-  void RewardExperience(float afAmount, bool abDirect, TESObjectREFR *apActionTarget, TESObjectWEAP *apKillWeapon);
-};
 class PlayerCharacter;
 extern PlayerCharacter *pPlayer;
 class PlayerCharacter : public Actor {

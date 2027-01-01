@@ -2968,15 +2968,6 @@ typedef BSTScatterTableBase<BSTScatterTableTraits<uint32_t, uint32_t, BSTScatter
 extern FormIDMap BuildABot_ModFormToRaceFormMap_at_8;
 
 class TESFileArray;
-class TESForm {
-public:
-    const void* const* vtable; // +0x00
-    TESFileArray* SourceFiles;         // +0x08
-    uint32_t iFormFlags;        // +0x10
-    uint32_t iFormID;           // +0x14
-    uint16_t sInGameFormFlags;  // +0x18
-    uint8_t cFormType;          // +0x1A
-};
 
 // Visitor over the mod forms: records each object mod (form type 0x90) in the map with the captured value.
 struct RecordModFormVisitor {
@@ -3063,15 +3054,6 @@ namespace BSContainer {
         Continue = 1
     };
 }
-
-struct TESForm {
-    uint64_t unk00;
-    uint64_t SourceFiles;
-    uint32_t iFormFlags;
-    uint32_t iFormID;
-    uint16_t sInGameFormFlags;
-    uint8_t cFormType;
-};
 
 struct FormPair {
     uint32_t uiFirst;
@@ -3175,17 +3157,8 @@ void BuildABot_lambda_a986462d_helper_func_cdecl(const BSTTuple_unsigned_int_uns
 
 // @f4 0x1409eb350  game/interface/BuildABot.cpp:873
 namespace ns_BuildABot_lambda_f060e465_operator_call {
-struct TESForm;
 struct Object2;
 struct Object3;
-
-struct TESForm
-{
-    uint8_t pad0[0x14];
-    int iFormID; // +0x14
-    uint8_t pad18[0x2];
-    unsigned char cFormType; // +0x1a
-};
 
 struct Object2
 {
@@ -3235,16 +3208,6 @@ struct Entry
 {
     void* key;
     Entry* next;
-};
-
-struct TESForm
-{
-    uint64_t unk00;
-    uint64_t SourceFiles;
-    uint64_t unk10;
-    uint8_t unk18;
-    uint8_t unk19;
-    uint8_t cFormType;
 };
 
 extern uint32_t BuildABot_EquipWeapFirstKeywords_uiSize;
@@ -3348,15 +3311,6 @@ namespace BSContainer {
         Continue = 1
     };
 }
-
-struct TESForm {
-    uint64_t unk00;
-    uint64_t SourceFiles;
-    uint32_t iFormFlags;
-    uint32_t iFormID;
-    uint16_t sInGameFormFlags;
-    uint8_t cFormType;
-};
 
 struct FormPair {
     uint32_t uiFirst;

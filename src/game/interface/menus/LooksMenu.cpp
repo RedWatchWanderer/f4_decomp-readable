@@ -50,6 +50,7 @@
 #include "BSTArray.inl"
 #include "BSTEventSource.inl"
 #include "NiPoint3A.h"
+#include "Actor.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 struct ChargenCharacterUpdateEvent;
@@ -1004,12 +1005,6 @@ bool LooksMenu::ChangeHeadPart(const BGSHeadPart::HeadPartType aeType, const uin
 
 // @f4 0x140b42200  game/interface/menus/LooksMenu.cpp:2420
 namespace ns_LooksMenu_ChangePresetIntensity {
-
-struct Actor
-{
-    uint64_t unk00[0x60];
-    AIProcess* pCurrentProcess;
-};
 
 struct BGSChargenUtils
 {

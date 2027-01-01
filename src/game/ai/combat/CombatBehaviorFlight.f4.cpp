@@ -1472,16 +1472,6 @@ public:
     float z;
 };
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint64_t SourceFiles_pArray;
-    uint64_t unk010;
-    uint64_t unk018;
-};
-
 class BGSWorldLocation;
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
@@ -2741,16 +2731,6 @@ public:
         _mm_store_ps(&kResult.x, _mm_add_ps(_mm_load_ps(&x), _mm_load_ps(&arPoint.x)));
         return kResult;
     }
-};
-
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint64_t SourceFiles_pArray;
-    uint64_t unk010;
-    uint64_t unk018;
 };
 
 class TESBoundObject;

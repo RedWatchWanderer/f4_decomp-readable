@@ -366,12 +366,6 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
 };
 
-// src: PC_PDB_2019 (Actor; its first own virtual function follows the shared table in slot CC)
-class Actor : public TESObjectREFR
-{
-public:
-    virtual void Resurrect(bool abResetInventory, bool abAttach3D);    // src: PC_PDB_2019 0x140d78d50
-};
 
 // src: PC_PDB_2019 (NiPointer<Actor>)
 template <class T>
@@ -597,9 +591,6 @@ BSScript::Variable GameScript::ResurrectFunctor::operator()()
 
 // @f4 0x1413870f0  game/script/bindings/BGSActorBindings.cpp:419
 namespace ns_GameScript_ResurrectFunctor_SaveImpl {
-// src: RTTI (Actor)
-class Actor : public TESObjectREFR {
-};
 
 // A smart pointer that holds a reference.  src: PC_PDB_2019 (NiPointer<Actor>)
 template <class T>

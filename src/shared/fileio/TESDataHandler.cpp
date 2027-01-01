@@ -4835,68 +4835,6 @@ bool IsStartsEnabledQuestID(unsigned int auiID)
 
 // @f4 0x14011dfb0  shared/fileio/TESDataHandler.cpp:2120
 namespace ns_SortScriptArray {
-// Orders two named objects by their case-insensitive name.
-struct TESForm {
-    virtual void VFunc00();
-    virtual void GetFormComponentType();
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent();
-    virtual void VFunc05();
-    virtual void VFunc06();
-    virtual void InitializeData();
-    virtual void ClearData();
-    virtual void Load();
-    virtual void LoadPartial();
-    virtual void LoadEdit();
-    virtual void CreateDuplicateForm();
-    virtual void AddChange();
-    virtual void RemoveChange();
-    virtual void FindInFileFast();
-    virtual void CheckSaveGame();
-    virtual void SaveGame();
-    virtual void LoadGame();
-    virtual void InitLoadGame();
-    virtual void FinishLoadGame();
-    virtual void Revert();
-    virtual void InitItemImpl();
-    virtual void GetRevertFile();
-    virtual void GetDescriptionOwnerFile();
-    virtual void GetSavedFormType();
-    virtual void GetFormDetailedString();
-    virtual void GetKnown();
-    virtual void GetRandomAnim();
-    virtual void GetPlayable();
-    virtual void IsHeadingMarker();
-    virtual void IsHeadtrackMarker();
-    virtual void GetDangerous();
-    virtual void QHasCurrents();
-    virtual void GetObstacle();
-    virtual void QIsLODLandObject();
-    virtual void GetOnLocalMap();
-    virtual void GetMustUpdate();
-    virtual void SetOnLocalMap();
-    virtual void GetIgnoredBySandbox();
-    virtual void SetDelete();
-    virtual void SetAltered();
-    virtual void SaveObjectBound();
-    virtual void LoadObjectBound();
-    virtual void SavePreviewTransform();
-    virtual void LoadPreviewTransform();
-    virtual void IsBoundObject();
-    virtual void IsObject();
-    virtual void IsMagicItem();
-    virtual void IsWater();
-    virtual void VFunc32();
-    virtual void VFunc33();
-    virtual void GetRefCount();
-    virtual void GetTextForParsedSubTag();
-    virtual void Copy();
-    virtual void BelongsInGroup();
-    virtual void CreateGroupData();
-    virtual void GetFormEditorIDLength();
-    virtual const char* GetFormEditorID();  // vtable slot 0x3a; src: reasoned name
-};
 
 // src: reasoned name
 int CompareNamedObjects(TESForm* apFormID1, TESForm* apFormID2)  // SortScriptArray
@@ -5676,69 +5614,6 @@ void TESDataHandler_lambda_38d013ea_operator_call(TESForm* apChildForm, TESObjec
 
 // @f4 0x14011ee50  shared/fileio/TESDataHandler.cpp:11359
 namespace ns_SortGlobArray {
-class TESForm
-{
-public:
-    virtual void v0();
-    virtual void GetFormComponentType();
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent();
-    virtual void v5();
-    virtual void v6();
-    virtual void InitializeData();
-    virtual void ClearData();
-    virtual void Load();
-    virtual void LoadPartial();
-    virtual void LoadEdit();
-    virtual void CreateDuplicateForm();
-    virtual void AddChange();
-    virtual void RemoveChange();
-    virtual void FindInFileFast();
-    virtual void CheckSaveGame();
-    virtual void SaveGame();
-    virtual void LoadGame();
-    virtual void InitLoadGame();
-    virtual void FinishLoadGame();
-    virtual void Revert();
-    virtual void InitItemImpl();
-    virtual void GetRevertFile();
-    virtual void GetDescriptionOwnerFile();
-    virtual void GetSavedFormType();
-    virtual void GetFormDetailedString();
-    virtual void GetKnown();
-    virtual void GetRandomAnim();
-    virtual void GetPlayable();
-    virtual void IsHeadingMarker();
-    virtual void IsHeadtrackMarker();
-    virtual void GetDangerous();
-    virtual void QHasCurrents();
-    virtual void GetObstacle();
-    virtual void QIsLODLandObject();
-    virtual void GetOnLocalMap();
-    virtual void GetMustUpdate();
-    virtual void SetOnLocalMap();
-    virtual void GetIgnoredBySandbox();
-    virtual void SetDelete();
-    virtual void SetAltered();
-    virtual void SaveObjectBound();
-    virtual void LoadObjectBound();
-    virtual void SavePreviewTransform();
-    virtual void LoadPreviewTransform();
-    virtual void IsBoundObject();
-    virtual void IsObject();
-    virtual void IsMagicItem();
-    virtual void IsWater();
-    virtual void v50();
-    virtual void v51();
-    virtual void GetRefCount();
-    virtual void GetTextForParsedSubTag();
-    virtual void Copy();
-    virtual void BelongsInGroup();
-    virtual void CreateGroupData();
-    virtual void GetFormEditorIDLength();
-    virtual const char* GetFormEditorID();
-};
 
 namespace {
 // src: PC_PDB_2019 0x14011ee50
@@ -7709,12 +7584,6 @@ public:
     BSContainer::ForEachResult ForEach(F& functor);
 };
 
-// A form.  src: RTTI; layout src: modding community (TESForm, form type at +0x1a)
-class TESForm {
-public:
-    uint8_t pad00[0x1a];
-    uint8_t formType;
-};
 
 // A race.  src: RTTI
 class TESRace : public TESForm {
@@ -7745,7 +7614,7 @@ public:
 struct InitRacesB0b98d44 {
     BSContainer::ForEachResult operator()(TESForm* form)
     {
-        if (form && form->formType == RACE_ID) {
+        if (form && form->cFormType == RACE_ID) {
             static_cast<TESRace*>(form)->InitializeRootBehaviorGraphNames();
         }
         return BSContainer::Continue;

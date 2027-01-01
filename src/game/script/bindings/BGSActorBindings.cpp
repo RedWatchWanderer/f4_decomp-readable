@@ -647,11 +647,6 @@ void GameScript_mem_Actor_AddPerk(ErrorReporter* apVM, int auiStackID, void* apS
 
 // @f4 0x1413874a0  game/script/bindings/BGSActorBindings.cpp:517
 namespace ns_GameScript_mem_Actor_RemoveSpell {
-struct Actor
-{
-    uint8_t unknown000[0x28];
-    uint32_t m_uiRefCount;
-};
 
 struct BSPointerHandle_Actor
 {
@@ -680,11 +675,6 @@ bool GameScript_mem_Actor_RemoveSpell(void* apVM, void* auiStackID, const Actor*
 
 // @f4 0x141387500  game/script/bindings/BGSActorBindings.cpp:530
 namespace ns_GameScript_mem_Actor_DispelSpell {
-struct Actor
-{
-    uint8_t unknown000[0x28];
-    uint32_t m_uiRefCount;
-};
 
 struct BSPointerHandle_Actor
 {
@@ -2157,10 +2147,6 @@ public:
     virtual TESObjectCELL* GetSaveParentCell() const;
     virtual void SetParentCell(TESObjectCELL* apCell);
     virtual bool IsDead(bool) const;
-};
-
-class Actor : public TESObjectREFR
-{
 };
 
 namespace GameScript {
@@ -4482,126 +4468,6 @@ struct IVirtualMachine {
     virtual void PostCachedErrorToLogger(void* errorMessage, unsigned int stackId, int severity) {}
 };
 
-// Stand-in for the actor class: only the virtual slots up to the one this function calls.
-struct Actor {
-    virtual void Slot000() {}
-    virtual void GetFormComponentType() {}
-    virtual void InitializeDataComponent() {}
-    virtual void ClearDataComponent() {}
-    virtual void InitComponent() {}
-    virtual void Slot005() {}
-    virtual void Slot006() {}
-    virtual void InitializeData() {}
-    virtual void ClearData() {}
-    virtual void Load() {}
-    virtual void LoadPartial() {}
-    virtual void LoadEdit() {}
-    virtual void CreateDuplicateForm() {}
-    virtual void AddChange() {}
-    virtual void RemoveChange() {}
-    virtual void FindInFileFast() {}
-    virtual void CheckSaveGame() {}
-    virtual void SaveGame() {}
-    virtual void LoadGame() {}
-    virtual void InitLoadGame() {}
-    virtual void FinishLoadGame() {}
-    virtual void Revert() {}
-    virtual void InitItemImpl() {}
-    virtual void GetRevertFile() {}
-    virtual void GetDescriptionOwnerFile() {}
-    virtual void GetSavedFormType() {}
-    virtual void GetFormDetailedString() {}
-    virtual void GetKnown() {}
-    virtual void GetRandomAnim() {}
-    virtual void GetPlayable() {}
-    virtual void IsHeadingMarker() {}
-    virtual void IsHeadtrackMarker() {}
-    virtual void GetDangerous() {}
-    virtual void QHasCurrents() {}
-    virtual void GetObstacle() {}
-    virtual void QIsLODLandObject() {}
-    virtual void GetOnLocalMap() {}
-    virtual void GetMustUpdate() {}
-    virtual void SetOnLocalMap() {}
-    virtual void GetIgnoredBySandbox() {}
-    virtual void SetDelete() {}
-    virtual void SetAltered() {}
-    virtual void SaveObjectBound() {}
-    virtual void LoadObjectBound() {}
-    virtual void SavePreviewTransform() {}
-    virtual void LoadPreviewTransform() {}
-    virtual void IsBoundObject() {}
-    virtual void IsObject() {}
-    virtual void IsMagicItem() {}
-    virtual void IsWater() {}
-    virtual void Slot050() {}
-    virtual void Slot051() {}
-    virtual void GetRefCount() {}
-    virtual void GetTextForParsedSubTag() {}
-    virtual void Copy() {}
-    virtual void BelongsInGroup() {}
-    virtual void CreateGroupData() {}
-    virtual void GetFormEditorIDLength() {}
-    virtual void GetFormEditorID() {}
-    virtual void SetFormEditorID() {}
-    virtual void IsParentForm() {}
-    virtual void IsParentFormTree() {}
-    virtual void IsFormTypeChild() {}
-    virtual void LoopingActivate() {}
-    virtual void Activate() {}
-    virtual void SetFormID() {}
-    virtual void GetObjectTypeName() {}
-    virtual void QAvailableInGame() {}
-    virtual void GetObjectTemplate() {}
-    virtual void GetPreviewTransform() {}
-    virtual void GetSoundTagComponent() {}
-    virtual void GetFilledSlots() {}
-    virtual void GetFilledSlotsImpl() {}
-    virtual void GetDesirability() {}
-    virtual void Predestroy() {}
-    virtual void PreModelLoaderQueueing() {}
-    virtual void Slot076() {}
-    virtual void Slot077() {}
-    virtual void IsTalking() {}
-    virtual void ForceEditorLocation() {}
-    virtual void Update3DPosition() {}
-    virtual void UpdateSoundCallBack() {}
-    virtual void SetDialoguewithPlayer() {}
-    virtual void AddDynamicIdleCRC() {}
-    virtual void GetPreviousDynamicIdleCRCS() {}
-    virtual void GetFullLODRef() {}
-    virtual void SetFullLODRef() {}
-    virtual void GetSequencer() {}
-    virtual void QCanUpdateSync() {}
-    virtual void GetAllowPromoteToPersistent() {}
-    virtual void DoesFloat() {}
-    virtual void CheckForCurrentAliasPackage() {}
-    virtual void GetCurrentScene() {}
-    virtual void SetCurrentScene() {}
-    virtual void UpdateInDialogue() {}
-    virtual void GetExclusiveBranch() {}
-    virtual void SetExclusiveBranch() {}
-    virtual void StopCurrentDialogue() {}
-    virtual void FadeCurrentDialogue() {}
-    virtual void PauseCurrentDialogue() {}
-    virtual void ResumeCurrentDialogue() {}
-    virtual void SetActorCause() {}
-    virtual void GetActorCause() {}
-    virtual void GetActorWidthOrRefDiameter() {}
-    virtual void GetActorHeightOrRefBound() {}
-    virtual void GetStartingAngle() {}
-    virtual void GetStartingLocation() {}
-    virtual void SetStartingPosition() {}
-    virtual void UpdateRefLight() {}
-    virtual void RemoveItem() {}
-    virtual void AddWornOutfitImpl() {}
-    virtual void AddWornItem() {}
-    virtual void Slot112() {}
-    virtual void Slot113() {}
-    virtual void SetEquipStateLocked() {}
-    virtual void SendContainerChangedEvent() {}
-    virtual void UnequipSlotVirtual(unsigned int slot, void* extra) {}
-};
 
 struct CachedErrorMessageBase {
     void* vtable;
@@ -4624,7 +4490,7 @@ void BSFixedString_dtor(BSFixedString* name);
 void GameScript_mem_Actor_UnequipItemSlot(IVirtualMachine* apVM, unsigned int auiStackID, Actor* apSelf, int arg1)
 {
     if ((unsigned int)arg1 < 44) {
-        apSelf->UnequipSlotVirtual((unsigned int)arg1, nullptr);
+        apSelf->UnequipArmorFromSlot((unsigned int)arg1, nullptr);
     } else {
         char sbuffer[0x400];
         FormatTextBuffer(sbuffer, 0x400, "Slot of %u is out of range", arg1);
@@ -5041,14 +4907,6 @@ public:
 };
 
 // The virtual functions an actor adds, in the order of its table
-class Actor : public TESObjectREFR
-{
-public:
-    virtual void PlayPickUpSound(TESBoundObject* apBoundObj, bool abPickUp, bool abUse);
-    virtual float GetHeading() const;
-    virtual void SetAvoidanceDisabled(bool abTF);
-    virtual void DrawWeaponMagicHands(bool abDraw);
-};
 
 namespace GameScript {
 
@@ -6511,11 +6369,6 @@ void GameScript_BindActorToScript_mem_Actor_GetLightLevel_Actor_GetLightLevel(vo
 
 // @f4 0x141391000  game/script/bindings/BGSActorBindings.cpp:3297
 namespace ns_GameScript_BindActorToScript_mem_Actor_GetNoBleedoutRecovery_Actor_GetNoBleedoutRecovery {
-struct Actor
-{
-    unsigned char unknown[0x43c];
-    unsigned uiFlags;
-};
 
 unsigned char GameScript_BindActorToScript_mem_Actor_GetNoBleedoutRecovery_Actor_GetNoBleedoutRecovery(void*, void*, const Actor* apSelf)
 {
@@ -6711,10 +6564,6 @@ public:
     virtual bool IsChild() const;
 };
 
-class Actor : public TESObjectREFR
-{
-};
-
 namespace GameScript {
 
 // src: STRING "IsChild" (native function of the script class Actor)
@@ -6755,11 +6604,6 @@ void GameScript_BindActorToScript_mem_Actor_IsDoingFavor_Actor_IsDoingFavor(void
 
 // @f4 0x141391100  game/script/bindings/BGSActorBindings.cpp:3328
 namespace ns_GameScript_BindActorToScript_mem_Actor_IsEssential_Actor_IsEssential {
-struct Actor
-{
-    unsigned char unknown[0x43c];
-    unsigned uiFlags;
-};
 
 unsigned char GameScript_BindActorToScript_mem_Actor_IsEssential_Actor_IsEssential(void*, void*, const Actor* apSelf)
 {
@@ -7321,9 +7165,6 @@ public:
     unsigned int uiMovementFlags;
     unsigned int uiWeaponFlags;
 };
-class Actor : public TESObjectREFR, public MagicTarget, public ActorState
-{
-};
 
 namespace GameScript {
 
@@ -7354,11 +7195,6 @@ void GameScript_BindActorToScript_mem_Actor_IsTalking_Actor_IsTalking(void*, voi
 
 // @f4 0x141391340  game/script/bindings/BGSActorBindings.cpp:3348
 namespace ns_GameScript_BindActorToScript_mem_Actor_IsTrespassing_Actor_IsTrespassing {
-struct Actor
-{
-    unsigned char unknown[0x43c];
-    unsigned uiFlags;
-};
 
 unsigned char GameScript_BindActorToScript_mem_Actor_IsTrespassing_Actor_IsTrespassing(void*, void*, const Actor* apSelf)
 {

@@ -5553,13 +5553,6 @@ public:
     BSContainer::ForEachResult ForEach(F& functor);
 };
 
-// A form.  src: RTTI; layout src: modding community (TESForm, form type at +0x1a)
-class TESForm {
-public:
-    uint8_t pad00[0x1a];
-    uint8_t formType;
-    uint8_t pad1B[0x5];
-};
 
 // Form types.  src: modding community (CommonLibF4 ENUM_FORM_ID values)
 enum ENUM_FORM_ID {
@@ -5584,7 +5577,7 @@ namespace {
 struct PutWorldFullLODRefsInSkyFunc {
     BSContainer::ForEachResult operator()(TESForm* form)
     {
-        if (form->formType == WRLD_ID) {
+        if (form->cFormType == WRLD_ID) {
             TESWorldSpace* world = static_cast<TESWorldSpace*>(form);
             TESObjectCELL* persistent = world->pPersistentCell;
             if (persistent) {

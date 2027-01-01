@@ -7,6 +7,7 @@
 #include <new>
 #include "Setting.h"
 #include "shared/VarType.h"
+#include "TESForm.h"
 
 // @f4 0x1412c65e0  game/script/BGSGameScriptInventoryObj.cpp:85
 namespace ns_GameScript_CreateVarFromValue_FormOrInventoryObj {
@@ -20,24 +21,6 @@ struct BSTSmartPointer_BSScript_ObjectTypeInfo {
     }
 };
 struct Variable { VarType type; uint64_t uiValue; };
-struct TESForm {
-    virtual void v0(); virtual void GetFormComponentType(); virtual void InitializeDataComponent(); virtual void ClearDataComponent();
-    virtual void InitComponent(); virtual void v5(); virtual void v6(); virtual void InitializeData();
-    virtual void ClearData(); virtual void Load(); virtual void LoadPartial(); virtual void LoadEdit();
-    virtual void CreateDuplicateForm(); virtual void AddChange(); virtual void RemoveChange(); virtual void FindInFileFast();
-    virtual void CheckSaveGame(); virtual void SaveGame(); virtual void LoadGame(); virtual void InitLoadGame();
-    virtual void FinishLoadGame(); virtual void Revert(); virtual void InitItemImpl(); virtual void GetRevertFile();
-    virtual void GetDescriptionOwnerFile(); virtual void GetSavedFormType(); virtual void GetFormDetailedString(); virtual void GetKnown();
-    virtual void GetRandomAnim(); virtual void GetPlayable(); virtual void IsHeadingMarker(); virtual void IsHeadtrackMarker();
-    virtual void GetDangerous(); virtual void QHasCurrents(); virtual void GetObstacle(); virtual void QIsLODLandObject();
-    virtual void GetOnLocalMap(); virtual void GetMustUpdate(); virtual void SetOnLocalMap(); virtual void GetIgnoredBySandbox();
-    virtual void SetDelete(); virtual void SetAltered(); virtual void SaveObjectBound(); virtual void LoadObjectBound();
-    virtual void SavePreviewTransform(); virtual void LoadPreviewTransform(); virtual void IsBoundObject(); virtual void IsObject();
-    virtual void IsMagicItem(); virtual void IsWater(); virtual void v50();
-    virtual TESForm* IsReference();
-    uint8_t pad08[0x0c];
-    uint32_t iFormID;
-};
 struct FormOrInventoryObj {
     TESForm* pFormOrContainer;
     uint16_t usUniqueID;
@@ -287,68 +270,6 @@ public:
 
 
 class TESFileArray;
-class TESForm
-{
-public:
-    // unidentified TESForm virtuals; only the slot index matters here
-    virtual void UnknownVirtual00();
-    virtual void UnknownVirtual01();
-    virtual void UnknownVirtual02();
-    virtual void UnknownVirtual03();
-    virtual void UnknownVirtual04();
-    virtual void UnknownVirtual05();
-    virtual void UnknownVirtual06();
-    virtual void UnknownVirtual07();
-    virtual void UnknownVirtual08();
-    virtual void UnknownVirtual09();
-    virtual void UnknownVirtual0A();
-    virtual void UnknownVirtual0B();
-    virtual void UnknownVirtual0C();
-    virtual void UnknownVirtual0D();
-    virtual void UnknownVirtual0E();
-    virtual void UnknownVirtual0F();
-    virtual void UnknownVirtual10();
-    virtual void UnknownVirtual11();
-    virtual void UnknownVirtual12();
-    virtual void UnknownVirtual13();
-    virtual void UnknownVirtual14();
-    virtual void UnknownVirtual15();
-    virtual void UnknownVirtual16();
-    virtual void UnknownVirtual17();
-    virtual void UnknownVirtual18();
-    virtual void UnknownVirtual19();
-    virtual void UnknownVirtual1A();
-    virtual void UnknownVirtual1B();
-    virtual void UnknownVirtual1C();
-    virtual void UnknownVirtual1D();
-    virtual void UnknownVirtual1E();
-    virtual void UnknownVirtual1F();
-    virtual void UnknownVirtual20();
-    virtual void UnknownVirtual21();
-    virtual void UnknownVirtual22();
-    virtual void UnknownVirtual23();
-    virtual void UnknownVirtual24();
-    virtual void UnknownVirtual25();
-    virtual void UnknownVirtual26();
-    virtual void UnknownVirtual27();
-    virtual void UnknownVirtual28();
-    virtual void UnknownVirtual29();
-    virtual void UnknownVirtual2A();
-    virtual void UnknownVirtual2B();
-    virtual void UnknownVirtual2C();
-    virtual void UnknownVirtual2D();
-    virtual void UnknownVirtual2E();
-    virtual void UnknownVirtual2F();
-    virtual void UnknownVirtual30();
-    virtual void UnknownVirtual31();
-    // name unknown: the form as a reference, or null when it is not one (TESObjectREFR returns itself)
-    virtual TESObjectREFR* UnknownVirtual32();
-    virtual const TESObjectREFR* UnknownVirtual32() const;
-
-    TESFileArray* SourceFiles;          // meaning unknown here
-    unsigned int iFormFlags;
-    unsigned int iFormID;
-};
 
 namespace BSScript
 {
@@ -511,7 +432,7 @@ void GameScript::BindCObject(const BSTSmartPointer<BSScript::Object>& apScriptOb
     {
         BSScript_Internal_BindCObject_TESForm_BGSGameScriptInventoryObj(apScriptObj, aCObj.pFormOrContainer, *BSScript_Object_pHandlePolicy, arVM);
     }
-    else if ((aCObj.usUniqueID ? aCObj.pFormOrContainer->UnknownVirtual32() : 0) && aCObj.usUniqueID)
+    else if ((aCObj.usUniqueID ? aCObj.pFormOrContainer->IsReference() : 0) && aCObj.usUniqueID)
     {
         unsigned int uitargetTypeID = 0;
         BSTSmartPointer<BSScript::ObjectTypeInfo> pobjType(apScriptObj->pType);
@@ -519,7 +440,7 @@ void GameScript::BindCObject(const BSTSmartPointer<BSScript::Object>& apScriptOb
         {
             HandlePolicy& rHandlePolicy = BSTSingletonSDMBase_pinstanceS_GameVM->kHandlePolicy;
             unsigned __int64 uiHandle = GameScript_HandlePolicy_GetHandleForInventoryID(aCObj.usUniqueID,
-                (aCObj.usUniqueID ? aCObj.pFormOrContainer->UnknownVirtual32() : 0)->iFormID);
+                (aCObj.usUniqueID ? aCObj.pFormOrContainer->IsReference() : 0)->iFormID);
             if (rHandlePolicy.HandleIsType(uitargetTypeID, uiHandle) || uiHandle == rHandlePolicy.UnknownVirtual30())
                 arVM.UnknownVirtual1A8().BindObject(apScriptObj, uiHandle);
         }

@@ -3375,15 +3375,6 @@ void LocationLinked_Notify(void* apLocationA, void* apLocationB, void* apKeyword
 namespace ns_BGSLocation_lambda_05377137_operator_call {
 class TESFile;
 
-class TESForm
-{
-public:
-    TESFile* GetFile(int index);
-    static void AddCompileIndex(uint32_t& formId, TESFile* file);
-
-    virtual ~TESForm();
-};
-
 struct Lambda
 {
     TESForm** pref;

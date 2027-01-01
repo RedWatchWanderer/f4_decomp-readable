@@ -99,6 +99,7 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1411f7700  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatPathUtilities_lambda_3917b636_operator_call {
@@ -685,20 +686,6 @@ template <class T1, class T2> struct BSTTuple {
   T2 second;
 };
 
-class BSHandleRefObject {
-public:
-  virtual ~BSHandleRefObject();
-  virtual void DeleteThis() throw();
-  void IncRefCount() throw() {
-    _InterlockedIncrement(reinterpret_cast<long *>(&uiRefCount));
-  }
-  void DecRefCount() throw() {
-    if ((_InterlockedDecrement(reinterpret_cast<long *>(&uiRefCount)) &
-         0x3ff) == 0)
-      DeleteThis();
-  }
-  unsigned int uiRefCount;
-};
 class TESForm {
 public:
   virtual ~TESForm();
@@ -737,7 +724,7 @@ inline bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
     spSmartPointerOut = static_cast<T *>(rEntry.spPointer.getPtr());
     if (!(rEntry.iHandleEntryBits & 0x4000000) ||
         (rEntry.iHandleEntryBits & 0x3e00000) != iAge ||
-        (spSmartPointerOut->uiRefCount >> 11) != iIndex) {
+        (spSmartPointerOut->m_uiRefCount >> 11) != iIndex) {
       spSmartPointerOut = 0;
     }
   } else {

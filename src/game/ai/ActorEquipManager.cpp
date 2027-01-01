@@ -1265,12 +1265,6 @@ namespace ns_ActorEquipManager_lambda_3a54c598_operator_call {
 // addr: 0x140e1d4d0
 // src: public symbols PC_PDB_2019 0x140e1d4d0 (lambda operator() taking arEquippedItem)
 
-struct TESForm
-{
-    uint8_t pad00[0x1a];
-    uint8_t cFormType;  // 0x1a
-};
-
 struct BGSObjectInstance
 {
     TESForm* pObject;  // 0x00

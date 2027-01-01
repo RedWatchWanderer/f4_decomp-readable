@@ -1538,7 +1538,6 @@ Actor* MagicCaster::GetCasterAsActor() const
 
 // @f4 0x140c66170  game/magic/MagicCaster.cpp:2099
 namespace ns_MagicCaster_GetCasterObjectReference {
-class Actor : public TESObjectREFR {};
 
 class MagicItem;
 class MagicTarget;
@@ -2360,12 +2359,6 @@ template <class T, class Handle>
 class BSPointerHandle : public Handle {};
 
 class MagicItem : public ::TESForm {};
-
-class TESForm
-{
-public:
-    static ::TESForm* GetFormByNumericID(unsigned int aiSearchID) throw();
-};
 
 class BGSLoadGameBuffer
 {
@@ -4712,13 +4705,6 @@ bool BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPoin
 namespace ns_ActorTargetCheck_IsValid_MagicCaster {
 class NiAVObject;
 class NiPoint3;
-class Actor
-{
-public:
-    // TESObjectREFR::Get3D, slot 140.
-    NiAVObject* Get3D() { return reinterpret_cast<NiAVObject*>(reinterpret_cast< ::Actor*>(this)->Get3D()); }
-    bool GetGhost() const;
-};
 
 class MagicCaster
 {

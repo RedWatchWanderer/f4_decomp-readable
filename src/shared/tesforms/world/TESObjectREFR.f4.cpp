@@ -1975,22 +1975,6 @@ public:
     uint8_t formType;
 };
 
-// An object that handles can point at; the low 10 bits of its count are references.  src: PC_PDB_2019 (BSHandleRefObject)
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&uiRefCount)); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount)) & 0x3ff) == 0) {
-            DeleteThis();
-        }
-    }
-
-    uint32_t uiRefCount;
-};
 
 // A placed reference.  src: PC_PDB_2019 (TESObjectREFR bases)
 class TESObjectCELL;
@@ -2087,7 +2071,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
         BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
         spSmartPointerOut = rEntry.spPointer.m_pObject;
         if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge
-            || (spSmartPointerOut.m_pObject->uiRefCount >> 11) != iIndex) {
+            || (spSmartPointerOut.m_pObject->m_uiRefCount >> 11) != iIndex) {
             aHandle.iBits = 0;
             spSmartPointerOut = nullptr;
         }
@@ -2109,7 +2093,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
         BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
         spSmartPointerOut = static_cast<T*>(rEntry.spPointer.m_pObject);
         if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge
-            || (spSmartPointerOut.m_pObject->uiRefCount >> 11) != iIndex) {
+            || (spSmartPointerOut.m_pObject->m_uiRefCount >> 11) != iIndex) {
             spSmartPointerOut = nullptr;
         }
     } else {
@@ -3898,22 +3882,6 @@ public:
     uint8_t formType;
 };
 
-// An object that handles can point at; the low 10 bits of its count are references.  src: PC_PDB_2019 (BSHandleRefObject)
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&uiRefCount)); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount)) & 0x3ff) == 0) {
-            DeleteThis();
-        }
-    }
-
-    uint32_t uiRefCount;
-};
 
 
 
@@ -4025,7 +3993,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
         BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
         spSmartPointerOut = rEntry.spPointer.getPtr();
         if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge
-            || (spSmartPointerOut->uiRefCount >> 11) != iIndex) {
+            || (spSmartPointerOut->m_uiRefCount >> 11) != iIndex) {
             aHandle.iBits = 0;
             spSmartPointerOut = nullptr;
         }
@@ -4047,7 +4015,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
         BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
         spSmartPointerOut = static_cast<T*>(rEntry.spPointer.getPtr());
         if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge
-            || (spSmartPointerOut->uiRefCount >> 11) != iIndex) {
+            || (spSmartPointerOut->m_uiRefCount >> 11) != iIndex) {
             spSmartPointerOut = nullptr;
         }
     } else {
@@ -4077,7 +4045,7 @@ extern "C" const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > 
 template <class T, class Manager>
 inline BSPointerHandle<T, BSUntypedPointerHandle<21, 5> > BSPointerHandleManagerInterface<T, Manager>::GetHandle(T* apObject)
 {
-    if (apObject && (apObject->uiRefCount & 0x3ff) == 0) {
+    if (apObject && (apObject->m_uiRefCount & 0x3ff) == 0) {
         return BSUntypedPointerHandle_21_5_hNull;
     }
     return CreateHandle(apObject);
@@ -4792,7 +4760,6 @@ TESObjectREFR::GetBestArmor(BIPED_OBJECT aeBodyPart,
 namespace ns_TESObjectREFR_GetBestAmmo {
 #define BSTARRAY_SPECIAL_MEMBERS
 
-class TESForm;
 class TESBoundObject;
 class TESAmmo;
 
@@ -4832,13 +4799,6 @@ public:
     TESForm* pObject;                                // 0x00
     BSTSmartPointer<TBO_InstanceData> spInstanceData; // 0x08
 };
-
-class TESForm
-{
-public:
-    void* TESForm_GetFormComponent_2(unsigned int auiType);   // TESForm::GetFormComponent (PC_PDB_2019 callee name)
-};
-
 
 class BSAutoReadLock
 {
@@ -5086,7 +5046,7 @@ TESAmmo* TESObjectREFR::GetBestAmmo(unsigned int* apuiCount) const
     }
     else if (TESBoundObject* base = pObjectReference)
     {
-        TESContainer* container = static_cast<TESContainer*>(reinterpret_cast<TESForm*>(base)->TESForm_GetFormComponent_2('TNCC'));
+        TESContainer* container = static_cast<TESContainer*>(reinterpret_cast<TESForm*>(base)->GetFormComponent('TNCC'));
         if (container)
         {
             lambda_9301049b60fa8d0bb68536eea856e04e closure = { &BGSInventoryItem::GetScratchItem(), &determineBestAmmo };
@@ -5379,7 +5339,6 @@ TESObjectREFR::GetBestWeapon(COMBAT_WEAPON_TYPE aeType, WEAPON_TYPE aeWeaponType
 namespace ns_TESObjectREFR_GetBestLight {
 #define BSTARRAY_SPECIAL_MEMBERS
 
-class TESForm;
 class TESBoundObject;
 class TESObjectLIGH;
 
@@ -5419,13 +5378,6 @@ public:
     TESForm* pObject;                                // 0x00
     BSTSmartPointer<TBO_InstanceData> spInstanceData; // 0x08
 };
-
-class TESForm
-{
-public:
-    void* TESForm_GetFormComponent_2(unsigned int auiType);   // TESForm::GetFormComponent (PC_PDB_2019 callee name)
-};
-
 
 class BSAutoReadLock
 {
@@ -5673,7 +5625,7 @@ TESObjectLIGH* TESObjectREFR::GetBestLight() const
     }
     else if (TESBoundObject* base = pObjectReference)
     {
-        TESContainer* container = static_cast<TESContainer*>(reinterpret_cast<TESForm*>(base)->TESForm_GetFormComponent_2('TNCC'));
+        TESContainer* container = static_cast<TESContainer*>(reinterpret_cast<TESForm*>(base)->GetFormComponent('TNCC'));
         if (container)
         {
             lambda_fe945bdb76f616b9bd259706bc389797 closure = { &BGSInventoryItem::GetScratchItem(), &getBestLight };

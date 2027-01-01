@@ -11789,13 +11789,8 @@ void TESObjectCELL::TESObjectCELL_SetHasTempData(bool abVal)
 // @f4 0x1403be490  shared/tesforms/world/TESObjectCELL.cpp:8933
 namespace ns_TESObjectCELL_GetVisibilityFilename {
 class TESFile;
-class TESForm;
 class TESObjectCELL;
 int BSsprintf(char *, unsigned __int64, char const *, ...);
-class TESForm {
-public:
-    TESFile * GetFile(int);
-};
 class TESObjectCELL {
 public:
     void GetVisibilityFilename(char * apOutBuffer, unsigned int auiBufferSize) const;

@@ -44,6 +44,7 @@
 #include "ActorValueOwner.h"
 #include "layout/PlayerCharacter.h"
 #include "NiPointer.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140e9ea70  game/ai/PlayerCharacter.cpp:14029
 namespace ns_PlayerCharacter_UpdateISM {
@@ -1256,18 +1257,6 @@ public:
 template <class T, class H = BSUntypedPointerHandle<21, 5>>
 class BSPointerHandle : public H {};
 
-class BSHandleRefObject {
-public:
-  virtual ~BSHandleRefObject();
-  virtual void DeleteThis();
-  long uiRefCount;
-  void IncRefCount() throw() { _InterlockedIncrement(&uiRefCount); }
-  void DecRefCount() throw() {
-    if (!(_InterlockedDecrement(&uiRefCount) & 0x3ff))
-      DeleteThis();
-  }
-};
-
 struct __declspec(align(16)) NiPoint3A : NiPoint3 {
   float w;
   __m128 Packed() const { return _mm_load_ps(&x); }
@@ -1322,7 +1311,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
     spSmartPointerOut = static_cast<T *>(rEntry.spPointer.getPtr());
     if (!(rEntry.iHandleEntryBits & 0x4000000) ||
         (rEntry.iHandleEntryBits & 0x3e00000) != iAge ||
-        (static_cast<unsigned int>(spSmartPointerOut->uiRefCount) >>
+        (static_cast<unsigned int>(spSmartPointerOut->m_uiRefCount) >>
          11) != iIndex) {
       aHandle.uiHandle = 0;
       spSmartPointerOut = 0;

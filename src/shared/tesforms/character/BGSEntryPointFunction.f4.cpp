@@ -12,6 +12,7 @@
 #include "types/BGSPerk.h"
 #include "types/BGSEntryPointFunction.h"
 #include "BSFixedString.h"
+#include "TESForm.h"
 
 // @f4 0x140561be0  shared/tesforms/character/BGSEntryPointFunction.cpp:404
 namespace ns_BGSEntryPointFunction_AddLeveledListToTargetFunction {
@@ -75,7 +76,6 @@ struct BSTTuple {
     T2 second;
 };
 
-class TESForm;
 class TESGlobal;
 
 // src: PDB layout (size 0x18)
@@ -113,62 +113,6 @@ struct CALCED_OBJECT {
 };
 
 class TESFileArray;
-class TESForm {
-public:
-    virtual void vf00();
-    virtual void GetFormComponentType();
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent();
-    virtual void vf05();
-    virtual void vf06();
-    virtual void InitializeData();
-    virtual void ClearData();
-    virtual void Load();
-    virtual void LoadPartial();
-    virtual void LoadEdit();
-    virtual void CreateDuplicateForm();
-    virtual void AddChange();
-    virtual void RemoveChange();
-    virtual void FindInFileFast();
-    virtual void CheckSaveGame();
-    virtual void SaveGame();
-    virtual void LoadGame();
-    virtual void InitLoadGame();
-    virtual void FinishLoadGame();
-    virtual void Revert();
-    virtual void InitItemImpl();
-    virtual void GetRevertFile();
-    virtual void GetDescriptionOwnerFile();
-    virtual void GetSavedFormType();
-    virtual void GetFormDetailedString();
-    virtual void GetKnown();
-    virtual void GetRandomAnim();
-    virtual void vf1d();
-    virtual void IsHeadingMarker();
-    virtual void IsHeadtrackMarker();
-    virtual void GetDangerous();
-    virtual void QHasCurrents();
-    virtual void GetObstacle();
-    virtual void QIsLODLandObject();
-    virtual void GetOnLocalMap();
-    virtual void GetMustUpdate();
-    virtual void SetOnLocalMap();
-    virtual void GetIgnoredBySandbox();
-    virtual void SetDelete();
-    virtual void SetAltered();
-    virtual void SaveObjectBound();
-    virtual void LoadObjectBound();
-    virtual void SavePreviewTransform();
-    virtual void LoadPreviewTransform();
-    virtual bool GetPlayable() const;
-
-    TESFileArray* pSourceFiles;
-    uint32_t uiFormFlags;
-    uint32_t uiFormID;
-    uint16_t usInGameFormFlags;
-    uint8_t cFormType;
-};
 
 
 class TESBoundObject;
@@ -418,7 +362,7 @@ void BGSEntryPointFunction::AddLeveledListToTargetFunction(TESObjectREFR* apPerk
     pData->pLeveledList->CalculateCurrentFormListForRef(apPerkOwner, calcobjA, false);
     for (CALCED_OBJECT& calc : calcobjA) {
         // The object is read and tested again after the virtual call.
-        if (calc.pObject && calc.pObject->GetPlayable() && calc.pObject) {
+        if (calc.pObject && calc.pObject->IsBoundObject() && calc.pObject) {
             pTarget->AddObjectToContainer(calc.pObject, BSTSmartPointer<ExtraDataList>(), calc.iCount, 0, IRR_NONE);
         }
     }

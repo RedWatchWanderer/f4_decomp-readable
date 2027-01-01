@@ -6499,17 +6499,6 @@ namespace ActorValueEvents
 // src: PDB 1.10.155 (base over the shared NiRefObject, IncRefCount, DecRefCount and QHandleEntryIndex): the low ten bits
 // of the count are the references, the bits from eleven up the object's handle entry; a private stand-in because the
 // shared header declares no QHandleEntryIndex
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-    unsigned int QHandleEntryIndex() const { return m_uiRefCount >> 11; }
-};
 
 
 // src: PDB 1.10.155 (the class template: its member, IsBitwiseNull, QIndex and QAge)
@@ -6923,17 +6912,6 @@ namespace ActorValueEvents
 // src: PDB 1.10.155 (base over the shared NiRefObject, IncRefCount, DecRefCount and QHandleEntryIndex): the low ten bits
 // of the count are the references, the bits from eleven up the object's handle entry; a private stand-in because the
 // shared header declares no QHandleEntryIndex
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-    unsigned int QHandleEntryIndex() const { return m_uiRefCount >> 11; }
-};
 
 // src: PDB 1.10.155 (member, the default and copy constructors, the destructor, the assignment from a pointer, the
 // dereference, getPtr, the comparison with a pointer and the conversion, Acquire and Release)
@@ -7358,22 +7336,6 @@ void PlayerCharacter::SetAssumedIdentity(Actor* apAssumedIdentity)
 
 // @f4 0x140eb7c50  game/ai/PlayerCharacter.cpp:14498
 namespace ns_PlayerCharacter_IsInFaction {
-// An object that handles can point at; the low 10 bits of its count are references.  src: PC_PDB_2019 (BSHandleRefObject)
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&uiRefCount)); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount)) & 0x3ff) == 0) {
-            DeleteThis();
-        }
-    }
-
-    uint32_t uiRefCount;
-};
 
 // The base of every form.  src: RTTI (TESForm), PC_PDB_2019 (layout)
 class TESFileArray;
@@ -7711,7 +7673,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
         BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
         spSmartPointerOut = rEntry.spPointer.getPtr();
         if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge
-            || (spSmartPointerOut->uiRefCount >> 11) != iIndex) {
+            || (spSmartPointerOut->m_uiRefCount >> 11) != iIndex) {
             aHandle.iBits = 0;
             spSmartPointerOut = nullptr;
         }
@@ -7733,7 +7695,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
         BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
         spSmartPointerOut = static_cast<T*>(rEntry.spPointer.getPtr());
         if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge
-            || (spSmartPointerOut->uiRefCount >> 11) != iIndex) {
+            || (spSmartPointerOut->m_uiRefCount >> 11) != iIndex) {
             spSmartPointerOut = nullptr;
         }
     } else {
@@ -13433,10 +13395,6 @@ BSTArray<ActorHandle, BSTArrayHeapAllocator>::ForEach<lambda_5f30213e88f720f5c33
 
 // @f4 0x140ecf710  game/ai/AIProcess.h:1438
 namespace ns_AIProcess_ForEachEquippedItem_lambda_3ca1d188 {
-struct TESForm {
-    uint8_t unk00[0x1a];
-    uint8_t cFormType;              // +0x1a
-};
 
 struct Target {
     uint8_t unk00[0x30];
@@ -13501,10 +13459,6 @@ uint32_t AIProcess::ForEachEquippedItem(uint8_t aeFormType)
 
 // @f4 0x140ecfb60  game/ai/AIProcess.h:1438
 namespace ns_AIProcess_ForEachEquippedItem_lambda_dce27d52 {
-struct TESForm {
-    uint8_t unk00[0x1a];
-    uint8_t cFormType;              // +0x1a
-};
 
 struct Target {
     uint8_t unk00[0x30];

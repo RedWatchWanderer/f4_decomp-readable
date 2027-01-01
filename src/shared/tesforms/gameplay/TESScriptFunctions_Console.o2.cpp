@@ -3620,74 +3620,6 @@ namespace ns_TESScriptFunctions_Console_lambda_8698aa50_operator_call {
 // Closure body: the first time it runs, prints "<index> - <name> (<form id>)" for the captured form to the console,
 // using the form's full name when it has one and its editor name otherwise.
 
-class TESForm  // src: RTTI
-{
-public:
-	virtual void Unk00();
-	virtual void GetFormComponentType();
-	virtual void InitializeDataComponent();
-	virtual void ClearDataComponent();
-	virtual void InitComponent();
-	virtual void Unk05();
-	virtual void Unk06();
-	virtual void InitializeData();
-	virtual void ClearData();
-	virtual void Load();
-	virtual void LoadPartial();
-	virtual void LoadEdit();
-	virtual void CreateDuplicateForm();
-	virtual void AddChange();
-	virtual void RemoveChange();
-	virtual void FindInFileFast();
-	virtual void CheckSaveGame();
-	virtual void SaveGame();
-	virtual void LoadGame();
-	virtual void InitLoadGame();
-	virtual void FinishLoadGame();
-	virtual void Revert();
-	virtual void InitItemImpl();
-	virtual void GetRevertFile();
-	virtual void GetDescriptionOwnerFile();
-	virtual void GetSavedFormType();
-	virtual void GetFormDetailedString();
-	virtual void GetKnown();
-	virtual void GetRandomAnim();
-	virtual void GetPlayable();
-	virtual void IsHeadingMarker();
-	virtual void IsHeadtrackMarker();
-	virtual void GetDangerous();
-	virtual void QHasCurrents();
-	virtual void GetObstacle();
-	virtual void QIsLODLandObject();
-	virtual void GetOnLocalMap();
-	virtual void GetMustUpdate();
-	virtual void SetOnLocalMap();
-	virtual void GetIgnoredBySandbox();
-	virtual void SetDelete();
-	virtual void SetAltered();
-	virtual void SaveObjectBound();
-	virtual void LoadObjectBound();
-	virtual void SavePreviewTransform();
-	virtual void LoadPreviewTransform();
-	virtual void IsBoundObject();
-	virtual void IsObject();
-	virtual void IsMagicItem();
-	virtual void IsWater();
-	virtual void Unk32();
-	virtual void Unk33();
-	virtual void GetRefCount();
-	virtual void GetTextForParsedSubTag();
-	virtual void Copy();
-	virtual void BelongsInGroup();
-	virtual void CreateGroupData();
-	virtual uint32_t GetFullNameLength();   // slot 57
-	virtual const char* GetFullName();      // slot 58
-
-	uint64_t SourceFiles_pArray;   // 08
-	uint32_t iFormFlags;   // 10
-	uint32_t iFormID;  // 14
-};
-
 const char* TESFullName_GetFullName_TESForm(TESForm* a_form);  // editor name
 
 
@@ -3717,8 +3649,8 @@ void PrintFormOnce::TESScriptFunctions_Console_lambda_8698aa50_operator_call()
 		return;
 	*headerPrinted = true;
 	const char* name;
-	if ((*pbaseObject)->GetFullNameLength())
-		name = (*pbaseObject)->GetFullName();
+	if ((*pbaseObject)->GetFormEditorIDLength())
+		name = (*pbaseObject)->GetFormEditorID();
 	else
 		name = TESFullName_GetFullName_TESForm(*pbaseObject);
 	BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("%u - %s (%08X)", arStack->uiCount, name, (*pbaseObject)->iFormID);

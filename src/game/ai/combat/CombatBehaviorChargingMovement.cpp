@@ -1287,11 +1287,6 @@ void CombatBehaviorContextChargingMovement::ResetTooLongWithoutHittingTimer()
 
 // @f4 0x1408482d0  game/ai/combat/CombatBehaviorChargingMovement.cpp:911
 namespace ns_CombatBehaviorContextChargingMovement_SetMoveTarget {
-struct Actor
-{
-    uint8_t unknown000[0x28];
-    uint32_t m_uiRefCount;
-};
 
 struct CombatBehaviorContextChargingMovement
 {
@@ -2472,11 +2467,6 @@ namespace ns_CombatBehaviorChargePast_BuildPath {
 // The shared Actor header lacks GetLocationOnActor. Only the bases
 // needed for the handle reference count are described here.
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
-class Actor : public TESObjectREFR
-{
-public:
-    const NiPoint3& GetLocationOnActor() const;
-};
 class HandleManager;
 class CombatController;
 
@@ -2977,16 +2967,6 @@ public:
 
 class TESFile;
 struct TESFileContainer { TESFile** pFiles; };
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    TESFileContainer SourceFiles;
-    unsigned int iFormFlags;
-    unsigned int iFormID;
-    unsigned short sInGameFormFlags;
-    unsigned char cFormType;
-};
 
 class TESBoundObject;
 class BSActiveGraphIfInactiveEvent;
@@ -8891,12 +8871,6 @@ struct CombatController
 	CombatGroup* pCombatGroup; // 0x40
 };
 
-struct Actor
-{
-	uint8_t pad00[0x328];
-	CombatController* pCombatController; // 0x328
-};
-
 bool CombatPathUtilities_CheckUseCoveredPath(Actor* source, Flags_CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyCharge flags);
 bool CombatPathUtilities_CheckUseSharedPath(Actor* source, Flags_CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyCharge flags);
 bool TESObjectREFR_IsCellAttached(Actor* source);
@@ -8985,12 +8959,6 @@ struct CombatController
 {
 	uint8_t pad00[0x40];
 	CombatGroup* pCombatGroup; // 0x40
-};
-
-struct Actor
-{
-	uint8_t pad00[0x328];
-	CombatController* pCombatController; // 0x328
 };
 
 bool CombatPathUtilities_CheckUseCoveredPath(Actor* source, Flags_CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyWithdraw flags);

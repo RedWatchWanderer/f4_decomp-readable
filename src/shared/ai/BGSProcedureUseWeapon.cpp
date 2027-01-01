@@ -2282,12 +2282,6 @@ namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_6895fb16
 // target, stopping with that result when it is anything but 1 (continue); 1 otherwise. The array, its items and the
 // filter are private stand-ins; BSTArray's begin/end are written as the shared header's fields allow.
 
-struct TESForm
-{
-    uint8_t unknown000[0x1a];
-    uint8_t cFormType;
-};
-
 struct EquippedWeapon
 {
     TESForm* Item_pObject;
@@ -2399,14 +2393,6 @@ enum ForEachResult : __int32 {
 }
 
 struct LocalAIProcess;
-
-struct TESForm {
-	__int64 pad0;
-	__int64 pad8;
-	__int64 pad10;
-	unsigned __int16 pad18;
-	unsigned char cFormType;
-};
 
 struct EquippedItem {
 	TESForm* pObject;

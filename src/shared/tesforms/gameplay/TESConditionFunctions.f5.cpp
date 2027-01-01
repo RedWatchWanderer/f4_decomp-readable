@@ -8,6 +8,7 @@
 #include "NiPointer.h"
 #include "shared/HandleManager.h"
 #include "types/BGSLocation.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1404d3b50  shared/tesforms/gameplay/TESConditionFunctions.cpp:9052
 namespace ns_Script_IsPlayerInConversationConditionFunction {
@@ -119,21 +120,6 @@ public:
   unsigned char formType;
 };
 
-class BSHandleRefObject {
-public:
-  virtual ~BSHandleRefObject();
-  virtual void DeleteThis();
-  void DoDeleteThis() throw() { DeleteThis(); }
-
-  void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long *>(&uiRefCount)); }
-  void DecRefCount() {
-    if ((_InterlockedDecrement(reinterpret_cast<long *>(&uiRefCount)) & 0x3ff) == 0)
-      DoDeleteThis();
-  }
-
-  unsigned int uiRefCount;
-};
-
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 class PlayerCharacter;
 extern PlayerCharacter *pPlayer_2;
@@ -178,7 +164,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
     BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry &rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
     spSmartPointerOut = static_cast<T *>(rEntry.spPointer.getPtr());
     if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge ||
-        (spSmartPointerOut->uiRefCount >> 11) != iIndex) {
+        (spSmartPointerOut->m_uiRefCount >> 11) != iIndex) {
       spSmartPointerOut = nullptr;
     }
   } else {

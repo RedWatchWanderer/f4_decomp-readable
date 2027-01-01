@@ -45,6 +45,7 @@
 #include "enums/DIALOGUE_SUBTYPE.h"
 #include "enums/DIALOGUE_TYPE.h"
 #include "enums/UserEvents.h"
+#include "Actor.h"
 
 // @f4 0x140598b30  shared/tesforms/character/BGSSceneActionDialogue.cpp:900
 namespace ns_BGSSceneActionDialogue_QFaceHeadTrackTarget {
@@ -1425,16 +1426,6 @@ void BGSSceneActionDialogue::UpdateAction(BGSScene* apParentScene)
 namespace ns_BGSSceneActionDialogue_ComputeCurrentHeadtrackTarget {
 class TESFile;
 struct TESFileContainer { TESFile** pFiles; };
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    TESFileContainer SourceFiles;
-    unsigned int iFormFlags;
-    unsigned int iFormID;
-    unsigned short sInGameFormFlags;
-    unsigned char cFormType;
-};
 class NiRefObject
 {
 public:
@@ -1758,32 +1749,11 @@ void BGSSceneActionDialogue::ComputeCurrentHeadtrackTarget(BGSScene* apParentSce
 namespace ns_BGSSceneActionDialogue_InitLoadGame {
 // solved-twin starting_draft (f4decomp maintainers), ported by TW-twin-1 (kylechoidev)
 
-// An object that handles can point at; the low 10 bits of its count are references.  src: PC_PDB_2019 (BSHandleRefObject)
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&uiRefCount)); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount)) & 0x3ff) == 0) {
-            DeleteThis();
-        }
-    }
-
-    uint32_t uiRefCount;
-};
 
 // A placed reference.  src: PC_PDB_2019 (TESObjectREFR bases)
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 };
 
-// src: RTTI (Actor)
-class Actor : public TESObjectREFR {
-public:
-    static void DialogueConversationCallBack(void* apData, bool abStarted);
-};
 
 
 // A handle: 21 bits of entry index, then 5 bits of age.  src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
@@ -1832,7 +1802,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
         BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
         spSmartPointerOut = rEntry.spPointer;
         if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge
-            || (spSmartPointerOut->uiRefCount >> 11) != iIndex) {
+            || (spSmartPointerOut->m_uiRefCount >> 11) != iIndex) {
             aHandle.iBits = 0;
             spSmartPointerOut = nullptr;
         }
@@ -1854,7 +1824,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
         BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
         spSmartPointerOut = static_cast<T*>(rEntry.spPointer.getPtr());
         if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge
-            || (spSmartPointerOut->uiRefCount >> 11) != iIndex) {
+            || (spSmartPointerOut->m_uiRefCount >> 11) != iIndex) {
             spSmartPointerOut = nullptr;
         }
     } else {
@@ -1948,16 +1918,6 @@ void BGSSceneActionNPCResponseDialogue::InitLoadGame(BGSScene* apParentScene, BG
 namespace ns_BGSSceneActionDialogue_GetActionPercentDone {
 class TESFileArray;
 struct TESFileContainer { const TESFileArray* pSourceFiles; }; // member name inferred
-
-class TESForm {
-public:
-    virtual ~TESForm();
-    TESFileContainer SourceFiles;
-    uint32_t iFormFlags;
-    uint32_t iFormID;
-    uint16_t sInGameFormFlags;
-    uint8_t cFormType;
-};
 
 class NiRefObject {
 public:

@@ -13887,14 +13887,9 @@ TESObjectREFR* PlayerCharacter::GetBumpedRef()
 
 // @f4 0x140eb1fa0  game/ai/PlayerCharacter.cpp:11008
 namespace ns_PlayerCharacter_GetBumpedActor {
-class Actor;
 class PlayerCharacter;
 class TESObjectREFR;
 class bhkCharacterController;
-class Actor {
-public:
-    bhkCharacterController * GetCharController() const;
-};
 class PlayerCharacter {
 public:
     Actor * GetBumpedActor();
@@ -18351,7 +18346,6 @@ namespace ns_PlayerCharacter_SetEscaping {
 typedef uint64_t vfunc_t(...);
 
 class AIProcess;
-class Actor;
 class BGSStoryEventManager;
 class PlayerCharacter;
 class ProcessLists;
@@ -18361,10 +18355,6 @@ namespace SendHUDMessage { void ShowHUDMessage(char const *, char const *, bool,
 class AIProcess {
 public:
     void SetEndAlarm(bool);
-};
-class Actor {
-public:
-    Actor * IsInCombatWithGuard();
 };
 class BGSStoryEventManager {
     friend class PlayerCharacter;
@@ -20271,12 +20261,6 @@ int PlayerCharacter::PlayerCharacter_GetOwnerFactionFriendshipValue(TESFaction* 
 // @f4 0x140eb7620  game/ai/PlayerCharacter.cpp:15103
 namespace ns_PlayerCharacter_IsFriendAnOwner {
 struct TESNPC;
-
-struct TESForm
-{
-    uint8_t pad0[0x1a];
-    uint8_t cFormType;
-};
 
 struct PlayerCharacter
 {

@@ -116,11 +116,6 @@ struct TESLevCharacter {
     TESLeveledList leveledList;
 };
 
-struct TESForm {
-    unsigned char field_00[0x1a];
-    unsigned char cFormType;
-};
-
 struct ICachedErrorMessage {
     void* vtable;
 };

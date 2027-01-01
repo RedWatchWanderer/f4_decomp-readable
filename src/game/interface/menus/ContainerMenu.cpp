@@ -1079,36 +1079,6 @@ int32_t ContainerMenu_lambda_688e2d4c_operator_call(void** owner)
 
 // @f4 0x1412673a0  game/interface/menus/ContainerMenu.cpp:907
 namespace ns_ContainerMenu_lambda_d94bfea7_operator_call {
-struct TESForm
-{
-    uint8_t unk00;
-    uint8_t unk01;
-    uint8_t unk02;
-    uint8_t unk03;
-    uint8_t unk04;
-    uint8_t unk05;
-    uint8_t unk06;
-    uint8_t unk07;
-    uint8_t field08;
-    uint8_t unk09;
-    uint8_t unk0a;
-    uint8_t unk0b;
-    uint8_t unk0c;
-    uint8_t unk0d;
-    uint8_t unk0e;
-    uint8_t unk0f;
-    uint8_t unk10;
-    uint8_t unk11;
-    uint8_t unk12;
-    uint8_t unk13;
-    uint8_t unk14;
-    uint8_t unk15;
-    uint8_t unk16;
-    uint8_t unk17;
-    uint8_t unk18;
-    uint8_t unk19;
-    uint8_t cFormType;
-};
 
 struct BGSKeywordForm
 {

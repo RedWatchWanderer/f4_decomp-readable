@@ -387,14 +387,6 @@ bool ReferenceInitialData_GetOriginalLocationCellAndWorld(char* self, char* arpC
 // @f4 0x140ceaa80  game/savegame/BGSSaveLoadInitialData.cpp:167
 namespace ns_BGSSaveLoadInitialData_GetInitialDataType_TESForm {
 
-// The game's form records.  src: modding community (Buffout 4 PDB)
-class TESForm {
-public:
-    uint8_t pad00[0x14];
-    uint32_t iFormID;  // src: modding community
-    uint8_t pad18[2];
-    uint8_t cFormType;  // src: modding community
-};
 
 // src: modding community (Buffout 4 PDB)
 class BGSSaveLoadInitialData {

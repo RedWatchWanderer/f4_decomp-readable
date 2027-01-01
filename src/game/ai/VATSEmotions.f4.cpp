@@ -33,6 +33,7 @@
 #include "types/Projectile.h"
 #include "types/TESDeathEvent.h"
 #include "BSFixedString.h"
+#include "TESForm.h"
 
 // @f4 0x1409dd880  game/ai/VATSEmotions.cpp:42
 namespace ns_VATSFaceEmotionManager_ProcessEvent_VATSCommand {
@@ -68,16 +69,6 @@ public:
 
 class TESFileArray;
 struct TESFileContainer { const TESFileArray* pSourceFiles; };  // Member name inferred.
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    TESFileContainer SourceFiles;
-    uint32_t iFormFlags;
-    uint32_t iFormID;
-    uint16_t sInGameFormFlags;
-    uint8_t cFormType;
-};
 
 template<class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {};

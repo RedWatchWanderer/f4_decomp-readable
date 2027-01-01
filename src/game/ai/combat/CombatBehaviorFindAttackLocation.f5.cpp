@@ -63,10 +63,6 @@ public:
   virtual void DoGetMovementPitch();
   virtual float DoGetLookingHeight() const;
 };
-class Actor : public TESObjectREFR, public IMovementState {
-public:
-  float GetRadius() const;
-};
 template <int IndexBits, int AgeBits> class BSUntypedPointerHandle {
 public:
   unsigned int iBits;

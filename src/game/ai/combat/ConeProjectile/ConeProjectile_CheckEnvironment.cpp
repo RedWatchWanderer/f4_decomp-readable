@@ -14,12 +14,12 @@ extern "C" __declspec(align(16)) const int hkVector4fComparison_maskToComparison
 #include "BSPointerHandle.h"
 #include <math.h>
 #include <float.h>
+#include "Actor.h"
 
 extern SettingT<GameSettingCollection> fConeProjectileEnvironmentTimer;
 extern SettingT<GameSettingCollection> fConeProjectileEnvironmentDistance;
 extern SettingT<GameSettingCollection> fConeProjectileWaterScaleMult;
 
-class Actor;
 class NiNode;
 class BGSMaterialType;
 class hknpBSWorld : public hkReferencedObject {
@@ -100,11 +100,6 @@ class TESObjectCELL {
 public:
     bool GetWaterHeight(const NiPoint3& arPos, float& arHeight, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >* aphOutWaterRef);
     bhkWorld* GetHavokWorld();
-};
-
-class Actor : public TESObjectREFR {
-public:
-    CFilter GetCollisionFilter() const;
 };
 
 namespace BGSWaterCollisionManager {

@@ -666,13 +666,6 @@ int EnhanceWeaponEffect_lambda_56082231_operator_call(lambda_56082231* self,layo
 
 // @f4 0x140d22fa0  game/ai/AIProcess.h:1441
 namespace ns_EnhanceWeaponEffect_lambda_50f60f70_operator_call {
-struct TESForm {
-    uint64_t unk00;
-    uint64_t SourceFiles;
-    uint64_t unk10;
-    uint16_t sInGameFormFlags;
-    uint8_t cFormType;
-};
 
 struct Inner22 {
     void *ptr00;
@@ -712,10 +705,6 @@ int EnhanceWeaponEffect_lambda_50f60f70_operator_call(Slot22 *a, EquippedItem *a
 
 // @f4 0x140d23000  bscore/BSTArray.h:712
 namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_56082231 {
-struct TESForm {
-    char pad[0x1a];
-    uint8_t cFormType;
-};
 
 struct EquippedItem {
     TESForm* Item_pObject;
@@ -884,12 +873,6 @@ namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_9315e400
 // target, stopping with that result when it is anything but 1 (continue); 1 otherwise. The array, its items and the
 // filter are private stand-ins; BSTArray's begin/end are written as the shared header's fields allow.
 
-struct TESForm
-{
-    uint8_t unknown000[0x1a];
-    uint8_t cFormType;
-};
-
 struct EquippedWeapon
 {
     TESForm* Item_pObject;
@@ -938,10 +921,6 @@ uint32_t ItemArray::BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_9
 
 // @f4 0x140d23240  bscore/BSTArray.h:712
 namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_50f60f70 {
-struct TESForm {
-    char pad[0x1a];
-    uint8_t cFormType;
-};
 
 struct EquippedItem {
     TESForm* Item_pObject;
@@ -1013,14 +992,6 @@ enum ForEachResult : __int32 {
 }
 
 struct LocalAIProcess;
-
-struct TESForm {
-	__int64 pad0;
-	__int64 pad8;
-	__int64 pad10;
-	unsigned __int16 pad18;
-	unsigned char cFormType;
-};
 
 struct EquippedItem {
 	TESForm* pObject;
@@ -1588,20 +1559,12 @@ void EnhanceWeaponEffect::ClearTargetImpl()
 // @f4 0x140d23a80  game/magic/EnhanceWeaponEffect.cpp:321
 namespace ns_EnhanceWeaponEffect_ClearWeaponEnchantment {
 struct EffectSetting;
-struct TESForm;
 struct EnhanceWeaponEffect;
-struct Actor;
 
 struct EffectSetting
 {
     uint8_t pad0[0x78];
     TESForm* data_pAssociatedForm;
-};
-
-struct TESForm
-{
-    uint8_t pad0[0x1a];
-    unsigned char cFormType;
 };
 
 class MagicTarget;
@@ -1610,12 +1573,6 @@ struct EnhanceWeaponEffect
     uint8_t pad0[0x58];
     MagicTarget* pTarget;
     void EnhanceWeaponEffect_ClearWeaponEnchantment();
-};
-
-struct Actor
-{
-    uint8_t pad0[0x300];
-    void* pCurrentProcess;
 };
 
 struct StackObj20
@@ -1664,12 +1621,6 @@ void EnhanceWeaponEffect::EnhanceWeaponEffect_ClearWeaponEnchantment()
 
 // @f4 0x140d23b10  game/magic/EnhanceWeaponEffect.cpp:91
 namespace ns_EnhanceWeaponEffect_Finish {
-class TESForm
-{
-public:
-    char pad00[0x1a];
-    uint8_t cFormType;       // 0x1a
-};
 
 class EffectSetting
 {
@@ -1871,7 +1822,6 @@ struct ActorInventoryEvent;
 struct Object3;
 struct Object4;
 struct Object5;
-struct Actor;
 
 struct Object
 {
@@ -1904,12 +1854,6 @@ struct Object4
 struct Object5
 {
     uint32_t m0;
-};
-
-struct Actor
-{
-    uint8_t pad0[0x300];
-    void* pCurrentProcess;
 };
 
 extern "C" uint64_t Actor_GetMagicEquipSlot(uint64_t, uint64_t);
@@ -2056,21 +2000,13 @@ void EnhanceWeaponEffect::Revert(BGSLoadFormBuffer* apLoadGameBuffer)
 // @f4 0x140d23f40  game/magic/EnhanceWeaponEffect.cpp:280
 namespace ns_EnhanceWeaponEffect_SetWeaponEnchantment {
 struct EffectSetting;
-struct TESForm;
 struct EnhanceWeaponEffect;
-struct Actor;
 struct ActorValue;
 
 struct EffectSetting
 {
     uint8_t pad0[0x78];
     TESForm* data_pAssociatedForm; // +0x78
-};
-
-struct TESForm
-{
-    uint8_t pad0[0x1a];
-    unsigned char cFormType; // +0x1a
 };
 
 class MagicTarget;
@@ -2084,12 +2020,6 @@ struct EnhanceWeaponEffect
     uint8_t pada0[0x20];
     void* pSecondaryActorValue; // +0xc0
     uint8_t SetWeaponEnchantment();
-};
-
-struct Actor
-{
-    uint8_t pad0[0x300];
-    void* pCurrentProcess; // +0x300
 };
 
 struct ActorValue

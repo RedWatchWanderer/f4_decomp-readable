@@ -48,6 +48,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/NiTFlags_unsigned_int64.h"
 #include "NiPointer.h"
+#include "Actor.h"
 
 // @f4 0x14063b7c0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TEShavokUtilities_lambda_3917b636_operator_call {
@@ -486,7 +487,6 @@ void TESHavokUtilities_InspectHavokObjects(void* apObject, void* aiColTriCount)
 
 // @f4 0x14063bdc0  shared/havok/TEShavokUtilities.cpp:416
 namespace ns_TESHavokUtilities_Should3DRagDoll {
-class Actor;
 struct FORM;
 struct BSTDefaultScatterTable;
 struct BSTSmartPointerIntrusiveRefCount;
@@ -741,12 +741,6 @@ public:
     virtual void UnknownVirtual5F0();
     virtual void SetParentCell(TESObjectCELL* cell);
     virtual bool IsDead(bool notEssential) const;
-};
-
-class Actor : public TESObjectREFR
-{
-public:
-    bool IsKnockedOut() const;
 };
 
 class NiObjectNET {};

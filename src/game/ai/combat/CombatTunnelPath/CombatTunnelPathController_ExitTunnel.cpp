@@ -11,13 +11,12 @@
 #include "NiPointer.h"
 #include "shared/HandleManager.h"
 #include "shared/CombatBlackboardKey.h"
+#include "Actor.h"
 
 extern float real_41200000;
 extern float AITimer_fTimer;
 extern float fCombatPathingTunnelRestrictTime_uValue_str;
 extern float fCombatAnticipateTime_uValue_str;
-
-class Actor;
 
 // The AI timer (start and target time) with a two-time constructor; the shared header carries the data members only.
 // Q14: the blackboard call takes the timer as a temporary built by this constructor.
@@ -271,22 +270,6 @@ public:
 };
 
 bool CanTunnel(const NiPoint3&); // CanTunnel
-
-class Actor : public TESObjectREFR
-{
-public:
-    virtual void unknown630();
-    virtual float GetHeading() const;
-    virtual void unknown640();
-    virtual void unknown648();
-    virtual void SetPosition(const NiPoint3& kLocation, bool abForce);
-    void SetHeading(float fHeading);
-
-    uint8_t unknown110[0x218];
-    CombatController* pCombatController;
-    uint8_t unknown330Bytes[0x50];
-    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hCurrentCombatTarget;
-};
 
 class CombatTunnelPathController
 {

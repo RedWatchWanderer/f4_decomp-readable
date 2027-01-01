@@ -3131,14 +3131,7 @@ float CombatUtilities_CalculatePathingHeightOffset(const NiPoint3& arLocation1, 
 
 // @f4 0x1410b66f0  game/ai/combat/CombatUtilities.cpp:2553
 namespace ns_CombatUtilities_CalculatePathingDistanceSquared_Actor {
-struct Actor;
 
-
-struct Actor
-{
-	char pad00[0xd0];
-	NiPoint3A data_Location;
-};
 
 float Actor_GetHeight();
 void CombatUtilities_CalculatePathingDistanceSquared(void*, unsigned __int64, float, float);
@@ -3146,7 +3139,7 @@ void CombatUtilities_CalculatePathingDistanceSquared(void*, unsigned __int64, fl
 void CombatUtilities_CalculatePathingDistanceSquared_Actor(Actor* apActor, unsigned __int64 arLocation, float afLocationHeight)
 {
 	float height = Actor_GetHeight();
-	CombatUtilities_CalculatePathingDistanceSquared(&apActor->data_Location, arLocation, height, afLocationHeight);
+	CombatUtilities_CalculatePathingDistanceSquared(&apActor->data.Location, arLocation, height, afLocationHeight);
 }
 }   // namespace ns_CombatUtilities_CalculatePathingDistanceSquared_Actor
 
@@ -3311,7 +3304,6 @@ float CombatUtilities_CalculateDistanceSquared_NiPoint3(CombatUtilities_Calculat
 // @f4 0x1410b6b70  game/ai/combat/CombatUtilities.cpp:2679
 namespace ns_CombatUtilities_CalculateMeleeDistanceSquared {
 struct Arg1;
-struct Actor;
 
 
 struct Arg1
@@ -3325,17 +3317,11 @@ struct NiPoint3A
 	char data[0x8];
 };
 
-struct Actor
-{
-	char pad00[0xd0];
-	NiPoint3A data_Location;
-};
-
 void CombatUtilities_CalculateMeleeDistanceSquared_NiPoint3(Actor*, void*, Arg1*, void*);
 
 void CombatUtilities_CalculateMeleeDistanceSquared(Actor* apAttacker, Arg1* apTarget)
 {
-	CombatUtilities_CalculateMeleeDistanceSquared_NiPoint3(apAttacker, &apAttacker->data_Location, apTarget, &apTarget->kd0);
+	CombatUtilities_CalculateMeleeDistanceSquared_NiPoint3(apAttacker, &apAttacker->data.Location, apTarget, &apTarget->kd0);
 }
 }   // namespace ns_CombatUtilities_CalculateMeleeDistanceSquared
 
@@ -3752,8 +3738,6 @@ public:
     TESObjectCELL* pParentCell;
     OBJ_REFR data;
 };
-
-class Actor : public TESObjectREFR {};
 
 class CombatUtilities
 {

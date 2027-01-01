@@ -132,18 +132,6 @@ class TESFile;
 class TESObjectLIGH;
 class TESEffectShader;
 
-class TESForm {
-public:
-    bool IsCreated() const;
-    virtual ~TESForm();
-
-    TESFile** sourceFiles;
-    unsigned int formFlags;
-    unsigned int formID;
-    unsigned short inGameFormFlags;
-    unsigned char formType;
-};
-
 class BSHandleRefObject {
 public:
     virtual ~BSHandleRefObject();
@@ -406,7 +394,7 @@ ActiveEffect::ActiveEffect(Actor* apCaster, MagicItem* apSpell, EffectItem* apEf
     }
 
     const unsigned char kAlchemyFormType = 0x30;
-    if (pSpell && pSpell->formType == kAlchemyFormType && pSpell->IsCreated()) {
+    if (pSpell && pSpell->cFormType == kAlchemyFormType && pSpell->IsCreated()) {
         const SaveLoadState* saveLoad = pSaveLoadGame;
         if (!saveLoad || !saveLoad->IsLoading()) {
             BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager->IncrementRef(static_cast<AlchemyItem*>(pSpell));

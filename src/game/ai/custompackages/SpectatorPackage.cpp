@@ -1007,13 +1007,6 @@ void SpectatorPackage_dtor(SpectatorPackage* apArg1)
 namespace ns_SpectatorPackage_Copy {
 // src: PC_PDB_2019 0x140f59360
 
-class TESForm {
-public:
-    virtual ~TESForm();
-    virtual void Copy(TESForm* apCopy);
-};
-
-
 class SpectatorThreatInfo {
 public:
     uint8_t data[0x40];

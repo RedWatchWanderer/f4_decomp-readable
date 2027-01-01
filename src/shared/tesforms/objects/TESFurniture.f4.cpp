@@ -966,16 +966,6 @@ public:
 class TESFile;
 struct TESFileContainer { TESFile** pFiles; };
 
-class TESForm : public BaseFormComponent
-{
-public:
-    TESFileContainer SourceFiles;      // +08
-    unsigned int iFormFlags;           // +10
-    unsigned int iFormID;              // +14
-    unsigned short sInGameFormFlags;   // +18
-    unsigned char cFormType;           // +1A
-};
-
 template <int IndexBits, int AgeBits>
 class BSUntypedPointerHandle
 {

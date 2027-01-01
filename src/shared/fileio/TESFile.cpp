@@ -2605,12 +2605,6 @@ extern uint32_t formEnumString_2_iFormString;
 extern uint32_t NiFile_ms_iSeekSet;
 
 
-class TESForm
-{
-public:
-    static void ChunkIDToString(CHUNK_ID id, char* buffer, uint32_t bufferSize);
-};
-
 class BSFile
 {
 public:
@@ -2974,87 +2968,11 @@ TES_RETURN_CODE TESFile::StartForm(TESForm* apForm)
 // @f4 0x140131cd0  shared/fileio/TESFile.cpp:2538
 namespace ns_TESFile_LoadForm {
 struct TESFile;
-struct TESForm;
 
 bool TESFile_ReadFormHeader(TESFile* file);
 void TESFile_ReadChunkHeader(TESFile* file);
 uint32_t TESForm_GetFormTypeFromFormString(uint32_t formTypeCode);
 void TESForm_SetFile(TESForm* form, TESFile* file);
-
-struct TESForm {  // src: RTTI
-    virtual void vfunc00() = 0;
-    virtual void GetFormComponentType() = 0;
-    virtual void InitializeDataComponent() = 0;
-    virtual void ClearDataComponent() = 0;
-    virtual void InitComponent() = 0;
-    virtual void vfunc05() = 0;
-    virtual void vfunc06() = 0;
-    virtual void InitializeData() = 0;
-    virtual void ClearData() = 0;
-    virtual void Load() = 0;
-    virtual void LoadPartial() = 0;
-    virtual void LoadEdit() = 0;
-    virtual void CreateDuplicateForm() = 0;
-    virtual void AddChange() = 0;
-    virtual void RemoveChange() = 0;
-    virtual void FindInFileFast() = 0;
-    virtual void CheckSaveGame() = 0;
-    virtual void SaveGame() = 0;
-    virtual void LoadGame() = 0;
-    virtual void InitLoadGame() = 0;
-    virtual void FinishLoadGame() = 0;
-    virtual void Revert() = 0;
-    virtual void InitItemImpl() = 0;
-    virtual void GetRevertFile() = 0;
-    virtual void GetDescriptionOwnerFile() = 0;
-    virtual void GetSavedFormType() = 0;
-    virtual void GetFormDetailedString() = 0;
-    virtual void GetKnown() = 0;
-    virtual void GetRandomAnim() = 0;
-    virtual void GetPlayable() = 0;
-    virtual void IsHeadingMarker() = 0;
-    virtual void IsHeadtrackMarker() = 0;
-    virtual void GetDangerous() = 0;
-    virtual void QHasCurrents() = 0;
-    virtual void GetObstacle() = 0;
-    virtual void QIsLODLandObject() = 0;
-    virtual void GetOnLocalMap() = 0;
-    virtual void GetMustUpdate() = 0;
-    virtual void SetOnLocalMap() = 0;
-    virtual void GetIgnoredBySandbox() = 0;
-    virtual void SetDelete() = 0;
-    virtual void SetAltered() = 0;
-    virtual void SaveObjectBound() = 0;
-    virtual void LoadObjectBound() = 0;
-    virtual void SavePreviewTransform() = 0;
-    virtual void LoadPreviewTransform() = 0;
-    virtual void IsBoundObject() = 0;
-    virtual void IsObject() = 0;
-    virtual void IsMagicItem() = 0;
-    virtual void IsWater() = 0;
-    virtual void vfunc50() = 0;
-    virtual void vfunc51() = 0;
-    virtual void GetRefCount() = 0;
-    virtual void GetTextForParsedSubTag() = 0;
-    virtual void Copy() = 0;
-    virtual void BelongsInGroup() = 0;
-    virtual void CreateGroupData() = 0;
-    virtual void GetFormEditorIDLength() = 0;
-    virtual void GetFormEditorID() = 0;
-    virtual void SetFormEditorID() = 0;
-    virtual void IsParentForm() = 0;
-    virtual void IsParentFormTree() = 0;
-    virtual void IsFormTypeChild() = 0;
-    virtual void LoopingActivate() = 0;
-    virtual void Activate() = 0;
-    virtual void SetFormID(uint32_t formID, bool generateID) = 0;
-
-    uint64_t SourceFiles_pArray;
-    uint32_t iFormFlags;
-    uint32_t iFormID;
-    uint16_t sInGameFormFlags;
-    uint8_t cFormType;
-};
 
 struct Block64 {  // src: reasoned
     uint64_t u0, u1, u2, u3, u4, u5, u6, u7;
@@ -4081,10 +3999,6 @@ public:
 };
 
 // src: PC_PDB_2019 0x1401541f0
-class TESForm {
-public:
-    static bool IsDefaultForm(unsigned int formID);
-};
 
 // src: PC_PDB_2019. Field names describe the serialized record header.
 struct FORM {

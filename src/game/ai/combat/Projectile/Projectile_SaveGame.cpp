@@ -22,29 +22,14 @@
 #include <intrin.h>
 #include <new>
 #include "NiPointer.h"
+#include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // src: PC_PDB_2019 0x140fcd580 (function name, parameter and local names)
 // src: PDB 1.10.155 (class, member, method, enumeration and layout of the stand-in types; untouched ranges are gaps named by their offset)
 
 // src: PDB 1.10.155 (base, IncRefCount, DecRefCount, QRefCount, IsHandleValid, QHandleEntryIndex, ClearHandleEntryIndex and
 // SetHandleEntryIndex; a private stand-in because the shared header declares no QRefCount)
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-    unsigned int QRefCount() const { return m_uiRefCount & 0x3ff; }
-    bool IsHandleValid() const { return QRefCount() != 0; }
-    unsigned int QHandleEntryIndex() const { return m_uiRefCount >> 11; }
-    void ClearHandleEntryIndex();
-    void SetHandleEntryIndex(unsigned int auiIndex);
-};
 
 
 // src: PDB 1.10.155 (class template, base, the constructors and assignments; a private stand-in because the shared header declares no constructors)
@@ -90,7 +75,6 @@ class TBO_InstanceData;
 class TESBoundObject;
 class TESFile;
 class Actor;
-class TESForm;
 class TESObjectREFR;
 namespace BGSMod { namespace Template
 {
@@ -100,111 +84,6 @@ template <class T0, class TScatterValue> struct BSTDefaultScatterTable;
 template <class T0, class TScatterValue, template <class, class> class TScatterTable> class BSTHashMap;
 
 // src: PDB 1.10.155 (base, the destructor, the constructors, the copy assignment, virtual slots 7 to 73 (overload groups in descending slot order), the overrides declared, methods GetFormByNumericID, GetFormID, parameter names, static members, the size, 0x20, gaps named by their offset)
-class TESForm : public BaseFormComponent
-{
-public:
-    struct AllFormsByEditorID;
-    struct InitItemFunctor;
-
-    TESForm(const TESForm&);
-    TESForm();
-    TESForm& operator=(const TESForm&);
-
-    virtual ~TESForm();
-    virtual void InitializeData();
-    virtual void ClearData();
-    virtual bool Load(TESFile*);
-    virtual bool LoadPartial(TESFile*);
-    virtual bool LoadEdit(TESFile* apFile);
-    virtual TESForm* CreateDuplicateForm(bool abCreateEditorID, BSTHashMap<TESForm*, TESForm*, BSTDefaultScatterTable>* apCopyMap);
-    virtual bool AddChange(int aiChangeFlags);
-    virtual void RemoveChange(int aiChangeFlags);
-    virtual bool FindInFileFast(TESFile*);
-    virtual bool CheckSaveGame(BGSSaveFormBuffer*) const;
-    virtual void SaveGame(BGSSaveFormBuffer* apSaveGameBuffer);
-    virtual void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
-    virtual void InitLoadGame(BGSLoadFormBuffer*);
-    virtual void FinishLoadGame(BGSLoadFormBuffer*);
-    virtual void Revert(BGSLoadFormBuffer*);
-    virtual void InitItemImpl();
-    virtual TESFile* GetRevertFile() const;
-    virtual TESFile* GetDescriptionOwnerFile() const;
-    virtual ENUM_FORM_ID GetSavedFormType() const;
-    virtual void GetFormDetailedString(char* apDest, unsigned int auiSize) const;
-    virtual bool GetKnown() const;
-    virtual bool GetRandomAnim() const;
-    virtual bool GetPlayable(const TBO_InstanceData*) const;
-    virtual bool IsHeadingMarker() const;
-    virtual bool IsHeadtrackMarker() const;
-    virtual bool GetDangerous() const;
-    virtual bool QHasCurrents() const;
-    virtual bool GetObstacle() const;
-    virtual bool QIsLODLandObject() const;
-    virtual bool GetOnLocalMap() const;
-    virtual bool GetMustUpdate() const;
-    virtual void SetOnLocalMap(bool abVal);
-    virtual bool GetIgnoredBySandbox() const;
-    virtual void SetDelete(bool abDeleted);
-    virtual void SetAltered(bool abAltered);
-    virtual void SaveObjectBound();
-    virtual void LoadObjectBound(TESFile*);
-    virtual void SavePreviewTransform(CHUNK_ID);
-    virtual void LoadPreviewTransform(TESFile*);
-    virtual bool IsBoundObject() const;
-    virtual bool IsObject() const;
-    virtual bool IsMagicItem() const;
-    virtual bool IsWater() const;
-    virtual TESObjectREFR* IsReference();
-    virtual const TESObjectREFR* IsReference() const;
-    virtual unsigned int GetRefCount() const;
-    virtual const char* GetTextForParsedSubTag(const BSFixedString& aSubTag) const;
-    virtual void Copy(TESForm* apCopy);
-    virtual bool BelongsInGroup(FORM*, bool, bool);
-    virtual void CreateGroupData(FORM* apOutGroupFORM, FORM_GROUP* apParentGroup);
-    virtual unsigned int GetFormEditorIDLength() const;
-    virtual const char* GetFormEditorID() const;
-    virtual bool SetFormEditorID(const char*);
-    virtual bool IsParentForm();
-    virtual bool IsParentFormTree();
-    virtual bool IsFormTypeChild(unsigned char);
-    virtual bool LoopingActivate(TESObjectREFR* apItemActivated, TESObjectREFR* apActionRef);
-    virtual bool Activate(TESObjectREFR*, TESObjectREFR*, TESBoundObject*, int);
-    virtual void SetFormID(unsigned int aiID, bool abUpdateFile);
-    virtual const char* GetObjectTypeName() const;
-    virtual bool QAvailableInGame() const;
-    virtual BGSMod::Template::Items* GetObjectTemplate();
-    virtual BGSPreviewTransform* GetPreviewTransform();
-    virtual BGSSoundTagComponent* GetSoundTagComponent();
-    virtual unsigned int GetFilledSlots() const;
-    virtual unsigned int GetFilledSlotsImpl() const;
-    virtual float GetDesirability(TBO_InstanceData*, const TESForm*) const;
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void CopyComponent(BaseFormComponent* apCopyFC);
-
-    static TESForm* GetFormByNumericID(unsigned int aiSearchID);
-    unsigned int GetFormID() const { return iFormID; }
-    Actor* IsActor() { return (cFormType == ACHR_ID) ? reinterpret_cast<Actor*>(this) : 0; }
-
-    static TESForm::InitItemFunctor InitItemFunc;
-    static bool bFormIDsBashed;
-    static BSReadWriteLock AllFormsMapLock;
-    static BSTHashMap<unsigned int, TESForm*, BSTDefaultScatterTable>* pAllForms;
-    static BSReadWriteLock AllFormsEditorIDMapLock;
-    static TESForm::AllFormsByEditorID* pAllFormsByEditorID;
-    static unsigned int iTotalFormCount;
-    static const unsigned int uiTypeID;
-    static void* pFormBuffer;
-    static unsigned int iBufferSize;
-    static bool bOptimizingESM;
-
-    TESFileContainer SourceFiles;    // 08
-    unsigned int iFormFlags;          // 10
-    unsigned int iFormID;             // 14
-    unsigned short sInGameFormFlags;  // 18
-    unsigned char cFormType;          // 1a
-    unsigned char unknown01b[0x5];
-};
 
 struct BSActiveGraphIfInactiveEvent;
 struct BSAnimationGraphEvent;

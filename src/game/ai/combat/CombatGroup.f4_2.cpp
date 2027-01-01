@@ -255,11 +255,6 @@ namespace ns_BSTArray_Add_CombatStrengthActorData_CombatMember {
 
 
 
-class Actor : public TESObjectREFR
-{
-};
-
-
 // src: PC_PDB_2019
 template <class T>
 class CombatHandlePtr
@@ -322,11 +317,6 @@ namespace ns_BSTArray_Add_CombatTarget {
 // BSTArray<CombatStrengthActorData,BSScrapArrayAllocator>::Add<CombatMember*,CombatHandlePtr<Actor> >
 // (Game/AI/Combat/CombatGroup.cpp): appends one entry built from a member and its actor handle.
 
-
-
-class Actor : public TESObjectREFR
-{
-};
 
 
 // src: PC_PDB_2019

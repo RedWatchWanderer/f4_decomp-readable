@@ -7532,7 +7532,6 @@ void ActorMovementMessageMap_MessageHandlerWrapper_operator_call_MovementMessage
 // @f4 0x140de59b0  game/ai/movement/movementmessagemap.h:118
 namespace ns_ActorMovementMessageMap_MessageHandlerWrapper_operator_call_MovementMessagePathFailed {
 class MovementMessagePathFailed;
-class Actor;
 
 template <int N>
 struct ActorMovementMessageMap
@@ -7549,11 +7548,6 @@ struct ActorMovementMessageMap
 
 class MovementBaseA { public: virtual void a0(); };
 class MovementBaseB { public: virtual void b0(); };
-class Actor : public MovementBaseA, public MovementBaseB
-{
-public:
-    virtual void v0();
-};
 
 template <int N>
 template <class Msg>

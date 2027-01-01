@@ -840,17 +840,6 @@ enum ENUM_FORM_ID
 
 class TESFile;
 struct TESFileContainer { TESFile** pFiles; };
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    TESFileContainer SourceFiles;
-    unsigned int iFormFlags;
-    unsigned int iFormID;
-    unsigned short sInGameFormFlags;
-    unsigned char cFormType;
-
-};
 
 class TESBoundObject : public TESForm {};
 class MagicItem : public TESBoundObject {};

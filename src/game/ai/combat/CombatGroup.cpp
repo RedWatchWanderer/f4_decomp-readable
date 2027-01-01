@@ -1557,13 +1557,6 @@ bool CombatGroup::AddTarget(Actor* apActor)
 namespace ns_CombatGroup_RemoveTarget_Actor {
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 
-class Actor {
-public:
-    uint8_t pad[0x28];
-    uint32_t m_uiRefCount;
-};
-
-
 template <uint32_t A, uint32_t B>
 class BSUntypedPointerHandle {
 public:

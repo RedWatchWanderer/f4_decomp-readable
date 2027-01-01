@@ -618,19 +618,6 @@ void GenerateCRC(unsigned int& aruiCRC, unsigned __int64 aData, unsigned int aui
 
 // A form.  src: PC_PDB_2019 TESForm (layout), f4decomp_symbols.json (members)
 class TESFileArray;
-class TESForm {
-public:
-    virtual ~TESForm();
-
-    TESFile* GetFile(int aiIndex);
-    static void AddCompileIndex(unsigned int& aruiFormID, TESFile* apFile);
-
-    TESFileArray* SourceFiles;
-    uint32_t iFormFlags;
-    uint32_t iFormID;
-    uint16_t sInGameFormFlags;
-    uint8_t cFormType;
-};
 
 // LoadFormChunks: reads the chunks every chunked form has.  src: f4decomp_symbols.json 0x1407f1e10
 bool BGSStoryManagerNodeBase_Load(TESForm* apForm, TESFile* apFile);

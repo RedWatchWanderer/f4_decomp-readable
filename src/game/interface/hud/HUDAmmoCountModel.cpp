@@ -543,14 +543,6 @@ extern "C" unsigned __int64 pPlayer;
 extern "C" void TESObjectREFR_ForEachEquippedItem_lambda_a4cafb46(void* player, void* functor);
 
 class TESFileArray;
-struct TESForm {
-    void* vftable;
-    TESFileArray* SourceFiles;
-    unsigned int iFormFlags;
-    unsigned int iFormID;
-    unsigned short sInGameFormFlags;
-    unsigned char cFormType;
-};
 
 struct EquippedWeapon {
     TESForm* pObject;

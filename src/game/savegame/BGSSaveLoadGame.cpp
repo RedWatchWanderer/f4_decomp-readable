@@ -819,65 +819,6 @@ extern void* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 bool TESDataHandler_IsFormIDCreated(void* dataHandler, uint32_t formId);
 bool TESObjectREFR_GetRefPersists(void* p);
 
-struct TESForm
-{
-    virtual void S0();
-    virtual void S1();
-    virtual void S2();
-    virtual void S3();
-    virtual void S4();
-    virtual void S5();
-    virtual void S6();
-    virtual void S7();
-    virtual void S8();
-    virtual void S9();
-    virtual void S10();
-    virtual void S11();
-    virtual void S12();
-    virtual void S13();
-    virtual void S14();
-    virtual void S15();
-    virtual void S16();
-    virtual void S17();
-    virtual void S18();
-    virtual void S19();
-    virtual void S20();
-    virtual void S21();
-    virtual void S22();
-    virtual void S23();
-    virtual void S24();
-    virtual void S25();
-    virtual void S26();
-    virtual void S27();
-    virtual void S28();
-    virtual void S29();
-    virtual void S30();
-    virtual void S31();
-    virtual void S32();
-    virtual void S33();
-    virtual void S34();
-    virtual void S35();
-    virtual void S36();
-    virtual void S37();
-    virtual void S38();
-    virtual void S39();
-    virtual void S40();
-    virtual void S41();
-    virtual void S42();
-    virtual void S43();
-    virtual void S44();
-    virtual void S45();
-    virtual void S46();
-    virtual void S47();
-    virtual void S48();
-    virtual void S49();
-    virtual void S50();
-    virtual void* IsReference();
-    char pad[0x10 - 8];
-    uint32_t iFormFlags;
-    uint32_t iFormID;
-};
-
 struct BGSSaveLoadGame
 {
     char pad[0x360];
@@ -937,12 +878,6 @@ bool BGSSaveLoadGame::AddChange(TESForm* apForm, BGSChangeFlags aiChanges, bool 
 
 // @f4 0x140cdcf40  game/savegame/BGSSaveLoadGame.cpp:1648
 namespace ns_BGSSaveLoadGame_GetChange {
-// The game's form records.  src: modding community (Buffout 4 PDB)
-class TESForm {
-public:
-    uint8_t pad00[0x14];
-    uint32_t iFormID;  // src: modding community
-};
 
 // The change records of a save.  src: modding community (Buffout 4 PDB)
 class BGSSaveLoadChangesMap {
@@ -4711,62 +4646,6 @@ void TESObjectCELL_AddReference_TESObjectCELL_Reference(void* a, void* b, int c)
 void BGSSaveLoadGame_LoadForm_BGSLoadFormBuffer(void* a, void* b, void* c);
 class BGSSaveLoadGame;
 extern BGSSaveLoadGame* pSaveLoadGame;
-
-struct TESForm
-{
-    virtual void d0();
-    virtual void d1();
-    virtual void d2();
-    virtual void d3();
-    virtual void d4();
-    virtual void d5();
-    virtual void d6();
-    virtual void d7();
-    virtual void d8();
-    virtual void d9();
-    virtual void d10();
-    virtual void d11();
-    virtual void d12();
-    virtual void d13();
-    virtual void d14();
-    virtual void d15();
-    virtual void d16();
-    virtual void d17();
-    virtual void d18();
-    virtual void d19();
-    virtual void d20();
-    virtual void d21();
-    virtual void d22();
-    virtual void d23();
-    virtual void d24();
-    virtual void d25();
-    virtual void d26();
-    virtual void d27();
-    virtual void d28();
-    virtual void d29();
-    virtual void d30();
-    virtual void d31();
-    virtual void d32();
-    virtual void d33();
-    virtual void d34();
-    virtual void d35();
-    virtual void d36();
-    virtual void d37();
-    virtual void d38();
-    virtual void d39();
-    virtual void d40();
-    virtual void d41();
-    virtual void d42();
-    virtual void d43();
-    virtual void d44();
-    virtual void d45();
-    virtual void d46();
-    virtual void d47();
-    virtual void d48();
-    virtual void d49();
-    virtual void d50();
-    virtual void* IsReference();
-};
 
 struct ConstructFormData
 {

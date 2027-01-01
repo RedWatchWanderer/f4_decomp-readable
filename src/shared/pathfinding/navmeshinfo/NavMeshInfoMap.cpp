@@ -45,6 +45,7 @@
 #include "layout/BSTSmartPointer_BSPathingCell.h"
 #include "BSTArray.inl"
 #include "BSScrapArray.inl"
+#include "TESForm.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -160,17 +161,6 @@ struct ReadLockScope {
 };
 
 class TESFileArray;
-class TESForm {
-public:
-    virtual ~TESForm();
-
-    TESFile* GetFile(int index);
-    static void AddCompileIndex(uint32_t& formID, TESFile* file);
-
-    TESFileArray* SourceFiles_pArray;
-    void* unk10;
-    void* unk18;
-};
 
 class BSNavmeshInfoMap {
 public:

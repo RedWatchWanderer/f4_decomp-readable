@@ -3087,14 +3087,6 @@ bool Cmd_GetArrestingActor_Eval(ConditionCheckParams& arData, void* apParam1, vo
 
 // @f4 0x1404d6b80  shared/tesforms/gameplay/TESConditionFunctions.cpp:11390
 namespace ns_Script_EPIsDamageTypeConditionFunction {
-// stand-in: TESForm (only the form type is used here)
-class TESForm {
-public:
-    TESForm* AsDamageType() { return cFormType == 0xc ? this : 0; }
-
-    uint8_t pad00[0x1a];
-    uint8_t cFormType;                 // 1a
-};
 
 // stand-in: what a perk entry point condition is evaluated on
 struct ConditionCheckParams {
@@ -3251,13 +3243,6 @@ bool Cmd_IsCloserToAThanB_Eval(ConditionCheckParams& arData, void* apParam1, voi
 namespace ns_Script_HasBoundWeaponEquippedConditionFunction {
 class Actor;
 
-// stand-in: TESForm (only the form type is used here)
-class TESForm {
-public:
-    void* m_vtable;                     // 00
-    uint8_t pad08[0x1a - 0x08];
-    uint8_t cFormType;                 // 1a
-};
 
 // stand-in: TESObjectWEAP (only the weapon flags are used here)
 class TESObjectWEAP : public TESForm {
@@ -3806,11 +3791,6 @@ uint64_t TESConditionFunctions_lambda_b0a38f99_operator_call(lambda_b0a38f99* se
 
 // @f4 0x1404dafe0  shared/tesforms/gameplay/TESConditionFunctions.cpp:7432
 namespace ns_TESConditionFunctions_lambda_9c3f4dc8_operator_call {
-struct TESForm
-{
-    char pad[0x1a];
-    uint8_t cFormType;
-};
 
 bool TESObjectREFR_WornHasKeyword(void* p);
 
@@ -3928,12 +3908,6 @@ uint32_t TESConditionFunctions_lambda_b85d3c7a_operator_call(lambda_b85d3c7a* se
 
 // @f4 0x1404dc0c0  bscore/BSTArray.h:712
 namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_b85d3c7a {
-class TESForm
-{
-public:
-    char pad[0x1a];
-    uint8_t cFormType;               // 0x1a
-};
 
 class BGSListForm
 {

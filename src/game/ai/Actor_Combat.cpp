@@ -2527,11 +2527,6 @@ void* Actor::Actor_GetCurrentAttackData() const
 
 // @f4 0x140e002b0  game/ai/Actor_Combat.cpp:4316
 namespace ns_Actor_GetCurrentEquipmentSet {
-struct Actor
-{
-    uint64_t unk000[96];
-    void* pCurrentProcess;
-};
 
 void* AIProcess_GetWeaponSubgraphID(void* registry, void* unused);
 void* SubgraphIdentifier_ctor_BSSubGraphDataTypes(void* unused);
@@ -7932,7 +7927,6 @@ namespace ns_Actor_Combat_lambda_b467c6d8_operator_call {
 struct Object;
 struct EquippedItem;
 struct Object3;
-struct TESForm;
 struct Object5;
 struct Object6;
 struct Object7;
@@ -7957,12 +7951,6 @@ struct EquippedItem
 struct Object3
 {
     unsigned char m0;
-};
-
-struct TESForm
-{
-    uint8_t pad0[0x1a];
-    unsigned char cFormType;
 };
 
 struct Object5

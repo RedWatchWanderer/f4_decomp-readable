@@ -96,15 +96,6 @@ void Object::EnchantmentItem_InitItemImpl(){if(IsDeleted())return;MagicItem_Init
 
 // @f4 0x1400736c0  shared/magic/EnchantmentItem.cpp:130
 namespace ns_EnchantmentItem_IsValidEnchantForObject {
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint8_t unk08[0x1a - 0x08];
-    uint8_t cFormType;  // 1a
-    uint8_t unk1b[0x20 - 0x1b];
-};
 
 class TESObject : public TESForm
 {

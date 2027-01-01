@@ -25,6 +25,7 @@
 #include "types/BGSKeyword.h"
 #include "types/BSAnimationGraphEvent.h"
 #include "NiPointer.h"
+#include "BSHandleRefObject.h"
 
 // src: PDB 1.10.155 0x1402172b0 (the target)
 // src: PDB 1.10.155 (class, struct, member, enumeration and layout of the stand-in types; untouched ranges are gaps named by their offset)
@@ -54,17 +55,6 @@ namespace ActorValueEvents
 // src: PDB 1.10.155 (base over the shared NiRefObject, IncRefCount, DecRefCount and QHandleEntryIndex): the low ten bits
 // of the count are the references, the bits from eleven up the object's handle entry; a private stand-in because the
 // shared header declares no QHandleEntryIndex
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-    unsigned int QHandleEntryIndex() const { return m_uiRefCount >> 11; }
-};
 
 // src: PDB 1.10.155 (member, the default and copy constructors, the destructor, the assignment from a pointer, the
 // dereference, getPtr, the comparison with a pointer and the conversion, Acquire and Release); the bodies as the game's own

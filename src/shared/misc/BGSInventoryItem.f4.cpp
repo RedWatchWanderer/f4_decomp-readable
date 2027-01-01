@@ -1098,11 +1098,6 @@ public:
 };
 
 
-class TESForm {
-public:
-    BaseFormComponent* GetFormComponent(uint32_t auiType) const;   // GetFormComponent
-};
-
 class TESBoundObject : public TESForm {
 };
 

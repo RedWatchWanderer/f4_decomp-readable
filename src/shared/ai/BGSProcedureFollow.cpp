@@ -1055,7 +1055,6 @@ namespace ns_BGSProcedureFollowExecState_CleanUp {
 struct BGSProcedureCleanUpContext;
 struct BSTSmartPointer_MovementControllerNPC;
 struct MovementControllerNPC;
-struct Actor;
 struct Object6_6db2b0;
 struct NiRefObject;
 
@@ -1075,14 +1074,6 @@ struct MovementControllerNPC
     int uiRefCount;
 };
 
-
-struct Actor
-{
-    uint8_t pad0[0xb8];
-    TESObjectCELL* pParentCell;
-    uint8_t padc0[0x240];
-    AIProcess* pCurrentProcess;
-};
 
 struct Object6_6db2b0
 {

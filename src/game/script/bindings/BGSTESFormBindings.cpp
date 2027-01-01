@@ -362,14 +362,6 @@ struct FixedString {
     uint64_t field_8;
 };
 
-struct TESForm {
-    uint64_t field_0;
-    uint64_t SourceFiles;
-    uint64_t field_10;
-    uint16_t sInGameFormFlags;
-    uint8_t cFormType;
-};
-
 extern ScriptVirtualMachine* BSTSingletonSDMBase_pinstanceS_GameVM;
 extern char BSScript_Internal_CachedErrorMessageImpl_char_vftable;
 
@@ -423,14 +415,6 @@ struct ErrorMessage {
 struct FixedString {
     const char* data;
     uint64_t field_8;
-};
-
-struct TESForm {
-    uint64_t field_0;
-    uint64_t SourceFiles;
-    uint64_t field_10;
-    uint16_t sInGameFormFlags;
-    uint8_t cFormType;
 };
 
 extern ScriptVirtualMachine* BSTSingletonSDMBase_pinstanceS_GameVM;

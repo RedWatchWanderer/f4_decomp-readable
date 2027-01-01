@@ -876,11 +876,6 @@ void MovementControllerNPC::SetCrippled(bool abCrippled)
 
 // @f4 0x140f28710  game/ai/movement/MovementControllerNPC.cpp:397
 namespace ns_MovementControllerNPC_OnMoveToHigh {
-// A shared configuration object.  src: reasoned name
-struct Actor {
-    char pad00[0x418];  // +0x000
-    void* pRace;     // +0x418
-};
 
 // The shared data block passed to the virtual calls.  src: reasoned name
 extern "C" char IMovementPlayerControls_TypeString[];

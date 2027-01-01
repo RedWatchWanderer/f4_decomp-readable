@@ -2088,16 +2088,6 @@ public:
 
 class TESFile;
 struct TESFileContainer { TESFile** pFiles; };
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    TESFileContainer SourceFiles;
-    unsigned int iFormFlags;
-    unsigned int iFormID;
-    unsigned short sInGameFormFlags;
-    unsigned char cFormType;
-};
 
 class TESBoundObject : public TESForm {};
 class TESObjectWEAP : public TESBoundObject {};
@@ -4436,10 +4426,6 @@ uint32_t AIProcess_ForEachEquippedItem_lambda_5eaa2077(Owner* owner, Visitor& ar
 
 // @f4 0x140e0ba90  game/ai/AIProcess.h:1438
 namespace ns_AIProcess_ForEachEquippedItem_lambda_be16747a {
-struct TESForm {
-    uint8_t unk00[0x1a];
-    uint8_t cFormType;              // +0x1a
-};
 
 struct Target {
     uint8_t unk00[0x38];
@@ -5131,11 +5117,6 @@ void ProcessLists::ForHighProcessArray<SweepAttackFunctor>(SweepAttackFunctor& a
 
 // @f4 0x140e0c7a0  game/ai/Actor.h:1531
 namespace ns_Actor_GetCurrentItem_TESObjectLIGH_34 {
-struct TESForm
-{
-    uint8_t pad0[0x1a];
-    uint8_t cFormType;
-};
 
 struct TBO_InstanceData
 {

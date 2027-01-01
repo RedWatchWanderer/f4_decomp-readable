@@ -13392,12 +13392,6 @@ public:
     static unsigned short GetIndexForTypedKeyword(const BGSKeyword* apKeyword, KeywordType aeType);
 };
 
-class Actor;
-
-class Actor : public TESObjectREFR
-{
-};
-
 class TESForm
 {
 public:
@@ -13495,12 +13489,6 @@ public:
     unsigned char cFormType;
     enum KeywordType { AnimArchetype = 7, AnimFlavor = 13, AnimFaceArchetype = 15 };
     static unsigned short GetIndexForTypedKeyword(const BGSKeyword* apKeyword, KeywordType aeType);
-};
-
-class Actor;
-
-class Actor : public TESObjectREFR
-{
 };
 
 class TESForm

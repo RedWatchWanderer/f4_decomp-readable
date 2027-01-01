@@ -1180,13 +1180,6 @@ void BGSProcedureRangeExecState_RecycleChildren(BGSProcedureRangeExecState* self
 
 // @f4 0x140018130  shared/ai/BGSProcedureRange.cpp:1652
 namespace ns_BGSProcedureRangeExecState_SaveGame {
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint8_t pad08[0x20 - 0x08];
-};
 
 // stand-in: BSHandleRefObject (the refcount of a reference)
 class BSHandleRefObject
@@ -2361,11 +2354,6 @@ extern float fMinDistToJogC_uValue_str;
 extern float fMinDistToWalkFastC_uValue_str;
 
 extern "C" void AIProcess_SetActorsAnimation(void* sink, void* owner, uint32_t flags, uint32_t extra);
-
-struct Actor {
-    char pad[0x300];
-    void* pCurrentProcess;
-};
 
 void SetDesiredMoveModeAndPathingSpeed_BGSProcedureRange(Actor* arActor, float afCurrentDistanceC)
 {
@@ -8796,11 +8784,6 @@ unsigned int CFilter::GetGroup() {
 namespace ns_BSPointerHandleManagerInterface_Actor_HandleManager_GetHandle {
 extern "C" int BSUntypedPointerHandle_21_5_hNull;
 void BSPointerHandleManagerInterface_Actor_HandleManager_CreateHandle(void* self);
-
-struct Actor {
-    char pad[0x28];
-    int m_uiRefCount;
-};
 
 int* BSPointerHandleManagerInterface_Actor_HandleManager_GetHandle(int* out, Actor* apPtr)
 {

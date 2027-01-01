@@ -3513,12 +3513,6 @@ struct HighProcessData
     uint64_t KnowledgeLock;
 };
 
-struct Actor
-{
-    uint8_t unk00[0x14];
-    uint32_t iFormID;
-};
-
 void BSReadWriteLock_LockForRead(void* lock);
 void BSReadWriteLock_UnlockRead(void* lock);
 
@@ -4264,34 +4258,6 @@ bool Actor_ShouldSkipFallOutBehavior(void *owner, int state);
 uint32_t *Actor_GetActorHandle(void *target, uint32_t *outHandle);
 bool AIProcess_GetReactedToDeadBody(void *map, uint32_t *handle);
 
-// The owner of the lookup table this check runs against.
-struct Actor {
-    uint64_t unk000, SourceFiles, unk010, unk018;
-    uint64_t unk020, unk028, unk030, unk038;
-    uint64_t unk040, unk048, unk050, unk058;
-    uint64_t unk060, unk068, unk070, unk078;
-    uint64_t unk080, unk088, unk090, unk098;
-    uint64_t unk0a0, unk0a8, unk0b0, pParentCell;
-    uint64_t unk0c0, unk0c8, unk0d0, unk0d8;
-    uint64_t data_pObjectReference, unk0e8, pLoadedData, pInventoryList;
-    uint64_t spExtraList, unk108, unk110, pPostUpdateDispelList;
-    uint64_t unk120, unk128, unk130, unk138;
-    uint64_t unk140, unk148, unk150, unk158;
-    uint64_t unk160, unk168, unk170, unk178;
-    uint64_t unk180, unk188, unk190, unk198;
-    uint64_t unk1a0, unk1a8, unk1b0, unk1b8;
-    uint64_t unk1c0, unk1c8, unk1d0, unk1d8;
-    uint64_t unk1e0, unk1e8, unk1f0, unk1f8;
-    uint64_t unk200, unk208, unk210, unk218;
-    uint64_t unk220, unk228, unk230, unk238;
-    uint64_t unk240, unk248, unk250, unk258;
-    uint64_t unk260, unk268, unk270, unk278;
-    uint64_t unk280, unk288, unk290, unk298;
-    uint64_t unk2a0, unk2a8, unk2b0, unk2b8;
-    uint64_t unk2c0, unk2c8, unk2d0, unk2d8;
-    uint64_t unk2e0, unk2e8, pEditorLocForm, pEditorLocation;
-    void *pCurrentProcess;
-};
 
 // The object being checked.
 struct LookupTarget {
@@ -6793,10 +6759,6 @@ uint32_t AIProcess_ForEachEquippedItem_lambda_4fd4d345(void* object, FlagValue a
 
 // @f4 0x140e67610  game/ai/AIProcess.h:1438
 namespace ns_AIProcess_ForEachEquippedItem_lambda_953a2414 {
-struct TESForm {
-    char field_00[0x1a];
-    uint8_t cFormType;
-};
 
 struct EquippedItem {
     TESForm* Item_pObject;

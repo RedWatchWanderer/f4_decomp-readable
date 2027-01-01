@@ -1212,14 +1212,6 @@ public:
 };
 
 
-// src: PC_PDB_2019
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint8_t pad08[0x20 - 0x08];
-};
 
 // src: PC_PDB_2019
 class BGSSaveGameBuffer;

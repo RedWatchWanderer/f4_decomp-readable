@@ -1226,13 +1226,6 @@ namespace ns_TESLeveledList_HasObject {
 // src: PC_PDB_2019 0x140359dc0
 namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
 
-class TESForm
-{
-public:
-    char pad[0x14];
-    unsigned int iFormID; // +0x14
-};
-
 struct LEVELED_OBJECT
 {
     TESForm* pForm;

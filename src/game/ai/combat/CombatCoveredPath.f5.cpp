@@ -24,6 +24,7 @@
 #include "types/CombatPathingRequest.h"
 #include "shared/CombatAimControllerBase.h"
 #include "NiPointer.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1408ab9a0  game/ai/combat/CombatCoveredPath.cpp:303
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
@@ -35,20 +36,6 @@ namespace ns_CombatCoveredPath_ProcessEvent {
 // src: PC_PDB_2019 0x1408ab9a0 (function name, parameter and local names)
 // src: PDB 1.10.155 (class, member, method and enumerator names and layouts of the stand-in types; untouched ranges are gaps named by their offset)
 
-// src: PDB 1.10.155 (the destructor slot, IncRefCount and DecRefCount)
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3FF) == 0)
-            DeleteThis();
-    }
-    unsigned int QHandleEntryIndex() const { return m_uiRefCount >> 11; }
-};
 
 // src: PDB 1.10.155 (the virtual destructor; the size, 0x20; virtual slots unnamed here are gaps by their offset)
 class TESForm

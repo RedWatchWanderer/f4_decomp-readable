@@ -12,6 +12,7 @@
 #include "BSTEventSink.h"
 #include "BSTSingletonImplicit.h"
 #include "Actor.h"
+#include "TESForm.h"
 
 // @f4 0x14065fa90  shared/formulas/CombatFormulas.cpp:1488
 namespace ns_CombatFormulas_CalcWeaponAnimationSpeed {
@@ -493,17 +494,6 @@ namespace BGSInventoryListEvent { class Event; }
 // src: PC_PDB_2019 (TESForm; 0x20 bytes)
 // src: modding-community layout (the members)
 class TESFileArray;
-class TESForm
-{
-public:
-    virtual ~TESForm();                 // 00
-
-    TESFileArray* sourceFiles;                  // 08
-    unsigned int formFlags;             // 10
-    unsigned int formID;                // 14
-    unsigned short inGameFormFlags;     // 18
-    unsigned char formType;             // 1a
-};
 
 
 
@@ -709,7 +699,7 @@ float CombatFormulas::CalcTargetedLimbDamage(Actor& arTarget, const BGSBodyPart&
         for (BSTTuple<TESForm*, BGSTypedFormValuePair::SharedVal>& rEntry : *apDamageTypes) {
             BGSTypedFormValuePair::SharedVal value = rEntry.second;
             TESForm* pForm = rEntry.first;
-            if (pForm && pForm->formType == ENUM_FORM_ID_DMGT) {
+            if (pForm && pForm->cFormType == ENUM_FORM_ID_DMGT) {
                 const ActorValueInfo* pResistance = static_cast<BGSDamageType*>(pForm)->pResistance;
                 fDamage += pResistance ? calcLimbDamage.CombatFormulas_lambda_a0c20160_operator_call(value.f, pResistance) : value.f;
             }

@@ -28,6 +28,8 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSTScatterTableBase_unsigned_int_IBSTCreator_BSPathingDoor.h"
+#include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1407779a0  shared/pathfinding/pathing/PathingDoor.cpp:54
 namespace ns_PathingDoor_dtor {
@@ -232,17 +234,6 @@ public:
 template <class T, class H = BSUntypedPointerHandle<21, 5>>
 class BSPointerHandle : public H {};
 
-class BSHandleRefObject {
-public:
-  virtual ~BSHandleRefObject();
-  virtual void DeleteThis();
-  long uiRefCount;
-  void IncRefCount() throw() { _InterlockedIncrement(&uiRefCount); }
-  void DecRefCount() throw() {
-    if (!(_InterlockedDecrement(&uiRefCount) & 0x3ff))
-      DeleteThis();
-  }
-};
 template <class T> class NiPointer {
 public:
   T *pObject;
@@ -294,7 +285,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
     spSmartPointerOut = static_cast<T *>(rEntry.spPointer.pObject);
     if (!(rEntry.iHandleEntryBits & 0x4000000) ||
         (rEntry.iHandleEntryBits & 0x3e00000) != iAge ||
-        (static_cast<unsigned int>(spSmartPointerOut.pObject->uiRefCount) >>
+        (static_cast<unsigned int>(spSmartPointerOut.pObject->m_uiRefCount) >>
          11) != iIndex) {
       spSmartPointerOut = 0;
     }
@@ -359,7 +350,7 @@ public:
 };
 extern Pathing *BSTSingletonSDMBase_pinstanceS_Pathing;
 static inline BSPointerHandle<TESObjectREFR> GetHandle(TESObjectREFR *apObject) {
-  if (apObject && !(apObject->uiRefCount & 0x3ff))
+  if (apObject && !(apObject->m_uiRefCount & 0x3ff))
     return BSPointerHandle<TESObjectREFR>();
   return BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::CreateHandle(apObject);
 }
@@ -962,14 +953,6 @@ public:
     virtual ~BSHandleRefObject();
     uint32_t QRefCount() const { return m_uiRefCount & 0x3ff; }
     long m_uiRefCount;
-};
-
-class TESForm {
-public:
-    virtual ~TESForm();
-    uint8_t unk08[0x1a - 0x08];
-    uint8_t cFormType;
-    uint8_t unk1b[0x20 - 0x1b];
 };
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};

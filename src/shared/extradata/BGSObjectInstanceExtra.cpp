@@ -1410,12 +1410,6 @@ void* BGSObjectInstanceExtra_lambda_98c87c67_ctor(void** self, void* _AiFormID) 
 
 // @f4 0x14003dc50  shared/formcomponents/TESLeveledList.h:263
 namespace ns_BGSObjectInstanceExtra_lambda_98c87c67_operator_call {
-struct TESForm {
-    uint64_t unk00;
-    uint64_t SourceFiles;
-    uint32_t iFormFlags;
-    uint32_t iFormID;
-};
 
 // BGSObjectInstanceExtra_lambda_98c87c67_operator_call: true when the entry's value differs from the value behind the pointer.  src: reasoned name (placeholder kept)
 int BGSObjectInstanceExtra_lambda_98c87c67_operator_call(uint32_t** reference, TESForm* apForm)

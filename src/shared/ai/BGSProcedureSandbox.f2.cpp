@@ -477,12 +477,6 @@ bool BGSProcedureSandboxExecState::ShouldPickNewProcedure(
 namespace ns_BGSProcedureSandbox_InitExecState {
 // src: PC_PDB_2019 0x1406f3470
 
-class Actor
-{
-public:
-    int32_t Actor_GetActorBaseEnergyLevel();
-};
-
 class BGSPackage;
 
 // One package data value: bools keep their value in bit 1 of the flags byte, numbers and forms at +0x10.
@@ -805,7 +799,7 @@ void BGSProcedureSandbox::InitExecState(BGSProcessContext& arContext) const
     rexecState.SetFlag(0x40, params.GetBool(9, arContext, rexecState.GetFlag(0x10)));
     rexecState.SetFlag(0x20, params.GetBool(6, arContext, false));
     rexecState.preferPreferredPath = params.GetBool(7, arContext, false);
-    rexecState.energy = params.GetFloat(8, arContext, static_cast<float>(ractor->Actor_GetActorBaseEnergyLevel()));
+    rexecState.energy = params.GetFloat(8, arContext, static_cast<float>(ractor->GetActorBaseEnergyLevel()));
     rexecState.searchRadius = params.GetFloat(10, arContext, fAIWanderDefaultMinDist_uValue_str);
     rexecState.joinScenes = params.GetBool(11, arContext, false);
     rexecState.noIdleChatter = params.GetBool(12, arContext, false);

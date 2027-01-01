@@ -87,12 +87,6 @@ public:
     OBJ_REFR data;               // +C0
 };
 
-class Actor : public TESObjectREFR
-{
-public:
-    float GetAimHeading() const;
-};
-
 template <unsigned int IndexBits, unsigned int AgeBits>
 class BSUntypedPointerHandle
 {

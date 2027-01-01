@@ -19,6 +19,7 @@
 #include "shared/BSIntToType.h"
 #include "BSFixedString.h"
 #include "NiPointer.h"
+#include "BSHandleRefObject.h"
 
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
 inline void operator delete(void* apPtr)
@@ -38,19 +39,6 @@ class IOTask;
 class HandleManager;
 
 
-// src: PDB 1.10.155 (base over the shared NiRefObject, IncRefCount and DecRefCount): the low
-// ten bits of the count are the references
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-    unsigned int QHandleEntryIndex() const { return m_uiRefCount >> 11; }
-};
 
 // src: PDB 1.10.155 (base, the copy constructor); the shared BSUntypedPointerHandle_21_5.h
 // and BSPointerHandle.h are flag-only and omit the PDB copy constructor

@@ -514,18 +514,6 @@ class BSPointerHandle : public Handle
 class TESFile;
 struct TESFileContainer { TESFile** pFiles; };
 
-class TESForm : public BaseFormComponent
-{
-public:
-    TESFileContainer SourceFiles;     // +08
-    unsigned int iFormFlags;          // +10
-    unsigned int iFormID;             // +14
-    unsigned short sInGameFormFlags;  // +18
-    unsigned char cFormType;          // +1A
-};
-
-
-
 struct BSActiveGraphIfInactiveEvent;
 namespace BGSInventoryListEvent { struct Event; }
 namespace ActorValueEvents { struct ActorValueChangedEvent; }
@@ -1520,7 +1508,6 @@ void CombatAIFormulas_CalcRangedGunReloadBehindCoverChance()
 
 // @f4 0x141240640  game/ai/combat/CombatAIFormulas_Ranged.cpp:441
 namespace ns_CombatAIFormulas_CalcTimeUntilReload_CombatAIFormulas_Ranged {
-class Actor;
 
 // What the visit callback captures: the actor and the running minimum.
 struct MinimumCaptures
@@ -1536,13 +1523,6 @@ struct MinimumVisitor
 
 
 void AIProcess_ForEachEquippedItem_lambda_4a42bf54(void* manager, char type, MinimumVisitor* visitor);
-
-class Actor
-{
-public:
-    char pad000[0x300];
-    AIProcess* pCurrentProcess;              // 0x300
-};
 
 // The smallest value the visitor finds among the manager's type-0x2B entries (FLT_MAX when none).
 float CombatAIFormulas_CalcTimeUntilReload_CombatAIFormulas_Ranged(Actor* apActor)
@@ -1954,12 +1934,6 @@ uint32_t CombatAIFormulas_Ranged_lambda_92c3e4f2_operator_call(Functor* self, Fo
 namespace ns_CombatAIFormulas_Ranged_lambda_0ace15a6_operator_call {
 // src: reasoned name. Per-entry callback: for entries whose form has the wanted form type, computes a value through CombatAIFormulas_CalcTimeUntilReload_BGSObjectInstanceT and
 // keeps the smallest one seen; always continues.
-
-struct TESForm
-{
-    char unk00[0x1a];
-    uint8_t cFormType;   // 1a
-};
 
 struct EquippedItem
 {

@@ -25,6 +25,7 @@
 #include "types/CombatDelegateBase.h"
 #include "NiPointer.h"
 #include "BSFixedString.h"
+#include "TESForm.h"
 
 // @f4 0x140846430  game/ai/combat/CombatBehaviorChargingMovement.cpp:383
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -1452,16 +1453,6 @@ public:
 
 class TESFile;
 struct TESFileContainer { TESFile** pFiles; };
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    TESFileContainer SourceFiles;
-    unsigned int iFormFlags;
-    unsigned int iFormID;
-    unsigned short sInGameFormFlags;
-    unsigned char cFormType;
-};
 
 class BSActiveGraphIfInactiveEvent;
 namespace BGSInventoryListEvent { class Event; }

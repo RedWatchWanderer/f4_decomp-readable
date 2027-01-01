@@ -4942,13 +4942,6 @@ bool TESNPC::WeaponUtils_HasObject(uint32_t aiFormID)
 
 // @f4 0x14034e460  shared/tesforms/objects/TESObjectWEAP.cpp:513
 namespace ns_WeaponUtils_FindImportantWeaponSubgraphs {
-class TESForm {
-public:
-  char pad00[0x14];
-  unsigned int iFormID;
-  char pad18[2];
-  unsigned char cFormType;
-};
 class TESRace : public TESForm {};
 template <class T> class BSTScrapSet;
 

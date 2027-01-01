@@ -725,12 +725,6 @@ int BGSSoundKeywordMapping_lambda_40111c93_operator_call(Owner* owner, TESForm* 
 // @f4 0x1402dbd20  shared/tesforms/gameplay/BGSSoundKeywordMapping.cpp:173
 namespace ns_BGSSoundKeywordMapping_lambda_5c8ec54b_operator_call {
 class TESFile;
-class TESForm
-{
-public:
-    TESFile* GetFile(int);
-    static void AddCompileIndex(unsigned int&, TESFile*);
-};
 
 namespace BGSAudio
 {

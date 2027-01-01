@@ -61,6 +61,7 @@
 #include "enums/BSEventNotifyControl.h"
 #include "BSTArray.inl"
 #include "BSTEventSource.inl"
+#include "Actor.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 class ViewCasterUpdateEvent;
@@ -563,11 +564,6 @@ namespace ni {
 }
 
 // src: PC_PDB_2019 0x1409e0530
-
-class Actor {
-public:
-	float GetLooking() const;
-};
 
 class PlayerCharacter : public Actor {
 };

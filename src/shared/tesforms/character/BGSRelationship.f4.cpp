@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "Setting.h"
 #include "shared/FormFactoryBase.h"
+#include "TESForm.h"
 
 // @f4 0x140588910  shared/tesforms/character/BGSRelationship.cpp:528
 namespace ns_BGSRelationship_SetRelationshipLevel_TESNPC {
@@ -16,29 +17,6 @@ public:
 namespace BSCRC32 {
 void GenerateCRC(unsigned &, unsigned __int64, unsigned);
 }
-
-class TESForm {
-public:
-  virtual ~TESForm();
-  virtual void GetFormComponentType();
-  virtual void InitializeDataComponent();
-  virtual void ClearDataComponent();
-  virtual void InitComponent();
-  virtual void vf05();
-  virtual void vf06();
-  virtual void InitializeData();
-  virtual void ClearData();
-  virtual void Load();
-  virtual void LoadPartial();
-  virtual void LoadEdit();
-  virtual void CreateDuplicateForm();
-  virtual void MarkChanged(unsigned);
-  TESFile *GetFile(int) const;
-  char pad08[0x08];
-  unsigned flags;
-  unsigned formID;
-  char pad18[0x08];
-};
 
 extern void *operator_new(unsigned __int64);
 
@@ -138,7 +116,7 @@ struct MemoryContext {
 static __forceinline void SetLevel(BGSRelationship *p, unsigned level) {
   p->uiPackedData &= 0x80000000;
   p->uiPackedData |= level;
-  p->MarkChanged(2);
+  p->AddChange(2);
 }
 
 // src: PC_PDB_2019 0x140588910
@@ -148,8 +126,8 @@ BGSRelationship::SetRelationshipLevel(TESNPC *apNPC1, TESNPC *apNPC2,
   MemoryContext context(0x62);
   BGSRelationship *result = 0;
   if (apNPC1 && apNPC2) {
-    unsigned id2 = reinterpret_cast<TESForm *>(apNPC2)->formID;
-    unsigned id1 = reinterpret_cast<TESForm *>(apNPC1)->formID;
+    unsigned id2 = reinterpret_cast<TESForm *>(apNPC2)->iFormID;
+    unsigned id1 = reinterpret_cast<TESForm *>(apNPC1)->iFormID;
     if (id1 < id2) {
       unsigned t = id2;
       id2 = id1;
@@ -182,9 +160,9 @@ BGSRelationship::SetRelationshipLevel(TESNPC *apNPC1, TESNPC *apNPC2,
       } else {
         result->uiPackedData &= 0x80000004;
         result->uiPackedData |= 4;
-        result->MarkChanged(2);
+        result->AddChange(2);
         result->uiPackedData &= 0x7fffffff;
-        result->MarkChanged(2);
+        result->AddChange(2);
         result = 0;
       }
     }

@@ -332,15 +332,9 @@ bool TESIdleManager_IsRootIdle(const TESIdleManager* unused, TESForm* apIdle, ID
 
 // @f4 0x1405aa8a0  shared/tesforms/character/TESIdleManager.cpp:326
 namespace ns_TESIdleManager_DestroyRootIdleArrayForms {
-struct TESForm;
 struct NiFormArray;
 extern "C" TESForm* NiFormArray_GetFormAt(NiFormArray* array, unsigned index);
 
-// A form stored in an idle animation array.
-struct TESForm
-{
-	virtual ~TESForm();
-};
 
 // An array of forms owned by an idle animation root.
 struct NiFormArray
@@ -1320,10 +1314,9 @@ bool TESIdleManager::CollectActionIdlesForRoot(
 
 // @f4 0x1405ab8c0  shared/tesforms/character/TESIdleManager.cpp:539
 namespace ns_TESIdleManager_GetBehaviorGraphNameForForm {
-class TESForm { public: char pad00[0x1a]; unsigned char cFormType; };   // the members used here
+   // the members used here
 
 class NiAVObject;
-class TESForm;
 void* TESModel_GetModel_TESForm(void* form);
 void TESIdleManager_GetBehaviorGraphNameFromModelAnd3D(void* model, void* argA, void* argB);
 void* BSFixedString_operator_assign(void* target, void* source);

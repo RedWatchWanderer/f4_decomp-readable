@@ -1477,13 +1477,6 @@ void BGSProcedureFleeExecState_CleanUp(BGSProcedureFleeExecState* object, Actor*
 
 // @f4 0x1406d4f50  shared/ai/BGSProcedureFlee.cpp:1073
 namespace ns_BGSProcedureFleeExecState_SaveGame {
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint8_t pad08[0x20 - 0x08];
-};
 
 // stand-in: BSHandleRefObject (the refcount of a reference)
 class BSHandleRefObject

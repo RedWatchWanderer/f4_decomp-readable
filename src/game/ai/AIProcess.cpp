@@ -4801,13 +4801,6 @@ bool AIProcess::ProcessUseItem_Low_Generic(Actor* apActor)
 // @f4 0x140e30080  game/ai/AIProcess.cpp:4197
 namespace ns_AIProcess_ProcessAcquire_Low {
 extern const unsigned BSUntypedPointerHandle_21_5_hNull;
-class BSHandleRefObject : public NiRefObject {
-public:
-    void DecRefCount() throw() {
-        unsigned remaining = _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount));
-        if (!(remaining & 0x3ff)) DeleteThis();
-    }
-};
 class TESBoundObject : public TESForm {};
 class TESObjectLIGH : public TESBoundObject {
 public:
@@ -6216,10 +6209,6 @@ template unsigned int FindFirstGreaterEqualSorted<SearchKey, CompareKeys, BSTArr
 
 // @f4 0x140e32970  bscore/BSTArray.h:700
 namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_0eda5ac6 {
-struct TESForm {
-    char pad[0x1a];
-    uint8_t cFormType;
-};
 
 struct EquippedItem {
     TESForm* Item_pObject;   // 0x00

@@ -533,20 +533,6 @@ class NiNode : public NiAVObject
 {
 };
 
-// src: PDB 1.10.155 (IncRefCount, DecRefCount, QHandleEntryIndex): the low ten bits of the count word are the
-// references, the bits from 11 up the object's handle entry
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
-    unsigned int QHandleEntryIndex() const { return m_uiRefCount >> 11; }
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3FF) == 0)
-            DeleteThis();
-    }
-};
 
 // src: PDB 1.10.155 (member, the constructor, the destructor, operator=, Acquire, Release and their parameter, the
 // conversion, operator->)
@@ -1076,90 +1062,6 @@ public:
     virtual float GetHeading() const;   // slot 199 (+0x638)
 };
 
-class Actor : public TESObjectREFR {
-public:
-    virtual void Unk200();
-    virtual void Unk201();
-    virtual void Unk202();
-    virtual void Unk203();
-    virtual void Unk204();
-    virtual void Unk205();
-    virtual void Unk206();
-    virtual void Unk207();
-    virtual void Unk208();
-    virtual void Unk209();
-    virtual void Unk210();
-    virtual void Unk211();
-    virtual void Unk212();
-    virtual void Unk213();
-    virtual void Unk214();
-    virtual void Unk215();
-    virtual void Unk216();
-    virtual void Unk217();
-    virtual void Unk218();
-    virtual void Unk219();
-    virtual void Unk220();
-    virtual void Unk221();
-    virtual void Unk222();
-    virtual void Unk223();
-    virtual void Unk224();
-    virtual void Unk225();
-    virtual void Unk226();
-    virtual void Unk227();
-    virtual void Unk228();
-    virtual void Unk229();
-    virtual void Unk230();
-    virtual void Unk231();
-    virtual void Unk232();
-    virtual void Unk233();
-    virtual void Unk234();
-    virtual void Unk235();
-    virtual void Unk236();
-    virtual void Unk237();
-    virtual void Unk238();
-    virtual void Unk239();
-    virtual void Unk240();
-    virtual void Unk241();
-    virtual void Unk242();
-    virtual void Unk243();
-    virtual void Unk244();
-    virtual void Unk245();
-    virtual void Unk246();
-    virtual void Unk247();
-    virtual void Unk248();
-    virtual void Unk249();
-    virtual void Unk250();
-    virtual void Unk251();
-    virtual void Unk252();
-    virtual void Unk253();
-    virtual void Unk254();
-    virtual void Unk255();
-    virtual void Unk256();
-    virtual void Unk257();
-    virtual void Unk258();
-    virtual void Unk259();
-    virtual void Unk260();
-    virtual void Unk261();
-    virtual void Unk262();
-    virtual void Unk263();
-    virtual void Unk264();
-    virtual void Unk265();
-    virtual void Unk266();
-    virtual void Unk267();
-    virtual void Unk268();
-    virtual void Unk269();
-    virtual void Unk270();
-    virtual void Unk271();
-    virtual void Unk272();
-    virtual void Unk273();
-    virtual void Unk274();
-    virtual void Unk275();
-    virtual void Unk276();
-    virtual bool IsZeroHeadingMode() const;   // slot 277 (+0x8a8)
-
-    bool UseScreenSpaceMovement() const;
-};
-
 template <class T>
 class NiPointer {
 public:
@@ -1307,7 +1209,7 @@ void PlayerCamera::UpdateCameraHeading()
             const float fOffset = spFirstPersonState->fUnk60;
             fHeading = sptarget->GetHeading() + fOffset;
         } else if (spCurrentState && spCurrentState->uiId >= 8) {
-            if (sptarget->IsZeroHeadingMode())
+            if (sptarget->ShouldPivotToFaceCamera())
                 fHeading = 0.0f;
             else
                 fHeading = (sptarget->UseScreenSpaceMovement() ? 0.0f : sptarget->GetHeading()) + static_cast<ThirdPersonState*>(static_cast<TESCameraState*>(spCurrentState))->fFreeRotationX;
@@ -2662,15 +2564,6 @@ void PlayerCamera::MovePhysicsBodyToWorld(TESObjectCELL *,
 // @f4 0x14124d6f0  game/ai/camera/PlayerCamera.cpp:1857
 namespace ns_PlayerCamera_SaveGame {
 class TESFileArray;
-class TESForm {
-public:
-  virtual ~TESForm();
-  TESFileArray* SourceFiles;
-  unsigned iFormFlags;
-  unsigned iFormID;
-  unsigned short sInGameFormFlags;
-  unsigned char cFormType;
-};
 
 class BSHandleRefObject {
 public:

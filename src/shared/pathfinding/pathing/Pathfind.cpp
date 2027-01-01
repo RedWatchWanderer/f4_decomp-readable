@@ -87,6 +87,7 @@
 #include "layout/PathingRequestClosePoint.h"
 #include "layout/PathingRequestSafeStraightLine.h"
 #include "BSTArray.inl"
+#include "TESForm.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -1344,12 +1345,6 @@ bool Pathing_BuildLowStraightLinePath(Pathing* unused, BSPathingLocation& aOrigi
 namespace ns_Pathing_FindTeleportDoorsForLocation {
 void* TESWorldSpace_FindTeleportDoorsForLocation(void* obj, void* a, float f, uint64_t e);
 void* TESObjectCELL_FindTeleportDoorsForLocation(void* obj, void* a, float f, uint64_t e);
-
-class TESForm {
-public:
-    uint8_t pad0[0x1a];
-    uint8_t cFormType;
-};
 
 class Handler {
 public:

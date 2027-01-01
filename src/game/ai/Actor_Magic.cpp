@@ -2351,11 +2351,6 @@ unsigned int Actor_CanCastAllWornEnchantments(unsigned __int64 auiArg0, unsigned
 // @f4 0x140e12740  game/ai/Actor_Magic.cpp:677
 namespace ns_Actor_CheckEquipWornEnchantment {
 class ExtraDataList;
-struct TESForm
-{
-    uint8_t unk00[0x1a];
-    uint8_t cFormType; // 0x1a
-};
 
 class TBO_InstanceData;
 struct BGSObjectInstance
@@ -8200,7 +8195,6 @@ namespace ns_Actor_Magic_lambda_794956d3_operator_call {
 struct Object;
 struct EquippedItem;
 struct Type2_0;
-struct TESForm;
 struct Type4_8;
 struct Type5_0;
 class Actor;
@@ -8221,12 +8215,6 @@ struct EquippedItem
 struct Type2_0
 {
 	unsigned char u0;
-};
-
-struct TESForm
-{
-	char pad00[0x1a];
-	unsigned char cFormType;
 };
 
 struct Type4_8
@@ -9150,11 +9138,6 @@ void BGSInventoryList::BGSInventoryList_ForEach_lambda_29703125(void* arFunctor)
 namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_794956d3 {
 // addr: 0x140e178d0
 // src: reasoned from PC_PDB_2019 0x140e178d0, BSTArray of EquippedItem ForEach with an equip lambda
-
-struct TESForm {
-    char pad00[0x1a];
-    unsigned char cFormType;
-};
 
 struct EquippedItem {
     TESForm* Item_pObject;

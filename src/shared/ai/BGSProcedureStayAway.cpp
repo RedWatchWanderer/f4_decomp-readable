@@ -106,7 +106,6 @@ class BGSProcedureStayAway;
 extern "C" int Actor_GetProcessLevel(void*);
 extern "C" void BGSProcedureStayAway_UpdateExecState(void*, void*);
 extern "C" void BGSProcedureStayAwayExecState_ProcessHigh(void*, void*);
-struct Actor { char pad[0x300]; void* pCurrentProcess; };
 struct BGSProcessParams { Actor* rProcessingActor; };
 struct BGSProcessContext { BGSProcessParams* rParams; void* rExecState; };
 void BGSProcedureStayAway_Process(void* self, BGSProcessContext* arContext)
@@ -389,7 +388,6 @@ namespace ns_BGSProcedureStayAway_ProcessHigh {
 class BGSProcedureStayAway;
 extern "C" void BGSProcedureStayAway_UpdateExecState(void*, void*);
 extern "C" void BGSProcedureStayAwayExecState_ProcessHigh(void*, void*);
-struct Actor { char pad[0x300]; void* pCurrentProcess; };
 struct BGSProcessParams { Actor* rProcessingActor; };
 struct BGSProcessContext { BGSProcessParams* rParams; void* rExecState; };
 void BGSProcedureStayAway_ProcessHigh(void* self, BGSProcessContext* arContext)

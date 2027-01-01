@@ -24,6 +24,7 @@
 #include "shared/CombatBehaviorContextBase.h"
 #include "types/CombatAnimation.h"
 #include "NiPointer.h"
+#include "Actor.h"
 
 // @f4 0x1410f1860  game/ai/combat/CombatBehaviorBlock.cpp:82
 namespace ns_CombatBehaviorContextBlock_Enter {
@@ -1856,9 +1857,6 @@ template <class T, class Handle> class BSPointerHandle : public Handle
 };
 
 // Only what this function needs: an Actor is a reference.
-class Actor : public TESObjectREFR
-{
-};
 
 class HandleManager;
 
@@ -2082,11 +2080,6 @@ void CombatBehaviorBlock::Update()
 
 // @f4 0x1410f2ae0  game/ai/combat/CombatBehaviorBlock.cpp:386
 namespace ns_CombatBehaviorBlock_Exit {
-class Actor : public TESObjectREFR
-{
-public:
-
-};
 
 template <class T>
 class NiPointer

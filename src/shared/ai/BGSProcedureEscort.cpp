@@ -1635,7 +1635,6 @@ void BGSProcedureEscortExecState::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer, 
 
 // @f4 0x1406d08c0  shared/ai/BGSProcedureEscort.cpp:1450
 namespace ns_BGSProcedureEscortExecState_InitLoadGame {
-class Actor;
 
 
 struct BGSLoadFormData {
@@ -1652,12 +1651,6 @@ public:
     BGSLoadFormData formData;
     char pad28[0x20 - sizeof(BGSLoadFormData)];
     uint16_t usFlags;
-};
-
-class Actor {
-public:
-    char pad00[0x300];
-    AIProcess* pCurrentProcess;
 };
 
 struct BSPointerHandle {

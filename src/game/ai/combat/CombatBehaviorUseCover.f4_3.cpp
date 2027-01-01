@@ -922,14 +922,6 @@ public:
 };
 
 
-class Actor : public TESObjectREFR, public MagicTarget, public ActorState
-{
-public:
-    float GetRadius() const;
-
-    unsigned char unknown138[0x490 - 0x138];
-};
-
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 
 template <class TUntyped>
@@ -3509,11 +3501,6 @@ public:
     unsigned int uiFlags2;    // +0x0c
 };
 
-class Actor : public TESObjectREFR, public MagicTarget, public ActorState {
-public:
-    bool IsMovementAnimationDriven() const;
-};
-
 class HandleManager;
 
 template <class T, class Manager>
@@ -4307,10 +4294,6 @@ void* CombatPathUtilities_CreateGenericPath_CombatPathingGoalPolicyFindFlankCove
 
 // @f4 0x1411c81c0  game/ai/AIProcess.h:1438
 namespace ns_AIProcess_ForEachEquippedItem_lambda_8f78da28 {
-struct TESForm {
-    uint8_t unk00[0x1a];
-    uint8_t cFormType;              // +0x1a
-};
 
 struct Object {
     uint8_t unk00[0x94];

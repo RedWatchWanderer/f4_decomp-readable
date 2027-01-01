@@ -754,7 +754,6 @@ namespace ns_AimModel_lambda_40d6f3c0_operator_call {
 struct AimModel { char pad[0x88]; void* rActor; };
 struct Pair { AimModel* __this; void* fentryPointMult; };
 struct Mid { char pad[0x20]; AimModel* inner; };
-struct TESForm { char pad[0x1a]; uint8_t cFormType; };
 struct EquippedItem { TESForm* Item_pObject; char pad[0x18]; Mid* spData; };
 struct Ctx { uint8_t* aeFormType; Pair** arFunctor; };
 

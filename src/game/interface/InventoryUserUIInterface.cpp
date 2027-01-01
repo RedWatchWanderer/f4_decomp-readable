@@ -1651,12 +1651,6 @@ namespace ns_InventoryUserUIUtils_ItemChangeComparator_ctor_InventoryUserUIInter
 // InventoryUserUIUtils::ItemChangeComparator::ItemChangeComparator(): snapshots the armor rating, armor form and
 // inventory value of every equipped biped slot of the player.
 
-class TESForm {
-public:
-    uint8_t unknown00[0x1a];
-    uint8_t formType;  // 1a
-};
-
 class TESBoundObject : public TESForm {
 };
 
@@ -1822,7 +1816,7 @@ ItemChangeComparator::ItemChangeComparator() {
     ArmorRatingsA.Resize(BIPED_OBJECT_COUNT);
     for (uint32_t uiarmorSlot = 0; uiarmorSlot < BIPED_OBJECT_COUNT; ++uiarmorSlot) {
         BIPOBJECT* pbipObject = &(*pPlayer->vtable->GetBiped(pPlayer, false))->object[uiarmorSlot];
-        if (pbipObject && pbipObject->parent && pbipObject->parent->formType == ARMO_ID) {
+        if (pbipObject && pbipObject->parent && pbipObject->parent->cFormType == ARMO_ID) {
             TESBoundObject* pequippedObj = pPlayer->GetEquippedObject(static_cast<BIPED_OBJECT>(uiarmorSlot), NO_FORM).pObject;
             InventoryInterface::Handle hequippedItem;
             InventoryInterface_Handle_ctor_TESBoundObject(&hequippedItem, hPlayer, pequippedObj);
@@ -2508,11 +2502,6 @@ void InitResistanceActorValuePointers(void)
 
 // @f4 0x140af1aa0  game/interface/InventoryUserUIInterface.cpp:181
 namespace ns_InventoryUserUIInterface_lambda_e5254c7a_operator_call {
-class TESForm {
-public:
-    uint8_t unk00[0x1a];
-    uint8_t cFormType;
-};
 
 
 struct ActivateContext {

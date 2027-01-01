@@ -15,6 +15,7 @@
 #include "types/BGSSynchronizedAnimationInstance.h"
 #include "types/SyncData.h"
 #include "types/ScrapHeap.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x14080e450  shared/animation/BGSSynchronizedAnimationManager.cpp:1380
 namespace ns_BGSSynchronizedAnimationInstance_GetAnimTransformForCharacter {
@@ -36,17 +37,6 @@ public:
   void MakeIdentity() throw();
 };
 
-class BSHandleRefObject {
-public:
-  virtual ~BSHandleRefObject();
-  virtual void DeleteThis() throw();
-  void IncRefCount() throw() { _InterlockedIncrement(&uiRefCount); }
-  void DecRefCount() throw() {
-    if ((_InterlockedDecrement(&uiRefCount) & 0x3ff) == 0)
-      DeleteThis();
-  }
-  volatile long uiRefCount;
-};
 class BSTEventSinkBase {
 public:
   virtual ~BSTEventSinkBase();
@@ -136,7 +126,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
     BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry &rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
     spSmartPointerOut = static_cast<T *>(rEntry.spPointer.m_pObject);
     if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge ||
-        (spSmartPointerOut.m_pObject->uiRefCount >> 11) != iIndex) {
+        (spSmartPointerOut.m_pObject->m_uiRefCount >> 11) != iIndex) {
       aHandle.iBits = 0;
       spSmartPointerOut = 0;
     }

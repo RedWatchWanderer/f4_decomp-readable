@@ -72,11 +72,6 @@ namespace ns_CombatBehaviorContextFlee_CheckShouldFlee {
 
 
 enum PROCESS_TYPE { kHigh }; // high process level is zero
-class Actor : public TESObjectREFR
-{
-public:
-    PROCESS_TYPE GetCurrentProcessType() const;
-};
 
 
 template <unsigned int IndexBits, unsigned int AgeBits>
@@ -3106,15 +3101,6 @@ public:
 	}
 	uint32_t QHandleEntryIndex() const { return m_uiRefCount >> 11; }
 };
-
-class TESForm
-{
-public:
-	virtual ~TESForm();
-	uint8_t pad08[0x18];
-};
-
-class TESForm;
 
 class BGSWorldLocation
 {

@@ -28,6 +28,7 @@
 #include "enums/KNOCK_STATE_ENUM.h"
 #include "enums/PROCESS_TYPE.h"
 #include "enums/SIT_SLEEP_STATE.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140d76000  game/ai/Actor.cpp:27408
 namespace ns_Actor_InitHavok {
@@ -205,18 +206,6 @@ struct LOADED_REF_DATA {
         unsigned char cFlags;
     };
     bool QActive() const { return cFlags & 1; }
-};
-
-class BSHandleRefObject {
-  public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-    long m_uiRefCount;
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount() {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
 };
 
 struct BSPointerHandle_TESObjectREFR {

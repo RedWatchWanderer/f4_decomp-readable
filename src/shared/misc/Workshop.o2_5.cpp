@@ -2265,13 +2265,6 @@ extern "C" void BGSListForm_ForEachInList_lambda_251a9a04(void* aList, void* aFu
 
 extern "C" unsigned __int64 BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 
-struct TESForm {
-    void* vftable;
-    void* SourceFiles;
-    char pad_10[0xa];
-    unsigned char cFormType;  // +0x1a
-};
-
 struct LambdaClosure {
     unsigned char* bretVal;  // +0x0  the outer result flag
     void* __this;        // +0x8  captured array/list container
@@ -2687,7 +2680,6 @@ BSContainer::ForEachResult lambda_9f4fa36a795b03867aa439c5b8cce08c::operator()(T
 namespace ns_Workshop_lambda_2d05d3c4_operator_call {
 struct Object;
 struct Object2;
-struct TESForm;
 struct Object4;
 struct Object5;
 
@@ -2700,12 +2692,6 @@ struct Object
 struct Object2
 {
     unsigned char m0; // +0x0
-};
-
-struct TESForm
-{
-    uint8_t pad0[0x14];
-    int iFormID; // +0x14
 };
 
 struct Object4
