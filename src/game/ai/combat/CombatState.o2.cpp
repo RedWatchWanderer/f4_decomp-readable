@@ -246,7 +246,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142beac70
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatState {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatState()
 {
@@ -254,7 +254,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatState
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatState
 
 // @f4 0x142beac80
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatState()
 {
@@ -262,7 +262,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatState(
 
 // @f4 0x142beac90
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatState {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatState()
 {
@@ -270,7 +270,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatState()
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatState
 
 // @f4 0x142beaca0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatDisarmedTimeStampKey'
 
 extern char CombatDisarmedTimeStampKey;
 void CombatBlackboardMemberBase_dtor(void *object);

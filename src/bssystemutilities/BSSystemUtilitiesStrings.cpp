@@ -169,7 +169,7 @@ void* BSSystemUtilitiesStrings::BSSystemUtilitiesStrings_scalar_deleting_dtor(un
 }   // namespace ns_BSSystemUtilitiesStrings_scalar_deleting_dtor
 
 // @f4 0x142c0be40
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'BSSystemUtilitiesStrings::QInstance::ststringsUtility'
 
 extern char BSSystemUtilitiesStrings_vftable;
 extern void* ststringsUtility;

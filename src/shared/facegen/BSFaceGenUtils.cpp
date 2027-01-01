@@ -9046,7 +9046,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSF
 
 // @f4 0x142bb7640
 namespace ns_atexit_HeadNodeNameC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::HeadNodeNameC'
 
 extern char HeadNodeNameC;
 void BSFixedString_dtor(void *object);
@@ -9056,7 +9056,7 @@ void atexit_HeadNodeNameC() { BSFixedString_dtor(&HeadNodeNameC); }
 
 // @f4 0x142bb7650
 namespace ns_atexit_bted {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::bted'
 
 extern char bted;
 void BSFixedString_dtor(void *object);
@@ -9306,7 +9306,7 @@ void DestroyINISetting_fGeneticBlendFactorWeight_Facegen()
 
 // @f4 0x142bb77a0
 namespace ns_atexit_BSFaceGenUtils_StartFaceCustomizationGenerationForNPC_facegenName {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSFaceGenUtils::StartFaceCustomizationGenerationForNPC::facegenName'
 
 extern char facegenName;
 void BSFixedString_dtor(void *object);

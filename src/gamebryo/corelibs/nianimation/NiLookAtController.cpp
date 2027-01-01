@@ -504,7 +504,7 @@ void NiLookAtController_ProcessClone(NiLookAtController* self, NiCloningProcess&
 }   // namespace ns_NiLookAtController_ProcessClone
 
 // @f4 0x141c3dd30  gamebryo/corelibs/nianimation/NiLookAtController.cpp:167
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_NiLookAtController::Create
 void NiLookAtController_CreateObject();
 
 void CreateNS_NiLookAtController_Create(void)

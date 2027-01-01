@@ -2000,7 +2000,7 @@ template void BSTEventSource<MemoryManagement::PMPEvent>::UnregisterSink(BSTEven
 
 // @f4 0x142bfd390
 namespace ns_atexit_BSTSingletonImplicit_instance_MemoryManagement {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSTSingletonImplicit<MemoryManagement::PMPEventSource>::QInstance::instance'
 
 extern char BSTSingletonImplicit_MemoryManagement_PMPEventSource_QInstance_instance;
 void BSTEventSource_MemoryManagement_PMPEvent_dtor(void *object);

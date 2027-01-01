@@ -93,7 +93,7 @@ void NiRotKey_SaveBinary(void* self, Element20* e);
 void NiStepRotKey_SaveToStream(void* stream, Element20* pkKeys, uint32_t uiNumKeys) { for (uint32_t i = 0; i < uiNumKeys; i++) NiRotKey_SaveBinary(stream, pkKeys + i); }
 
 // @f4 0x141c51d00  gamebryo/corelibs/nianimation/NiStepRotKey.cpp:43
-// Same code as 0x1420863b0 (matched). Original name unknown.
+// Same code as 0x1420863b0 (matched). Original: NiStepRotKey::Copy
 
 void NiStepRotKey_Copy(uint32_t *pkNewKey,uint32_t *pkOrigKey)
 {
@@ -128,7 +128,7 @@ void NiStepRotKey_DeleteArray(NiAnimationKey* pkKeyArray)
 }   // namespace ns_NiStepRotKey_DeleteArray
 
 // @f4 0x141c520f0  gamebryo/corelibs/nianimation/NiStepRotKey.cpp:37
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: NiStepRotKey::FillDerivedVals
 void NiRotKey_FillDerivedVals();
 
 void NiStepRotKey_FillDerivedVals(void)
@@ -211,7 +211,7 @@ void* NiStepRotKey_vector_deleting_dtor(void* apArg1, unsigned char apArg2)
 
 // @f4 0x141c521f0  gamebryo/corelibs/nianimation/NiStepRotKey.inl:35
 namespace ns_NiStepRotKey_Equal {
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: NiStepRotKey::Equal
 void NiRotKey_Equal();
 
 void NiStepRotKey_Equal(void)

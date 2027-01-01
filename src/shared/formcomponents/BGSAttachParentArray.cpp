@@ -2189,7 +2189,7 @@ void init_AttachParentGroupArrayMap()
 
 // @f4 0x142b527b0
 namespace ns_atexit_AttachParentGroupArrayMap {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::AttachParentGroupArrayMap'
 
 extern char AttachParentGroupArrayMap_at_8;
 void BSTScatterTableBase_dtor_BGSAttachParentArray_BGSKeyword(void *object);

@@ -4715,7 +4715,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bca9f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDQuickContainer {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDQuickContainer()
 {
@@ -4724,7 +4724,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDQuickCon
 
 // @f4 0x142bcaa00
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDQuickContainer {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDQuickContainer()
 {
@@ -4733,7 +4733,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDQuickCont
 
 // @f4 0x142bcaa10
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDQuickContainer {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDQuickContainer()
 {
@@ -4742,7 +4742,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDQuickContainer()
 
 // @f4 0x142bcaa20
 namespace ns_atexit_UserEvents_QActivate_ActivateStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QActivate::ActivateStr'
 
 extern char UserEvents_QActivate_ActivateStr;
 void BSFixedString_dtor(void *object);
@@ -4752,7 +4752,7 @@ void atexit_UserEvents_QActivate_ActivateStr() { BSFixedString_dtor(&UserEvents_
 
 // @f4 0x142bcaa30
 namespace ns_atexit_UserEvents_QJump_JumpStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QJump::JumpStr'
 
 extern char UserEvents_QJump_JumpStr;
 void BSFixedString_dtor(void *object);
@@ -4762,7 +4762,7 @@ void atexit_UserEvents_QJump_JumpStr() { BSFixedString_dtor(&UserEvents_QJump_Ju
 
 // @f4 0x142bcaa40
 namespace ns_atexit_UserEvents_QReadyWeapon_ReadyWeaponStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QReadyWeapon::ReadyWeaponStr'
 
 extern char UserEvents_QReadyWeapon_ReadyWeaponStr;
 void BSFixedString_dtor(void *object);

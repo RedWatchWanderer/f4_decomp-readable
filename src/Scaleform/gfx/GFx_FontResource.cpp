@@ -15855,7 +15855,7 @@ void init_Scaleform_GFx_GFxSystemFontResourceKeyInterface_Instance()
 }
 
 // @f4 0x142c01810
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'Scaleform::GFx::GFxSystemFontResourceKeyInterface_Instance'
 
 extern char Scaleform_GFx_ResourceKey_KeyInterface_vftable;
 extern void* GFxSystemFontResourceKeyInterface_Instance;

@@ -813,7 +813,7 @@ void NiLookAtInterpolator::SetLookAtName()
 }   // namespace ns_NiLookAtInterpolator_SetLookAtName
 
 // @f4 0x141c3f460  gamebryo/corelibs/nianimation/NiLookAtInterpolator.cpp:359
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_NiLookAtInterpolator::Create
 void NiLookAtInterpolator_CreateObject();
 
 void CreateNS_NiLookAtInterpolator_Create(void)

@@ -2695,7 +2695,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
 
 // @f4 0x142b63490
 namespace ns_atexit_DefaultRicochetSound_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'DefaultRicochetSound_DO'
 
 extern char DefaultRicochetSound_DO;
 void BGSDefaultObject_dtor(void *object);

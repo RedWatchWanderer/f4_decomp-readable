@@ -4464,7 +4464,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
 
 // @f4 0x142bfbc50
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSGameScriptDistanceEventHandler {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSGameScriptDistanceEventHandler()
 {
@@ -4472,7 +4472,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSGameScri
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSGameScriptDistanceEventHandler
 
 // @f4 0x142bfbc60
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSGameScriptDistanceEventHandler()
 {
@@ -4480,7 +4480,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSGameScrip
 
 // @f4 0x142bfbc70
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSGameScriptDistanceEventHandler {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BGSGameScriptDistanceEventHandler;
 void BSFixedString_dtor(void *object);
@@ -4490,7 +4490,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BGSGameScriptDistanceEventHandle
 
 // @f4 0x142bfbc80
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSGameScriptDistanceEventHandler {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BGSGameScriptDistanceEventHandler;
 void BSFixedString_dtor(void *object);
@@ -4500,7 +4500,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSGameScriptDistanceEventHandle
 
 // @f4 0x142bfbc90
 namespace ns_atexit_sOnDistanceGreaterThanEvent {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::sOnDistanceGreaterThanEvent'
 
 extern char sOnDistanceGreaterThanEvent;
 void BSFixedString_dtor(void *object);
@@ -4510,7 +4510,7 @@ void atexit_sOnDistanceGreaterThanEvent() { BSFixedString_dtor(&sOnDistanceGreat
 
 // @f4 0x142bfbca0
 namespace ns_atexit_sOnDistanceLessThanEvent {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::sOnDistanceLessThanEvent'
 
 extern char sOnDistanceLessThanEvent;
 void BSFixedString_dtor(void *object);
@@ -4520,7 +4520,7 @@ void atexit_sOnDistanceLessThanEvent() { BSFixedString_dtor(&sOnDistanceLessThan
 
 // @f4 0x142bfbcb0
 namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSGameScriptDistanceEventHandler {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BGSGameScriptDistanceEventHandler;
 void BSFixedString_dtor(void *object);
@@ -4530,7 +4530,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_BGSGameScriptDistanceEventHandler()
 
 // @f4 0x142bfbcc0
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSGameScriptDistanceEventHandler {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BGSGameScriptDistanceEventHandler;
 void BSFixedString_dtor(void *object);
@@ -4540,7 +4540,7 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSGameScriptDistanceEventHandler(
 
 // @f4 0x142bfbcd0
 namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptDistanceEventHandler {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BGSGameScriptDistanceEventHandler;
 void BSFixedString_dtor(void *object);
@@ -4549,7 +4549,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptDistanc
 }   // namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptDistanceEventHandler
 
 // @f4 0x142bfbce0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'ScriptShared::sUserFlagConditional'
 
 extern char sUserFlagConditional_BGSGameScriptDistanceEventHandler;
 void BSFixedString_dtor(void *object);

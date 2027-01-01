@@ -1505,14 +1505,14 @@ Pickable<Instances::fl_external::ExtensionContext> ExtensionContext::MakeInstanc
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_external_ExtensionContext_MakeInstance
 
 // @f4 0x142401d60  Scaleform/gfx/as3/obj/external/as3_obj_external_extensioncontext.cpp:56
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: Scaleform::GFx::AS3::Instances::fl_external::ExtensionContext::actionScriptDataGet
 
 void Scaleform_GFx_AS3_Instances_fl_external_ExtensionContext_actionScriptDataGet()
 {
 }
 
 // @f4 0x142401d70  Scaleform/gfx/as3/obj/external/as3_obj_external_extensioncontext.cpp:80
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: Scaleform::GFx::AS3::Instances::fl_external::ExtensionContext::actionScriptDataSet
 
 void Scaleform_GFx_AS3_Instances_fl_external_ExtensionContext_actionScriptDataSet()
 {
@@ -1636,28 +1636,28 @@ void ExternalInterface::availableGet(bool& result)
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_external_ExternalInterface_availableGet
 
 // @f4 0x142401dd0  Scaleform/gfx/as3/obj/external/as3_obj_external_extensioncontext.cpp:101
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: Scaleform::GFx::AS3::Instances::fl_external::ExtensionContext::call
 
 void Scaleform_GFx_AS3_Instances_fl_external_ExtensionContext_call()
 {
 }
 
 // @f4 0x142401ff0  Scaleform/gfx/as3/obj/external/as3_obj_external_extensioncontext.cpp:235
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: Scaleform::GFx::AS3::Classes::fl_external::ExtensionContext::createExtensionContext
 
 void Scaleform_GFx_AS3_Classes_fl_external_ExtensionContext_createExtensionContext()
 {
 }
 
 // @f4 0x142402000  Scaleform/gfx/as3/obj/external/as3_obj_external_extensioncontext.cpp:158
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: Scaleform::GFx::AS3::Instances::fl_external::ExtensionContext::dispose
 
 void Scaleform_GFx_AS3_Instances_fl_external_ExtensionContext_dispose()
 {
 }
 
 // @f4 0x142402010  Scaleform/gfx/as3/obj/external/as3_obj_external_extensioncontext.cpp:260
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: Scaleform::GFx::AS3::Classes::fl_external::ExtensionContext::getExtensionDirectory
 
 void Scaleform_GFx_AS3_Classes_fl_external_ExtensionContext_getExtensionDirectory()
 {

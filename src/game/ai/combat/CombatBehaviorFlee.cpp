@@ -4555,7 +4555,7 @@ unsigned int GetTypeCRC_CombatPathBuilderOpen()
 
 // @f4 0x141142170  game/ai/combat/CombatBehaviorFlowControl.h:441
 namespace ns_GetGameSettingValue_float {
-// Same code as 0x14018a3c0 (matched). Original name unknown.
+// Same code as 0x14018a3c0 (matched). Original: GetGameSettingValue<float>
 
 float GetGameSettingValue_float(float* apGameSetting)
 {

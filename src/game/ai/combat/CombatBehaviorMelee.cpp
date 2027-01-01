@@ -6344,7 +6344,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142becad0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorMelee {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorMelee()
 {
@@ -6353,7 +6353,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehav
 
 // @f4 0x142becae0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorMelee {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorMelee()
 {
@@ -6362,7 +6362,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehavi
 
 // @f4 0x142becaf0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorMelee {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorMelee()
 {
@@ -6371,7 +6371,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorMelee(
 
 // @f4 0x142becb00
 namespace ns_atexit_CombatLastAnimationDrivenAttackTimeStampKey {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatLastAnimationDrivenAttackTimeStampKey'
 
 extern char CombatLastAnimationDrivenAttackTimeStampKey;
 void CombatBlackboardMemberBase_dtor(void *object);
@@ -6381,7 +6381,7 @@ void atexit_CombatLastAnimationDrivenAttackTimeStampKey() { CombatBlackboardMemb
 
 // @f4 0x142becb10
 namespace ns_atexit_MeleeTree {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'MeleeTree'
 
 extern char MeleeTree;
 void CombatBehaviorTree_dtor(void *object);
@@ -6391,7 +6391,7 @@ void atexit_MeleeTree() { CombatBehaviorTree_dtor(&MeleeTree); }
 
 // @f4 0x142becb20
 namespace ns_atexit_SpecialAttackRestrictionTimer {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'SpecialAttackRestrictionTimer'
 
 extern char SpecialAttackRestrictionTimer;
 void CombatBlackboardMemberBase_dtor(void *object);
@@ -6401,7 +6401,7 @@ void atexit_SpecialAttackRestrictionTimer() { CombatBlackboardMemberBase_dtor(&S
 
 // @f4 0x142becb30
 namespace ns_atexit_registerCombatMeleeDebugData {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::registerCombatMeleeDebugData'
 
 extern char IBSTCreator_CombatObjectBase_vftable;
 extern void* registerCombatMeleeDebugData;
@@ -6414,7 +6414,7 @@ void atexit_registerCombatMeleeDebugData()
 
 // @f4 0x142becb40
 namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorAttack {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeNodeObjectBase<CombatBehaviorAttack>::GetClassType::type'
 
 extern char CombatBehaviorTreeNodeObjectBase_CombatBehaviorAttack_GetClassType_type;
 void BSFixedString_dtor(void *object);
@@ -6424,7 +6424,7 @@ void atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorAttack() { BSFix
 
 // @f4 0x142becb50
 namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorRetargetAttack {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeNodeObjectBase<CombatBehaviorRetargetAttack>::GetClassType::type'
 
 extern char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorRetargetAttack;
 void BSFixedString_dtor(void *object);
@@ -6434,7 +6434,7 @@ void atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorRetargetAttack()
 
 // @f4 0x142becb60
 namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorSpecialAttack {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeNodeObjectBase<CombatBehaviorSpecialAttack>::GetClassType::type'
 
 extern char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorSpecialAttack;
 void BSFixedString_dtor(void *object);

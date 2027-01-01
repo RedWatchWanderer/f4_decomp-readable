@@ -63,7 +63,7 @@ hkRefCountedProperties* hkRefCountedProperties_ctor_2(hkRefCountedProperties* ap
 }   // namespace ns_hkRefCountedProperties_ctor_2
 
 // @f4 0x1414d73b0  Havok/common/base/types/properties/hkRefCountedProperties.cpp:37
-// Same code as 0x1400d9fc0 (matched). Original name unknown.
+// Same code as 0x1400d9fc0 (matched). Original: hkRefCountedProperties::hkRefCountedProperties
 void* hkRefCountedProperties_ctor_hkFinishLoadedObjectFlag(void* value)
 {
     return value;

@@ -595,7 +595,7 @@ void init_Scaleform_Render_SIF_FileReader_Instance()
 }   // namespace ns_init_Scaleform_Render_SIF_FileReader_Instance
 
 // @f4 0x142c01bd0
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'Scaleform::Render::SIF::FileReader::Instance'
 
 extern char Scaleform_Render_ImageFileHandler_vftable;
 extern void* Scaleform_Render_SIF_FileReader_Instance;

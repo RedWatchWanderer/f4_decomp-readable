@@ -2308,7 +2308,7 @@ void init_sEffectShaderFactory()
 
 // @f4 0x142b63cf0
 namespace ns_atexit_TESEffectShader_StartEffectShader_screenDustGeomName {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'TESEffectShader::StartEffectShader::screenDustGeomName'
 
 extern char screenDustGeomName_TESEffectShader;
 void BSFixedString_dtor(void *object);
@@ -2317,7 +2317,7 @@ void atexit_TESEffectShader_StartEffectShader_screenDustGeomName() { BSFixedStri
 }   // namespace ns_atexit_TESEffectShader_StartEffectShader_screenDustGeomName
 
 // @f4 0x142b63d00
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'TESEffectShader::StartEffectShader::screenGeomName'
 
 extern char screenGeomName;
 void BSFixedString_dtor(void *object);

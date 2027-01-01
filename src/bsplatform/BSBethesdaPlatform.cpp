@@ -3989,7 +3989,7 @@ void* bnet_BaseCallback_scalar_deleting_dtor(void** self, uint32_t flags) {
 }   // namespace ns_bnet_BaseCallback_scalar_deleting_dtor
 
 // @f4 0x14257a1b0  sdk/bethesdanet/bnet-sdk-cpp/include/impl/memory/Memory.h:56
-// Same code as 0x140011710 (matched). Original name unknown.
+// Same code as 0x140011710 (matched). Original: bnet::_impl::Memory::Allocate
 extern void (*bnet_impl_Memory_s_allocator)(void);
 
 void bnet_impl_Memory_Allocate(void)
@@ -4502,7 +4502,7 @@ BSPlatform::BSBethesdaPlatform* BSTSingletonSDMOpStaticBuffer<BSPlatform::BSBeth
 
 // @f4 0x14257ab30  sdk/bethesdanet/bnet-sdk-cpp/include/impl/memory/Memory.h:63
 namespace ns_bnet_impl_Memory_Deallocate {
-// Same code as 0x140011710 (matched). Original name unknown.
+// Same code as 0x140011710 (matched). Original: bnet::_impl::Memory::Deallocate
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void);
 
 void bnet_impl_Memory_Deallocate(void)
@@ -7023,7 +7023,7 @@ void init_sBNetEnvironment()
 
 // @f4 0x142c04140
 namespace ns_atexit_std_Error_objects_int_Iostream_object_BSBethesdaPlatform {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'std::_Error_objects<int>::_Iostream_object'
 
 extern char std_error_category_vftable;
 extern void* std_Error_objects_int_Iostream_object;

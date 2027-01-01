@@ -2898,7 +2898,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bf9850
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSInputEnableLayerBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BGSInputEnableLayerBindings;
 void BSFixedString_dtor(void *object);
@@ -2908,7 +2908,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BGSInputEnableLayerBindings() { 
 
 // @f4 0x142bf9860
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSInputEnableLayerBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BGSInputEnableLayerBindings;
 void BSFixedString_dtor(void *object);
@@ -2918,7 +2918,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSInputEnableLayerBindings() { 
 
 // @f4 0x142bf9870
 namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSInputEnableLayerBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BGSInputEnableLayerBindings;
 void BSFixedString_dtor(void *object);
@@ -2927,7 +2927,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_BGSInputEnableLayerBindings() { BSF
 }   // namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSInputEnableLayerBindings
 
 // @f4 0x142bf9880
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BGSInputEnableLayerBindings;
 void BSFixedString_dtor(void *object);
@@ -2936,7 +2936,7 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSInputEnableLayerBindings() { BS
 
 // @f4 0x142bf9890
 namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSInputEnableLayerBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BGSInputEnableLayerBindings;
 void BSFixedString_dtor(void *object);

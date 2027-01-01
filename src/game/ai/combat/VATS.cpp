@@ -8358,7 +8358,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_VAT
 
 // @f4 0x142be91e0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_VATS {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_VATS()
 {
@@ -8367,7 +8367,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_VATS()
 
 // @f4 0x142be91f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_VATS {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_VATS()
 {
@@ -8376,7 +8376,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_VATS(
 
 // @f4 0x142be9200
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_VATS {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_VATS()
 {
@@ -8384,7 +8384,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_VATS()
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_VATS
 
 // @f4 0x142be9210
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_VATS()
 {
@@ -8392,7 +8392,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_VATS()
 
 // @f4 0x142be9220
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_VATS {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_VATS()
 {
@@ -8401,7 +8401,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_VATS()
 
 // @f4 0x142be9230
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_VATS {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_VATS()
 {
@@ -8410,7 +8410,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_VATS()
 
 // @f4 0x142be9240
 namespace ns_atexit_BSAttachTechniques_AttachTechniqueM_VATS {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSAttachTechniques::AttachTechniqueM'
 
 extern char AttachTechniqueM_at_8_VATS;
 void BSTScatterTableBase_dtor_BSAttachTechniques(void *object);
@@ -8491,7 +8491,7 @@ extern "C" void atexit_VATSUtils_DeferredPathHelper()
 
 // @f4 0x142be9330
 namespace ns_atexit_VATSFillCrit {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'VATSFillCrit'
 
 extern char VATSFillCrit;
 void BSFixedString_dtor(void *object);

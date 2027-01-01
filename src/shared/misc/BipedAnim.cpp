@@ -3022,7 +3022,7 @@ bool BipedAnim_lambda_9ebca2b1_operator_call(const uint32_t& key, void* const& a
 
 // @f4 0x1401c5830  bsmain/BSQueuedResourceCollection.h:234
 namespace ns_BipedAnim_lambda_7e5edb20_helper_func_cdecl {
-// Same code as 0x141a02b80 (matched). Original name unknown.
+// Same code as 0x141a02b80 (matched). Original: <lambda>::<helper_func_cdecl>
 
 bool BipedAnim_lambda_7e5edb20_helper_func_cdecl()
 {
@@ -6605,7 +6605,7 @@ void ReleaseObjectHandleTable()
 
 // @f4 0x142b59a70
 namespace ns_atexit_AmmoWornKeyword {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'AmmoWornKeyword'
 
 extern char AmmoWornKeyword;
 void BGSDefaultObject_dtor(void *object);
@@ -6615,7 +6615,7 @@ void atexit_AmmoWornKeyword() { BGSDefaultObject_dtor(&AmmoWornKeyword); }
 
 // @f4 0x142b59a80
 namespace ns_atexit_BSAttachTechniques_AttachTechniqueM_BipedAnim {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSAttachTechniques::AttachTechniqueM'
 
 extern char AttachTechniqueM_at_8_BipedAnim;
 void BSTScatterTableBase_dtor_BSAttachTechniques(void *object);
@@ -6625,7 +6625,7 @@ void atexit_BSAttachTechniques_AttachTechniqueM_BipedAnim() { BSTScatterTableBas
 
 // @f4 0x142b59a90
 namespace ns_atexit_SkipSegmentChecksKeyword {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'SkipSegmentChecksKeyword'
 
 extern char SkipSegmentChecksKeyword;
 void BGSDefaultObject_dtor(void *object);

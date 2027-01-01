@@ -11543,7 +11543,7 @@ void init_bhkConvert_vHk2BSScaleSC_BGSScene()
 
 // @f4 0x142b6dcc0
 namespace ns_atexit_BGSScene_AllKeywordDataMap {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSScene::AllKeywordDataMap'
 
 extern char BGSScene_AllKeywordDataMap_at_8;
 void BSTScatterTableBase_dtor_BGSScene_BGSKeywordForm(void *object);
@@ -11553,7 +11553,7 @@ void atexit_BGSScene_AllKeywordDataMap() { BSTScatterTableBase_dtor_BGSScene_BGS
 
 // @f4 0x142b6dcd0
 namespace ns_atexit_BGSScene_AllQuestStageDataMap {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSScene::AllQuestStageDataMap'
 
 extern char BGSScene_AllQuestStageDataMap_at_8;
 void BSTScatterTableBase_dtor_BGSScene_SCENE_QUESTSTAGEDATA(void *object);
@@ -11563,7 +11563,7 @@ void atexit_BGSScene_AllQuestStageDataMap() { BSTScatterTableBase_dtor_BGSScene_
 
 // @f4 0x142b6dce0
 namespace ns_atexit_BGSScene_DialogueCameraDistanceOverrideMap {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSScene::DialogueCameraDistanceOverrideMap'
 
 extern char BGSScene_DialogueCameraDistanceOverrideMap_at_8;
 void BSTScatterTableBase_dtor_BGSScene_float_BSTScatterTableHeapAllocator(void *object);
@@ -11589,7 +11589,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142b6dd50
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSScene {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSScene()
 {
@@ -11598,7 +11598,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSScene()
 
 // @f4 0x142b6dd60
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSScene {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSScene()
 {
@@ -11607,7 +11607,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSSc
 
 // @f4 0x142b6dd70
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSScene {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSScene()
 {
@@ -11616,7 +11616,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSScene()
 
 // @f4 0x142b6dd80
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSScene {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSScene()
 {
@@ -11625,7 +11625,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSScene()
 
 // @f4 0x142b6dd90
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSScene {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSScene()
 {
@@ -11634,7 +11634,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSScene()
 
 // @f4 0x142b6dda0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSScene {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSScene()
 {
@@ -11643,7 +11643,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSScene()
 
 // @f4 0x142b6ddb0
 namespace ns_atexit_BGSScene_PlayerDialogueDistanceOverrideMap {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSScene::PlayerDialogueDistanceOverrideMap'
 
 extern char BGSScene_PlayerDialogueDistanceOverrideMap_at_8;
 void BSTScatterTableBase_dtor_BGSScene_float_BSTScatterTableHeapAllocator(void *object);
@@ -11653,7 +11653,7 @@ void atexit_BGSScene_PlayerDialogueDistanceOverrideMap() { BSTScatterTableBase_d
 
 // @f4 0x142b6ddc0
 namespace ns_atexit_BGSScene_PlayerDialogueFOVOverrideMap {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSScene::PlayerDialogueFOVOverrideMap'
 
 extern char BGSScene_PlayerDialogueFOVOverrideMap_at_8;
 void BSTScatterTableBase_dtor_BGSScene_float_BSTScatterTableHeapAllocator(void *object);
@@ -11663,7 +11663,7 @@ void atexit_BGSScene_PlayerDialogueFOVOverrideMap() { BSTScatterTableBase_dtor_B
 
 // @f4 0x142b6ddd0
 namespace ns_atexit_SceneResultsCallBack_sCallbackTypeC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::SceneResultsCallBack::sCallbackTypeC'
 
 extern char SceneResultsCallBack_sCallbackTypeC;
 void BSFixedString_dtor(void *object);

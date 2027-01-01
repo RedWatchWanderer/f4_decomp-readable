@@ -7565,7 +7565,7 @@ int RegisterSRankSuffixXX() {
 
 // @f4 0x142b62dc0
 namespace ns_atexit_BGSMod_Attachment_AllLooseModMap {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSMod::Attachment::AllLooseModMap'
 
 extern char BGSMod_Attachment_AllLooseModMap_at_8;
 void BSTScatterTableBase_dtor_TESObjectMISC(void *object);
@@ -7575,7 +7575,7 @@ void atexit_BGSMod_Attachment_AllLooseModMap() { BSTScatterTableBase_dtor_TESObj
 
 // @f4 0x142b62dd0
 namespace ns_atexit_BGSMod_Attachment_AllModAssociationsMap {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSMod::Attachment::AllModAssociationsMap'
 
 extern char BGSMod_Attachment_AllModAssociationsMap_at_8;
 void BSTScatterTableBase_dtor_BGSTypedKeywordValueArray(void *object);
@@ -7585,7 +7585,7 @@ void atexit_BGSMod_Attachment_AllModAssociationsMap() { BSTScatterTableBase_dtor
 
 // @f4 0x142b62de0
 namespace ns_atexit_BGSMod_Attachment_FirstPersonSuffix {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSMod::Attachment::FirstPersonSuffix'
 
 extern char BGSMod_Attachment_FirstPersonSuffix;
 void BSFixedString_dtor(void *object);
@@ -7595,7 +7595,7 @@ void atexit_BGSMod_Attachment_FirstPersonSuffix() { BSFixedString_dtor(&BGSMod_A
 
 // @f4 0x142b62df0
 namespace ns_atexit_BGSMod_Attachment_HighResLODSuffix {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSMod::Attachment::HighResLODSuffix'
 
 extern char BGSMod_Attachment_HighResLODSuffix;
 void BSFixedString_dtor(void *object);
@@ -7605,7 +7605,7 @@ void atexit_BGSMod_Attachment_HighResLODSuffix() { BSFixedString_dtor(&BGSMod_At
 
 // @f4 0x142b62e00
 namespace ns_atexit_InspectMenu_NullMod {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'InspectMenu_NullMod'
 
 extern char InspectMenu_NullMod;
 void BGSDefaultObject_dtor(void *object);
@@ -7615,7 +7615,7 @@ void atexit_InspectMenu_NullMod() { BGSDefaultObject_dtor(&InspectMenu_NullMod);
 
 // @f4 0x142b62e10
 namespace ns_atexit_ModCreationSkillGlobalList {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::ModCreationSkillGlobalList'
 
 extern char ModCreationSkillGlobalList;
 void BGSDefaultObject_dtor(void *object);
@@ -7625,7 +7625,7 @@ void atexit_ModCreationSkillGlobalList() { BGSDefaultObject_dtor(&ModCreationSki
 
 // @f4 0x142b62e20
 namespace ns_atexit_ModCreationSkillKeywordList {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::ModCreationSkillKeywordList'
 
 extern char ModCreationSkillKeywordList;
 void BGSDefaultObject_dtor(void *object);

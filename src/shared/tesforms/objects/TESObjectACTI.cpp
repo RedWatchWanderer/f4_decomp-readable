@@ -6860,7 +6860,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142b64800
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObjectACTI {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObjectACTI()
 {
@@ -6869,7 +6869,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObjectAC
 
 // @f4 0x142b64810
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESObjectACTI {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESObjectACTI()
 {
@@ -6878,7 +6878,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESObjectACT
 
 // @f4 0x142b64820
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESObjectACTI {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESObjectACTI()
 {
@@ -6886,7 +6886,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESObjectACTI()
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESObjectACTI
 
 // @f4 0x142b64830
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESObjectACTI()
 {
@@ -6894,7 +6894,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESObjectACTI()
 
 // @f4 0x142b64840
 namespace ns_atexit_AltActivateTextMap_TESObjectACTI {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::AltActivateTextMap'
 
 extern char AltActivateTextMap_at_8_TESObjectACTI;
 void BSTScatterTableBase_dtor_uint_BGSLocalizedString(void *object);
@@ -6904,7 +6904,7 @@ void atexit_AltActivateTextMap_TESObjectACTI() { BSTScatterTableBase_dtor_uint_B
 
 // @f4 0x142b64850
 namespace ns_atexit_ConditionsMap {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::ConditionsMap'
 
 extern char ConditionsMap_at_8;
 void BSTScatterTableBase_dtor_TESCondition(void *object);
@@ -6914,7 +6914,7 @@ void atexit_ConditionsMap() { BSTScatterTableBase_dtor_TESCondition(&ConditionsM
 
 // @f4 0x142b64860
 namespace ns_atexit_KeywordMap {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::KeywordMap'
 
 extern char KeywordMap_at_8;
 void BSTScatterTableBase_dtor_uint_BGSKeyword(void *object);
@@ -6924,7 +6924,7 @@ void atexit_KeywordMap() { BSTScatterTableBase_dtor_uint_BGSKeyword(&KeywordMap_
 
 // @f4 0x142b64870
 namespace ns_atexit_RadioReceiverDataMap {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::RadioReceiverDataMap'
 
 extern char RadioReceiverDataMap_at_8;
 void BSTScatterTableBase_dtor_TESObjectACTIDefs(void *object);
@@ -6934,7 +6934,7 @@ void atexit_RadioReceiverDataMap() { BSTScatterTableBase_dtor_TESObjectACTIDefs(
 
 // @f4 0x142b64880
 namespace ns_atexit_kActivatorIsSwitch {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'kActivatorIsSwitch'
 
 extern char kActivatorIsSwitch;
 void BGSDefaultObject_dtor(void *object);

@@ -2430,7 +2430,7 @@ void init_TimerAS()
 
 // @f4 0x142c0bc50
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_BSSystemMonitor {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_BSSystemMonitor()
 {
@@ -2439,7 +2439,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_BSSystemMonit
 
 // @f4 0x142c0bc60
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_BSSystemMonitor {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<B...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_BSSystemMonitor()
 {
@@ -2447,7 +2447,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_BSSystemMo
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_BSSystemMonitor
 
 // @f4 0x142c0bc70
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::DefaultVersionStringC'
 
 extern char DefaultVersionStringC;
 void BSFixedString_dtor(void *object);
@@ -2456,7 +2456,7 @@ void atexit_DefaultVersionStringC() { BSFixedString_dtor(&DefaultVersionStringC)
 
 // @f4 0x142c0bc80
 namespace ns_atexit_FrameCapturedEventSource {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::FrameCapturedEventSource'
 
 extern char FrameCapturedEventSource;
 void BSTEventSource_BSSysMonFrameCaptured_dtor(void *object);
@@ -2466,7 +2466,7 @@ void atexit_FrameCapturedEventSource() { BSTEventSource_BSSysMonFrameCaptured_dt
 
 // @f4 0x142c0bc90
 namespace ns_atexit_MemOpsThreadNameC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::MemOpsThreadNameC'
 
 extern char MemOpsThreadNameC;
 void BSFixedString_dtor(void *object);
@@ -2476,7 +2476,7 @@ void atexit_MemOpsThreadNameC() { BSFixedString_dtor(&MemOpsThreadNameC); }
 
 // @f4 0x142c0bca0
 namespace ns_atexit_SocketThreadNameC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::SocketThreadNameC'
 
 extern char SocketThreadNameC;
 void BSFixedString_dtor(void *object);

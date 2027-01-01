@@ -855,7 +855,7 @@ void init_sDamageTypeFactory()
 }   // namespace ns_init_sDamageTypeFactory
 
 // @f4 0x142b62540
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'DamageTypePhysical_DO'
 
 extern char DamageTypePhysical_DO;
 void BGSDefaultObject_dtor(void *object);

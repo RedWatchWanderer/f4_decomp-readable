@@ -304,7 +304,7 @@ void atexit_BGSTerrainUtils_LandMutex()
 }   // namespace ns_atexit_BGSTerrainUtils_LandMutex
 
 // @f4 0x142bbf220
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::ToggleRefExtraName'
 
 extern char ToggleRefExtraName;
 void BSFixedString_dtor(void *object);

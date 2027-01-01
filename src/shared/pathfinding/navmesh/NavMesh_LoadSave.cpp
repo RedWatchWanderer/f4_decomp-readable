@@ -1261,7 +1261,7 @@ void DestroyNiPtrArray() {
 }
 
 // @f4 0x142bbd9d0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_NavMesh_LoadSave()
 {
@@ -1269,7 +1269,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_NavMesh_Loa
 
 // @f4 0x142bbd9e0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_NavMesh_LoadSave {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_NavMesh_LoadSave()
 {
@@ -1278,7 +1278,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_NavMe
 
 // @f4 0x142bbd9f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NavMesh_LoadSave {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NavMesh_LoadSave()
 {
@@ -1287,7 +1287,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NavMesh_Load
 
 // @f4 0x142bbda00
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_NavMesh_LoadSave {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_NavMesh_LoadSave()
 {
@@ -1295,7 +1295,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_NavMesh_LoadSave(
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_NavMesh_LoadSave
 
 // @f4 0x142bbda10
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_NavMesh_LoadSave()
 {
@@ -1303,7 +1303,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_NavMesh_LoadSa
 
 // @f4 0x142bbda20
 namespace ns_atexit_DeletedNavMeshIDs {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::DeletedNavMeshIDs'
 
 extern char DeletedNavMeshIDs_at_8;
 void BSTScatterTableBase_dtor_uint_BSTSetKeyValuePolicy(void *object);

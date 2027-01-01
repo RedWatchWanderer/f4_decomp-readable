@@ -2014,7 +2014,7 @@ void ReleaseObjectHandleTable()
 
 // @f4 0x142b617c0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MovementHandlerAgentAnimationDriven {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MovementHandlerAgentAnimationDriven()
 {
@@ -2023,7 +2023,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MovementHan
 
 // @f4 0x142b617d0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MovementHandlerAgentAnimationDriven {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MovementHandlerAgentAnimationDriven()
 {
@@ -2032,7 +2032,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MovementHand
 
 // @f4 0x142b617e0
 namespace ns_atexit_autoRegisterMovementHandlerAgentAnimationDriven {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterMovementHandlerAgentAnimationDriven'
 
 extern char IBSTCreator_MovementAgent_vftable;
 extern void* autoRegisterMovementHandlerAgentAnimationDriven;
@@ -2045,7 +2045,7 @@ void atexit_autoRegisterMovementHandlerAgentAnimationDriven()
 
 // @f4 0x142b617f0
 namespace ns_atexit_BSTSingletonImplicit_instance_MovementAgent {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSTSingletonImplicit<BSTFactoryManager<BSFixedString,IBSTCreator<MovementAgent>,64,BSTSingletonImplicit> >::QInstance...'
 
 extern char instance_at_8_MovementHandlerAgentAnimationDriven;
 void BSTScatterTableBase_dtor_MovementAgent(void *object);
@@ -2054,7 +2054,7 @@ void atexit_BSTSingletonImplicit_instance_MovementAgent() { BSTScatterTableBase_
 }   // namespace ns_atexit_BSTSingletonImplicit_instance_MovementAgent
 
 // @f4 0x142b61800
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'MovementHandlerAgentAnimationDriven::QClassAgentType::typeString'
 
 extern char typeString_MovementHandlerAgentAnimationDriven;
 void BSFixedString_dtor(void *object);

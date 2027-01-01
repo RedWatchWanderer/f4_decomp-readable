@@ -295,7 +295,7 @@ extern "C" NiPSysSpawnModifier* NiPSysSpawnModifier_ctor(NiPSysSpawnModifier* se
 }   // namespace ns_NiPSysSpawnModifier_ctor
 
 // @f4 0x141c79380  gamebryo/corelibs/niparticle/NiPSysSpawnModifier.cpp:270
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_NiPSysSpawnModifier::Create
 void NiPSysSpawnModifier_CreateObject();
 
 void CreateNS_NiPSysSpawnModifier_Create(void)

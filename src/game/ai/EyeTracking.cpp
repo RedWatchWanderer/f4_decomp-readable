@@ -1218,7 +1218,7 @@ void init_spEyeTrackingDebugSphere()
 
 // @f4 0x142bc5fe0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_EyeTracking {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_EyeTracking()
 {

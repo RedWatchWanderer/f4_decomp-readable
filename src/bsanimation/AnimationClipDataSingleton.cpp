@@ -9775,7 +9775,7 @@ void init_registerASubgraphAndOffsetDBData(void)
 
 // @f4 0x142bfc0b0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_AnimationClipDataSingleton {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_AnimationClipDataSingleton()
 {
@@ -9784,7 +9784,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_AnimationClipDataSingleton()
 
 // @f4 0x142bfc0c0
 namespace ns_atexit_SingleAnimationFilenameSC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::SingleAnimationFilenameSC'
 
 extern char SingleAnimationFilenameSC;
 void BSFixedString_dtor(void *object);
@@ -9794,7 +9794,7 @@ void atexit_SingleAnimationFilenameSC() { BSFixedString_dtor(&SingleAnimationFil
 
 // @f4 0x142bfc0d0
 namespace ns_atexit_SubgraphClipDataDBDataNameSC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::SubgraphClipDataDBDataNameSC'
 
 extern char SubgraphClipDataDBDataNameSC;
 void BSFixedString_dtor(void *object);
@@ -9804,7 +9804,7 @@ void atexit_SubgraphClipDataDBDataNameSC() { BSFixedString_dtor(&SubgraphClipDat
 
 // @f4 0x142bfc0e0
 namespace ns_atexit_registerASubgraphAndOffsetDBData {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::registerASubgraphAndOffsetDBData'
 
 extern char IBSTCreator_BSAnimationDBData_vftable;
 extern void* registerASubgraphAndOffsetDBData;

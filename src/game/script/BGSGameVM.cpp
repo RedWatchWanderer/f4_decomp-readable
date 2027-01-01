@@ -16001,7 +16001,7 @@ template void BSTArray<BSTEventSink<GameScript::StatsEvent>*, BSTArrayHeapAlloca
 
 // @f4 0x141382c80  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_BSScript_BoundScript_BSTSmartPointerIntrusiveRefCount {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: BSTScatterTableKernel<BSTScatterTableTraits<unsigned int,BSTSmartPointer<BSScript::BoundScript,BSTSmartPointerIntrusi...
 
 void BSTScatterTableKernel_NoOpFunctor_BSScript_BoundScript_BSTSmartPointerIntrusiveRefCount()
 {
@@ -16010,7 +16010,7 @@ void BSTScatterTableKernel_NoOpFunctor_BSScript_BoundScript_BSTSmartPointerIntru
 
 // @f4 0x141382c90  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_PackageFragments {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: BSTScatterTableKernel<BSTScatterTableTraits<unsigned int,BSTSmartPointer<GameScript::FragmentSystem::PackageFragments...
 
 void BSTScatterTableKernel_NoOpFunctor_PackageFragments()
 {
@@ -16019,7 +16019,7 @@ void BSTScatterTableKernel_NoOpFunctor_PackageFragments()
 
 // @f4 0x141382ca0  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_PerkFragments {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: BSTScatterTableKernel<BSTScatterTableTraits<unsigned int,BSTSmartPointer<GameScript::FragmentSystem::PerkFragments,BS...
 
 void BSTScatterTableKernel_NoOpFunctor_PerkFragments()
 {
@@ -16028,7 +16028,7 @@ void BSTScatterTableKernel_NoOpFunctor_PerkFragments()
 
 // @f4 0x141382cb0  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_QuestFragments {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: BSTScatterTableKernel<BSTScatterTableTraits<unsigned int,BSTSmartPointer<GameScript::FragmentSystem::QuestFragments,B...
 
 void BSTScatterTableKernel_NoOpFunctor_QuestFragments()
 {
@@ -16037,7 +16037,7 @@ void BSTScatterTableKernel_NoOpFunctor_QuestFragments()
 
 // @f4 0x141382cc0  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_SceneFragments {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: BSTScatterTableKernel<BSTScatterTableTraits<unsigned int,BSTSmartPointer<GameScript::FragmentSystem::SceneFragments,B...
 
 void BSTScatterTableKernel_NoOpFunctor_SceneFragments()
 {
@@ -16046,7 +16046,7 @@ void BSTScatterTableKernel_NoOpFunctor_SceneFragments()
 
 // @f4 0x141382cd0  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_TerminalFragments {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: BSTScatterTableKernel<BSTScatterTableTraits<unsigned int,BSTSmartPointer<GameScript::FragmentSystem::TerminalFragment...
 
 void BSTScatterTableKernel_NoOpFunctor_TerminalFragments()
 {

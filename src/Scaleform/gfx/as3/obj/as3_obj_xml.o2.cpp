@@ -16023,7 +16023,7 @@ void Scaleform_GFx_AS3_Instances_fl_XML_AS3length(void*, unsigned* result)
 
 // @f4 0x1421768a0  Scaleform/gfx/as3/obj/as3_obj_xmllist.cpp:141
 namespace ns_Scaleform_GFx_AS3_Instances_fl_XMLList_AS3length {
-// Same code as 0x1422cfb80 (matched). Original name unknown.
+// Same code as 0x1422cfb80 (matched). Original: Scaleform::GFx::AS3::Instances::fl::XMLList::AS3length
 
 namespace Scaleform {
 namespace GFx {
@@ -20439,7 +20439,7 @@ void XML::AS3text(Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_XMLList*
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_XML_AS3text_SPtr
 
 // @f4 0x14217dc40  Scaleform/gfx/as3/obj/as3_obj_date.cpp:273
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: Scaleform::GFx::AS3::Instances::fl::Date::AS3toLocaleDateString
 void Scaleform_GFx_AS3_Instances_fl_Date_AS3toDateString();
 
 void Scaleform_GFx_AS3_Instances_fl_Date_AS3toLocaleDateString(void)
@@ -20449,7 +20449,7 @@ void Scaleform_GFx_AS3_Instances_fl_Date_AS3toLocaleDateString(void)
 }
 
 // @f4 0x14217dcd0  Scaleform/gfx/as3/obj/as3_obj_date.cpp:267
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: Scaleform::GFx::AS3::Instances::fl::Date::AS3toLocaleString
 void Scaleform_GFx_AS3_Instances_fl_Date_AS3toString();
 
 void Scaleform_GFx_AS3_Instances_fl_Date_AS3toLocaleString(void)
@@ -21120,7 +21120,7 @@ void Scaleform_GFx_AS3_Instances_fl_Date_AS3valueOf(const Record* self, unsigned
 }
 
 // @f4 0x14217f480  Scaleform/gfx/as3/obj/as3_obj_qname.cpp:81
-// Same code as 0x141654f60 (matched). Original name unknown.
+// Same code as 0x141654f60 (matched). Original: Scaleform::GFx::AS3::Instances::fl::QName::AS3valueOf
 
 void Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_QName_SetPtr(void*, void*);
 
@@ -21174,7 +21174,7 @@ void Scaleform_GFx_AS3_InstanceTraits_fl_String_AS3valueOf(void* ti, void* vm, V
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_String_AS3valueOf
 
 // @f4 0x14217f4f0  Scaleform/gfx/as3/obj/as3_obj_xml.cpp:4076
-// Same code as 0x141654f60 (matched). Original name unknown.
+// Same code as 0x141654f60 (matched). Original: Scaleform::GFx::AS3::Instances::fl::XML::AS3valueOf
 
 void Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_XML_SetPtr(void*, void*);
 
@@ -21184,7 +21184,7 @@ void Scaleform_GFx_AS3_Instances_fl_XML_AS3valueOf(void* apArg1, void* apArg2)
 }
 
 // @f4 0x14217f500  Scaleform/gfx/as3/obj/as3_obj_xmllist.cpp:176
-// Same code as 0x141654f60 (matched). Original name unknown.
+// Same code as 0x141654f60 (matched). Original: Scaleform::GFx::AS3::Instances::fl::XMLList::AS3valueOf
 
 void Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_XMLList_SetPtr(void*, void*);
 

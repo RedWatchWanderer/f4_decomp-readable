@@ -1901,7 +1901,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142be5540
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MovementPlannerAgentWarp {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MovementPlannerAgentWarp()
 {
@@ -1910,7 +1910,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MovementPla
 
 // @f4 0x142be5550
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MovementPlannerAgentWarp {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MovementPlannerAgentWarp()
 {
@@ -1919,7 +1919,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MovementPlan
 
 // @f4 0x142be5560
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MovementPlannerAgentWarp {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MovementPlannerAgentWarp()
 {
@@ -1928,7 +1928,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MovementPlannerAgent
 
 // @f4 0x142be5570
 namespace ns_atexit_IMovementSetWarp_TypeString {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'IMovementSetWarp::TypeString'
 
 extern char IMovementSetWarp_TypeString;
 void BSFixedString_dtor(void *object);
@@ -1937,7 +1937,7 @@ void atexit_IMovementSetWarp_TypeString() { BSFixedString_dtor(&IMovementSetWarp
 }   // namespace ns_atexit_IMovementSetWarp_TypeString
 
 // @f4 0x142be5580
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterMovementPathManagerAgentFailSafeWarp'
 
 extern char IBSTCreator_MovementAgent_vftable;
 extern void* autoRegisterMovementPathManagerAgentFailSafeWarp;
@@ -2067,7 +2067,7 @@ void DestroyINISetting_iWarpMaxPathFailureCount_Pathfinding()
 
 // @f4 0x142be5710
 namespace ns_atexit_MovementPlannerAgentWarp_QClassAgentType_typeString {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'MovementPlannerAgentWarp::QClassAgentType::typeString'
 
 extern char typeString_MovementPlannerAgentWarp;
 void BSFixedString_dtor(void *object);

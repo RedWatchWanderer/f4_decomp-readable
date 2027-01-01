@@ -2086,7 +2086,7 @@ void init_BGSLocAlias_Type()
 
 // @f4 0x142b6d460
 namespace ns_atexit_BGSLocAlias_Type {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSLocAlias::Type'
 
 extern char BGSLocAlias_Type;
 void BSFixedString_dtor(void *object);

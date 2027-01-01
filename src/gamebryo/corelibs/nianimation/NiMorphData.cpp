@@ -546,7 +546,7 @@ extern "C" void NiMorphData_ReplaceTargets(NiMorphData* self, void* aMorphTarget
 }   // namespace ns_NiMorphData_ReplaceTargets
 
 // @f4 0x141c40060  gamebryo/corelibs/nianimation/NiMorphData.cpp:166
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_NiMorphData::Create
 void NiMorphData_CreateObject();
 
 void CreateNS_NiMorphData_Create(void)

@@ -1844,7 +1844,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Fir
 
 // @f4 0x142bee6d0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_FirstPersonState {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_FirstPersonState()
 {
@@ -1853,7 +1853,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_FirstPerson
 
 // @f4 0x142bee6e0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_FirstPersonState {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_FirstPersonState()
 {
@@ -1862,7 +1862,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_FirstPersonS
 
 // @f4 0x142bee6f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_FirstPersonState {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *,BSResource::EntryDBTraits<BSMater...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_FirstPersonState()
 {
@@ -1871,7 +1871,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_FirstPersonState(
 
 // @f4 0x142bee700
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_FirstPersonState {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_FirstPersonState()
 {
@@ -1880,7 +1880,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_FirstPersonState(
 
 // @f4 0x142bee710
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_FirstPersonState {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_FirstPersonState()
 {
@@ -1889,7 +1889,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_FirstPersonSt
 
 // @f4 0x142bee720
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_FirstPersonState {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<B...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_FirstPersonState()
 {
@@ -1916,7 +1916,7 @@ void DestroyINISetting_fFirstPersonSittingAngleLimit_Camera()
 
 // @f4 0x142beebb0
 namespace ns_atexit_strPitchOffset {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::strPitchOffset'
 
 extern char strPitchOffset;
 void BSFixedString_dtor(void *object);

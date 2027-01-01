@@ -5991,7 +5991,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142b63e40
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESFurniture {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESFurniture()
 {
@@ -6000,7 +6000,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESFurnitur
 
 // @f4 0x142b63e50
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESFurniture {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESFurniture()
 {
@@ -6009,7 +6009,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESFu
 
 // @f4 0x142b63e60
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESFurniture {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESFurniture()
 {
@@ -6018,7 +6018,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESFurniture
 
 // @f4 0x142b63e70
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESFurniture {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESFurniture()
 {
@@ -6027,7 +6027,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESFurniture()
 
 // @f4 0x142b63e80
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESFurniture {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESFurniture()
 {
@@ -6036,7 +6036,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESFurniture()
 
 // @f4 0x142b63e90
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESFurniture {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESFurniture()
 {
@@ -6045,7 +6045,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESFurniture()
 
 // @f4 0x142b63ea0
 namespace ns_atexit_AllFurnitureContainersMap {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::AllFurnitureContainersMap'
 
 extern char AllFurnitureContainersMap_at_8;
 void BSTScatterTableBase_dtor_TESFurniture(void *object);
@@ -6055,7 +6055,7 @@ void atexit_AllFurnitureContainersMap() { BSTScatterTableBase_dtor_TESFurniture(
 
 // @f4 0x142b63eb0
 namespace ns_atexit_CantWaitKeyword_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CantWaitKeyword_DO'
 
 extern char CantWaitKeyword_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -6065,7 +6065,7 @@ void atexit_CantWaitKeyword_DO() { BGSDefaultObject_dtor(&CantWaitKeyword_DO); }
 
 // @f4 0x142b63ec0
 namespace ns_atexit_DetectWhileSleepingKeywordDO_SC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'DetectWhileSleepingKeywordDO_SC'
 
 extern char DetectWhileSleepingKeywordDO_SC;
 void BGSDefaultObject_dtor(void *object);
@@ -6075,7 +6075,7 @@ void atexit_DetectWhileSleepingKeywordDO_SC() { BGSDefaultObject_dtor(&DetectWhi
 
 // @f4 0x142b63ed0
 namespace ns_atexit_FurnitureAllowPerspectiveSwitchAfterSitting_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'FurnitureAllowPerspectiveSwitchAfterSitting_DO'
 
 extern char FurnitureAllowPerspectiveSwitchAfterSitting_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -6085,7 +6085,7 @@ void atexit_FurnitureAllowPerspectiveSwitchAfterSitting_DO() { BGSDefaultObject_
 
 // @f4 0x142b63ee0
 namespace ns_atexit_FurnitureFullAction {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::FurnitureFullAction'
 
 extern char FurnitureFullAction;
 void BGSDefaultObject_dtor(void *object);
@@ -6095,7 +6095,7 @@ void atexit_FurnitureFullAction() { BGSDefaultObject_dtor(&FurnitureFullAction);
 
 // @f4 0x142b63ef0
 namespace ns_atexit_FurnitureNoLongerFullAction {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::FurnitureNoLongerFullAction'
 
 extern char FurnitureNoLongerFullAction;
 void BGSDefaultObject_dtor(void *object);
@@ -6105,7 +6105,7 @@ void atexit_FurnitureNoLongerFullAction() { BGSDefaultObject_dtor(&FurnitureNoLo
 
 // @f4 0x142b63f00
 namespace ns_atexit_IgnoreWorkbenchData_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::IgnoreWorkbenchData_DO'
 
 extern char IgnoreWorkbenchData_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -6115,7 +6115,7 @@ void atexit_IgnoreWorkbenchData_DO() { BGSDefaultObject_dtor(&IgnoreWorkbenchDat
 
 // @f4 0x142b63f10
 namespace ns_atexit_IsSleepFurnitureKeyword_S {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::IsSleepFurnitureKeyword_S'
 
 extern char IsSleepFurnitureKeyword_S;
 void BGSDefaultObject_dtor(void *object);
@@ -6125,7 +6125,7 @@ void atexit_IsSleepFurnitureKeyword_S() { BGSDefaultObject_dtor(&IsSleepFurnitur
 
 // @f4 0x142b63f20
 namespace ns_atexit_KeywordCanUseThisFurnitureForCombatDO_SC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::KeywordCanUseThisFurnitureForCombatDO_SC'
 
 extern char KeywordCanUseThisFurnitureForCombatDO_SC;
 void BGSDefaultObject_dtor(void *object);
@@ -6134,7 +6134,7 @@ void atexit_KeywordCanUseThisFurnitureForCombatDO_SC() { BGSDefaultObject_dtor(&
 }   // namespace ns_atexit_KeywordCanUseThisFurnitureForCombatDO_SC
 
 // @f4 0x142b63f30
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::KeywordFurnitureThirdPersonOnlyDO_SC'
 
 extern char KeywordFurnitureThirdPersonOnlyDO_SC;
 void BGSDefaultObject_dtor(void *object);
@@ -6143,7 +6143,7 @@ void atexit_KeywordFurnitureThirdPersonOnlyDO_SC() { BGSDefaultObject_dtor(&Keyw
 
 // @f4 0x142b63f40
 namespace ns_atexit_KeywordPlayerShouldPathToFurnitureDO_SC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::KeywordPlayerShouldPathToFurnitureDO_SC'
 
 extern char KeywordPlayerShouldPathToFurnitureDO_SC;
 void BGSDefaultObject_dtor(void *object);
@@ -6153,7 +6153,7 @@ void atexit_KeywordPlayerShouldPathToFurnitureDO_SC() { BGSDefaultObject_dtor(&K
 
 // @f4 0x142b63f50
 namespace ns_atexit_LinkedWorkbenchContainer_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'LinkedWorkbenchContainer_DO'
 
 extern char LinkedWorkbenchContainer_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -6163,7 +6163,7 @@ void atexit_LinkedWorkbenchContainer_DO() { BGSDefaultObject_dtor(&LinkedWorkben
 
 // @f4 0x142b63f60
 namespace ns_atexit_WorkbenchChemlabKeyword_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'WorkbenchChemlabKeyword_DO'
 
 extern char WorkbenchChemlabKeyword_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -6173,7 +6173,7 @@ void atexit_WorkbenchChemlabKeyword_DO() { BGSDefaultObject_dtor(&WorkbenchCheml
 
 // @f4 0x142b63f70
 namespace ns_atexit_WorkbenchCookingKeyword_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'WorkbenchCookingKeyword_DO'
 
 extern char WorkbenchCookingKeyword_DO;
 void BGSDefaultObject_dtor(void *object);

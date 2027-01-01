@@ -5690,7 +5690,7 @@ void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptInternalVirtua
 
 // @f4 0x142c07a40
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BSScriptInternalVirtualMachine {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BSScriptInternalVirtualMachine;
 void BSFixedString_dtor(void *object);
@@ -5700,7 +5700,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BSScriptInternalVirtualMachine()
 
 // @f4 0x142c07a50
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BSScriptInternalVirtualMachine {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BSScriptInternalVirtualMachine;
 void BSFixedString_dtor(void *object);
@@ -5710,7 +5710,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BSScriptInternalVirtualMachine()
 
 // @f4 0x142c07a60
 namespace ns_atexit_BSScript_Internal_sOnInitEventNameC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Internal::(anonymous namespace)::sOnInitEventNameC'
 
 extern char sOnInitEventNameC;
 void BSFixedString_dtor(void *object);
@@ -5720,7 +5720,7 @@ void atexit_BSScript_Internal_sOnInitEventNameC() { BSFixedString_dtor(&sOnInitE
 
 // @f4 0x142c07a70
 namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BSScriptInternalVirtualMachine {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BSScriptInternalVirtualMachine;
 void BSFixedString_dtor(void *object);
@@ -5729,7 +5729,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_BSScriptInternalVirtualMachine() { 
 }   // namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BSScriptInternalVirtualMachine
 
 // @f4 0x142c07a80
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BSScriptInternalVirtualMachine;
 void BSFixedString_dtor(void *object);
@@ -5738,7 +5738,7 @@ void atexit_BSScript_Constants_sStateVarNameC_BSScriptInternalVirtualMachine() {
 
 // @f4 0x142c07a90
 namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptInternalVirtualMachine {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BSScriptInternalVirtualMachine;
 void BSFixedString_dtor(void *object);

@@ -13341,7 +13341,7 @@ void init_bhkConvert_vHk2BSScaleSC_BGSLocation()
 
 // @f4 0x142b68240
 namespace ns_atexit_BGSLocation_EnableParentMap {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSLocation::EnableParentMap'
 
 extern char BGSLocation_EnableParentMap_at_8;
 void BSTScatterTableBase_dtor_EnableParentData(void *object);
@@ -13367,7 +13367,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142b682b0
 namespace ns_atexit_BGSLocation_InitDisableMap {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSLocation::InitDisableMap'
 
 extern char BGSLocation_InitDisableMap_at_8;
 void BSTScatterTableBase_dtor_uint_bool(void *object);
@@ -13377,7 +13377,7 @@ void atexit_BGSLocation_InitDisableMap() { BSTScatterTableBase_dtor_uint_bool(&B
 
 // @f4 0x142b682c0
 namespace ns_atexit_BGSLocation_LocLinkMap {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSLocation::LocLinkMap'
 
 extern char BGSLocation_LocLinkMap_at_8;
 void BSTScatterTableBase_dtor_BSTArray_BSTTuple(void *object);
@@ -13387,7 +13387,7 @@ void atexit_BGSLocation_LocLinkMap() { BSTScatterTableBase_dtor_BSTArray_BSTTupl
 
 // @f4 0x142b682d0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSLocation {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSLocation()
 {
@@ -13396,7 +13396,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSLocation
 
 // @f4 0x142b682e0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSLocation {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSLocation()
 {
@@ -13405,7 +13405,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSLo
 
 // @f4 0x142b682f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSLocation {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSLocation()
 {
@@ -13414,7 +13414,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSLocation(
 
 // @f4 0x142b68300
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSLocation {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSLocation()
 {
@@ -13423,7 +13423,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSLocation()
 
 // @f4 0x142b68310
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSLocation {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSLocation()
 {
@@ -13431,7 +13431,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSLocation()
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSLocation
 
 // @f4 0x142b68320
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSLocation()
 {
@@ -13439,7 +13439,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSLocation()
 
 // @f4 0x142b68330
 namespace ns_atexit_BGSLocation_MetaDataMap {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSLocation::MetaDataMap'
 
 extern char BGSLocation_MetaDataMap_at_8;
 void BSTScatterTableBase_dtor_SpecialRefMetaData(void *object);
@@ -13449,7 +13449,7 @@ void atexit_BGSLocation_MetaDataMap() { BSTScatterTableBase_dtor_SpecialRefMetaD
 
 // @f4 0x142b68340
 namespace ns_atexit_BGSLocation_PluginLocData {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSLocation::PluginLocData'
 
 extern char BGSLocation_PluginLocData_at_8;
 void BSTScatterTableBase_dtor_BSTScatterTableTraits_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_uint(void *object);
@@ -13459,7 +13459,7 @@ void atexit_BGSLocation_PluginLocData() { BSTScatterTableBase_dtor_BSTScatterTab
 
 // @f4 0x142b68350
 namespace ns_atexit_BossLocRefTypeList {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::BossLocRefTypeList'
 
 extern char BossLocRefTypeList;
 void BGSDefaultObject_dtor(void *object);
@@ -13537,7 +13537,7 @@ void atexit_LocationLinked_anonymous_namespace_QEventSource_evtSource() {
 
 // @f4 0x142b68540
 namespace ns_atexit_BSTSingletonImplicit_instance_BGSStoryEventManager {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSTSingletonImplicit<BGSStoryEventManager>::QInstance::instance'
 
 extern char BSTSingletonImplicit_BGSStoryEventManager_QInstance_instance;
 void BGSStoryEventManager_dtor(void *object);

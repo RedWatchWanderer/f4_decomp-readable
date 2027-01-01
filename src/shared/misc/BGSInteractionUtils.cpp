@@ -6211,7 +6211,7 @@ void ReleaseObjectHandleTable()
 
 // @f4 0x142b59420
 namespace ns_atexit_CutNavmeshWhenLandedKeywordDO_SC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::CutNavmeshWhenLandedKeywordDO_SC'
 
 extern char CutNavmeshWhenLandedKeywordDO_SC;
 void BGSDefaultObject_dtor(void *object);
@@ -6221,7 +6221,7 @@ void atexit_CutNavmeshWhenLandedKeywordDO_SC() { BGSDefaultObject_dtor(&CutNavme
 
 // @f4 0x142b59430
 namespace ns_atexit_FurnitureAllowEnterThroughGeometryDO_SC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::FurnitureAllowEnterThroughGeometryDO_SC'
 
 extern char FurnitureAllowEnterThroughGeometryDO_SC;
 void BGSDefaultObject_dtor(void *object);
@@ -6230,7 +6230,7 @@ void atexit_FurnitureAllowEnterThroughGeometryDO_SC() { BGSDefaultObject_dtor(&F
 }   // namespace ns_atexit_FurnitureAllowEnterThroughGeometryDO_SC
 
 // @f4 0x142b59440
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::FurnitureAllowExitThroughGeometryDO_SC'
 
 extern char FurnitureAllowExitThroughGeometryDO_SC;
 void BGSDefaultObject_dtor(void *object);
@@ -6239,7 +6239,7 @@ void atexit_FurnitureAllowExitThroughGeometryDO_SC() { BGSDefaultObject_dtor(&Fu
 
 // @f4 0x142b59450
 namespace ns_atexit_GunnerSeatKeywordDO_SC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::GunnerSeatKeywordDO_SC'
 
 extern char GunnerSeatKeywordDO_SC;
 void BGSDefaultObject_dtor(void *object);
@@ -6249,7 +6249,7 @@ void atexit_GunnerSeatKeywordDO_SC() { BGSDefaultObject_dtor(&GunnerSeatKeywordD
 
 // @f4 0x142b59460
 namespace ns_atexit_PassengerMountKeywordDO_SC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::PassengerMountKeywordDO_SC'
 
 extern char PassengerMountKeywordDO_SC;
 void BGSDefaultObject_dtor(void *object);
@@ -6259,7 +6259,7 @@ void atexit_PassengerMountKeywordDO_SC() { BGSDefaultObject_dtor(&PassengerMount
 
 // @f4 0x142b59470
 namespace ns_atexit_PassengerSeatKeywordDO_SC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::PassengerSeatKeywordDO_SC'
 
 extern char PassengerSeatKeywordDO_SC;
 void BGSDefaultObject_dtor(void *object);
@@ -6268,7 +6268,7 @@ void atexit_PassengerSeatKeywordDO_SC() { BGSDefaultObject_dtor(&PassengerSeatKe
 }   // namespace ns_atexit_PassengerSeatKeywordDO_SC
 
 // @f4 0x142b59480
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::StayInFurnitureOnDeathKeywordDO_SC'
 
 extern char StayInFurnitureOnDeathKeywordDO_SC;
 void BGSDefaultObject_dtor(void *object);
@@ -6277,7 +6277,7 @@ void atexit_StayInFurnitureOnDeathKeywordDO_SC() { BGSDefaultObject_dtor(&StayIn
 
 // @f4 0x142b59490
 namespace ns_atexit_VehicleLinkedRefKeywordDO_SC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::VehicleLinkedRefKeywordDO_SC'
 
 extern char VehicleLinkedRefKeywordDO_SC;
 void BGSDefaultObject_dtor(void *object);

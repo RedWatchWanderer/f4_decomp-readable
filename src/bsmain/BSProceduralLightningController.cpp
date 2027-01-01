@@ -1589,7 +1589,7 @@ void BSProceduralLightningController::SetTasklet(BSProceduralLightningTasklet* a
 }   // namespace ns_BSProceduralLightningController_SetTasklet
 
 // @f4 0x141cf6660  bsmain/BSProceduralLightningController.cpp:544
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_BSProceduralLightningController::Create
 void BSProceduralLightningController_CreateObject();
 
 void CreateNS_BSProceduralLightningController_Create(void)
@@ -2249,7 +2249,7 @@ void init_BSProceduralLightningController_ms_RTTI()
 
 // @f4 0x142bfebd0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSProceduralLightningController {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<B...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSProceduralLightningController()
 {

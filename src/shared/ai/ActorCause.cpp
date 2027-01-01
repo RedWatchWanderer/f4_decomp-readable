@@ -1585,7 +1585,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bb7f40
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorCause {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorCause()
 {
@@ -1593,7 +1593,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorCause(
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorCause
 
 // @f4 0x142bb7f50
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActorCause()
 {
@@ -1601,7 +1601,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActorCause()
 
 // @f4 0x142bb7f60
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ActorCause {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ActorCause()
 {
@@ -1637,7 +1637,7 @@ void atexit_kCauseList()
 
 // @f4 0x142bb7fd0
 namespace ns_atexit_kCauseLock {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::kCauseLock'
 
 void atexit_kCauseLock()
 {

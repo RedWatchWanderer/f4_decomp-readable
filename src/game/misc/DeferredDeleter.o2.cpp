@@ -3259,7 +3259,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bd9610
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DeferredDeleter {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DeferredDeleter()
 {
@@ -3268,7 +3268,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DeferredDel
 
 // @f4 0x142bd9620
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_DeferredDeleter {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_DeferredDeleter()
 {
@@ -3277,7 +3277,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Defer
 
 // @f4 0x142bd9630
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DeferredDeleter {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DeferredDeleter()
 {
@@ -3286,7 +3286,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DeferredDele
 
 // @f4 0x142bd9640
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_DeferredDeleter {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_DeferredDeleter()
 {
@@ -3295,7 +3295,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_DeferredDeleter()
 
 // @f4 0x142bd9650
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_DeferredDeleter {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_DeferredDeleter()
 {
@@ -3304,7 +3304,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_DeferredDelete
 
 // @f4 0x142bd9660
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_DeferredDeleter {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_DeferredDeleter()
 {

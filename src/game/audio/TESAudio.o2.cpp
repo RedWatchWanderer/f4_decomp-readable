@@ -2979,7 +2979,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bd6580
 namespace ns_atexit_TESAudio_DuckingMgmt_InstancedIni_IILookupMap {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'TESAudio::DuckingMgmt::InstancedIni::IILookupMap'
 
 extern char TESAudio_DuckingMgmt_InstancedIni_IILookupMap_at_8;
 void BSTScatterTableBase_dtor_DuckingMgmt(void *object);
@@ -2989,7 +2989,7 @@ void atexit_TESAudio_DuckingMgmt_InstancedIni_IILookupMap() { BSTScatterTableBas
 
 // @f4 0x142bd6590
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESAudio {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESAudio()
 {
@@ -2998,7 +2998,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESAudio()
 
 // @f4 0x142bd65a0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESAudio {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESAudio()
 {
@@ -3007,7 +3007,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESAu
 
 // @f4 0x142bd65b0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESAudio {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESAudio()
 {
@@ -3016,7 +3016,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESAudio()
 
 // @f4 0x142bd65c0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESAudio {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESAudio()
 {
@@ -3025,7 +3025,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESAudio()
 
 // @f4 0x142bd65d0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESAudio {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESAudio()
 {
@@ -3034,7 +3034,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESAudio()
 
 // @f4 0x142bd65e0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESAudio {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESAudio()
 {
@@ -3057,7 +3057,7 @@ void atexit_AcousticChildMarkerMap()
 
 // @f4 0x142bd6620
 namespace ns_atexit_TESAudio_DuckingMgmt_ActiveDuckingTypes {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'TESAudio::DuckingMgmt::ActiveDuckingTypes'
 
 extern char TESAudio_DuckingMgmt_ActiveDuckingTypes_at_8;
 void BSTScatterTableBase_dtor_CategoryDuckingType(void *object);
@@ -3067,7 +3067,7 @@ void atexit_TESAudio_DuckingMgmt_ActiveDuckingTypes() { BSTScatterTableBase_dtor
 
 // @f4 0x142bd6630
 namespace ns_atexit_MenuModeHandler_AudioIgnoresMenu {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::MenuModeHandler::AudioIgnoresMenu'
 
 extern char MenuModeHandler_AudioIgnoresMenu_at_8;
 void BSTScatterTableBase_dtor_BSFixedString_BSTSetKeyValuePolicy(void *object);
@@ -3153,7 +3153,7 @@ void atexit_AudioVolumeSettings()
 
 // @f4 0x142bd67c0
 namespace ns_atexit_CatPrefApplier {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::CatPrefApplier'
 
 extern char BSTEventSink_vftable_BGSSoundCategoryUtils;
 extern void* CatPrefApplier;
@@ -3166,7 +3166,7 @@ void atexit_CatPrefApplier()
 
 // @f4 0x142bd67d0
 namespace ns_atexit_CellSpaceListener {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::CellSpaceListener'
 
 extern char BSTEventSink_BGSActorCellEvent_vftable;
 extern void* CellSpaceListener;
@@ -3179,7 +3179,7 @@ void atexit_CellSpaceListener()
 
 // @f4 0x142bd67e0
 namespace ns_atexit_CurrentRegionSounds {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::CurrentRegionSounds'
 
 extern char CurrentRegionSounds_at_8;
 void BSTScatterTableBase_dtor_uint_BSSoundHandle(void *object);
@@ -3189,7 +3189,7 @@ void atexit_CurrentRegionSounds() { BSTScatterTableBase_dtor_uint_BSSoundHandle(
 
 // @f4 0x142bd67f0
 namespace ns_atexit_TESAudio_DuckingMgmt_DialogueAttenSettings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'TESAudio::DuckingMgmt::DialogueAttenSettings'
 
 extern char TESAudio_DuckingMgmt_DialogueAttenSettings;
 void TESAudio_DuckingMgmt_DuckingAttenSettings_dtor(void *object);
@@ -3199,7 +3199,7 @@ void atexit_TESAudio_DuckingMgmt_DialogueAttenSettings() { TESAudio_DuckingMgmt_
 
 // @f4 0x142bd6800
 namespace ns_atexit_TESAudio_DuckingMgmt_HighlightAttenSettings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'TESAudio::DuckingMgmt::HighlightAttenSettings'
 
 extern char TESAudio_DuckingMgmt_HighlightAttenSettings;
 void TESAudio_DuckingMgmt_DuckingAttenSettings_dtor(void *object);
@@ -3209,7 +3209,7 @@ void atexit_TESAudio_DuckingMgmt_HighlightAttenSettings() { TESAudio_DuckingMgmt
 
 // @f4 0x142bd6810
 namespace ns_atexit_HighlightSpeech {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::HighlightSpeech'
 
 extern char BSISoundCategory_vftable;
 extern void* HighlightSpeech;
@@ -3222,7 +3222,7 @@ void atexit_HighlightSpeech()
 
 // @f4 0x142bd6820
 namespace ns_atexit_TESAudio_DuckingMgmt_HolotapeAttenSettings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'TESAudio::DuckingMgmt::HolotapeAttenSettings'
 
 extern char TESAudio_DuckingMgmt_HolotapeAttenSettings;
 void TESAudio_DuckingMgmt_DuckingAttenSettings_dtor(void *object);
@@ -3232,7 +3232,7 @@ void atexit_TESAudio_DuckingMgmt_HolotapeAttenSettings() { TESAudio_DuckingMgmt_
 
 // @f4 0x142bd6830
 namespace ns_atexit_InitialLoadListener {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::InitialLoadListener'
 
 extern char BSTEventSink_MainStatus_StageEvent_vftable;
 extern void* InitialLoadListener;
@@ -3245,7 +3245,7 @@ void atexit_InitialLoadListener()
 
 // @f4 0x142bd6840
 namespace ns_atexit_TESAudio_DuckingMgmt_InterestingAttenSettings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'TESAudio::DuckingMgmt::InterestingAttenSettings'
 
 extern char TESAudio_DuckingMgmt_InterestingAttenSettings;
 void TESAudio_DuckingMgmt_DuckingAttenSettings_dtor(void *object);
@@ -3255,7 +3255,7 @@ void atexit_TESAudio_DuckingMgmt_InterestingAttenSettings() { TESAudio_DuckingMg
 
 // @f4 0x142bd6850
 namespace ns_atexit_MenuModeHandler_MenuListener {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::MenuModeHandler::MenuListener'
 
 extern char BSTEventSink_MenuModeCounterChangedEvent_vftable;
 extern void* MenuModeHandler_MenuListener;
@@ -3268,7 +3268,7 @@ void atexit_MenuModeHandler_MenuListener()
 
 // @f4 0x142bd6860
 namespace ns_atexit_NonHighlightSpeech {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::NonHighlightSpeech'
 
 extern char BSISoundCategory_vftable;
 extern void* NonHighlightSpeech;
@@ -3308,7 +3308,7 @@ void atexit_PlayerOPMMgr_OPMArray()
 
 // @f4 0x142bd68d0
 namespace ns_atexit_MenuModeHandler_PausableUICats {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::MenuModeHandler::PausableUICats'
 
 extern char MenuModeHandler_PausableUICats_at_8;
 void BSTScatterTableBase_dtor_BGSSoundCategory_BSTSetKeyValuePolicy(void *object);
@@ -3318,7 +3318,7 @@ void atexit_MenuModeHandler_PausableUICats() { BSTScatterTableBase_dtor_BGSSound
 
 // @f4 0x142bd68e0
 namespace ns_atexit_MenuModeHandler_PausesRadio {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::MenuModeHandler::PausesRadio'
 
 extern char MenuModeHandler_PausesRadio_at_8;
 void BSTScatterTableBase_dtor_BSFixedString_BSTSetKeyValuePolicy(void *object);
@@ -3328,7 +3328,7 @@ void atexit_MenuModeHandler_PausesRadio() { BSTScatterTableBase_dtor_BSFixedStri
 
 // @f4 0x142bd68f0
 namespace ns_atexit_MenuModeHandler_PlayerIgnoresMenu {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::MenuModeHandler::PlayerIgnoresMenu'
 
 extern char MenuModeHandler_PlayerIgnoresMenu_at_8;
 void BSTScatterTableBase_dtor_BSFixedString_BSTSetKeyValuePolicy(void *object);
@@ -3379,7 +3379,7 @@ void atexit_TESAudio_SnapQueue()
 
 // @f4 0x142bd6990
 namespace ns_atexit_TESAudio_SnapTransitionM {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'TESAudio::(anonymous namespace)::SnapTransitionM'
 
 extern char lambda_b8533e12_operator_call_data;
 void BSTScatterTableBase_dtor_SnapTransitionData(void *object);
@@ -3458,7 +3458,7 @@ void atexit_TESAudio_VoiceCategoryMgmt_SpeakingA()
 
 // @f4 0x142bd6a60
 namespace ns_atexit_PlayerOPMMgr_TheHotloadRefresher {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::PlayerOPMMgr::TheHotloadRefresher'
 
 extern char BSTEventSink_BGSHotloadCompletedEvent_vftable;
 extern void* PlayerOPMMgr_TheHotloadRefresher;

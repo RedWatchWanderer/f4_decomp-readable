@@ -639,7 +639,7 @@ void InitializeMachineTypeFixedString()
 
 // @f4 0x142bfd130
 namespace ns_atexit_BSCompanionAutodiscover_IS_BUSY_KEY {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSCompanionAutodiscover::IS_BUSY_KEY'
 
 extern char BSCompanionAutodiscover_IS_BUSY_KEY;
 void BSFixedString_dtor(void *object);
@@ -648,7 +648,7 @@ void atexit_BSCompanionAutodiscover_IS_BUSY_KEY() { BSFixedString_dtor(&BSCompan
 }   // namespace ns_atexit_BSCompanionAutodiscover_IS_BUSY_KEY
 
 // @f4 0x142bfd140
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSCompanionAutodiscover::MACHINE_TYPE_KEY'
 
 extern char BSCompanionAutodiscover_MACHINE_TYPE_KEY;
 void BSFixedString_dtor(void *object);

@@ -245,7 +245,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
 }
 
 // @f4 0x142bf7bc0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BGSGameScriptUtils;
 void BSFixedString_dtor(void *object);
@@ -254,7 +254,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BGSGameScriptUtils() { BSFixedSt
 
 // @f4 0x142bf7bd0
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSGameScriptUtils {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BGSGameScriptUtils;
 void BSFixedString_dtor(void *object);
@@ -263,7 +263,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSGameScriptUtils() { BSFixedSt
 }   // namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSGameScriptUtils
 
 // @f4 0x142bf7be0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'GameScript::(anonymous namespace)::sNoneObjNameC'
 
 extern char sNoneObjNameC;
 void BSFixedString_dtor(void *object);
@@ -272,7 +272,7 @@ void atexit_GameScript_sNoneObjNameC() { BSFixedString_dtor(&sNoneObjNameC); }
 
 // @f4 0x142bf7bf0
 namespace ns_atexit_GameScript_sOnStoryActivateActorEventNameC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'GameScript::sOnStoryActivateActorEventNameC'
 
 extern char sOnStoryActivateActorEventNameC;
 void BSFixedString_dtor(void *object);
@@ -281,7 +281,7 @@ void atexit_GameScript_sOnStoryActivateActorEventNameC() { BSFixedString_dtor(&s
 }   // namespace ns_atexit_GameScript_sOnStoryActivateActorEventNameC
 
 // @f4 0x142bf7c00
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'GameScript::sOnStoryActorAttachEventNameC'
 
 extern char sOnStoryActorAttachEventNameC;
 void BSFixedString_dtor(void *object);
@@ -290,7 +290,7 @@ void atexit_GameScript_sOnStoryActorAttachEventNameC() { BSFixedString_dtor(&sOn
 
 // @f4 0x142bf7c10
 namespace ns_atexit_GameScript_sOnStoryAddToPlayerEventNameC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'GameScript::sOnStoryAddToPlayerEventNameC'
 
 extern char sOnStoryAddToPlayerEventNameC;
 void BSFixedString_dtor(void *object);
@@ -299,7 +299,7 @@ void atexit_GameScript_sOnStoryAddToPlayerEventNameC() { BSFixedString_dtor(&sOn
 }   // namespace ns_atexit_GameScript_sOnStoryAddToPlayerEventNameC
 
 // @f4 0x142bf7c20
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'GameScript::sOnStoryArrestEventNameC'
 
 extern char sOnStoryArrestEventNameC;
 void BSFixedString_dtor(void *object);
@@ -308,7 +308,7 @@ void atexit_GameScript_sOnStoryArrestEventNameC() { BSFixedString_dtor(&sOnStory
 
 // @f4 0x142bf7c30
 namespace ns_atexit_GameScript_sOnStoryAssaultActorEventNameC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'GameScript::sOnStoryAssaultActorEventNameC'
 
 extern char sOnStoryAssaultActorEventNameC;
 void BSFixedString_dtor(void *object);
@@ -317,7 +317,7 @@ void atexit_GameScript_sOnStoryAssaultActorEventNameC() { BSFixedString_dtor(&sO
 }   // namespace ns_atexit_GameScript_sOnStoryAssaultActorEventNameC
 
 // @f4 0x142bf7c40
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'GameScript::sOnStoryAttractionObjectEventNameC'
 
 extern char sOnStoryAttractionObjectEventNameC;
 void BSFixedString_dtor(void *object);
@@ -326,7 +326,7 @@ void atexit_GameScript_sOnStoryAttractionObjectEventNameC() { BSFixedString_dtor
 
 // @f4 0x142bf7c50
 namespace ns_atexit_GameScript_sOnStoryBribeNPCEventNameC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'GameScript::sOnStoryBribeNPCEventNameC'
 
 extern char sOnStoryBribeNPCEventNameC;
 void BSFixedString_dtor(void *object);
@@ -335,7 +335,7 @@ void atexit_GameScript_sOnStoryBribeNPCEventNameC() { BSFixedString_dtor(&sOnSto
 }   // namespace ns_atexit_GameScript_sOnStoryBribeNPCEventNameC
 
 // @f4 0x142bf7c60
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'GameScript::sOnStoryCastMagicEventNameC'
 
 extern char sOnStoryCastMagicEventNameC;
 void BSFixedString_dtor(void *object);
@@ -344,7 +344,7 @@ void atexit_GameScript_sOnStoryCastMagicEventNameC() { BSFixedString_dtor(&sOnSt
 
 // @f4 0x142bf7c70
 namespace ns_atexit_GameScript_sOnStoryChangeLocationEventNameC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'GameScript::sOnStoryChangeLocationEventNameC'
 
 extern char sOnStoryChangeLocationEventNameC;
 void BSFixedString_dtor(void *object);
@@ -353,7 +353,7 @@ void atexit_GameScript_sOnStoryChangeLocationEventNameC() { BSFixedString_dtor(&
 }   // namespace ns_atexit_GameScript_sOnStoryChangeLocationEventNameC
 
 // @f4 0x142bf7c80
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'GameScript::sOnStoryClearLocationEventNameC'
 
 extern char sOnStoryClearLocationEventNameC;
 void BSFixedString_dtor(void *object);
@@ -362,7 +362,7 @@ void atexit_GameScript_sOnStoryClearLocationEventNameC() { BSFixedString_dtor(&s
 
 // @f4 0x142bf7c90
 namespace ns_atexit_GameScript_sOnStoryCraftItemEventNameC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'GameScript::sOnStoryCraftItemEventNameC'
 
 extern char sOnStoryCraftItemEventNameC;
 void BSFixedString_dtor(void *object);
@@ -371,7 +371,7 @@ void atexit_GameScript_sOnStoryCraftItemEventNameC() { BSFixedString_dtor(&sOnSt
 }   // namespace ns_atexit_GameScript_sOnStoryCraftItemEventNameC
 
 // @f4 0x142bf7ca0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'GameScript::sOnStoryCrimeGoldEventNameC'
 
 extern char sOnStoryCrimeGoldEventNameC;
 void BSFixedString_dtor(void *object);
@@ -380,7 +380,7 @@ void atexit_GameScript_sOnStoryCrimeGoldEventNameC() { BSFixedString_dtor(&sOnSt
 
 // @f4 0x142bf7cb0
 namespace ns_atexit_GameScript_sOnStoryCureEventNameC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'GameScript::sOnStoryCureEventNameC'
 
 extern char sOnStoryCureEventNameC;
 void BSFixedString_dtor(void *object);
@@ -389,7 +389,7 @@ void atexit_GameScript_sOnStoryCureEventNameC() { BSFixedString_dtor(&sOnStoryCu
 }   // namespace ns_atexit_GameScript_sOnStoryCureEventNameC
 
 // @f4 0x142bf7cc0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'GameScript::sOnStoryDialogueEventNameC'
 
 extern char sOnStoryDialogueEventNameC;
 void BSFixedString_dtor(void *object);
@@ -398,7 +398,7 @@ void atexit_GameScript_sOnStoryDialogueEventNameC() { BSFixedString_dtor(&sOnSto
 
 // @f4 0x142bf7cd0
 namespace ns_atexit_GameScript_sOnStoryDiscoverDeadBodyEventNameC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'GameScript::sOnStoryDiscoverDeadBodyEventNameC'
 
 extern char sOnStoryDiscoverDeadBodyEventNameC;
 void BSFixedString_dtor(void *object);
@@ -407,7 +407,7 @@ void atexit_GameScript_sOnStoryDiscoverDeadBodyEventNameC() { BSFixedString_dtor
 }   // namespace ns_atexit_GameScript_sOnStoryDiscoverDeadBodyEventNameC
 
 // @f4 0x142bf7ce0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'GameScript::sOnStoryEscapeJailEventNameC'
 
 extern char sOnStoryEscapeJailEventNameC;
 void BSFixedString_dtor(void *object);
@@ -416,7 +416,7 @@ void atexit_GameScript_sOnStoryEscapeJailEventNameC() { BSFixedString_dtor(&sOnS
 
 // @f4 0x142bf7cf0
 namespace ns_atexit_GameScript_sOnStoryFlatterNPCEventNameC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'GameScript::sOnStoryFlatterNPCEventNameC'
 
 extern char sOnStoryFlatterNPCEventNameC;
 void BSFixedString_dtor(void *object);
@@ -425,7 +425,7 @@ void atexit_GameScript_sOnStoryFlatterNPCEventNameC() { BSFixedString_dtor(&sOnS
 }   // namespace ns_atexit_GameScript_sOnStoryFlatterNPCEventNameC
 
 // @f4 0x142bf7d00
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'GameScript::sOnStoryHackTerminalEventNameC'
 
 extern char sOnStoryHackTerminalEventNameC;
 void BSFixedString_dtor(void *object);
@@ -434,7 +434,7 @@ void atexit_GameScript_sOnStoryHackTerminalEventNameC() { BSFixedString_dtor(&sO
 
 // @f4 0x142bf7d10
 namespace ns_atexit_GameScript_sOnStoryHelloEventNameC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'GameScript::sOnStoryHelloEventNameC'
 
 extern char sOnStoryHelloEventNameC;
 void BSFixedString_dtor(void *object);
@@ -443,7 +443,7 @@ void atexit_GameScript_sOnStoryHelloEventNameC() { BSFixedString_dtor(&sOnStoryH
 }   // namespace ns_atexit_GameScript_sOnStoryHelloEventNameC
 
 // @f4 0x142bf7d20
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'GameScript::sOnStoryIncreaseLevelEventNameC'
 
 extern char sOnStoryIncreaseLevelEventNameC;
 void BSFixedString_dtor(void *object);

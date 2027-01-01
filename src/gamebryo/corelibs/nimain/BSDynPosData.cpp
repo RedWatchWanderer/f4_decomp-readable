@@ -48,7 +48,7 @@ void init_BSDynPosData_ms_RTTI()
 
 // @f4 0x142bfe0d0
 namespace ns_atexit_BSDynPosData_TagS {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSDynPosData::TagS'
 
 extern char BSDynPosData_TagS;
 void BSFixedString_dtor(void *object);

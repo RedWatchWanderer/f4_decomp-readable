@@ -7718,7 +7718,7 @@ void init_BSConnectPoint_Parents_ms_RTTI()
 
 // @f4 0x142bff9b0
 namespace ns_atexit_BSConnectPoint_ChildOrigin_TagS {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSConnectPoint::ChildOrigin::TagS'
 
 extern char BSConnectPoint_ChildOrigin_TagS;
 void BSFixedString_dtor(void *object);
@@ -7727,7 +7727,7 @@ void atexit_BSConnectPoint_ChildOrigin_TagS() { BSFixedString_dtor(&BSConnectPoi
 }   // namespace ns_atexit_BSConnectPoint_ChildOrigin_TagS
 
 // @f4 0x142bff9c0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSConnectPoint::Children::TagS'
 
 extern char BSConnectPoint_Children_TagS;
 void BSFixedString_dtor(void *object);
@@ -7736,7 +7736,7 @@ void atexit_BSConnectPoint_Children_TagS() { BSFixedString_dtor(&BSConnectPoint_
 
 // @f4 0x142bff9d0
 namespace ns_atexit_BSConnectPoint_Parents_TagS {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSConnectPoint::Parents::TagS'
 
 extern char BSConnectPoint_Parents_TagS;
 void BSFixedString_dtor(void *object);

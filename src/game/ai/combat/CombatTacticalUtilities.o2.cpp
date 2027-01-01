@@ -4175,7 +4175,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Com
 
 // @f4 0x142bc5e20
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatTacticalUtilities {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatTacticalUtilities()
 {
@@ -4184,7 +4184,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatTacti
 
 // @f4 0x142bc5e30
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatTacticalUtilities {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatTacticalUtilities()
 {
@@ -4193,7 +4193,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatTactic
 
 // @f4 0x142bc5e40
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatTacticalUtilities {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatTacticalUtilities()
 {
@@ -4202,7 +4202,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatTacticalUtilit
 
 // @f4 0x142bc5e50
 namespace ns_atexit_CombatSuppressiveFireBehaviorKey {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatSuppressiveFireBehaviorKey'
 
 extern char CombatSuppressiveFireBehaviorKey;
 void CombatBlackboardMemberBase_dtor(void *object);
@@ -4212,7 +4212,7 @@ void atexit_CombatSuppressiveFireBehaviorKey() { CombatBlackboardMemberBase_dtor
 
 // @f4 0x142bc5e60
 namespace ns_atexit_registerCombatSuppressiveFireBehavior {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::registerCombatSuppressiveFireBehavior'
 
 extern char IBSTCreator_CombatObjectBase_vftable;
 extern void* registerCombatSuppressiveFireBehavior;

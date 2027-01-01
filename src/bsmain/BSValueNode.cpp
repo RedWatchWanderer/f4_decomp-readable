@@ -758,7 +758,7 @@ void BSValueNode::UpdateWorldData(NiUpdateData* apData)
 
 // @f4 0x141cae700  bsmain/BSValueNode.cpp:187
 namespace ns_CreateNS_BSValueNode_Create {
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_BSValueNode::Create
 void BSValueNode_CreateObject();
 
 void CreateNS_BSValueNode_Create(void)
@@ -1150,7 +1150,7 @@ void init_BSValueNode_ms_RTTI()
 
 // @f4 0x142bfe4f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSValueNode {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSValueNode()
 {

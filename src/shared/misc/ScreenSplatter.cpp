@@ -582,7 +582,7 @@ void init_ScreenSplatter_spTextures()
 
 // @f4 0x142b5b2a0
 namespace ns_atexit_BSSplatterExtraData_sTag {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSSplatterExtraData::sTag'
 
 extern char BSSplatterExtraData_sTag;
 void BSFixedString_dtor(void *object);

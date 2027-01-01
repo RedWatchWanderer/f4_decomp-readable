@@ -613,7 +613,7 @@ void hknpActionManagerEx::onBodyDestroyed(hknpWorld* world, hknpBodyId bodyId)
 }   // namespace ns_hknpActionManagerEx_onBodyDestroyed
 
 // @f4 0x1414d5950  Havok/physics/physics/extensions/actions/hknpActionManager.cpp:172
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: (anonymous namespace)::hknpActionManagerEx::onWorldDestroyed
 void hknpActionManagerEx_unsubscribeFromWorld();
 
 void hknpActionManagerEx_onWorldDestroyed(void)

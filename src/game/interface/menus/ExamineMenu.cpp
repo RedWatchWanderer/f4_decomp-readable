@@ -182,7 +182,7 @@ void ExamineMenu_VirtualKeyboardDone(char* apData, char* apEnteredText)
 }   // namespace ns_ExamineMenu_VirtualKeyboardDone
 
 // @f4 0x140b19a70  game/interface/menus/ExamineMenu.cpp:846
-// Same code as 0x1414d8440 (matched). Original name unknown.
+// Same code as 0x1414d8440 (matched). Original: ExamineMenu::VirtualKeyboardUserCancelled
 
 void ExamineMenu_OnVirtualKeyboardCancel(void* apThis);
 
@@ -14971,7 +14971,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bcc070
 namespace ns_atexit_InputRepeatHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::InputRepeatHandler'
 
 extern char BSInputEventUser_vftable;
 extern void* InputRepeatHandler;

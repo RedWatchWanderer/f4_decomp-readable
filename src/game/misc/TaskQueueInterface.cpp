@@ -8856,7 +8856,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bdc750
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TaskQueueInterface {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TaskQueueInterface()
 {
@@ -8865,7 +8865,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TaskQueueIn
 
 // @f4 0x142bdc760
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TaskQueueInterface {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TaskQueueInterface()
 {
@@ -8874,7 +8874,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TaskQ
 
 // @f4 0x142bdc770
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TaskQueueInterface {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TaskQueueInterface()
 {
@@ -8883,7 +8883,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TaskQueueInt
 
 // @f4 0x142bdc780
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_TaskQueueInterface {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *,BSResource::EntryDBTraits<BSMater...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_TaskQueueInterface()
 {
@@ -8891,7 +8891,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_TaskQueueInterfac
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_TaskQueueInterface
 
 // @f4 0x142bdc790
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TaskQueueInterface()
 {
@@ -8899,7 +8899,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TaskQueueInterfac
 
 // @f4 0x142bdc7a0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TaskQueueInterface {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TaskQueueInterface()
 {
@@ -8908,7 +8908,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TaskQueueInter
 
 // @f4 0x142bdc7b0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_TaskQueueInterface {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_TaskQueueInterface()
 {
@@ -8917,7 +8917,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_TaskQueueInte
 
 // @f4 0x142bdc7c0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_TaskQueueInterface {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<B...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_TaskQueueInterface()
 {
@@ -8925,7 +8925,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_TaskQueueI
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_TaskQueueInterface
 
 // @f4 0x142bdc7d0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'TaskQueueInterface::QueueCellTransformChildTask::DynamicNodeName'
 
 extern char DynamicNodeName;
 void BSFixedString_dtor(void *object);
@@ -8934,7 +8934,7 @@ void atexit_TaskQueueInterface_QueueCellTransformChildTask_DynamicNodeName() { B
 
 // @f4 0x142bdc7e0
 namespace ns_atexit_ForcedDeferredCellNodes {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::ForcedDeferredCellNodes'
 
 extern char ForcedDeferredCellNodes_at_8;
 void BSTScatterTableBase_dtor_NiNodeSetHashPolicy(void *object);

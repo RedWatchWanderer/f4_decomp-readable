@@ -1315,7 +1315,7 @@ void init_SparseFullNameMap(void) {
 
 // @f4 0x142b57d70
 namespace ns_atexit_SparseFullNameMap {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::SparseFullNameMap'
 
 extern char SparseFullNameMap_at_8;
 void BSTScatterTableBase_dtor_TESForm_BGSLocalizedString(void *object);

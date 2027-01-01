@@ -697,7 +697,7 @@ bool IsLoaded(BSScript::IVirtualMachine*, unsigned int, BGSLocation* apSelf)
 // @f4 0x1413ab810  game/script/bindings/BGSBGSLocationBindings.cpp:241
 namespace ns_GameScript_BindBGSLocationToScript_mem_Location_Reset_Location_Reset {
 class BGSLocation;
-// Same code as 0x14088d7f0 (matched). Original name unknown.
+// Same code as 0x14088d7f0 (matched). Original: GameScript::BindBGSLocationToScript::mem_Location_Reset::Location_Reset
 
 void BGSLocation_Reset(void*, void*, void*);
 
@@ -4124,7 +4124,7 @@ void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSLocationBindings
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSLocationBindings
 
 // @f4 0x142bf8a40
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BGSBGSLocationBindings;
 void BSFixedString_dtor(void *object);
@@ -4133,7 +4133,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BGSBGSLocationBindings() { BSFix
 
 // @f4 0x142bf8a50
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSLocationBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BGSBGSLocationBindings;
 void BSFixedString_dtor(void *object);
@@ -4143,7 +4143,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSLocationBindings() { BSFix
 
 // @f4 0x142bf8a60
 namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSBGSLocationBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BGSBGSLocationBindings;
 void BSFixedString_dtor(void *object);
@@ -4153,7 +4153,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_BGSBGSLocationBindings() { BSFixedS
 
 // @f4 0x142bf8a70
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSBGSLocationBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BGSBGSLocationBindings;
 void BSFixedString_dtor(void *object);
@@ -4162,7 +4162,7 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSBGSLocationBindings() { BSFixed
 }   // namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSBGSLocationBindings
 
 // @f4 0x142bf8a80
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BGSBGSLocationBindings;
 void BSFixedString_dtor(void *object);

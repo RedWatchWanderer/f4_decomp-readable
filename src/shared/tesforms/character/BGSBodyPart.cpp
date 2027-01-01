@@ -2261,7 +2261,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142b6d100
 namespace ns_atexit_BSAttachTechniques_AttachTechniqueM_BGSBodyPart {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSAttachTechniques::AttachTechniqueM'
 
 extern char AttachTechniqueM_at_8_BGSBodyPart;
 void BSTScatterTableBase_dtor_BSAttachTechniques(void *object);

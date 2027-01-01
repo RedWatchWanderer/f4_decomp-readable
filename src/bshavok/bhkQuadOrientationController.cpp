@@ -806,7 +806,7 @@ void init_bhkConvert_vBS2HkScaleSC_bhkQuadOrientationController()
 
 // @f4 0x142c00a20
 namespace ns_atexit_StabilityBackC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::StabilityBackC'
 
 extern char StabilityBackC;
 void BSFixedString_dtor(void *object);
@@ -815,7 +815,7 @@ void atexit_StabilityBackC() { BSFixedString_dtor(&StabilityBackC); }
 }   // namespace ns_atexit_StabilityBackC
 
 // @f4 0x142c00a30
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::StabilityFrontC'
 
 extern char StabilityFrontC;
 void BSFixedString_dtor(void *object);
@@ -824,7 +824,7 @@ void atexit_StabilityFrontC() { BSFixedString_dtor(&StabilityFrontC); }
 
 // @f4 0x142c00a40
 namespace ns_atexit_StabilityLeftC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::StabilityLeftC'
 
 extern char StabilityLeftC;
 void BSFixedString_dtor(void *object);
@@ -833,7 +833,7 @@ void atexit_StabilityLeftC() { BSFixedString_dtor(&StabilityLeftC); }
 }   // namespace ns_atexit_StabilityLeftC
 
 // @f4 0x142c00a50
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::StabilityRightC'
 
 extern char StabilityRightC;
 void BSFixedString_dtor(void *object);

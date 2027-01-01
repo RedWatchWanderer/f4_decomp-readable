@@ -3704,7 +3704,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bbf590
 namespace ns_atexit_BGSWaterCollisionManager_FrameProcessedBodySet {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSWaterCollisionManager::FrameProcessedBodySet'
 
 extern char BGSWaterCollisionManager_FrameProcessedBodySet_at_8;
 void BSTScatterTableBase_dtor_hknpBodyId_BSTSetKeyValuePolicy(void *object);
@@ -3714,7 +3714,7 @@ void atexit_BGSWaterCollisionManager_FrameProcessedBodySet() { BSTScatterTableBa
 
 // @f4 0x142bbf5a0
 namespace ns_atexit_BGSWaterCollisionManager_UnderwaterBodySet {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSWaterCollisionManager::UnderwaterBodySet'
 
 extern char BGSWaterCollisionManager_UnderwaterBodySet_at_8;
 void BSTScatterTableBase_dtor_hknpBodyId_BSTSetKeyValuePolicy(void *object);

@@ -4928,7 +4928,7 @@ void ReleaseObjectHandleTable()
 
 // @f4 0x142b575f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESActorBaseData {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESActorBaseData()
 {
@@ -4937,7 +4937,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESActorBas
 
 // @f4 0x142b57600
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESActorBaseData {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESActorBaseData()
 {
@@ -4946,7 +4946,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESActorBase
 
 // @f4 0x142b57610
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESActorBaseData {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESActorBaseData()
 {
@@ -4955,7 +4955,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESActorBaseData(
 
 // @f4 0x142b57620
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESActorBaseData {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESActorBaseData()
 {
@@ -5186,7 +5186,7 @@ void DestroyGameSetting_iBaseDisposition()
 }   // namespace ns_atexit_TESActorBaseData_iBaseDisposition
 
 // @f4 0x142b57770
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'FallBackLeveledActorBase'
 
 extern char FallBackLeveledActorBase;
 void BGSDefaultObject_dtor(void *object);

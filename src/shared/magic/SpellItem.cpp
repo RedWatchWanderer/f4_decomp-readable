@@ -2677,7 +2677,7 @@ void ReleaseObjectHandleTable()
 
 // @f4 0x142b542c0
 namespace ns_atexit_NukaColaSpell_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'NukaColaSpell_DO'
 
 extern char NukaColaSpell_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -2686,7 +2686,7 @@ void atexit_NukaColaSpell_DO() { BGSDefaultObject_dtor(&NukaColaSpell_DO); }
 }   // namespace ns_atexit_NukaColaSpell_DO
 
 // @f4 0x142b542d0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'SpellEquipSlot'
 
 extern char SpellEquipSlot;
 void BGSDefaultObject_dtor(void *object);

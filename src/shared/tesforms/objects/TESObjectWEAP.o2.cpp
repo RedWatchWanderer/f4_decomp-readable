@@ -5692,7 +5692,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142b656f0
 namespace ns_atexit_MeleeAttackSpeedMap {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'MeleeAttackSpeedMap'
 
 extern char MeleeAttackSpeedMap_at_8;
 void BSTScatterTableBase_dtor_MELEE_ATTACK_SPEED(void *object);
@@ -5702,7 +5702,7 @@ void atexit_MeleeAttackSpeedMap() { BSTScatterTableBase_dtor_MELEE_ATTACK_SPEED(
 
 // @f4 0x142b65700
 namespace ns_atexit_WEAPON_PROJECTILE_NODE {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::WEAPON_PROJECTILE_NODE'
 
 extern char WEAPON_PROJECTILE_NODE;
 void BSFixedString_dtor(void *object);
@@ -5712,7 +5712,7 @@ void atexit_WEAPON_PROJECTILE_NODE() { BSFixedString_dtor(&WEAPON_PROJECTILE_NOD
 
 // @f4 0x142b65710
 namespace ns_atexit_WEAPON_PROJECTILE_NODE_BACKUP {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::WEAPON_PROJECTILE_NODE_BACKUP'
 
 extern char WEAPON_PROJECTILE_NODE_BACKUP;
 void BSFixedString_dtor(void *object);
@@ -5722,7 +5722,7 @@ void atexit_WEAPON_PROJECTILE_NODE_BACKUP() { BSFixedString_dtor(&WEAPON_PROJECT
 
 // @f4 0x142b65720
 namespace ns_atexit_WeaponEquipSlot {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'WeaponEquipSlot'
 
 extern char WeaponEquipSlot;
 void BGSDefaultObject_dtor(void *object);
@@ -5731,7 +5731,7 @@ void atexit_WeaponEquipSlot() { BGSDefaultObject_dtor(&WeaponEquipSlot); }
 }   // namespace ns_atexit_WeaponEquipSlot
 
 // @f4 0x142b65730
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'WeaponUtils::WeaponFiredEventSource'
 
 extern char WeaponUtils_WeaponFiredEventSource;
 void BSTEventSource_WeaponFiredEvent_dtor(void *object);
@@ -5740,7 +5740,7 @@ void atexit_WeaponUtils_WeaponFiredEventSource() { BSTEventSource_WeaponFiredEve
 
 // @f4 0x142b65740
 namespace ns_atexit_WeaponRequiresMods {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'WeaponRequiresMods'
 
 extern char WeaponRequiresMods;
 void BGSDefaultObject_dtor(void *object);
@@ -9420,7 +9420,7 @@ void SettingDestructor_sPropModNameWeapusRank()
 
 // @f4 0x142b67b00
 namespace ns_atexit_TESObjectWEAP_EjectShellCasing_strCasingConnect {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'TESObjectWEAP::EjectShellCasing::strCasingConnect'
 
 extern char strCasingConnect;
 void BSFixedString_dtor(void *object);

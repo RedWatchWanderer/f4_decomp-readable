@@ -443,7 +443,7 @@ void RegisterExitDestructor_ErrorCommandDispatcher()
 }
 
 // @f4 0x142bfca80
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'g_errorDispatcher'
 
 extern char hkBaseObject_vftable;
 extern void* g_errorDispatcher;

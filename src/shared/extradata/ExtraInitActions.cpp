@@ -1588,21 +1588,21 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_ExtraInitActions()
 }
 
 // @f4 0x142b52740
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ExtraInitActions()
 {
 }
 
 // @f4 0x142b52750
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ExtraInitActions()
 {
 }
 
 // @f4 0x142b52760
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSTSingletonImplicit<BSTFactoryManager<unsigned int,IBSTCreator<InitActionI>,16,BSTSingletonImplicit> >::QInstance::i...'
 
 extern char instance_at_8_ExtraInitActions;
 void BSTScatterTableBase_dtor_InitActionI(void *object);

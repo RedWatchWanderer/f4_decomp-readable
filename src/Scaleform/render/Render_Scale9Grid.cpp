@@ -1240,7 +1240,7 @@ bool Scaleform_Render_Scale9GridTess_cmpCodes(const unsigned* left, const unsign
 
 // @f4 0x14236d0b0  Scaleform/render/Render_Scale9Grid.h:140
 namespace ns_Scaleform_Render_Scale9GridTess_cmpSlopes {
-// Same code as 0x142377440 (matched). Original name unknown.
+// Same code as 0x142377440 (matched). Original: Scaleform::Render::Scale9GridTess::cmpSlopes
 
 struct TmpVertexType
 {
@@ -1463,7 +1463,7 @@ void InitIdentityMatrix()
 }
 
 // @f4 0x142c01a30
-// Same code as 0x1425b0830 (matched). Original name unknown.
+// Same code as 0x1425b0830 (matched). Original: dynamic atexit destructor for 'Scaleform::Render::Image9GridVertex::Format'
 
 extern void* Scaleform_Render_Image9GridVertex_Format_pSysFormat_pObject;
 

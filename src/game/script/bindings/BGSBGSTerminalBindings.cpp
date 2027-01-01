@@ -685,7 +685,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bf9290
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSBGSTerminalBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BGSBGSTerminalBindings;
 void BSFixedString_dtor(void *object);
@@ -695,7 +695,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BGSBGSTerminalBindings() { BSFix
 
 // @f4 0x142bf92a0
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSTerminalBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BGSBGSTerminalBindings;
 void BSFixedString_dtor(void *object);
@@ -705,7 +705,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSTerminalBindings() { BSFix
 
 // @f4 0x142bf92b0
 namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSBGSTerminalBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BGSBGSTerminalBindings;
 void BSFixedString_dtor(void *object);
@@ -715,7 +715,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_BGSBGSTerminalBindings() { BSFixedS
 
 // @f4 0x142bf92c0
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSBGSTerminalBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BGSBGSTerminalBindings;
 void BSFixedString_dtor(void *object);
@@ -725,7 +725,7 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSBGSTerminalBindings() { BSFixed
 
 // @f4 0x142bf92d0
 namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSTerminalBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BGSBGSTerminalBindings;
 void BSFixedString_dtor(void *object);

@@ -5052,7 +5052,7 @@ void BSScriptInternalVirtualMachine_lambda_94a0b9b0_operator_call(lambda_6f50e4a
 
 // @f4 0x14274bcc0  bsscript/BSScriptInternalVirtualMachine.cpp:1509
 namespace ns_BSScript_Internal_VMProcess {
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: BSScript::Internal::VMProcess
 void BSScript_Internal_CodeTasklet_Process();
 
 void BSScript_Internal_VMProcess(void)

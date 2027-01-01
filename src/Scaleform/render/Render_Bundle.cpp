@@ -1356,7 +1356,7 @@ void init_Scaleform_Render_SortKeyInterface_NullInterface()
 }
 
 // @f4 0x142c01b70
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'Scaleform::Render::SortKeyInterface::NullInterface'
 
 extern char Scaleform_Render_SortKeyInterface_vftable;
 extern void* Scaleform_Render_SortKeyInterface_NullInterface;

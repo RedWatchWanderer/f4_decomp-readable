@@ -409,7 +409,7 @@ BSInvMarker* BSInvMarker_ctor(BSInvMarker* apThis)
 
 // @f4 0x141cfcbe0  bsmain/BSInvMarker.cpp:141
 namespace ns_CreateNS_BSInvMarker_Create {
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_BSInvMarker::Create
 void BSInvMarker_CreateObject();
 
 void CreateNS_BSInvMarker_Create(void)
@@ -546,7 +546,7 @@ void init_BSInvMarker_ms_RTTI()
 
 // @f4 0x142bfec30
 namespace ns_atexit_BSInvMarker_TagS {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSInvMarker::TagS'
 
 extern char BSInvMarker_TagS;
 void BSFixedString_dtor(void *object);

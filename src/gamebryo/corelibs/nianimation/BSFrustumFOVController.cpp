@@ -291,7 +291,7 @@ void BSFrustumFOVController_GetTargetFloatValue(BSFrustumFOVController* self, fl
 }   // namespace ns_BSFrustumFOVController_GetTargetFloatValue
 
 // @f4 0x141c4ab00  gamebryo/corelibs/nianimation/BSFrustumFOVController.cpp:82
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_BSFrustumFOVController::Create
 void BSFrustumFOVController_CreateObject();
 
 void CreateNS_BSFrustumFOVController_Create(void)

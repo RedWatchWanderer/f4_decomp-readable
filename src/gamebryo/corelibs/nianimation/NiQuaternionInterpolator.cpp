@@ -524,7 +524,7 @@ void NiQuaternionInterpolator_GuaranteeTimeRange(Record* record, float fStartTim
 }
 
 // @f4 0x141c43db0  gamebryo/corelibs/nianimation/NiQuaternionInterpolator.cpp:250
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_NiQuaternionInterpolator::Create
 void NiQuaternionInterpolator_CreateObject();
 
 void CreateNS_NiQuaternionInterpolator_Create(void)

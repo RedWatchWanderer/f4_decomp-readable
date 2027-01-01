@@ -38,7 +38,7 @@
 class hkaAnimation;
 
 // @f4 0x1418aa030  Havok/behavior/behavior/generator/clip/hkbClipGenerator.cpp:1864
-// Same code as 0x1400d9fc0 (matched). Original name unknown.
+// Same code as 0x1400d9fc0 (matched). Original: hkbClipTrigger::hkbClipTrigger
 void* hkbClipTrigger_ctor_hkFinishLoadedObjectFlag(void* value)
 {
     return value;

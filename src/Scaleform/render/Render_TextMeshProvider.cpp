@@ -5515,7 +5515,7 @@ void InitIdentityMatrix()
 
 // @f4 0x142c01c00
 namespace ns_atexit_Scaleform_Render_ImageGlyphVertex_Format {
-// Same code as 0x1425b0830 (matched). Original name unknown.
+// Same code as 0x1425b0830 (matched). Original: dynamic atexit destructor for 'Scaleform::Render::ImageGlyphVertex::Format'
 
 extern void* Scaleform_Render_ImageGlyphVertex_Format_pSysFormat_pObject;
 

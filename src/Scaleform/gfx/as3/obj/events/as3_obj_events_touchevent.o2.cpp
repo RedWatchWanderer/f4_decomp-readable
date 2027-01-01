@@ -12777,7 +12777,7 @@ void Scaleform_GFx_AS3_Instances_fl_events_GeolocationEvent_clone_SPtr(__int64 o
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_events_GeolocationEvent_clone_SPtr
 
 // @f4 0x1422264e0  Scaleform/gfx/as3/obj/events/as3_obj_events_imeevent.cpp:48
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: Scaleform::GFx::AS3::Instances::fl_events::IMEEvent::clone
 
 void Scaleform_GFx_AS3_Instances_fl_events_IMEEvent_clone()
 {
@@ -12895,7 +12895,7 @@ void* Scaleform_GFx_AS3_Instances_fl_events_TimerEvent_clone_AS3_Obj_Events_All(
 
 // @f4 0x142226b40  Scaleform/gfx/as3/obj/events/as3_obj_events_timerevent.cpp:51
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_TimerEvent_clone_SPtr {
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: Scaleform::GFx::AS3::Instances::fl_events::TimerEvent::clone
 void Scaleform_GFx_AS3_Instances_fl_events_Event_clone();
 
 void Scaleform_GFx_AS3_Instances_fl_events_TimerEvent_clone_SPtr(void)
@@ -13826,7 +13826,7 @@ void Event::currentTargetGet(SPtr<fl::Object>& result)
 
 // @f4 0x142226eb0  Scaleform/gfx/as3/obj/events/as3_obj_events_mouseevent.cpp:182
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_MouseEvent_deltaGet {
-// Same code as 0x1422cfb80 (matched). Original name unknown.
+// Same code as 0x1422cfb80 (matched). Original: Scaleform::GFx::AS3::Instances::fl_events::MouseEvent::deltaGet
 
 namespace Scaleform {
 namespace GFx {
@@ -14476,7 +14476,7 @@ void TouchEvent::isRelatedObjectInaccessibleGet(bool& result)
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_isRelatedObjectInaccessibleGet
 
 // @f4 0x142227f10  Scaleform/gfx/as3/obj/events/as3_obj_events_touchevent.cpp:197
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: Scaleform::GFx::AS3::Instances::fl_events::TouchEvent::isRelatedObjectInaccessibleSet
 
 void Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_isRelatedObjectInaccessibleSet()
 {
@@ -16959,7 +16959,7 @@ void GeolocationEvent::timestampSet(const Value* result)
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_events_GeolocationEvent_timestampSet
 
 // @f4 0x14222a810  Scaleform/gfx/as3/obj/events/as3_obj_events_imeevent.cpp:55
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: Scaleform::GFx::AS3::Instances::fl_events::IMEEvent::toString
 
 void Scaleform_GFx_AS3_Instances_fl_events_IMEEvent_toString()
 {

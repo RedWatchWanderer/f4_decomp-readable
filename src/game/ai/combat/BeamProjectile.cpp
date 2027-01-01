@@ -2040,7 +2040,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142be8410
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BeamProjectile {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BeamProjectile()
 {
@@ -2049,7 +2049,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BeamProject
 
 // @f4 0x142be8420
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BeamProjectile {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BeamProjectile()
 {
@@ -2058,7 +2058,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BeamP
 
 // @f4 0x142be8430
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BeamProjectile {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BeamProjectile()
 {
@@ -2067,7 +2067,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BeamProjecti
 
 // @f4 0x142be8440
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BeamProjectile {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BeamProjectile()
 {
@@ -2076,7 +2076,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BeamProjectile
 
 // @f4 0x142be8450
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BeamProjectile {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BeamProjectile()
 {
@@ -2104,7 +2104,7 @@ void DestroyINISetting_cBeamProjectileMaxRaycastResults_Combat()
 }   // namespace ns_atexit_cBeamMaxRaycastResults
 
 // @f4 0x142be84a0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BeamProjectile::FindBeamLength::stbeamEnd'
 
 extern char stbeamEnd;
 void BSFixedString_dtor(void *object);

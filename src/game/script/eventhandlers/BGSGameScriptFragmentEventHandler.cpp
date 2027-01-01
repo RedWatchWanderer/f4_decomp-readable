@@ -10058,7 +10058,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bf72b0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSGameScriptFragmentEventHandler {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSGameScriptFragmentEventHandler()
 {
@@ -10067,7 +10067,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSGameScri
 
 // @f4 0x142bf72c0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSGameScriptFragmentEventHandler {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSGameScriptFragmentEventHandler()
 {
@@ -10076,7 +10076,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSGameScrip
 
 // @f4 0x142bf72d0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSGameScriptFragmentEventHandler {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSGameScriptFragmentEventHandler()
 {
@@ -10085,7 +10085,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSGameScriptFragmen
 
 // @f4 0x142bf72e0
 namespace ns_atexit_OnActionEventC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::OnActionEventC'
 
 extern char OnActionEventC;
 void BSFixedString_dtor(void *object);
@@ -10095,7 +10095,7 @@ void atexit_OnActionEventC() { BSFixedString_dtor(&OnActionEventC); }
 
 // @f4 0x142bf72f0
 namespace ns_atexit_OnBeginEventC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::OnBeginEventC'
 
 extern char OnBeginEventC;
 void BSFixedString_dtor(void *object);
@@ -10105,7 +10105,7 @@ void atexit_OnBeginEventC() { BSFixedString_dtor(&OnBeginEventC); }
 
 // @f4 0x142bf7300
 namespace ns_atexit_OnChangeEventC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::OnChangeEventC'
 
 extern char OnChangeEventC;
 void BSFixedString_dtor(void *object);
@@ -10115,7 +10115,7 @@ void atexit_OnChangeEventC() { BSFixedString_dtor(&OnChangeEventC); }
 
 // @f4 0x142bf7310
 namespace ns_atexit_OnEndEventC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::OnEndEventC'
 
 extern char OnEndEventC;
 void BSFixedString_dtor(void *object);
@@ -10125,7 +10125,7 @@ void atexit_OnEndEventC() { BSFixedString_dtor(&OnEndEventC); }
 
 // @f4 0x142bf7320
 namespace ns_atexit_OnEntryRunEventC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::OnEntryRunEventC'
 
 extern char OnEntryRunEventC;
 void BSFixedString_dtor(void *object);
@@ -10135,7 +10135,7 @@ void atexit_OnEntryRunEventC() { BSFixedString_dtor(&OnEntryRunEventC); }
 
 // @f4 0x142bf7330
 namespace ns_atexit_OnMenuItemRunEventC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::OnMenuItemRunEventC'
 
 extern char OnMenuItemRunEventC;
 void BSFixedString_dtor(void *object);
@@ -10145,7 +10145,7 @@ void atexit_OnMenuItemRunEventC() { BSFixedString_dtor(&OnMenuItemRunEventC); }
 
 // @f4 0x142bf7340
 namespace ns_atexit_OnPhaseBeginEventC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::OnPhaseBeginEventC'
 
 extern char OnPhaseBeginEventC;
 void BSFixedString_dtor(void *object);
@@ -10155,7 +10155,7 @@ void atexit_OnPhaseBeginEventC() { BSFixedString_dtor(&OnPhaseBeginEventC); }
 
 // @f4 0x142bf7350
 namespace ns_atexit_OnPhaseEndEventC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::OnPhaseEndEventC'
 
 extern char OnPhaseEndEventC;
 void BSFixedString_dtor(void *object);
@@ -10165,7 +10165,7 @@ void atexit_OnPhaseEndEventC() { BSFixedString_dtor(&OnPhaseEndEventC); }
 
 // @f4 0x142bf7360
 namespace ns_atexit_OnStageSetEventC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::OnStageSetEventC'
 
 extern char OnStageSetEventC;
 void BSFixedString_dtor(void *object);
@@ -10175,7 +10175,7 @@ void atexit_OnStageSetEventC() { BSFixedString_dtor(&OnStageSetEventC); }
 
 // @f4 0x142bf7370
 namespace ns_atexit_OnStartEventC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::OnStartEventC'
 
 extern char OnStartEventC;
 void BSFixedString_dtor(void *object);
@@ -10185,7 +10185,7 @@ void atexit_OnStartEventC() { BSFixedString_dtor(&OnStartEventC); }
 
 // @f4 0x142bf7380
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSGameScriptFragmentEventHandler {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BGSGameScriptFragmentEventHandler;
 void BSFixedString_dtor(void *object);
@@ -10195,7 +10195,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BGSGameScriptFragmentEventHandle
 
 // @f4 0x142bf7390
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSGameScriptFragmentEventHandler {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BGSGameScriptFragmentEventHandler;
 void BSFixedString_dtor(void *object);
@@ -10205,7 +10205,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSGameScriptFragmentEventHandle
 
 // @f4 0x142bf73a0
 namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSGameScriptFragmentEventHandler {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BGSGameScriptFragmentEventHandler;
 void BSFixedString_dtor(void *object);
@@ -10215,7 +10215,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_BGSGameScriptFragmentEventHandler()
 
 // @f4 0x142bf73b0
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSGameScriptFragmentEventHandler {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BGSGameScriptFragmentEventHandler;
 void BSFixedString_dtor(void *object);
@@ -10225,7 +10225,7 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSGameScriptFragmentEventHandler(
 
 // @f4 0x142bf73c0
 namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptFragmentEventHandler {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BGSGameScriptFragmentEventHandler;
 void BSFixedString_dtor(void *object);

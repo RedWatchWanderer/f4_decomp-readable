@@ -958,7 +958,7 @@ void init_Scaleform_Render_PNG_FileWriter_Instance()
 
 // @f4 0x142c01bb0
 namespace ns_atexit_Scaleform_Render_PNG_FileReader_Instance {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'Scaleform::Render::PNG::FileReader::Instance'
 
 extern char Scaleform_Render_ImageFileHandler_vftable;
 extern void* Scaleform_Render_PNG_FileReader_Instance;
@@ -971,7 +971,7 @@ void atexit_Scaleform_Render_PNG_FileReader_Instance()
 
 // @f4 0x142c01bc0
 namespace ns_atexit_Scaleform_Render_PNG_FileWriter_Instance {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'Scaleform::Render::PNG::FileWriter::Instance'
 
 extern char Scaleform_Render_ImageFileHandler_vftable;
 extern void* Scaleform_Render_PNG_FileWriter_Instance;

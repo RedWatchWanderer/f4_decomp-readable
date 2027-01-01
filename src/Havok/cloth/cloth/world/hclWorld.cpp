@@ -1615,7 +1615,7 @@ int popClothJob(void* unused1, void* unused2, const void* source, void* destinat
 }
 
 // @f4 0x141dd0be0  Havok/cloth/cloth/world/hclWorld.cpp:44
-// Same code as 0x142302720 (matched). Original name unknown.
+// Same code as 0x142302720 (matched). Original: _finishClothJob
 int finishClothJob(void* self) { return hkJobQueue_JobCreationStatus::NO_JOB_CREATED; }
 
 // @f4 0x141dd0d70  Havok/common/base/algorithm/sort/hkSort.inl:92

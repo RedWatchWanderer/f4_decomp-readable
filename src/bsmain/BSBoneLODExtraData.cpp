@@ -305,7 +305,7 @@ BSBoneLODExtraData::~BSBoneLODExtraData()
 }   // namespace ns_BSBoneLODExtraData_dtor
 
 // @f4 0x141cf9230  bsmain/BSBoneLODExtraData.cpp:174
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_BSBoneLODExtraData::Create
 void BSBoneLODExtraData_CreateObject();
 
 void CreateNS_BSBoneLODExtraData_Create(void)
@@ -1023,7 +1023,7 @@ void init_BSBoneLODExtraData_ms_RTTI()
 
 // @f4 0x142bfebe0
 namespace ns_atexit_BSBoneLODExtraData_TagS {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSBoneLODExtraData::TagS'
 
 extern char BSBoneLODExtraData_TagS;
 void BSFixedString_dtor(void *object);

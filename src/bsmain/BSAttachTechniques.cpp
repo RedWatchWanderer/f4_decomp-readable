@@ -962,7 +962,7 @@ void init_BSAttachTechniques_AttachTechniqueM()
 }   // namespace ns_init_BSAttachTechniques_AttachTechniqueM
 
 // @f4 0x142bfe520
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSAttachTechniques::AttachTechniqueM'
 
 extern char AttachTechniqueM_at_8_BSAttachTechniques;
 void BSTScatterTableBase_dtor_BSAttachTechniques(void *object);

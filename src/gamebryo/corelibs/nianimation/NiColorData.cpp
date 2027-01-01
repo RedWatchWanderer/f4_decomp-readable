@@ -352,7 +352,7 @@ void NiColorData::GetSequenceData(float fStartTime, float fEndTime, NiPointer_Ni
 }   // namespace ns_NiColorData_GetSequenceData
 
 // @f4 0x141c1eab0  gamebryo/corelibs/nianimation/NiColorData.cpp:104
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_NiColorData::Create
 void NiColorData_CreateObject();
 
 void CreateNS_NiColorData_Create(void)

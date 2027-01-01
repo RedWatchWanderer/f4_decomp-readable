@@ -592,7 +592,7 @@ BSAnimNotes::~BSAnimNotes() throw()
 }   // namespace ns_BSAnimNotes_dtor
 
 // @f4 0x141c482c0  gamebryo/corelibs/nianimation/BSAnimNote.cpp:165
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_BSAnimNotes::Create
 void BSAnimNotes_CreateObject();
 
 void CreateNS_BSAnimNotes_Create(void)

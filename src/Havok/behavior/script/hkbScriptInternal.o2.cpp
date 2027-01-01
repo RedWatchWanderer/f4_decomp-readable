@@ -13309,7 +13309,7 @@ int hkbInternal::vm_intern_next(hkbInternal::lua_State* s) {
 }   // namespace ns_hkbInternal_vm_intern_next
 
 // @f4 0x141a2ddb0  Havok/script/vm/virtualmachine/vm-core.cpp:164
-// Same code as 0x1416dcfd0 (matched). Original name unknown.
+// Same code as 0x1416dcfd0 (matched). Original: hkbInternal::hks_next_placeholder
 int hkbInternal_hks_next_placeholder(hkbInternal::lua_State*)
 {
     return 0;

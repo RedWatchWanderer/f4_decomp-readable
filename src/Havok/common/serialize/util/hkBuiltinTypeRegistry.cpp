@@ -1512,7 +1512,7 @@ void init_hkSingletonRegisterhkBuiltinTypeRegistry() {
 
 // @f4 0x142bfc080
 namespace ns_atexit_hkHavokCurrentClasses_hkHavokDefaultClassRegistry {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'hkHavokCurrentClasses::hkHavokDefaultClassRegistry'
 
 extern char hkBaseObject_vftable;
 extern void* hkHavokCurrentClasses_hkHavokDefaultClassRegistry;

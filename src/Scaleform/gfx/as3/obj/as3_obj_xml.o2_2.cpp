@@ -2618,7 +2618,7 @@ Pickable<XML> XMLText::DeepCopy(XML* parent)
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_XMLText_DeepCopy
 
 // @f4 0x142184e00  Scaleform/gfx/as3/obj/as3_obj_xml.cpp:792
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: Scaleform::GFx::AS3::XMLParser::DefaultExpatCallback
 
 void Scaleform_GFx_AS3_XMLParser_DefaultExpatCallback()
 {

@@ -5472,7 +5472,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142b6d5f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSPerk {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSPerk()
 {
@@ -5481,7 +5481,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSPerk()
 
 // @f4 0x142b6d600
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSPerk {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSPerk()
 {
@@ -5490,7 +5490,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSPerk()
 
 // @f4 0x142b6d610
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSPerk {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSPerk()
 {
@@ -5498,7 +5498,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSPerk()
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSPerk
 
 // @f4 0x142b6d620
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSPerk()
 {
@@ -5563,7 +5563,7 @@ void atexit_spTempConditionsRefG()
 
 // @f4 0x142b6d780
 namespace ns_atexit_BGSPerk_BuildDescriptionString_strGreyOutTagEnd {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSPerk::BuildDescriptionString::strGreyOutTagEnd'
 
 extern char strGreyOutTagEnd;
 void BSFixedString_dtor(void *object);
@@ -5573,7 +5573,7 @@ void atexit_BGSPerk_BuildDescriptionString_strGreyOutTagEnd() { BSFixedString_dt
 
 // @f4 0x142b6d790
 namespace ns_atexit_BGSPerk_BuildDescriptionString_strGreyOutTagStart {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSPerk::BuildDescriptionString::strGreyOutTagStart'
 
 extern char strGreyOutTagStart;
 void BSFixedString_dtor(void *object);
@@ -5583,7 +5583,7 @@ void atexit_BGSPerk_BuildDescriptionString_strGreyOutTagStart() { BSFixedString_
 
 // @f4 0x142b6d7a0
 namespace ns_atexit_theMainStatusHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::theMainStatusHandler'
 
 extern char BSTEventSink_MainStatus_StageEvent_vftable;
 extern void* theMainStatusHandler;

@@ -13748,7 +13748,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
 
 // @f4 0x142bfb4e0
 namespace ns_atexit_PickPocketFailedEventC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::PickPocketFailedEventC'
 
 extern char PickPocketFailedEventC;
 void BSFixedString_dtor(void *object);
@@ -13758,7 +13758,7 @@ void atexit_PickPocketFailedEventC() { BSFixedString_dtor(&PickPocketFailedEvent
 
 // @f4 0x142bfb4f0
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSGameScriptBasicEventHandler {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BGSGameScriptBasicEventHandler;
 void BSFixedString_dtor(void *object);
@@ -13768,7 +13768,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BGSGameScriptBasicEventHandler()
 
 // @f4 0x142bfb500
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSGameScriptBasicEventHandler {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BGSGameScriptBasicEventHandler;
 void BSFixedString_dtor(void *object);
@@ -13778,7 +13778,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSGameScriptBasicEventHandler()
 
 // @f4 0x142bfb510
 namespace ns_atexit_sOnActivateEventC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::sOnActivateEventC'
 
 extern char sOnActivateEventC;
 void BSFixedString_dtor(void *object);
@@ -13788,7 +13788,7 @@ void atexit_sOnActivateEventC() { BSFixedString_dtor(&sOnActivateEventC); }
 
 // @f4 0x142bfb520
 namespace ns_atexit_sOnAliasInitEventC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::sOnAliasInitEventC'
 
 extern char sOnAliasInitEventC;
 void BSFixedString_dtor(void *object);

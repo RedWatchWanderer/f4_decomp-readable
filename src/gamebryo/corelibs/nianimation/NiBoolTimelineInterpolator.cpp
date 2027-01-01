@@ -144,7 +144,7 @@ NiBoolTimelineInterpolator* NiBoolTimelineInterpolator_ctor_bool(NiBoolTimelineI
 }   // namespace ns_NiBoolTimelineInterpolator_ctor_bool
 
 // @f4 0x141c34c20  gamebryo/corelibs/nianimation/NiBoolTimelineInterpolator.cpp:148
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_NiBoolTimelineInterpolator::Create
 void NiBoolTimelineInterpolator_CreateObject();
 
 void CreateNS_NiBoolTimelineInterpolator_Create(void)

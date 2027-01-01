@@ -1863,7 +1863,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Pip
 
 // @f4 0x142bd3b80
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PipboyPerksData {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PipboyPerksData()
 {
@@ -1871,7 +1871,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PipboyPerks
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PipboyPerksData
 
 // @f4 0x142bd3b90
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PipboyPerksData()
 {
@@ -1879,7 +1879,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PipboyPerksD
 
 // @f4 0x142bd3ba0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PipboyPerksData {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PipboyPerksData()
 {
@@ -1888,7 +1888,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PipboyPerksData()
 
 // @f4 0x142bd3bb0
 namespace ns_atexit_PipboyPerksData_PerkChainClipKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyPerksData::PerkChainClipKeySC'
 
 extern char PipboyPerksData_PerkChainClipKeySC;
 void BSFixedString_dtor(void *object);
@@ -1898,7 +1898,7 @@ void atexit_PipboyPerksData_PerkChainClipKeySC() { BSFixedString_dtor(&PipboyPer
 
 // @f4 0x142bd3bc0
 namespace ns_atexit_PipboyPerksData_PerkChainListVisibilityKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyPerksData::PerkChainListVisibilityKeySC'
 
 extern char PipboyPerksData_PerkChainListVisibilityKeySC;
 void BSFixedString_dtor(void *object);
@@ -1908,7 +1908,7 @@ void atexit_PipboyPerksData_PerkChainListVisibilityKeySC() { BSFixedString_dtor(
 
 // @f4 0x142bd3bd0
 namespace ns_atexit_PipboyPerksData_PerkChainMaxRankKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyPerksData::PerkChainMaxRankKeySC'
 
 extern char PipboyPerksData_PerkChainMaxRankKeySC;
 void BSFixedString_dtor(void *object);
@@ -1918,7 +1918,7 @@ void atexit_PipboyPerksData_PerkChainMaxRankKeySC() { BSFixedString_dtor(&Pipboy
 
 // @f4 0x142bd3be0
 namespace ns_atexit_PipboyPerksData_PerkChainNameKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyPerksData::PerkChainNameKeySC'
 
 extern char PipboyPerksData_PerkChainNameKeySC;
 void BSFixedString_dtor(void *object);
@@ -1928,7 +1928,7 @@ void atexit_PipboyPerksData_PerkChainNameKeySC() { BSFixedString_dtor(&PipboyPer
 
 // @f4 0x142bd3bf0
 namespace ns_atexit_PipboyPerksData_PerkChainPerksKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyPerksData::PerkChainPerksKeySC'
 
 extern char PipboyPerksData_PerkChainPerksKeySC;
 void BSFixedString_dtor(void *object);
@@ -1938,7 +1938,7 @@ void atexit_PipboyPerksData_PerkChainPerksKeySC() { BSFixedString_dtor(&PipboyPe
 
 // @f4 0x142bd3c00
 namespace ns_atexit_PipboyPerksData_PerkChainRankKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyPerksData::PerkChainRankKeySC'
 
 extern char PipboyPerksData_PerkChainRankKeySC;
 void BSFixedString_dtor(void *object);
@@ -1947,7 +1947,7 @@ void atexit_PipboyPerksData_PerkChainRankKeySC() { BSFixedString_dtor(&PipboyPer
 }   // namespace ns_atexit_PipboyPerksData_PerkChainRankKeySC
 
 // @f4 0x142bd3c10
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyPerksData::PerkChainSWFFileKeySC'
 
 extern char PipboyPerksData_PerkChainSWFFileKeySC;
 void BSFixedString_dtor(void *object);
@@ -1956,7 +1956,7 @@ void atexit_PipboyPerksData_PerkChainSWFFileKeySC() { BSFixedString_dtor(&Pipboy
 
 // @f4 0x142bd3c20
 namespace ns_atexit_PipboyPerksData_PerkDescriptionKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyPerksData::PerkDescriptionKeySC'
 
 extern char PipboyPerksData_PerkDescriptionKeySC;
 void BSFixedString_dtor(void *object);

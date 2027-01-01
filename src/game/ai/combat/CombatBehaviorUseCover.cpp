@@ -970,7 +970,7 @@ bool CombatBehaviorContextCover::UpdateCoverLocationData() {
 namespace ns_CombatBehaviorContextCover_CheckAtCoverLocation {
 struct CombatBehaviorContextCover { layout::NiPointer_CombatCoverLocation spCoverLocation; };   // the members used here
 
-// Same code as 0x14042bb70 (matched). Original name unknown.
+// Same code as 0x14042bb70 (matched). Original: CombatBehaviorContextCover::CheckAtCoverLocation
 
 bool CombatBehaviorContextCover_CheckAtCoverLocation(const CombatBehaviorContextCover* block)
 {

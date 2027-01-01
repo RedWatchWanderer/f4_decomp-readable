@@ -3330,7 +3330,7 @@ void init_bhkConvert_vHk2BSScaleSC_PipboyQuestData()
 
 // @f4 0x142bd3c30
 namespace ns_atexit_PipboyQuestData_ActiveKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyQuestData::ActiveKeySC'
 
 extern char PipboyQuestData_ActiveKeySC;
 void BSFixedString_dtor(void *object);
@@ -3340,7 +3340,7 @@ void atexit_PipboyQuestData_ActiveKeySC() { BSFixedString_dtor(&PipboyQuestData_
 
 // @f4 0x142bd3c40
 namespace ns_atexit_PipboyQuestData_CompleteKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyQuestData::CompleteKeySC'
 
 extern char PipboyQuestData_CompleteKeySC;
 void BSFixedString_dtor(void *object);
@@ -3350,7 +3350,7 @@ void atexit_PipboyQuestData_CompleteKeySC() { BSFixedString_dtor(&PipboyQuestDat
 
 // @f4 0x142bd3c50
 namespace ns_atexit_PipboyQuestData_DescriptionKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyQuestData::DescriptionKeySC'
 
 extern char PipboyQuestData_DescriptionKeySC;
 void BSFixedString_dtor(void *object);
@@ -3360,7 +3360,7 @@ void atexit_PipboyQuestData_DescriptionKeySC() { BSFixedString_dtor(&PipboyQuest
 
 // @f4 0x142bd3c60
 namespace ns_atexit_PipboyQuestData_EnableKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyQuestData::EnableKeySC'
 
 extern char PipboyQuestData_EnableKeySC;
 void BSFixedString_dtor(void *object);
@@ -3370,7 +3370,7 @@ void atexit_PipboyQuestData_EnableKeySC() { BSFixedString_dtor(&PipboyQuestData_
 
 // @f4 0x142bd3c70
 namespace ns_atexit_PipboyQuestData_FailedKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyQuestData::FailedKeySC'
 
 extern char PipboyQuestData_FailedKeySC;
 void BSFixedString_dtor(void *object);
@@ -3380,7 +3380,7 @@ void atexit_PipboyQuestData_FailedKeySC() { BSFixedString_dtor(&PipboyQuestData_
 
 // @f4 0x142bd3c80
 namespace ns_atexit_PipboyQuestData_FormIDKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyQuestData::FormIDKeySC'
 
 extern char PipboyQuestData_FormIDKeySC;
 void BSFixedString_dtor(void *object);
@@ -3410,7 +3410,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Pip
 
 // @f4 0x142bd3cf0
 namespace ns_atexit_PipboyQuestData_InstanceKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyQuestData::InstanceKeySC'
 
 extern char PipboyQuestData_InstanceKeySC;
 void BSFixedString_dtor(void *object);
@@ -3420,7 +3420,7 @@ void atexit_PipboyQuestData_InstanceKeySC() { BSFixedString_dtor(&PipboyQuestDat
 
 // @f4 0x142bd3d30
 namespace ns_atexit_PipboyQuestData_ObjectiveArrayKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyQuestData::ObjectiveArrayKeySC'
 
 extern char PipboyQuestData_ObjectiveArrayKeySC;
 void BSFixedString_dtor(void *object);
@@ -3430,7 +3430,7 @@ void atexit_PipboyQuestData_ObjectiveArrayKeySC() { BSFixedString_dtor(&PipboyQu
 
 // @f4 0x142bd3d40
 namespace ns_atexit_PipboyQuestData_ObjectiveOrKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyQuestData::ObjectiveOrKeySC'
 
 extern char PipboyQuestData_ObjectiveOrKeySC;
 void BSFixedString_dtor(void *object);
@@ -3440,7 +3440,7 @@ void atexit_PipboyQuestData_ObjectiveOrKeySC() { BSFixedString_dtor(&PipboyQuest
 
 // @f4 0x142bd3d50
 namespace ns_atexit_PipboyQuestData_SWFFileKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyQuestData::SWFFileKeySC'
 
 extern char PipboyQuestData_SWFFileKeySC;
 void BSFixedString_dtor(void *object);
@@ -3450,7 +3450,7 @@ void atexit_PipboyQuestData_SWFFileKeySC() { BSFixedString_dtor(&PipboyQuestData
 
 // @f4 0x142bd3d60
 namespace ns_atexit_PipboyQuestData_SortValKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyQuestData::SortValKeySC'
 
 extern char PipboyQuestData_SortValKeySC;
 void BSFixedString_dtor(void *object);
@@ -3460,7 +3460,7 @@ void atexit_PipboyQuestData_SortValKeySC() { BSFixedString_dtor(&PipboyQuestData
 
 // @f4 0x142bd3d70
 namespace ns_atexit_PipboyQuestData_TargetIDKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyQuestData::TargetIDKeySC'
 
 extern char PipboyQuestData_TargetIDKeySC;
 void BSFixedString_dtor(void *object);
@@ -3470,7 +3470,7 @@ void atexit_PipboyQuestData_TargetIDKeySC() { BSFixedString_dtor(&PipboyQuestDat
 
 // @f4 0x142bd3d80
 namespace ns_atexit_PipboyQuestData_TextKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyQuestData::TextKeySC'
 
 extern char PipboyQuestData_TextKeySC;
 void BSFixedString_dtor(void *object);
@@ -3479,7 +3479,7 @@ void atexit_PipboyQuestData_TextKeySC() { BSFixedString_dtor(&PipboyQuestData_Te
 }   // namespace ns_atexit_PipboyQuestData_TextKeySC
 
 // @f4 0x142bd3d90
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyQuestData::TypeKeySC'
 
 extern char PipboyQuestData_TypeKeySC;
 void BSFixedString_dtor(void *object);

@@ -414,7 +414,7 @@ BSPSysMultiTargetEmitterCtlr* BSPSysMultiTargetEmitterCtlr_ctor(BSPSysMultiTarge
 }   // namespace ns_BSPSysMultiTargetEmitterCtlr_ctor
 
 // @f4 0x141ce5af0  bsmain/BSPSysMultiTargetEmitterCtlr.cpp:338
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_BSPSysMultiTargetEmitterCtlr::Create
 void BSPSysMultiTargetEmitterCtlr_CreateObject();
 
 void CreateNS_BSPSysMultiTargetEmitterCtlr_Create(void)

@@ -703,7 +703,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_PathBuilderCommonRequests()
 
 // @f4 0x142bbe600
 namespace ns_atexit_autoRegisterPathBuilderPathingRequest {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterPathBuilderPathingRequest'
 
 extern char IPathBuilderFactoryBase_vftable;
 extern void* autoRegisterPathBuilderPathingRequest;
@@ -716,7 +716,7 @@ void atexit_autoRegisterPathBuilderPathingRequest()
 
 // @f4 0x142bbe610
 namespace ns_atexit_autoRegisterPathBuilderRotatePath {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterPathBuilderRotatePath'
 
 extern char IPathBuilderFactoryBase_vftable;
 extern void* autoRegisterPathBuilderRotatePath;
@@ -728,7 +728,7 @@ void atexit_autoRegisterPathBuilderRotatePath()
 }   // namespace ns_atexit_autoRegisterPathBuilderRotatePath
 
 // @f4 0x142bbe620
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterPathBuilderStopMovingPath'
 
 extern char IPathBuilderFactoryBase_vftable;
 extern void* autoRegisterPathBuilderStopMovingPath;

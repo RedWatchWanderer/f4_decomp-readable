@@ -6249,7 +6249,7 @@ BSFixedStringBSTSmartPointerGameScript_Internal_EventRegistrationObjectListBSTSm
 
 // @f4 0x14133e3c0  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_EventRegistrationObjectList {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString,BSTSmartPointer<GameScript::Internal::EventRegistrationObje...
 
 void BSTScatterTableKernel_NoOpFunctor_EventRegistrationObjectList()
 {

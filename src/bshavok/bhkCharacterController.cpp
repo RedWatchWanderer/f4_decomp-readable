@@ -9643,7 +9643,7 @@ void atexit_bhkCharacterControllerCinfo_spDefaultConvexShape()
 
 // @f4 0x142c00000
 namespace ns_atexit_bhkCharacterController_InitSDM_BumperMaterialName {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'bhkCharacterController::InitSDM::BumperMaterialName'
 
 extern char BumperMaterialName;
 void BSFixedString_dtor(void *object);

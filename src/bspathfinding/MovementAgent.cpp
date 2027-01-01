@@ -1119,7 +1119,7 @@ void atexit_BSTSingletonImplicit_instance_NullMovementState()
 
 // @f4 0x142c02290
 namespace ns_atexit_anonymous_namespace_QRegisteredAgentTypesMap_kRegisteredTypes {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::QRegisteredAgentTypesMap::kRegisteredTypes'
 
 extern char kRegisteredTypes_at_8_MovementAgent;
 void BSTScatterTableBase_dtor_uchar_64(void *object);

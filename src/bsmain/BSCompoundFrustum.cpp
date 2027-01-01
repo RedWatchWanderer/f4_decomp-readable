@@ -2146,7 +2146,7 @@ void atexit_BSCompoundFrustum_CompoundFrustumCache()
 }   // namespace ns_atexit_BSCompoundFrustum_CompoundFrustumCache
 
 // @f4 0x142bfebb0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::CacheLock'
 
 void atexit_CacheLock()
 {

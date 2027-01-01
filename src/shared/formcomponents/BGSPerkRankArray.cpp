@@ -403,7 +403,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BGSPerkRankArray(void) {
 
 // @f4 0x142b57580
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSPerkRankArray {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSPerkRankArray()
 {

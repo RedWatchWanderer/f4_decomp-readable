@@ -3701,7 +3701,7 @@ void init_registerBGSSoundDescriptorCompound_BGSCompoundSoundDef() {
 
 // @f4 0x142b62510
 namespace ns_atexit_registerBGSSoundDescriptorCompound_BGSCompoundSoundDef {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::registerBGSSoundDescriptorCompound'
 
 extern char IBSTCreator_BGSSoundDescriptor_vftable;
 extern void* registerBGSSoundDescriptorCompound;

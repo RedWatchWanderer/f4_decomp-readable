@@ -2685,7 +2685,7 @@ void init_sAlchemyFactory()
 
 // @f4 0x142b52a60
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AlchemyItem {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AlchemyItem()
 {
@@ -2694,7 +2694,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AlchemyItem
 
 // @f4 0x142b52a70
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AlchemyItem {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AlchemyItem()
 {
@@ -2702,7 +2702,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AlchemyItem()
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AlchemyItem
 
 // @f4 0x142b52a80
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSTSingletonImplicit<ActorValue>::QInstance::instance'
 
 extern char BSTSingletonImplicit_ActorValue_QInstance_instance;
 void ActorValue_dtor(void *object);
@@ -2711,7 +2711,7 @@ void atexit_BSTSingletonImplicit_instance_ActorValue() { ActorValue_dtor(&BSTSin
 
 // @f4 0x142b52a90
 namespace ns_atexit_BSTSingletonImplicit_instance_BGSDefaultObjectManager {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSTSingletonImplicit<BGSDefaultObjectManager>::QInstance::instance'
 
 extern char BSTSingletonImplicit_BGSDefaultObjectManager_QInstance_instance;
 void BGSDefaultObjectManager_dtor(void *object);

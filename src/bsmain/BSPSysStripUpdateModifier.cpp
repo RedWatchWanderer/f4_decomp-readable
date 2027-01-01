@@ -271,7 +271,7 @@ CombatInventoryItem* CombatInventoryItem::BSPSysStripUpdateModifier_ctor()
 }   // namespace ns_BSPSysStripUpdateModifier_ctor
 
 // @f4 0x141cfd9a0  bsmain/BSPSysStripUpdateModifier.cpp:104
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_BSPSysStripUpdateModifier::Create
 void BSPSysStripUpdateModifier_CreateObject();
 
 void CreateNS_BSPSysStripUpdateModifier_Create(void)

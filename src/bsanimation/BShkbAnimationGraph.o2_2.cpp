@@ -6052,7 +6052,7 @@ void init_bhkConvert_vBS2HkScaleSC_BShkbAnimationGraph()
 
 // @f4 0x142bfc0f0
 namespace ns_atexit_BShkbAnimationGraph_GraphTypeName {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BShkbAnimationGraph::GraphTypeName'
 
 extern char BShkbAnimationGraph_GraphTypeName;
 void BSFixedString_dtor(void *object);
@@ -6062,7 +6062,7 @@ void atexit_BShkbAnimationGraph_GraphTypeName() { BSFixedString_dtor(&BShkbAnima
 
 // @f4 0x142bfc110
 namespace ns_atexit_NoMoreVariablesNameSC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::NoMoreVariablesNameSC'
 
 extern char NoMoreVariablesNameSC;
 void BSFixedString_dtor(void *object);
@@ -6072,7 +6072,7 @@ void atexit_NoMoreVariablesNameSC() { BSFixedString_dtor(&NoMoreVariablesNameSC)
 
 // @f4 0x142bfc120
 namespace ns_atexit_BSAnimationGraphEventUtils_QStateEnterPayload_StateEnterPayloadNameSC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSAnimationGraphEventUtils::QStateEnterPayload::StateEnterPayloadNameSC'
 
 extern char StateEnterPayloadNameSC;
 void BSFixedString_dtor(void *object);
@@ -6082,7 +6082,7 @@ void atexit_BSAnimationGraphEventUtils_QStateEnterPayload_StateEnterPayloadNameS
 
 // @f4 0x142bfc130
 namespace ns_atexit_BSAnimationGraphEventUtils_QStateExitPayload_StateExitPayloadNameSC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSAnimationGraphEventUtils::QStateExitPayload::StateExitPayloadNameSC'
 
 extern char StateExitPayloadNameSC;
 void BSFixedString_dtor(void *object);
@@ -6092,7 +6092,7 @@ void atexit_BSAnimationGraphEventUtils_QStateExitPayload_StateExitPayloadNameSC(
 
 // @f4 0x142bfc140
 namespace ns_atexit_StateIDVariableNameSC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::StateIDVariableNameSC'
 
 extern char StateIDVariableNameSC;
 void BSFixedString_dtor(void *object);
@@ -6350,7 +6350,7 @@ void atexit_fBoneLODDistanceScaleS()
 
 // @f4 0x142bfc450
 namespace ns_atexit_registerBShkbAnimationGraphLoadScrapper {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::registerBShkbAnimationGraphLoadScrapper'
 
 extern char BSAnimationGraphLoadScrapper_vftable;
 extern void* registerBShkbAnimationGraphLoadScrapper;
@@ -6363,7 +6363,7 @@ void atexit_registerBShkbAnimationGraphLoadScrapper()
 
 // @f4 0x142bfc460
 namespace ns_atexit_s_stepListener {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::s_stepListener'
 
 extern char s_stepListener;
 void GraphPhysicsStepListener_dtor(void *object);

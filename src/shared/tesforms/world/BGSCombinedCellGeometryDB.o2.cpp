@@ -1559,7 +1559,7 @@ void DestroyINISetting_bWarnFinishedCombinationNoCell_General()
 }   // namespace ns_atexit_BGSCombinedCellGeometryDB_bWarnFinishedCombinationNoCell
 
 // @f4 0x142b67eb0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSTSingletonImplicit<BSTextureDB::TextureIDs>::QInstance::instance'
 
 extern char BSTSingletonImplicit_BSTextureDB_TextureIDs_QInstance_instance;
 void BSTextureDB_TextureIDs_dtor(void *object);

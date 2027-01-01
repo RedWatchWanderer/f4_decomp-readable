@@ -2051,7 +2051,7 @@ void init_sMaterialTypeFactory()
 }   // namespace ns_init_sMaterialTypeFactory
 
 // @f4 0x142b6bb70
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSMaterialType::MaterialIDMap'
 
 extern char BGSMaterialType_MaterialIDMap_at_8;
 void BSTScatterTableBase_dtor_uint_BGSMaterialType(void *object);

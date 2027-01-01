@@ -3554,7 +3554,7 @@ void ThreadEntryFunc()
 
 // @f4 0x140d42520  game/misc/Main.cpp:9839
 namespace ns_Main_lambda_ae04aed5_helper_func_cdecl {
-// Same code as 0x1400e33f0 (matched). Original name unknown.
+// Same code as 0x1400e33f0 (matched). Original: <lambda>::<helper_func_cdecl>
 
 class TaskQueueInterface;
 extern TaskQueueInterface* TaskQueueInterface_pInstance;

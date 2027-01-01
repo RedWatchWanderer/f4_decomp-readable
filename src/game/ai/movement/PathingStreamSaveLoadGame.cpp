@@ -2389,7 +2389,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_PathingStreamSaveLoadGame()
 
 // @f4 0x142be57e0
 namespace ns_atexit_BSTSingletonImplicit_instance_BSPathingSolution {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSTSingletonImplicit<BSTFactoryManager<unsigned int,IBSTCreator<BSPathingSolution>,64,BSTSingletonImplicit> >::QInsta...'
 
 extern char instance_at_8_PathingStreamSaveLoadGame;
 void BSTScatterTableBase_dtor_BSPathingSolution(void *object);

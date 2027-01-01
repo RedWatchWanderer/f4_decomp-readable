@@ -3702,7 +3702,7 @@ void SubgraphIdentifier_ctor_uint64(void *object, int value);
 void init_SubgraphDataUtils_EmptyIdentifierSC_BSAnimationGraphManager() { SubgraphIdentifier_ctor_uint64(&EmptyIdentifierSC_BSAnimationGraphManager, 0); }
 
 // @f4 0x142bfc090
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationGraphManager()
 {
@@ -3710,7 +3710,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationGraphManager()
 
 // @f4 0x142bfc0a0
 namespace ns_atexit_BSTSingletonImplicit_instance_BSAnimationGraphLoadScrapper {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSTSingletonImplicit<BSTFactoryManager<BSFixedString,BSAnimationGraphLoadScrapper,2,BSTSingletonImplicit> >::QInstanc...'
 
 extern char instance_at_8_BSAnimationGraphManager;
 void BSTScatterTableBase_dtor_BSAnimationGraphLoadScrapper(void *object);

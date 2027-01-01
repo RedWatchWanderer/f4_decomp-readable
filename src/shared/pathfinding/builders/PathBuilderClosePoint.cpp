@@ -374,7 +374,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_PathBuilderClosePoint()
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_PathBuilderClosePoint
 
 // @f4 0x142bbe5f0
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterPathBuilderClosePointPath'
 
 extern char IPathBuilderFactoryBase_vftable;
 extern void* autoRegisterPathBuilderClosePointPath;

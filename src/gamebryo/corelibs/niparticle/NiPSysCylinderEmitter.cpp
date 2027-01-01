@@ -246,7 +246,7 @@ NiPSysCylinderEmitter* NiPSysCylinderEmitter_ctor(NiPSysCylinderEmitter* self)
 }   // namespace ns_NiPSysCylinderEmitter_ctor
 
 // @f4 0x141c627f0  gamebryo/corelibs/niparticle/NiPSysCylinderEmitter.cpp:89
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_NiPSysCylinderEmitter::Create
 void NiPSysCylinderEmitter_CreateObject();
 
 void CreateNS_NiPSysCylinderEmitter_Create(void)

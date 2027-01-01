@@ -13948,7 +13948,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bdede0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Actor_Magic {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Actor_Magic()
 {
@@ -13957,7 +13957,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Actor_Magic
 
 // @f4 0x142bdedf0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Actor_Magic {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Actor_Magic()
 {
@@ -13966,7 +13966,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Actor_Magic(
 
 // @f4 0x142bdee00
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_Actor_Magic {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_Actor_Magic()
 {
@@ -13975,7 +13975,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_Actor_Magic()
 
 // @f4 0x142bdee10
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Actor_Magic {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Actor_Magic()
 {
@@ -13984,7 +13984,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Actor_Magic()
 
 // @f4 0x142bdee20
 namespace ns_atexit_BSAttachTechniques_AttachTechniqueM_Actor_Magic {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSAttachTechniques::AttachTechniqueM'
 
 extern char AttachTechniqueM_at_8_Actor_Magic;
 void BSTScatterTableBase_dtor_BSAttachTechniques(void *object);
@@ -14068,7 +14068,7 @@ void atexit_SpellsLearned_anonymous_namespace_QEventSource_evtSource()
 
 // @f4 0x142bdf010
 namespace ns_atexit_Actor_SetWeaponMagicDrawn_imagicEquipped {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'Actor::SetWeaponMagicDrawn::imagicEquipped'
 
 extern char imagicEquipped;
 void BSFixedString_dtor(void *object);

@@ -374,7 +374,7 @@ bool Script_BuildMessageBoxButtonsFromParameters(const ScriptParameter *, const 
 
 // @f4 0x1404ef080  shared/tesforms/gameplay/TESScriptFunctions.cpp:593
 namespace ns_Script_HandleMessageMenu {
-// Same code as 0x1404e5100 (matched). Original name unknown.
+// Same code as 0x1404e5100 (matched). Original: Script::HandleMessageMenu
 extern unsigned char Script_m_cButtonValue;
 void Script_HandleMessageMenu(char acButtonPressed)
 {

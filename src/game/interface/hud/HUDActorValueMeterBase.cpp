@@ -245,7 +245,7 @@ void HUDActorValueMeterBase::HUDActorValueMeterBase_onBarFlashedBright()
 
 // @f4 0x140a0de50  game/interface/hud/HUDActorValueMeterBase.cpp:117
 namespace ns_HUDActorValueMeterBase_onBarFlashingDone {
-// Same code as 0x140024db0 (matched). Original name unknown.
+// Same code as 0x140024db0 (matched). Original: HUDActorValueMeterBase::onBarFlashingDone
 struct HUDActorValueMeterBase {
     virtual void s0();
     virtual void s1();
@@ -909,7 +909,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bc8000
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDActorValueMeterBase {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDActorValueMeterBase()
 {
@@ -918,7 +918,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDActorVal
 
 // @f4 0x142bc8010
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDActorValueMeterBase {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDActorValueMeterBase()
 {
@@ -926,7 +926,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDActorValu
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDActorValueMeterBase
 
 // @f4 0x142bc8020
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDActorValueMeterBase()
 {

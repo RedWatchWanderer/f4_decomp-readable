@@ -693,7 +693,7 @@ int WeightedRandom_BinarySearch(float* apCDF, int auiCount)
 }   // namespace ns_WeightedRandom_BinarySearch
 
 // @f4 0x141c5aeb0  gamebryo/corelibs/niparticle/NiPSysMeshEmitter.cpp:637
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_NiPSysMeshEmitter::Create
 void NiPSysMeshEmitter_CreateObject();
 
 void CreateNS_NiPSysMeshEmitter_Create(void)

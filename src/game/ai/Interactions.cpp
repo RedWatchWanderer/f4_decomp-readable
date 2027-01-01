@@ -2027,7 +2027,7 @@ void ReleaseHandleTableObjects()
 
 // @f4 0x142be0180
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Interactions {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Interactions()
 {
@@ -2036,7 +2036,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Interaction
 
 // @f4 0x142be0190
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Interactions {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Interactions()
 {
@@ -2044,7 +2044,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Interactions
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Interactions
 
 // @f4 0x142be01a0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_Interactions()
 {
@@ -2052,7 +2052,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_Interactions()
 
 // @f4 0x142be01b0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Interactions {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Interactions()
 {
@@ -2061,7 +2061,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Interactions()
 
 // @f4 0x142be0200
 namespace ns_atexit_registerMountInteraction {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'registerMountInteraction'
 
 extern char IBSTCreator_RefrInteraction_vftable;
 extern void* registerMountInteraction;

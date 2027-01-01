@@ -5167,7 +5167,7 @@ void init_bhkConvert_vBS2HkScaleSC_BSClothUtils()
 
 // @f4 0x142c00120
 namespace ns_atexit_CachedNameExtraDataNameSC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::CachedNameExtraDataNameSC'
 
 extern char CachedNameExtraDataNameSC;
 void BSFixedString_dtor(void *object);

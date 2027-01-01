@@ -371,7 +371,7 @@ NiPSysDragModifier* NiPSysDragModifier::NiPSysDragModifier_ctor()
 }   // namespace ns_NiPSysDragModifier_ctor
 
 // @f4 0x141c6fa30  gamebryo/corelibs/niparticle/NiPSysDragModifier.cpp:170
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_NiPSysDragModifier::Create
 void NiPSysDragModifier_CreateObject();
 
 void CreateNS_NiPSysDragModifier_Create(void)

@@ -3886,7 +3886,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bd43f0
 namespace ns_atexit_PipboyStatusData_IsDataUnavailableKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyStatusData::IsDataUnavailableKeySC'
 
 extern char PipboyStatusData_IsDataUnavailableKeySC;
 void BSFixedString_dtor(void *object);
@@ -3896,7 +3896,7 @@ void atexit_PipboyStatusData_IsDataUnavailableKeySC() { BSFixedString_dtor(&Pipb
 
 // @f4 0x142bd4400
 namespace ns_atexit_PipboyStatusData_IsInAnimationKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyStatusData::IsInAnimationKeySC'
 
 extern char PipboyStatusData_IsInAnimationKeySC;
 void BSFixedString_dtor(void *object);
@@ -3906,7 +3906,7 @@ void atexit_PipboyStatusData_IsInAnimationKeySC() { BSFixedString_dtor(&PipboySt
 
 // @f4 0x142bd4410
 namespace ns_atexit_PipboyStatusData_IsInAutoVanityKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyStatusData::IsInAutoVanityKeySC'
 
 extern char PipboyStatusData_IsInAutoVanityKeySC;
 void BSFixedString_dtor(void *object);
@@ -3916,7 +3916,7 @@ void atexit_PipboyStatusData_IsInAutoVanityKeySC() { BSFixedString_dtor(&PipboyS
 
 // @f4 0x142bd4420
 namespace ns_atexit_PipboyStatusData_IsInVatsKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyStatusData::IsInVatsKeySC'
 
 extern char PipboyStatusData_IsInVatsKeySC;
 void BSFixedString_dtor(void *object);
@@ -3926,7 +3926,7 @@ void atexit_PipboyStatusData_IsInVatsKeySC() { BSFixedString_dtor(&PipboyStatusD
 
 // @f4 0x142bd4430
 namespace ns_atexit_PipboyStatusData_IsInVatsPlaybackKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyStatusData::IsInVatsPlaybackKeySC'
 
 extern char PipboyStatusData_IsInVatsPlaybackKeySC;
 void BSFixedString_dtor(void *object);
@@ -3936,7 +3936,7 @@ void atexit_PipboyStatusData_IsInVatsPlaybackKeySC() { BSFixedString_dtor(&Pipbo
 
 // @f4 0x142bd4440
 namespace ns_atexit_PipboyStatusData_IsLoadingKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyStatusData::IsLoadingKeySC'
 
 extern char PipboyStatusData_IsLoadingKeySC;
 void BSFixedString_dtor(void *object);
@@ -3946,7 +3946,7 @@ void atexit_PipboyStatusData_IsLoadingKeySC() { BSFixedString_dtor(&PipboyStatus
 
 // @f4 0x142bd4450
 namespace ns_atexit_PipboyStatusData_IsMenuOpenKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyStatusData::IsMenuOpenKeySC'
 
 extern char PipboyStatusData_IsMenuOpenKeySC;
 void BSFixedString_dtor(void *object);
@@ -3956,7 +3956,7 @@ void atexit_PipboyStatusData_IsMenuOpenKeySC() { BSFixedString_dtor(&PipboyStatu
 
 // @f4 0x142bd4460
 namespace ns_atexit_PipboyStatusData_IsPipboyNotEquippedKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyStatusData::IsPipboyNotEquippedKeySC'
 
 extern char PipboyStatusData_IsPipboyNotEquippedKeySC;
 void BSFixedString_dtor(void *object);
@@ -3966,7 +3966,7 @@ void atexit_PipboyStatusData_IsPipboyNotEquippedKeySC() { BSFixedString_dtor(&Pi
 
 // @f4 0x142bd4470
 namespace ns_atexit_PipboyStatusData_IsPlayerDeadKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyStatusData::IsPlayerDeadKeySC'
 
 extern char PipboyStatusData_IsPlayerDeadKeySC;
 void BSFixedString_dtor(void *object);
@@ -3976,7 +3976,7 @@ void atexit_PipboyStatusData_IsPlayerDeadKeySC() { BSFixedString_dtor(&PipboySta
 
 // @f4 0x142bd4480
 namespace ns_atexit_PipboyStatusData_IsPlayerInDialogueKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyStatusData::IsPlayerInDialogueKeySC'
 
 extern char PipboyStatusData_IsPlayerInDialogueKeySC;
 void BSFixedString_dtor(void *object);
@@ -3986,7 +3986,7 @@ void atexit_PipboyStatusData_IsPlayerInDialogueKeySC() { BSFixedString_dtor(&Pip
 
 // @f4 0x142bd4490
 namespace ns_atexit_PipboyStatusData_IsPlayerMovementLockedSC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyStatusData::IsPlayerMovementLockedSC'
 
 extern char PipboyStatusData_IsPlayerMovementLockedSC;
 void BSFixedString_dtor(void *object);
@@ -3995,7 +3995,7 @@ void atexit_PipboyStatusData_IsPlayerMovementLockedSC() { BSFixedString_dtor(&Pi
 }   // namespace ns_atexit_PipboyStatusData_IsPlayerMovementLockedSC
 
 // @f4 0x142bd44a0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyStatusData::IsPlayerPipboyLockedSC'
 
 extern char PipboyStatusData_IsPlayerPipboyLockedSC;
 void BSFixedString_dtor(void *object);
@@ -4004,7 +4004,7 @@ void atexit_PipboyStatusData_IsPlayerPipboyLockedSC() { BSFixedString_dtor(&Pipb
 
 // @f4 0x142bd4500
 namespace ns_atexit_PipboyStatusData_MinigameFormIdArrayKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyStatusData::MinigameFormIdArrayKeySC'
 
 extern char PipboyStatusData_MinigameFormIdArrayKeySC;
 void BSFixedString_dtor(void *object);
@@ -4014,7 +4014,7 @@ void atexit_PipboyStatusData_MinigameFormIdArrayKeySC() { BSFixedString_dtor(&Pi
 
 // @f4 0x142bd4510
 namespace ns_atexit_PipboyStatusData_PipboyEffectColorKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyStatusData::PipboyEffectColorKeySC'
 
 extern char PipboyStatusData_PipboyEffectColorKeySC;
 void BSFixedString_dtor(void *object);

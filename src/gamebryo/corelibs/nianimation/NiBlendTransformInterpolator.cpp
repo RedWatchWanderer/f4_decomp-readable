@@ -311,7 +311,7 @@ void Object::NiBlendTransformInterpolator_InterpolatorIsCorrectType(Inner* a_obj
 }
 
 // @f4 0x141c24f60  gamebryo/corelibs/nianimation/NiBlendTransformInterpolator.cpp:307
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_NiBlendTransformInterpolator::Create
 void NiBlendTransformInterpolator_CreateObject();
 
 void CreateNS_NiBlendTransformInterpolator_Create(void)

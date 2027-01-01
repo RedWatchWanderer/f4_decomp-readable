@@ -9685,7 +9685,7 @@ void InitINISetting_bShowPoseTransformWarnings_Animation()
 
 // @f4 0x142bfc8a0
 namespace ns_atexit_BSAnimationConstants_IgnorePrefixSC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSAnimationConstants::IgnorePrefixSC'
 
 extern char BSAnimationConstants_IgnorePrefixSC;
 void BSFixedString_dtor(void *object);
@@ -9695,7 +9695,7 @@ void atexit_BSAnimationConstants_IgnorePrefixSC() { BSFixedString_dtor(&BSAnimat
 
 // @f4 0x142bfc8c0
 namespace ns_atexit_StateNamePrefixSC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::StateNamePrefixSC'
 
 extern char StateNamePrefixSC;
 void BSFixedString_dtor(void *object);

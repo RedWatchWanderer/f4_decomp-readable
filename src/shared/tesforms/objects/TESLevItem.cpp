@@ -1819,7 +1819,7 @@ void SettingDestructor_iLevItemLevelDifferenceMax()
 }   // namespace ns_atexit_TESLevItem_iLevItemLevelDifferenceMax
 
 // @f4 0x142b64210
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::AllOverrideNamesMap'
 
 extern char AllOverrideNamesMap_at_8;
 void BSTScatterTableBase_dtor_TESLevItem_BGSLocalizedString(void *object);

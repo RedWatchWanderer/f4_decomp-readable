@@ -15606,7 +15606,7 @@ void* Scaleform_GFx_AS3_Class_ctor(Class* apThis, Traits* t)
 
 // @f4 0x14205fa60  Scaleform/gfx/as3/as3_movieroot.h:490
 namespace ns_Scaleform_GFx_AS3_MovieRoot_MouseState_DoubleClickInfo_ctor {
-// Same code as 0x1400aa410 (matched). Original name unknown.
+// Same code as 0x1400aa410 (matched). Original: Scaleform::GFx::AS3::MovieRoot::MouseState::DoubleClickInfo::DoubleClickInfo
 
 struct DoubleClickInfo {
     int PrevClickTime;

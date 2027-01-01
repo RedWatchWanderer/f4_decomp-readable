@@ -341,7 +341,7 @@ int BSShadowParabolicLight_GetPassExtraParam(const BSShadowParabolicLight*)
 }   // namespace ns_BSShadowParabolicLight_GetPassExtraParam
 
 // @f4 0x142c0bc10
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSShadowParabolicLight::Accumulate::kpbculler'
 
 extern char kpbculler;
 void BSParabolicCullingProcess_dtor(void *object);

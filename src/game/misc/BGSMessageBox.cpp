@@ -142,7 +142,7 @@ void RegisterExitDestructor_BGSGameWarningsHandler_GameWarningsSink()
 }
 
 // @f4 0x142bd7540
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'BGSGameWarningsHandler::GWSInstance'
 
 extern char BSTEventSink_BSCoreMessage_Event_vftable;
 extern void* BGSGameWarningsHandler_GWSInstance;

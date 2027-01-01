@@ -5534,7 +5534,7 @@ void init_ALPHA_MODE_BLEND_NAMES()
 
 // @f4 0x142c07fe0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_BSShaderData {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *,BSResource::EntryDBTraits<BSMater...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_BSShaderData()
 {
@@ -5543,7 +5543,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_BSShaderData()
 
 // @f4 0x142c07ff0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSShaderData {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<B...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSShaderData()
 {

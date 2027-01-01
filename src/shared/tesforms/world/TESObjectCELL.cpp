@@ -12519,7 +12519,7 @@ static_assert(sizeof(TESObjectCELL::RENDER_TEST_DATA) == 0x30, "test data");
 
 // @f4 0x1403bf430  shared/tesforms/world/TESObjectCELL.cpp:13024
 namespace ns_TESObjectCELL_DefaultRenderTestCallback {
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: TESObjectCELL::DefaultRenderTestCallback
 void TESObjectCELL_SaveRenderFailureData();
 
 void TESObjectCELL_DefaultRenderTestCallback(void)

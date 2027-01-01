@@ -1758,7 +1758,7 @@ int RegisterExitDestructor_AlternatesInitializer()
 }   // namespace ns_init_s_AltsIniter
 
 // @f4 0x142b6bf70
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::AlternatesA'
 
 extern char AlternatesA_at_8;
 void BSTScatterTableBase_dtor_uint_BSTSetKeyValuePolicy(void *object);
@@ -1767,7 +1767,7 @@ void atexit_AlternatesA() { BSTScatterTableBase_dtor_uint_BSTSetKeyValuePolicy(&
 
 // @f4 0x142b6bfb0
 namespace ns_atexit_s_AltsIniter {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::s_AltsIniter'
 
 extern char BSTEventSink_MainStatus_StageEvent_vftable;
 extern void* s_AltsIniter;

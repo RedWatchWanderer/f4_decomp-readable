@@ -1055,7 +1055,7 @@ bool BSMasterParticleSystem::BSMasterParticleSystem_ChildHasActiveParticles()
 }   // namespace ns_BSMasterParticleSystem_ChildHasActiveParticles
 
 // @f4 0x141cfab10  bsmain/BSMasterParticleSystem.cpp:451
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_BSMasterParticleSystem::Create
 void BSMasterParticleSystem_CreateObject();
 
 void CreateNS_BSMasterParticleSystem_Create(void)

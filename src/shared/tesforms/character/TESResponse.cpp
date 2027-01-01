@@ -7198,7 +7198,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142b6f740
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESResponse {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESResponse()
 {
@@ -7207,7 +7207,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESResponse
 
 // @f4 0x142b6f750
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESResponse {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESResponse()
 {
@@ -7216,7 +7216,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESResponse(
 
 // @f4 0x142b6f760
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESResponse {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESResponse()
 {
@@ -7494,7 +7494,7 @@ void DestroyINISetting_sFileTypeSource_Voice()
 
 // @f4 0x142b6f8f0
 namespace ns_atexit_AllCamLocMap {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::AllCamLocMap'
 
 extern char AllCamLocMap_at_8;
 void BSTScatterTableBase_dtor_TESResponse_uint(void *object);
@@ -7504,7 +7504,7 @@ void atexit_AllCamLocMap() { BSTScatterTableBase_dtor_TESResponse_uint(&AllCamLo
 
 // @f4 0x142b6f900
 namespace ns_atexit_AllCamTargetMap {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::AllCamTargetMap'
 
 extern char AllCamTargetMap_at_8;
 void BSTScatterTableBase_dtor_TESResponse_uint(void *object);
@@ -7514,7 +7514,7 @@ void atexit_AllCamTargetMap() { BSTScatterTableBase_dtor_TESResponse_uint(&AllCa
 
 // @f4 0x142b6f910
 namespace ns_atexit_AllCameraPathMap {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::AllCameraPathMap'
 
 extern char AllCameraPathMap_at_8;
 void BSTScatterTableBase_dtor_BGSCameraPath(void *object);
@@ -7524,7 +7524,7 @@ void atexit_AllCameraPathMap() { BSTScatterTableBase_dtor_BGSCameraPath(&AllCame
 
 // @f4 0x142b6f920
 namespace ns_atexit_AllListenIdleMap {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::AllListenIdleMap'
 
 extern char AllListenIdleMap_at_8;
 void BSTScatterTableBase_dtor_TESIdleForm(void *object);
@@ -7534,7 +7534,7 @@ void atexit_AllListenIdleMap() { BSTScatterTableBase_dtor_TESIdleForm(&AllListen
 
 // @f4 0x142b6f930
 namespace ns_atexit_AllSpeakIdleMap {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::AllSpeakIdleMap'
 
 extern char AllSpeakIdleMap_at_8;
 void BSTScatterTableBase_dtor_TESIdleForm(void *object);
@@ -7544,7 +7544,7 @@ void atexit_AllSpeakIdleMap() { BSTScatterTableBase_dtor_TESIdleForm(&AllSpeakId
 
 // @f4 0x142b6f940
 namespace ns_atexit_AllStopOnSceneEndMap {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::AllStopOnSceneEndMap'
 
 extern char AllStopOnSceneEndMap_at_8;
 void BSTScatterTableBase_dtor_TESResponse_bool(void *object);
@@ -7554,7 +7554,7 @@ void atexit_AllStopOnSceneEndMap() { BSTScatterTableBase_dtor_TESResponse_bool(&
 
 // @f4 0x142b6f950
 namespace ns_atexit_AllVoiceSoundMap {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::AllVoiceSoundMap'
 
 extern char AllVoiceSoundMap_at_8;
 void BSTScatterTableBase_dtor_TESResponse_BGSSoundDescriptorForm(void *object);

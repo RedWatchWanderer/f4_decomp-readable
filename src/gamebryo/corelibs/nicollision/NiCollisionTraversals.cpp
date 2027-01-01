@@ -4108,7 +4108,7 @@ void init_NiCollisionTraversals_gInstalledIntersectionTests()
 }   // namespace ns_init_NiCollisionTraversals_gInstalledIntersectionTests
 
 // @f4 0x142bfe1a0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'NiCollisionTraversals::(anonymous namespace)::gInstalledIntersectionTests'
 
 extern char NiCollisionTraversals_gInstalledIntersectionTests;
 void BSTArray_dtor_NiCollisionTraversals(void *object);

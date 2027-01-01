@@ -9821,7 +9821,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bea610
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatInventoryItem {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatInventoryItem()
 {
@@ -9830,7 +9830,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatInven
 
 // @f4 0x142bea620
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatInventoryItem {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatInventoryItem()
 {
@@ -9839,7 +9839,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatInvent
 
 // @f4 0x142bea630
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatInventoryItem {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatInventoryItem()
 {
@@ -9848,7 +9848,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatInventoryIt
 
 // @f4 0x142bea640
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatInventoryItem {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatInventoryItem()
 {
@@ -9857,7 +9857,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatInventoryItem(
 
 // @f4 0x142bea650
 namespace ns_atexit_BSAttachTechniques_AttachTechniqueM_CombatInventoryItem {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSAttachTechniques::AttachTechniqueM'
 
 extern char AttachTechniqueM_at_8_CombatInventoryItem;
 void BSTScatterTableBase_dtor_BSAttachTechniques(void *object);
@@ -9867,7 +9867,7 @@ void atexit_BSAttachTechniques_AttachTechniqueM_CombatInventoryItem() { BSTScatt
 
 // @f4 0x142bea660
 namespace ns_atexit_registerCombatInventoryItemGrenade {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::registerCombatInventoryItemGrenade'
 
 extern char IBSTCreator_CombatObjectBase_vftable;
 extern void* registerCombatInventoryItemGrenade;
@@ -9880,7 +9880,7 @@ void atexit_registerCombatInventoryItemGrenade()
 
 // @f4 0x142bea670
 namespace ns_atexit_registerCombatInventoryItemMelee {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::registerCombatInventoryItemMelee'
 
 extern char IBSTCreator_CombatObjectBase_vftable;
 extern void* registerCombatInventoryItemMelee;
@@ -9893,7 +9893,7 @@ void atexit_registerCombatInventoryItemMelee()
 
 // @f4 0x142bea680
 namespace ns_atexit_registerCombatInventoryItemOneHandedBlock {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::registerCombatInventoryItemOneHandedBlock'
 
 extern char IBSTCreator_CombatObjectBase_vftable;
 extern void* registerCombatInventoryItemOneHandedBlock;
@@ -9905,7 +9905,7 @@ void atexit_registerCombatInventoryItemOneHandedBlock()
 }   // namespace ns_atexit_registerCombatInventoryItemOneHandedBlock
 
 // @f4 0x142bea690
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::registerCombatInventoryItemRanged'
 
 extern char IBSTCreator_CombatObjectBase_vftable;
 extern void* registerCombatInventoryItemRanged;
@@ -9917,7 +9917,7 @@ void atexit_registerCombatInventoryItemRanged()
 
 // @f4 0x142bea6a0
 namespace ns_atexit_registerCombatInventoryItemShield {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::registerCombatInventoryItemShield'
 
 extern char IBSTCreator_CombatObjectBase_vftable;
 extern void* registerCombatInventoryItemShield;
@@ -9930,7 +9930,7 @@ void atexit_registerCombatInventoryItemShield()
 
 // @f4 0x142bea6b0
 namespace ns_atexit_registerCombatInventoryItemThrown {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::registerCombatInventoryItemThrown'
 
 extern char IBSTCreator_CombatObjectBase_vftable;
 extern void* registerCombatInventoryItemThrown;
@@ -9943,7 +9943,7 @@ void atexit_registerCombatInventoryItemThrown()
 
 // @f4 0x142bea6c0
 namespace ns_atexit_registerCombatInventoryItemTorch {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::registerCombatInventoryItemTorch'
 
 extern char IBSTCreator_CombatObjectBase_vftable;
 extern void* registerCombatInventoryItemTorch;

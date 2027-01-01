@@ -2554,7 +2554,7 @@ void init_Scaleform_Render_SKI_TextPrimitive_Instance()
 }
 
 // @f4 0x142c01c20
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'Scaleform::Render::SKI_TextPrimitive::Instance3D'
 
 extern char Scaleform_Render_SortKeyInterface_vftable;
 extern void* Scaleform_Render_SKI_TextPrimitive_Instance3D;
@@ -2565,7 +2565,7 @@ void atexit_Scaleform_Render_SKI_TextPrimitive_Instance3D()
 }
 
 // @f4 0x142c01c30
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'Scaleform::Render::SKI_TextPrimitive::Instance'
 
 extern char Scaleform_Render_SortKeyInterface_vftable;
 extern void* Scaleform_Render_SKI_TextPrimitive_Instance;

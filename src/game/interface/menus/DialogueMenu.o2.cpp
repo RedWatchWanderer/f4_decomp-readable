@@ -1359,7 +1359,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bf11d0
 namespace ns_atexit_UserEvents_QMultiActivateA_MultiActivateAStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QMultiActivateA::MultiActivateAStr'
 
 extern char UserEvents_QMultiActivateA_MultiActivateAStr;
 void BSFixedString_dtor(void *object);
@@ -1369,7 +1369,7 @@ void atexit_UserEvents_QMultiActivateA_MultiActivateAStr() { BSFixedString_dtor(
 
 // @f4 0x142bf11e0
 namespace ns_atexit_UserEvents_QMultiActivateB_MultiActivateBStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QMultiActivateB::MultiActivateBStr'
 
 extern char UserEvents_QMultiActivateB_MultiActivateBStr;
 void BSFixedString_dtor(void *object);
@@ -1378,7 +1378,7 @@ void atexit_UserEvents_QMultiActivateB_MultiActivateBStr() { BSFixedString_dtor(
 }   // namespace ns_atexit_UserEvents_QMultiActivateB_MultiActivateBStr
 
 // @f4 0x142bf11f0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QMultiActivateX::MultiActivateXStr'
 
 extern char UserEvents_QMultiActivateX_MultiActivateXStr;
 void BSFixedString_dtor(void *object);
@@ -1387,7 +1387,7 @@ void atexit_UserEvents_QMultiActivateX_MultiActivateXStr() { BSFixedString_dtor(
 
 // @f4 0x142bf1200
 namespace ns_atexit_UserEvents_QMultiActivateY_MultiActivateYStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QMultiActivateY::MultiActivateYStr'
 
 extern char UserEvents_QMultiActivateY_MultiActivateYStr;
 void BSFixedString_dtor(void *object);

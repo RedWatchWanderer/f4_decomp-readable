@@ -1005,7 +1005,7 @@ void DestroyNiPtrArray() {
 }
 
 // @f4 0x142b6d550
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'FutureRetroHolotapes_DO'
 
 extern char FutureRetroHolotapes_DO;
 void BGSDefaultObject_dtor(void *object);

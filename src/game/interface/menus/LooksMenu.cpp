@@ -3904,7 +3904,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bcc9c0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_LooksMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_LooksMenu()
 {
@@ -3913,7 +3913,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_LooksMenu()
 
 // @f4 0x142bcc9d0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_LooksMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_LooksMenu()
 {
@@ -3922,7 +3922,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Looks
 
 // @f4 0x142bcc9e0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_LooksMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_LooksMenu()
 {
@@ -3931,7 +3931,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_LooksMenu()
 
 // @f4 0x142bcc9f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_LooksMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_LooksMenu()
 {
@@ -3939,7 +3939,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_LooksMenu()
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_LooksMenu
 
 // @f4 0x142bcca00
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_LooksMenu()
 {
@@ -3947,7 +3947,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_LooksMenu()
 
 // @f4 0x142bcca10
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_LooksMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_LooksMenu()
 {
@@ -3956,7 +3956,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_LooksMenu()
 
 // @f4 0x142bcca20
 namespace ns_atexit_BodyCameraRotationSC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::BodyCameraRotationSC'
 
 extern char BodyCameraRotationSC;
 void BSFixedString_dtor(void *object);
@@ -3966,7 +3966,7 @@ void atexit_BodyCameraRotationSC() { BSFixedString_dtor(&BodyCameraRotationSC); 
 
 // @f4 0x142bcca30
 namespace ns_atexit_DoNotInterruptSC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::DoNotInterruptSC'
 
 extern char DoNotInterruptSC;
 void BSFixedString_dtor(void *object);
@@ -3976,7 +3976,7 @@ void atexit_DoNotInterruptSC() { BSFixedString_dtor(&DoNotInterruptSC); }
 
 // @f4 0x142bcca40
 namespace ns_atexit_UserEvents_QDown_DownStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QDown::DownStr'
 
 extern char UserEvents_QDown_DownStr;
 void BSFixedString_dtor(void *object);
@@ -4021,7 +4021,7 @@ void atexit_LooksMenuUtils_FaceRegionPickMask()
 
 // @f4 0x142bccac0
 namespace ns_atexit_UserEvents_QKeyDown_KeyDownStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QKeyDown::KeyDownStr'
 
 extern char UserEvents_QKeyDown_KeyDownStr;
 void BSFixedString_dtor(void *object);
@@ -4031,7 +4031,7 @@ void atexit_UserEvents_QKeyDown_KeyDownStr() { BSFixedString_dtor(&UserEvents_QK
 
 // @f4 0x142bccad0
 namespace ns_atexit_UserEvents_QKeyLeft_KeyLeftStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QKeyLeft::KeyLeftStr'
 
 extern char UserEvents_QKeyLeft_KeyLeftStr;
 void BSFixedString_dtor(void *object);
@@ -4041,7 +4041,7 @@ void atexit_UserEvents_QKeyLeft_KeyLeftStr() { BSFixedString_dtor(&UserEvents_QK
 
 // @f4 0x142bccae0
 namespace ns_atexit_UserEvents_QKeyRight_KeyRightStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QKeyRight::KeyRightStr'
 
 extern char UserEvents_QKeyRight_KeyRightStr;
 void BSFixedString_dtor(void *object);
@@ -4051,7 +4051,7 @@ void atexit_UserEvents_QKeyRight_KeyRightStr() { BSFixedString_dtor(&UserEvents_
 
 // @f4 0x142bccaf0
 namespace ns_atexit_UserEvents_QKeyUp_KeyUpStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QKeyUp::KeyUpStr'
 
 extern char UserEvents_QKeyUp_KeyUpStr;
 void BSFixedString_dtor(void *object);
@@ -4061,7 +4061,7 @@ void atexit_UserEvents_QKeyUp_KeyUpStr() { BSFixedString_dtor(&UserEvents_QKeyUp
 
 // @f4 0x142bccb00
 namespace ns_atexit_UserEvents_QLeft_LeftStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QLeft::LeftStr'
 
 extern char UserEvents_QLeft_LeftStr;
 void BSFixedString_dtor(void *object);
@@ -4071,7 +4071,7 @@ void atexit_UserEvents_QLeft_LeftStr() { BSFixedString_dtor(&UserEvents_QLeft_Le
 
 // @f4 0x142bccb10
 namespace ns_atexit_UserEvents_QRight_RightStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QRight::RightStr'
 
 extern char UserEvents_QRight_RightStr;
 void BSFixedString_dtor(void *object);
@@ -4081,7 +4081,7 @@ void atexit_UserEvents_QRight_RightStr() { BSFixedString_dtor(&UserEvents_QRight
 
 // @f4 0x142bccb20
 namespace ns_atexit_UserEvents_QUp_UpStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QUp::UpStr'
 
 extern char UserEvents_QUp_UpStr;
 void BSFixedString_dtor(void *object);
@@ -4091,7 +4091,7 @@ void atexit_UserEvents_QUp_UpStr() { BSFixedString_dtor(&UserEvents_QUp_UpStr); 
 
 // @f4 0x142bccfb0
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_LooksMenu {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_LooksMenu;
 void BSFixedString_dtor(void *object);
@@ -4101,7 +4101,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_LooksMenu() { BSFixedString_dtor
 
 // @f4 0x142bccfc0
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_LooksMenu {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_LooksMenu;
 void BSFixedString_dtor(void *object);
@@ -4111,7 +4111,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_LooksMenu() { BSFixedString_dtor
 
 // @f4 0x142bcd050
 namespace ns_atexit_BSScript_Constants_sSelfVarNameC_LooksMenu {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_LooksMenu;
 void BSFixedString_dtor(void *object);
@@ -4121,7 +4121,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_LooksMenu() { BSFixedString_dtor(&s
 
 // @f4 0x142bcd060
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_LooksMenu {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_LooksMenu;
 void BSFixedString_dtor(void *object);
@@ -4130,7 +4130,7 @@ void atexit_BSScript_Constants_sStateVarNameC_LooksMenu() { BSFixedString_dtor(&
 }   // namespace ns_atexit_BSScript_Constants_sStateVarNameC_LooksMenu
 
 // @f4 0x142bcd070
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_LooksMenu;
 void BSFixedString_dtor(void *object);
@@ -4139,7 +4139,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_LooksMenu() { BSFixe
 
 // @f4 0x142bcd080
 namespace ns_atexit_strLookAtGainC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::strLookAtGainC'
 
 extern char strLookAtGainC;
 void BSFixedString_dtor(void *object);

@@ -343,7 +343,7 @@ void NiPSysPlanarCollider_ProcessClone(Owner* self, NiCloningProcess* cloning)
 }
 
 // @f4 0x141c76b40  gamebryo/corelibs/niparticle/NiPSysPlanarCollider.cpp:278
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_NiPSysPlanarCollider::Create
 void NiPSysPlanarCollider_CreateObject();
 
 void CreateNS_NiPSysPlanarCollider_Create(void)

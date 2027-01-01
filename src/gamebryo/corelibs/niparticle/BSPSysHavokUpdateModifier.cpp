@@ -1041,7 +1041,7 @@ void BSPSysHavokUpdateModifier_CopyUpdateModifier(__int64 self, NiPSysMeshUpdate
 }   // namespace ns_BSPSysHavokUpdateModifier_CopyUpdateModifier
 
 // @f4 0x141c60e60  gamebryo/corelibs/niparticle/BSPSysHavokUpdateModifier.cpp:171
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_BSPSysHavokUpdateModifier::Create
 void BSPSysHavokUpdateModifier_CreateObject();
 
 void CreateNS_BSPSysHavokUpdateModifier_Create(void)
@@ -1339,7 +1339,7 @@ void init_BSPSysHavokUpdateModifier_ms_RTTI()
 
 // @f4 0x142bfe280
 namespace ns_atexit_BSPSysHavokUpdateModifier_HavokUpdateModTagS {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSPSysHavokUpdateModifier::HavokUpdateModTagS'
 
 extern char BSPSysHavokUpdateModifier_HavokUpdateModTagS;
 void BSFixedString_dtor(void *object);

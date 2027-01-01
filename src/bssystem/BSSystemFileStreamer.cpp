@@ -6603,7 +6603,7 @@ void InitializeSystemFileStreamerFixedString()
 }   // namespace ns_init_BSSystemFileStreamer_AllocNameC
 
 // @f4 0x142bfdd60
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSSystemFileStreamer::AllocNameC'
 
 extern char AllocNameC_BSSystemFileStreamer;
 void BSFixedString_dtor(void *object);
@@ -6612,7 +6612,7 @@ void atexit_BSSystemFileStreamer_AllocNameC() { BSFixedString_dtor(&AllocNameC_B
 
 // @f4 0x142bfdd70
 namespace ns_atexit_BSTSingletonImplicit_instance_BSSystemFileStreamer {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSTSingletonImplicit<BSSystemFileStreamer::Streamer>::QInstance::instance'
 
 extern char BSTSingletonImplicit_BSSystemFileStreamer_Streamer_QInstance_instance;
 void BSSystemFileStreamer_Streamer_dtor(void *object);

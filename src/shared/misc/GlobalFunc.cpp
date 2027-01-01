@@ -7720,7 +7720,7 @@ void init_bhkConvert_vHk2BSScaleSC_GlobalFunc()
 
 // @f4 0x142b59c00
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_GlobalFunc {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_GlobalFunc()
 {
@@ -7729,7 +7729,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_GlobalFunc(
 
 // @f4 0x142b59c10
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_GlobalFunc {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_GlobalFunc()
 {
@@ -7738,7 +7738,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Globa
 
 // @f4 0x142b59c20
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_GlobalFunc {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_GlobalFunc()
 {
@@ -7747,7 +7747,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_GlobalFunc()
 
 // @f4 0x142b59c30
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_GlobalFunc {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_GlobalFunc()
 {
@@ -7756,7 +7756,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_GlobalFunc()
 
 // @f4 0x142b59c40
 namespace ns_atexit_FixedStrings_ActorMobilityNotFullyCrippled {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'FixedStrings::ActorMobilityNotFullyCrippled'
 
 extern char FixedStrings_ActorMobilityNotFullyCrippled;
 void BSFixedString_dtor(void *object);
@@ -7766,7 +7766,7 @@ void atexit_FixedStrings_ActorMobilityNotFullyCrippled() { BSFixedString_dtor(&F
 
 // @f4 0x142b59c50
 namespace ns_atexit_FixedStrings_strActorResponse {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'FixedStrings::strActorResponse'
 
 extern char FixedStrings_strActorResponse;
 void BSFixedString_dtor(void *object);
@@ -7776,7 +7776,7 @@ void atexit_FixedStrings_strActorResponse() { BSFixedString_dtor(&FixedStrings_s
 
 // @f4 0x142b59c60
 namespace ns_atexit_FixedStrings_strAimCrippleWobble {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'FixedStrings::strAimCrippleWobble'
 
 extern char FixedStrings_strAimCrippleWobble;
 void BSFixedString_dtor(void *object);
@@ -7786,7 +7786,7 @@ void atexit_FixedStrings_strAimCrippleWobble() { BSFixedString_dtor(&FixedString
 
 // @f4 0x142b59c70
 namespace ns_atexit_FixedStrings_strAimHeadingCurrent {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'FixedStrings::strAimHeadingCurrent'
 
 extern char FixedStrings_strAimHeadingCurrent;
 void BSFixedString_dtor(void *object);
@@ -7796,7 +7796,7 @@ void atexit_FixedStrings_strAimHeadingCurrent() { BSFixedString_dtor(&FixedStrin
 
 // @f4 0x142b59c80
 namespace ns_atexit_FixedStrings_strAimHeadingMaxLeft {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'FixedStrings::strAimHeadingMaxLeft'
 
 extern char FixedStrings_strAimHeadingMaxLeft;
 void BSFixedString_dtor(void *object);
@@ -7806,7 +7806,7 @@ void atexit_FixedStrings_strAimHeadingMaxLeft() { BSFixedString_dtor(&FixedStrin
 
 // @f4 0x142b59c90
 namespace ns_atexit_FixedStrings_strAimHeadingMaxRight {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'FixedStrings::strAimHeadingMaxRight'
 
 extern char FixedStrings_strAimHeadingMaxRight;
 void BSFixedString_dtor(void *object);
@@ -7816,7 +7816,7 @@ void atexit_FixedStrings_strAimHeadingMaxRight() { BSFixedString_dtor(&FixedStri
 
 // @f4 0x142b59ca0
 namespace ns_atexit_FixedStrings_strAimLookingCurrent {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'FixedStrings::strAimLookingCurrent'
 
 extern char FixedStrings_strAimLookingCurrent;
 void BSFixedString_dtor(void *object);
@@ -7826,7 +7826,7 @@ void atexit_FixedStrings_strAimLookingCurrent() { BSFixedString_dtor(&FixedStrin
 
 // @f4 0x142b59cb0
 namespace ns_atexit_FixedStrings_strAimLookingMaxDown {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'FixedStrings::strAimLookingMaxDown'
 
 extern char FixedStrings_strAimLookingMaxDown;
 void BSFixedString_dtor(void *object);
@@ -7836,7 +7836,7 @@ void atexit_FixedStrings_strAimLookingMaxDown() { BSFixedString_dtor(&FixedStrin
 
 // @f4 0x142b59cc0
 namespace ns_atexit_FixedStrings_strAimLookingMaxUp {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'FixedStrings::strAimLookingMaxUp'
 
 extern char FixedStrings_strAimLookingMaxUp;
 void BSFixedString_dtor(void *object);
@@ -7846,7 +7846,7 @@ void atexit_FixedStrings_strAimLookingMaxUp() { BSFixedString_dtor(&FixedStrings
 
 // @f4 0x142b59cd0
 namespace ns_atexit_FixedStrings_strAimSightsName {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'FixedStrings::strAimSightsName'
 
 extern char FixedStrings_strAimSightsName;
 void BSFixedString_dtor(void *object);
@@ -7856,7 +7856,7 @@ void atexit_FixedStrings_strAimSightsName() { BSFixedString_dtor(&FixedStrings_s
 
 // @f4 0x142b59ce0
 namespace ns_atexit_FixedStrings_strAimWobble {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'FixedStrings::strAimWobble'
 
 extern char FixedStrings_strAimWobble;
 void BSFixedString_dtor(void *object);
@@ -7866,7 +7866,7 @@ void atexit_FixedStrings_strAimWobble() { BSFixedString_dtor(&FixedStrings_strAi
 
 // @f4 0x142b59cf0
 namespace ns_atexit_FixedStrings_strAimWobbleSpeedMult {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'FixedStrings::strAimWobbleSpeedMult'
 
 extern char FixedStrings_strAimWobbleSpeedMult;
 void BSFixedString_dtor(void *object);
@@ -7876,7 +7876,7 @@ void atexit_FixedStrings_strAimWobbleSpeedMult() { BSFixedString_dtor(&FixedStri
 
 // @f4 0x142b59d00
 namespace ns_atexit_FixedStrings_strAllowRotation {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'FixedStrings::strAllowRotation'
 
 extern char FixedStrings_strAllowRotation;
 void BSFixedString_dtor(void *object);
@@ -7886,7 +7886,7 @@ void atexit_FixedStrings_strAllowRotation() { BSFixedString_dtor(&FixedStrings_s
 
 // @f4 0x142b59d10
 namespace ns_atexit_FixedStrings_strAmmoMultiple {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'FixedStrings::strAmmoMultiple'
 
 extern char FixedStrings_strAmmoMultiple;
 void BSFixedString_dtor(void *object);
@@ -7896,7 +7896,7 @@ void atexit_FixedStrings_strAmmoMultiple() { BSFixedString_dtor(&FixedStrings_st
 
 // @f4 0x142b59d20
 namespace ns_atexit_FixedStrings_strAmmoSingle {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'FixedStrings::strAmmoSingle'
 
 extern char FixedStrings_strAmmoSingle;
 void BSFixedString_dtor(void *object);
@@ -7906,7 +7906,7 @@ void atexit_FixedStrings_strAmmoSingle() { BSFixedString_dtor(&FixedStrings_strA
 
 // @f4 0x142b59d30
 namespace ns_atexit_FixedStrings_strAnimObjDraw {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'FixedStrings::strAnimObjDraw'
 
 extern char FixedStrings_strAnimObjDraw;
 void BSFixedString_dtor(void *object);
@@ -7916,7 +7916,7 @@ void atexit_FixedStrings_strAnimObjDraw() { BSFixedString_dtor(&FixedStrings_str
 
 // @f4 0x142b59d40
 namespace ns_atexit_FixedStrings_strAnimObjLoad {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'FixedStrings::strAnimObjLoad'
 
 extern char FixedStrings_strAnimObjLoad;
 void BSFixedString_dtor(void *object);
@@ -7926,7 +7926,7 @@ void atexit_FixedStrings_strAnimObjLoad() { BSFixedString_dtor(&FixedStrings_str
 
 // @f4 0x142b59d50
 namespace ns_atexit_FixedStrings_strAnimVariableScaleName {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'FixedStrings::strAnimVariableScaleName'
 
 extern char FixedStrings_strAnimVariableScaleName;
 void BSFixedString_dtor(void *object);
@@ -7936,7 +7936,7 @@ void atexit_FixedStrings_strAnimVariableScaleName() { BSFixedString_dtor(&FixedS
 
 // @f4 0x142b59d60
 namespace ns_atexit_FixedStrings_strAnimationDriven {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'FixedStrings::strAnimationDriven'
 
 extern char FixedStrings_strAnimationDriven;
 void BSFixedString_dtor(void *object);
@@ -7946,7 +7946,7 @@ void atexit_FixedStrings_strAnimationDriven() { BSFixedString_dtor(&FixedStrings
 
 // @f4 0x142b59d70
 namespace ns_atexit_FixedStrings_strArmorModBodyPartPropName {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'FixedStrings::strArmorModBodyPartPropName'
 
 extern char FixedStrings_strArmorModBodyPartPropName;
 void BSFixedString_dtor(void *object);
@@ -7956,7 +7956,7 @@ void atexit_FixedStrings_strArmorModBodyPartPropName() { BSFixedString_dtor(&Fix
 
 // @f4 0x142b59d80
 namespace ns_atexit_FixedStrings_strArrow0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'FixedStrings::strArrow0'
 
 extern char FixedStrings_strArrow0;
 void BSFixedString_dtor(void *object);
@@ -7966,7 +7966,7 @@ void atexit_FixedStrings_strArrow0() { BSFixedString_dtor(&FixedStrings_strArrow
 
 // @f4 0x142b59d90
 namespace ns_atexit_FixedStrings_strArrow {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'FixedStrings::strArrow'
 
 extern char FixedStrings_strArrow;
 void BSFixedString_dtor(void *object);
@@ -7976,7 +7976,7 @@ void atexit_FixedStrings_strArrow() { BSFixedString_dtor(&FixedStrings_strArrow)
 
 // @f4 0x142b59da0
 namespace ns_atexit_FixedStrings_strArrowQuiver {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'FixedStrings::strArrowQuiver'
 
 extern char FixedStrings_strArrowQuiver;
 void BSFixedString_dtor(void *object);
@@ -7986,7 +7986,7 @@ void atexit_FixedStrings_strArrowQuiver() { BSFixedString_dtor(&FixedStrings_str
 
 // @f4 0x142b59db0
 namespace ns_atexit_FixedStrings_strArrowRelease {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'FixedStrings::strArrowRelease'
 
 extern char FixedStrings_strArrowRelease;
 void BSFixedString_dtor(void *object);
@@ -7996,7 +7996,7 @@ void atexit_FixedStrings_strArrowRelease() { BSFixedString_dtor(&FixedStrings_st
 
 // @f4 0x142b59dc0
 namespace ns_atexit_FixedStrings_strAttachLight {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'FixedStrings::strAttachLight'
 
 extern char FixedStrings_strAttachLight;
 void BSFixedString_dtor(void *object);
@@ -8006,7 +8006,7 @@ void atexit_FixedStrings_strAttachLight() { BSFixedString_dtor(&FixedStrings_str
 
 // @f4 0x142b59dd0
 namespace ns_atexit_FixedStrings_strAttachLightOverride {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'FixedStrings::strAttachLightOverride'
 
 extern char FixedStrings_strAttachLightOverride;
 void BSFixedString_dtor(void *object);
@@ -8016,7 +8016,7 @@ void atexit_FixedStrings_strAttachLightOverride() { BSFixedString_dtor(&FixedStr
 
 // @f4 0x142b59de0
 namespace ns_atexit_FixedStrings_strAttachSound {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'FixedStrings::strAttachSound'
 
 extern char FixedStrings_strAttachSound;
 void BSFixedString_dtor(void *object);
@@ -8026,7 +8026,7 @@ void atexit_FixedStrings_strAttachSound() { BSFixedString_dtor(&FixedStrings_str
 
 // @f4 0x142b59df0
 namespace ns_atexit_FixedStrings_strAttackStopEvent {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'FixedStrings::strAttackStopEvent'
 
 extern char FixedStrings_strAttackStopEvent;
 void BSFixedString_dtor(void *object);
@@ -8036,7 +8036,7 @@ void atexit_FixedStrings_strAttackStopEvent() { BSFixedString_dtor(&FixedStrings
 
 // @f4 0x142b59e00
 namespace ns_atexit_FixedStrings_strAttackWinEnd {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'FixedStrings::strAttackWinEnd'
 
 extern char FixedStrings_strAttackWinEnd;
 void BSFixedString_dtor(void *object);
@@ -8046,7 +8046,7 @@ void atexit_FixedStrings_strAttackWinEnd() { BSFixedString_dtor(&FixedStrings_st
 
 // @f4 0x142b59e10
 namespace ns_atexit_FixedStrings_strAttackWinStart {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'FixedStrings::strAttackWinStart'
 
 extern char FixedStrings_strAttackWinStart;
 void BSFixedString_dtor(void *object);
@@ -8056,7 +8056,7 @@ void atexit_FixedStrings_strAttackWinStart() { BSFixedString_dtor(&FixedStrings_
 
 // @f4 0x142b59e20
 namespace ns_atexit_FixedStrings_strAxeBone {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'FixedStrings::strAxeBone'
 
 extern char FixedStrings_strAxeBone;
 void BSFixedString_dtor(void *object);
@@ -8066,7 +8066,7 @@ void atexit_FixedStrings_strAxeBone() { BSFixedString_dtor(&FixedStrings_strAxeB
 
 // @f4 0x142b59e30
 namespace ns_atexit_FixedStrings_strBackpack {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'FixedStrings::strBackpack'
 
 extern char FixedStrings_strBackpack;
 void BSFixedString_dtor(void *object);
@@ -8076,7 +8076,7 @@ void atexit_FixedStrings_strBackpack() { BSFixedString_dtor(&FixedStrings_strBac
 
 // @f4 0x142b59e40
 namespace ns_atexit_FixedStrings_strBip01Spine2 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'FixedStrings::strBip01Spine2'
 
 extern char FixedStrings_strBip01Spine2;
 void BSFixedString_dtor(void *object);
@@ -8086,7 +8086,7 @@ void atexit_FixedStrings_strBip01Spine2() { BSFixedString_dtor(&FixedStrings_str
 
 // @f4 0x142b59e50
 namespace ns_atexit_FixedStrings_strBip01Spine {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'FixedStrings::strBip01Spine'
 
 extern char FixedStrings_strBip01Spine;
 void BSFixedString_dtor(void *object);
@@ -8096,7 +8096,7 @@ void atexit_FixedStrings_strBip01Spine() { BSFixedString_dtor(&FixedStrings_strB
 
 // @f4 0x142b59e60
 namespace ns_atexit_FixedStrings_strBlastRadiusNode {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'FixedStrings::strBlastRadiusNode'
 
 extern char FixedStrings_strBlastRadiusNode;
 void BSFixedString_dtor(void *object);
@@ -8106,7 +8106,7 @@ void atexit_FixedStrings_strBlastRadiusNode() { BSFixedString_dtor(&FixedStrings
 
 // @f4 0x142b59e70
 namespace ns_atexit_FixedStrings_strBodyMorphOffset {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'FixedStrings::strBodyMorphOffset'
 
 extern char FixedStrings_strBodyMorphOffset;
 void BSFixedString_dtor(void *object);
@@ -8115,7 +8115,7 @@ void atexit_FixedStrings_strBodyMorphOffset() { BSFixedString_dtor(&FixedStrings
 }   // namespace ns_atexit_FixedStrings_strBodyMorphOffset
 
 // @f4 0x142b59e80
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'FixedStrings::strBowBone'
 
 extern char FixedStrings_strBowBone;
 void BSFixedString_dtor(void *object);
@@ -8124,7 +8124,7 @@ void atexit_FixedStrings_strBowBone() { BSFixedString_dtor(&FixedStrings_strBowB
 
 // @f4 0x142b59e90
 namespace ns_atexit_FixedStrings_strBowZoom {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'FixedStrings::strBowZoom'
 
 extern char FixedStrings_strBowZoom;
 void BSFixedString_dtor(void *object);
@@ -8134,7 +8134,7 @@ void atexit_FixedStrings_strBowZoom() { BSFixedString_dtor(&FixedStrings_strBowZ
 
 // @f4 0x142b59ea0
 namespace ns_atexit_FixedStrings_strCameraControlNode {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'FixedStrings::strCameraControlNode'
 
 extern char FixedStrings_strCameraControlNode;
 void BSFixedString_dtor(void *object);
@@ -8144,7 +8144,7 @@ void atexit_FixedStrings_strCameraControlNode() { BSFixedString_dtor(&FixedStrin
 
 // @f4 0x142b59eb0
 namespace ns_atexit_FixedStrings_strCloseString {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'FixedStrings::strCloseString'
 
 extern char FixedStrings_strCloseString;
 void BSFixedString_dtor(void *object);
@@ -8154,7 +8154,7 @@ void atexit_FixedStrings_strCloseString() { BSFixedString_dtor(&FixedStrings_str
 
 // @f4 0x142b59ec0
 namespace ns_atexit_FixedStrings_strConstraintOffset {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'FixedStrings::strConstraintOffset'
 
 extern char FixedStrings_strConstraintOffset;
 void BSFixedString_dtor(void *object);
@@ -8164,7 +8164,7 @@ void atexit_FixedStrings_strConstraintOffset() { BSFixedString_dtor(&FixedString
 
 // @f4 0x142b59ed0
 namespace ns_atexit_FixedStrings_strCrashLand {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'FixedStrings::strCrashLand'
 
 extern char FixedStrings_strCrashLand;
 void BSFixedString_dtor(void *object);
@@ -8174,7 +8174,7 @@ void atexit_FixedStrings_strCrashLand() { BSFixedString_dtor(&FixedStrings_strCr
 
 // @f4 0x142b59ee0
 namespace ns_atexit_FixedStrings_strCullBoneEvent {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'FixedStrings::strCullBoneEvent'
 
 extern char FixedStrings_strCullBoneEvent;
 void BSFixedString_dtor(void *object);
@@ -8184,7 +8184,7 @@ void atexit_FixedStrings_strCullBoneEvent() { BSFixedString_dtor(&FixedStrings_s
 
 // @f4 0x142b59ef0
 namespace ns_atexit_FixedStrings_strDVPG {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'FixedStrings::strDVPG'
 
 extern char FixedStrings_strDVPG;
 void BSFixedString_dtor(void *object);

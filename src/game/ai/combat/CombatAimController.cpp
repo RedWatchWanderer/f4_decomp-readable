@@ -9020,7 +9020,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142be9d40
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatAimController {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatAimController()
 {
@@ -9029,7 +9029,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatAimCo
 
 // @f4 0x142be9d50
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatAimController {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatAimController()
 {
@@ -9038,7 +9038,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatAimCon
 
 // @f4 0x142be9d60
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatAimController {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatAimController()
 {
@@ -9047,7 +9047,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatAimControll
 
 // @f4 0x142be9d70
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatAimController {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatAimController()
 {
@@ -9056,7 +9056,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatAimController(
 
 // @f4 0x142be9d80
 namespace ns_atexit_registerCombatAimController {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::registerCombatAimController'
 
 extern char IBSTCreator_CombatObjectBase_vftable;
 extern void* registerCombatAimController;
@@ -9069,7 +9069,7 @@ void atexit_registerCombatAimController()
 
 // @f4 0x142be9d90
 namespace ns_atexit_registerCombatDisableAimController {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::registerCombatDisableAimController'
 
 extern char IBSTCreator_CombatObjectBase_vftable;
 extern void* registerCombatDisableAimController;
@@ -9082,7 +9082,7 @@ void atexit_registerCombatDisableAimController()
 
 // @f4 0x142be9da0
 namespace ns_atexit_registerCombatMatchTargetAimController {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::registerCombatMatchTargetAimController'
 
 extern char IBSTCreator_CombatObjectBase_vftable;
 extern void* registerCombatMatchTargetAimController;
@@ -9095,7 +9095,7 @@ void atexit_registerCombatMatchTargetAimController()
 
 // @f4 0x142be9db0
 namespace ns_atexit_registerCombatMeleeAimController {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::registerCombatMeleeAimController'
 
 extern char IBSTCreator_CombatObjectBase_vftable;
 extern void* registerCombatMeleeAimController;
@@ -9108,7 +9108,7 @@ void atexit_registerCombatMeleeAimController()
 
 // @f4 0x142be9dc0
 namespace ns_atexit_registerCombatProjectileAimController {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::registerCombatProjectileAimController'
 
 extern char IBSTCreator_CombatObjectBase_vftable;
 extern void* registerCombatProjectileAimController;
@@ -9121,7 +9121,7 @@ void atexit_registerCombatProjectileAimController()
 
 // @f4 0x142be9dd0
 namespace ns_atexit_registerCombatProjectileDebugData {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::registerCombatProjectileDebugData'
 
 extern char IBSTCreator_CombatObjectBase_vftable;
 extern void* registerCombatProjectileDebugData;
@@ -9134,7 +9134,7 @@ void atexit_registerCombatProjectileDebugData()
 
 // @f4 0x142be9de0
 namespace ns_atexit_registerCombatTrackTargetAimController {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::registerCombatTrackTargetAimController'
 
 extern char IBSTCreator_CombatObjectBase_vftable;
 extern void* registerCombatTrackTargetAimController;

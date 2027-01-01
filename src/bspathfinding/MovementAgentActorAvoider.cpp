@@ -2369,7 +2369,7 @@ void InitINISetting_iMaxActorsToAvoid_Pathfinding()
 
 // @f4 0x142c03650
 namespace ns_atexit_IMovementQueryActorAvoidance_TypeString {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'IMovementQueryActorAvoidance::TypeString'
 
 extern char IMovementQueryActorAvoidance_TypeString;
 void BSFixedString_dtor(void *object);
@@ -2378,7 +2378,7 @@ void atexit_IMovementQueryActorAvoidance_TypeString() { BSFixedString_dtor(&IMov
 }   // namespace ns_atexit_IMovementQueryActorAvoidance_TypeString
 
 // @f4 0x142c03660
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'MovementAgentActorAvoider::QClassAgentType::TypeString'
 
 extern char TypeString;
 void BSFixedString_dtor(void *object);
@@ -2386,7 +2386,7 @@ void BSFixedString_dtor(void *object);
 void atexit_MovementAgentActorAvoider_QClassAgentType_TypeString() { BSFixedString_dtor(&TypeString); }
 
 // @f4 0x142c03670
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterMovementAgentActorAvoider'
 
 extern char IBSTCreator_MovementAgent_vftable;
 extern void* autoRegisterMovementAgentActorAvoider;

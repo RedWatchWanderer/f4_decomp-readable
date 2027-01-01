@@ -12,7 +12,7 @@
 #include "enums/BSScript_TypeInfo_RawType.h"
 
 // @f4 0x1413b72c0  game/script/bindings/BGSBGSShaderParticleGeometryDataBindings.cpp:26
-// Same code as 0x1413f1340 (matched). Original name unknown.
+// Same code as 0x1413f1340 (matched). Original: GameScript::(anonymous namespace)::mem_ShaderParticleGeometry_Apply
 
 void BSTempEffectSPG_FadeInSPG(void* a_target, float a_value);
 
@@ -22,7 +22,7 @@ void GameScript_mem_ShaderParticleGeometry_Apply(void* apVM, void* auiStackID, v
 }
 
 // @f4 0x1413b72e0  game/script/bindings/BGSBGSShaderParticleGeometryDataBindings.cpp:37
-// Same code as 0x1413f1340 (matched). Original name unknown.
+// Same code as 0x1413f1340 (matched). Original: GameScript::(anonymous namespace)::mem_ShaderParticleGeometry_Remove
 
 void BSTempEffectSPG_FadeOutSPG(void* a_target, float a_value);
 
@@ -458,7 +458,7 @@ void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSShaderParticleGe
 
 // @f4 0x142bf9090
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSBGSShaderParticleGeometryDataBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BGSBGSShaderParticleGeometryDataBindings;
 void BSFixedString_dtor(void *object);
@@ -468,7 +468,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BGSBGSShaderParticleGeometryData
 
 // @f4 0x142bf90a0
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSShaderParticleGeometryDataBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BGSBGSShaderParticleGeometryDataBindings;
 void BSFixedString_dtor(void *object);
@@ -477,7 +477,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSShaderParticleGeometryData
 }   // namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSShaderParticleGeometryDataBindings
 
 // @f4 0x142bf90b0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BGSBGSShaderParticleGeometryDataBindings;
 void BSFixedString_dtor(void *object);
@@ -486,7 +486,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_BGSBGSShaderParticleGeometryDataBin
 
 // @f4 0x142bf90c0
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSBGSShaderParticleGeometryDataBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BGSBGSShaderParticleGeometryDataBindings;
 void BSFixedString_dtor(void *object);
@@ -496,7 +496,7 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSBGSShaderParticleGeometryDataBi
 
 // @f4 0x142bf90d0
 namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSShaderParticleGeometryDataBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BGSBGSShaderParticleGeometryDataBindings;
 void BSFixedString_dtor(void *object);

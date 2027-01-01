@@ -3089,7 +3089,7 @@ void init_kAlwaysQueueCrit()
 
 // @f4 0x142bfe510
 namespace ns_atexit_kAlwaysQueueCrit {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::kAlwaysQueueCrit'
 
 void atexit_kAlwaysQueueCrit()
 {

@@ -429,7 +429,7 @@ void NiRotData::GetSequenceData(float fStartTime, float fEndTime, NiPointer_NiRo
 }   // namespace ns_NiRotData_GetSequenceData
 
 // @f4 0x141c44be0  gamebryo/corelibs/nianimation/NiRotData.cpp:108
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_NiRotData::Create
 void NiRotData_CreateObject();
 
 void CreateNS_NiRotData_Create(void)

@@ -164,7 +164,7 @@ void init_FastTravelCommandResult_FastTravelAllowedKeySC()
 
 // @f4 0x142bc73a0
 namespace ns_atexit_FastTravelCommandResult_FailureMessageKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'FastTravelCommandResult::FailureMessageKeySC'
 
 extern char FastTravelCommandResult_FailureMessageKeySC;
 void BSFixedStringCS_dtor(void *object);
@@ -174,7 +174,7 @@ void atexit_FastTravelCommandResult_FailureMessageKeySC() { BSFixedStringCS_dtor
 
 // @f4 0x142bc73b0
 namespace ns_atexit_FastTravelCommandResult_FastTravelAllowedKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'FastTravelCommandResult::FastTravelAllowedKeySC'
 
 extern char FastTravelCommandResult_FastTravelAllowedKeySC;
 void BSFixedStringCS_dtor(void *object);

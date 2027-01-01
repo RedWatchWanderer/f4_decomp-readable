@@ -3700,7 +3700,7 @@ void atexit_BSShaderManager_DismembermentTextureArray()
 
 // @f4 0x142c08a70
 namespace ns_atexit_BSShaderManager_IMap {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSShaderManager::IMap'
 
 extern char BSShaderManager_IMap_at_8;
 void BSTScatterTableBase_dtor_uint64_BSGeometry(void *object);
@@ -3771,7 +3771,7 @@ void atexit_BSShaderManager_InstanceGroups()
 
 // @f4 0x142c08b00
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<B...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderManager()
 {
@@ -3780,7 +3780,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderManager()
 
 // @f4 0x142c08b10
 namespace ns_atexit_BSShaderManager_ShaderLoaderMap {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSShaderManager::ShaderLoaderMap'
 
 extern char BSShaderManager_ShaderLoaderMap_at_8;
 void BSTScatterTableBase_dtor_BSReloadShaderI(void *object);

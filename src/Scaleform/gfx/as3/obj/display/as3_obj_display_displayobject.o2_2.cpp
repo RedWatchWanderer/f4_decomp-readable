@@ -41,7 +41,7 @@ void* Scaleform_GFx_AS3_Instances_fl_display_Stage_addChild_AS3_Obj_Display_All(
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_Stage_addChild_AS3_Obj_Display_All
 
 // @f4 0x1422566a0  Scaleform/gfx/as3/obj/display/as3_obj_display_stage.cpp:526
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: Scaleform::GFx::AS3::Instances::fl_display::Stage::addChild
 void Scaleform_GFx_AS3_Instances_fl_display_DisplayObjectContainer_addChild_SPtr();
 
 void Scaleform_GFx_AS3_Instances_fl_display_Stage_addChild_SPtr(void)
@@ -89,7 +89,7 @@ void* Scaleform_GFx_AS3_Instances_fl_display_Stage_addChildAt_AS3_Obj_Display_Al
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_Stage_addChildAt_AS3_Obj_Display_All
 
 // @f4 0x142256870  Scaleform/gfx/as3/obj/display/as3_obj_display_stage.cpp:532
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: Scaleform::GFx::AS3::Instances::fl_display::Stage::addChildAt
 void Scaleform_GFx_AS3_Instances_fl_display_DisplayObjectContainer_addChildAt_SPtr();
 
 void Scaleform_GFx_AS3_Instances_fl_display_Stage_addChildAt_SPtr(void)
@@ -3665,7 +3665,7 @@ namespace Scaleform
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_GraphicsPath_curveTo
 
 // @f4 0x142258da0  Scaleform/gfx/as3/obj/display/as3_obj_display_stage.cpp:556
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: Scaleform::GFx::AS3::Instances::fl_display::Stage::dispatchEvent
 void Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_dispatchEvent();
 
 void Scaleform_GFx_AS3_Instances_fl_display_Stage_dispatchEvent(void)
@@ -5123,7 +5123,7 @@ void Stage::focusSet(const Value& result, InteractiveObject* value)
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_Stage_focusSet
 
 // @f4 0x14225bab0  Scaleform/gfx/as3/obj/display/as3_obj_display_framelabel.cpp:50
-// Same code as 0x1421a5df0 (matched). Original name unknown.
+// Same code as 0x1421a5df0 (matched). Original: Scaleform::GFx::AS3::Instances::fl_display::FrameLabel::frameGet
 
 void Scaleform_GFx_AS3_Instances_fl_display_FrameLabel_frameGet(char* self, unsigned long& result)
 {
@@ -7013,7 +7013,7 @@ void Sprite::graphicsGet(Scaleform_GFx_AS3_SPtr* apArg2)
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_Sprite_graphicsGet_SPtr
 
 // @f4 0x14225ded0  Scaleform/gfx/as3/obj/display/as3_obj_display_stage.cpp:562
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: Scaleform::GFx::AS3::Instances::fl_display::Stage::hasEventListener
 void Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_hasEventListener();
 
 void Scaleform_GFx_AS3_Instances_fl_display_Stage_hasEventListener(void)
@@ -8175,7 +8175,7 @@ void* Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_localToGlobal_AS3_Obj
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_localToGlobal_AS3_Obj_Display_All
 
 // @f4 0x142260510  Scaleform/gfx/as3/obj/display/as3_obj_display_bitmapdata.cpp:768
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: Scaleform::GFx::AS3::Instances::fl_display::BitmapData::lock
 
 void Scaleform_GFx_AS3_Instances_fl_display_BitmapData_lock()
 {
@@ -11136,7 +11136,7 @@ void* Scaleform_GFx_AS3_Instances_fl_display_Stage_removeChildAt_AS3_Obj_Display
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_Stage_removeChildAt_AS3_Obj_Display_All
 
 // @f4 0x142262150  Scaleform/gfx/as3/obj/display/as3_obj_display_stage.cpp:583
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: Scaleform::GFx::AS3::Instances::fl_display::Stage::removeChildAt
 void Scaleform_GFx_AS3_Instances_fl_display_DisplayObjectContainer_removeChildAt_SPtr();
 
 void Scaleform_GFx_AS3_Instances_fl_display_Stage_removeChildAt_SPtr(void)
@@ -12742,7 +12742,7 @@ void DisplayObjectContainer::setChildIndex(const Value& result, DisplayObject* c
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_DisplayObjectContainer_setChildIndex
 
 // @f4 0x1422630a0  Scaleform/gfx/as3/obj/display/as3_obj_display_stage.cpp:601
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: Scaleform::GFx::AS3::Instances::fl_display::Stage::setChildIndex
 void Scaleform_GFx_AS3_Instances_fl_display_DisplayObjectContainer_setChildIndex();
 
 void Scaleform_GFx_AS3_Instances_fl_display_Stage_setChildIndex(void)
@@ -14850,7 +14850,7 @@ void DisplayObjectContainer::swapChildrenAt(const Value& result, long index1, lo
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_DisplayObjectContainer_swapChildrenAt
 
 // @f4 0x142263d20  Scaleform/gfx/as3/obj/display/as3_obj_display_stage.cpp:615
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: Scaleform::GFx::AS3::Instances::fl_display::Stage::swapChildrenAt
 void Scaleform_GFx_AS3_Instances_fl_display_DisplayObjectContainer_swapChildrenAt();
 
 void Scaleform_GFx_AS3_Instances_fl_display_Stage_swapChildrenAt(void)
@@ -15703,7 +15703,7 @@ void Loader::unloadAndStop(const Value&, bool gc)
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_Loader_unloadAndStop
 
 // @f4 0x1422649f0  Scaleform/gfx/as3/obj/display/as3_obj_display_bitmapdata.cpp:1084
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: Scaleform::GFx::AS3::Instances::fl_display::BitmapData::unlock
 
 void Scaleform_GFx_AS3_Instances_fl_display_BitmapData_unlock()
 {
@@ -16423,7 +16423,7 @@ void Stage::widthSet(const Value&, double)
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_Stage_widthSet
 
 // @f4 0x142264f10  Scaleform/gfx/as3/obj/display/as3_obj_display_stage.cpp:621
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: Scaleform::GFx::AS3::Instances::fl_display::Stage::willTrigger
 void Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_willTrigger();
 
 void Scaleform_GFx_AS3_Instances_fl_display_Stage_willTrigger(void)

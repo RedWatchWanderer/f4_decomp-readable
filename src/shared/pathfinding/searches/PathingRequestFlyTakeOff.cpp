@@ -500,7 +500,7 @@ void init_autoRegisterPathingRequestFlyTakeOff()
 
 // @f4 0x142bbe580
 namespace ns_atexit_autoRegisterPathingRequestFlyTakeOff {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterPathingRequestFlyTakeOff'
 
 extern char IBSTCreator_BSPathingRequest_vftable;
 extern void* autoRegisterPathingRequestFlyTakeOff;

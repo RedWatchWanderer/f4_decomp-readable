@@ -1301,7 +1301,7 @@ void InitializeYearFixedString()
 
 // @f4 0x142bd9180
 namespace ns_atexit_DaySubTag {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::DaySubTag'
 
 extern char DaySubTag;
 void BSFixedString_dtor(void *object);
@@ -1311,7 +1311,7 @@ void atexit_DaySubTag() { BSFixedString_dtor(&DaySubTag); }
 
 // @f4 0x142bd9190
 namespace ns_atexit_Hour12SubTag {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::Hour12SubTag'
 
 extern char Hour12SubTag;
 void BSFixedString_dtor(void *object);
@@ -1321,7 +1321,7 @@ void atexit_Hour12SubTag() { BSFixedString_dtor(&Hour12SubTag); }
 
 // @f4 0x142bd91a0
 namespace ns_atexit_HourSubTag {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::HourSubTag'
 
 extern char HourSubTag;
 void BSFixedString_dtor(void *object);
@@ -1331,7 +1331,7 @@ void atexit_HourSubTag() { BSFixedString_dtor(&HourSubTag); }
 
 // @f4 0x142bd91b0
 namespace ns_atexit_MeridiemSubTag {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::MeridiemSubTag'
 
 extern char MeridiemSubTag;
 void BSFixedString_dtor(void *object);
@@ -1340,7 +1340,7 @@ void atexit_MeridiemSubTag() { BSFixedString_dtor(&MeridiemSubTag); }
 }   // namespace ns_atexit_MeridiemSubTag
 
 // @f4 0x142bd91c0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::MinutesSubTag'
 
 extern char MinutesSubTag;
 void BSFixedString_dtor(void *object);
@@ -1349,7 +1349,7 @@ void atexit_MinutesSubTag() { BSFixedString_dtor(&MinutesSubTag); }
 
 // @f4 0x142bd91d0
 namespace ns_atexit_MonthSubTag {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::MonthSubTag'
 
 extern char MonthSubTag;
 void BSFixedString_dtor(void *object);
@@ -1359,7 +1359,7 @@ void atexit_MonthSubTag() { BSFixedString_dtor(&MonthSubTag); }
 
 // @f4 0x142bd91e0
 namespace ns_atexit_MonthWordSubTag {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::MonthWordSubTag'
 
 extern char MonthWordSubTag;
 void BSFixedString_dtor(void *object);
@@ -1369,7 +1369,7 @@ void atexit_MonthWordSubTag() { BSFixedString_dtor(&MonthWordSubTag); }
 
 // @f4 0x142bd91f0
 namespace ns_atexit_TimeSpanSubTag {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::TimeSpanSubTag'
 
 extern char TimeSpanSubTag;
 void BSFixedString_dtor(void *object);
@@ -1379,7 +1379,7 @@ void atexit_TimeSpanSubTag() { BSFixedString_dtor(&TimeSpanSubTag); }
 
 // @f4 0x142bd9200
 namespace ns_atexit_TimerSubTag {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::TimerSubTag'
 
 extern char TimerSubTag;
 void BSFixedString_dtor(void *object);
@@ -1389,7 +1389,7 @@ void atexit_TimerSubTag() { BSFixedString_dtor(&TimerSubTag); }
 
 // @f4 0x142bd9210
 namespace ns_atexit_WeekdaySubTag {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::WeekdaySubTag'
 
 extern char WeekdaySubTag;
 void BSFixedString_dtor(void *object);
@@ -1399,7 +1399,7 @@ void atexit_WeekdaySubTag() { BSFixedString_dtor(&WeekdaySubTag); }
 
 // @f4 0x142bd9220
 namespace ns_atexit_YearSubTag {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::YearSubTag'
 
 extern char YearSubTag;
 void BSFixedString_dtor(void *object);

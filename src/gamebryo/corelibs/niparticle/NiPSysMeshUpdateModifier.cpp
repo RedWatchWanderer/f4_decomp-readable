@@ -559,7 +559,7 @@ NiPSysMeshUpdateModifier* BuildMeshUpdateModifier(NiPSysMeshUpdateModifier* self
 }   // namespace ns_NiPSysMeshUpdateModifier_ctor
 
 // @f4 0x141c65e30  gamebryo/corelibs/niparticle/NiPSysMeshUpdateModifier.cpp:150
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_NiPSysMeshUpdateModifier::Create
 void NiPSysMeshUpdateModifier_CreateObject();
 
 void CreateNS_NiPSysMeshUpdateModifier_Create(void)

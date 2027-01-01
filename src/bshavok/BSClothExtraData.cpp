@@ -798,7 +798,7 @@ int ResourceRegistrar::BSClothExtraData_lambda_85e82267_operator_call(hkReferenc
 }   // namespace ns_BSClothExtraData_lambda_85e82267_operator_call
 
 // @f4 0x141da7ec0  bshavok/BSClothExtraData.cpp:105
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_BSClothExtraData::Create
 void BSClothExtraData_CreateObject();
 
 void CreateNS_BSClothExtraData_Create(void)
@@ -3494,7 +3494,7 @@ void init_bhkConvert_vBS2HkScaleSC_BSClothExtraData()
 
 // @f4 0x142c00110
 namespace ns_atexit_BSClothExtraData_ExtraDataStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSClothExtraData::ExtraDataStr'
 
 extern char BSClothExtraData_ExtraDataStr;
 void BSFixedString_dtor(void *object);

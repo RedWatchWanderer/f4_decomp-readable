@@ -8,7 +8,7 @@
 #include "types/NiPosKey.h"
 
 // @f4 0x141c30190  gamebryo/corelibs/nianimation/NiOldAnimationConverter.cpp:32
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: NiOldAnimationConverter::Convert
 
 void NiOldAnimationConverter_Convert()
 {

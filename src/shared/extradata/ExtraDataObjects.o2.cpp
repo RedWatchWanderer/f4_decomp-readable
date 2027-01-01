@@ -5203,7 +5203,7 @@ void ReleaseObjectHandleTable()
 
 // @f4 0x142b54500
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ExtraDataObjects {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ExtraDataObjects()
 {
@@ -5211,7 +5211,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ExtraDataOb
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ExtraDataObjects
 
 // @f4 0x142b54510
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_ExtraDataObjects()
 {
@@ -5219,7 +5219,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Extra
 
 // @f4 0x142b54520
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ExtraDataObjects {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ExtraDataObjects()
 {
@@ -5228,7 +5228,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ExtraDataObj
 
 // @f4 0x142b54530
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ExtraDataObjects {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ExtraDataObjects()
 {
@@ -5237,7 +5237,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ExtraDataObjects(
 
 // @f4 0x142b54540
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ExtraDataObjects {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ExtraDataObjects()
 {
@@ -5246,7 +5246,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ExtraDataObjec
 
 // @f4 0x142b54550
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ExtraDataObjects {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ExtraDataObjects()
 {
@@ -5280,7 +5280,7 @@ void atexit_BreakableFXManager_ActiveBreakableFXA()
 
 // @f4 0x142b545c0
 namespace ns_atexit_BreakableFXManager_ActiveFXLock {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BreakableFXManager::ActiveFXLock'
 
 void atexit_BreakableFXManager_ActiveFXLock()
 {
@@ -5289,7 +5289,7 @@ void atexit_BreakableFXManager_ActiveFXLock()
 
 // @f4 0x142b545d0
 namespace ns_atexit_ExtraObjectBreakableNS_DestructionNodeNameSC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'ExtraObjectBreakableNS::DestructionNodeNameSC'
 
 extern char DestructionNodeNameSC;
 void BSFixedString_dtor(void *object);
@@ -5298,7 +5298,7 @@ void atexit_ExtraObjectBreakableNS_DestructionNodeNameSC() { BSFixedString_dtor(
 }   // namespace ns_atexit_ExtraObjectBreakableNS_DestructionNodeNameSC
 
 // @f4 0x142b545e0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BreakableFXManager::LoadedBreakableFXMap'
 
 extern char BreakableFXManager_LoadedBreakableFXMap_at_8;
 void BSTScatterTableBase_dtor_BSMagicShaderParticles(void *object);
@@ -5307,7 +5307,7 @@ void atexit_BreakableFXManager_LoadedBreakableFXMap() { BSTScatterTableBase_dtor
 
 // @f4 0x142b545f0
 namespace ns_atexit_anonymous_namespace_TextPairParserFunc_operator_TokenTag {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::TextPairParserFunc::operator()::TokenTag'
 
 extern char anonymous_namespace_TextPairParserFunc_operator_TokenTag;
 void BSFixedString_dtor(void *object);
@@ -5442,7 +5442,7 @@ void DestroyINISetting_fBreakableFXStopTimeSec_Breakables()
 
 // @f4 0x142b55180
 namespace ns_atexit_ExtraObjectBreakable_DamageBodyHealth_supportNodeName {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'ExtraObjectBreakable::DamageBodyHealth::supportNodeName'
 
 extern char supportNodeName;
 void BSFixedString_dtor(void *object);

@@ -2572,7 +2572,7 @@ void TESWaterSystem::TESWaterSystem_SetUnderwaterVariables(bool abUnderwater, fl
 // @f4 0x1407e0460  shared/water/TESWater.cpp:2817
 namespace ns_TESWaterSystem_UpdateWaterSystemCallback {
 class BSGeometryListCullingProcess;
-// Same code as 0x1400e33f0 (matched). Original name unknown.
+// Same code as 0x1400e33f0 (matched). Original: TESWaterSystem::UpdateWaterSystemCallback
 
 extern void* BSTSingletonSDMBase_pinstanceS_TESWaterSystem;
 void TESWaterSystem_UpdateWaterSystem(void*, void*);

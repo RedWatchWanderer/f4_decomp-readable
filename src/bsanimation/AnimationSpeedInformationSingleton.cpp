@@ -1821,7 +1821,7 @@ void init_registerAnimationSpeedInformationDBData(void)
 }   // namespace ns_init_registerAnimationSpeedInformationDBData
 
 // @f4 0x142bfc470
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_AnimationSpeedInformationSingleton()
 {
@@ -1829,7 +1829,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_AnimationSpeedInformationSingl
 
 // @f4 0x142bfc480
 namespace ns_atexit_AnimationSpeedInformationDBDataNameSC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::AnimationSpeedInformationDBDataNameSC'
 
 extern char AnimationSpeedInformationDBDataNameSC;
 void BSFixedString_dtor(void *object);
@@ -1839,7 +1839,7 @@ void atexit_AnimationSpeedInformationDBDataNameSC() { BSFixedString_dtor(&Animat
 
 // @f4 0x142bfc490
 namespace ns_atexit_registerAnimationSpeedInformationDBData {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::registerAnimationSpeedInformationDBData'
 
 extern char IBSTCreator_BSAnimationDBData_vftable;
 extern void* registerAnimationSpeedInformationDBData;

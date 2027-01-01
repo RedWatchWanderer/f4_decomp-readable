@@ -18,7 +18,7 @@
 #include "shared/Vector3.h"
 
 // @f4 0x14099c190  game/ai/combat/CombatMathUtilities.cpp:2093
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CalculateDistanceDispatcher<CombatMathUtilities::SweptShape<CombatMathUtilities::Point>,CombatMa...
 void CombatMathUtilities_CalculateDistance_SweptShape_Point_AABB_6();
 
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Point_AABB_6(void)
@@ -28,7 +28,7 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShap
 }
 
 // @f4 0x14099c1a0  game/ai/combat/CombatMathUtilities.cpp:2093
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CalculateDistanceDispatcher<CombatMathUtilities::SweptShape<CombatMathUtilities::Point>,CombatMa...
 void CombatMathUtilities_CalculateDistance_SweptShape_Point_Box_6();
 
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Point_Box_6(void)
@@ -38,7 +38,7 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShap
 }
 
 // @f4 0x14099c1b0  game/ai/combat/CombatMathUtilities.cpp:2093
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CalculateDistanceDispatcher<CombatMathUtilities::SweptShape<CombatMathUtilities::Point>,CombatMa...
 void CombatMathUtilities_CalculateDistance_SweptShape_Point_Capsule_6();
 
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Point_Capsule_6(void)
@@ -48,7 +48,7 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShap
 }
 
 // @f4 0x14099c1c0  game/ai/combat/CombatMathUtilities.cpp:2093
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CalculateDistanceDispatcher<CombatMathUtilities::SweptShape<CombatMathUtilities::Point>,CombatMa...
 void CombatMathUtilities_CalculateDistance_SweptShape_Point_Cone_6();
 
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Point_Cone_6(void)
@@ -58,7 +58,7 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShap
 }
 
 // @f4 0x14099c1d0  game/ai/combat/CombatMathUtilities.cpp:2093
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CalculateDistanceDispatcher<CombatMathUtilities::SweptShape<CombatMathUtilities::Point>,CombatMa...
 void CombatMathUtilities_CalculateDistance_SweptShape_Point_HalfSpace_6();
 
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Point_HalfSpace_6(void)
@@ -68,7 +68,7 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShap
 }
 
 // @f4 0x14099c1e0  game/ai/combat/CombatMathUtilities.cpp:2093
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CalculateDistanceDispatcher<CombatMathUtilities::SweptShape<CombatMathUtilities::Point>,CombatMa...
 void CombatMathUtilities_CalculateDistance_SweptShape_Point_6();
 
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Point_6(void)
@@ -78,7 +78,7 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShap
 }
 
 // @f4 0x14099c1f0  game/ai/combat/CombatMathUtilities.cpp:2093
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CalculateDistanceDispatcher<CombatMathUtilities::SweptShape<CombatMathUtilities::Point>,CombatMa...
 void CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_SweptShape_Point_Sphere_2();
 
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Point_Sphere_6(void)
@@ -1326,7 +1326,7 @@ uint64_t DispatchRelativeShapeQuery_14099cd40(const _14099cd40_ShapeA* arShape1,
 }   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Sphere_Point_5
 
 // @f4 0x14099ce00  game/ai/combat/CombatMathUtilities.cpp:2093
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CalculateDistanceDispatcher<CombatMathUtilities::SweptShape<CombatMathUtilities::Sphere>,CombatM...
 void CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Sphere_AABB_3();
 
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Sphere_AABB_6(void)
@@ -1336,7 +1336,7 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShap
 }
 
 // @f4 0x14099ce10  game/ai/combat/CombatMathUtilities.cpp:2093
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CalculateDistanceDispatcher<CombatMathUtilities::SweptShape<CombatMathUtilities::Sphere>,CombatM...
 void CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Sphere_Box_3();
 
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Sphere_Box_6(void)
@@ -1346,7 +1346,7 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShap
 }
 
 // @f4 0x14099ce20  game/ai/combat/CombatMathUtilities.cpp:2093
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CalculateDistanceDispatcher<CombatMathUtilities::SweptShape<CombatMathUtilities::Sphere>,CombatM...
 void CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Sphere_Capsule_3();
 
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Sphere_Capsule_6(void)
@@ -1356,7 +1356,7 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShap
 }
 
 // @f4 0x14099ce30  game/ai/combat/CombatMathUtilities.cpp:2093
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CalculateDistanceDispatcher<CombatMathUtilities::SweptShape<CombatMathUtilities::Sphere>,CombatM...
 void CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Sphere_Cone_3();
 
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Sphere_Cone_6(void)
@@ -1366,7 +1366,7 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShap
 }
 
 // @f4 0x14099ce40  game/ai/combat/CombatMathUtilities.cpp:2093
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CalculateDistanceDispatcher<CombatMathUtilities::SweptShape<CombatMathUtilities::Sphere>,CombatM...
 void CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Sphere_HalfSpace_3();
 
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Sphere_HalfSpace_6(void)
@@ -1376,7 +1376,7 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShap
 }
 
 // @f4 0x14099ce50  game/ai/combat/CombatMathUtilities.cpp:2093
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CalculateDistanceDispatcher<CombatMathUtilities::SweptShape<CombatMathUtilities::Sphere>,CombatM...
 void CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Sphere_Point_3();
 
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Sphere_Point_6(void)
@@ -1386,7 +1386,7 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShap
 }
 
 // @f4 0x14099ce60  game/ai/combat/CombatMathUtilities.cpp:2093
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CalculateDistanceDispatcher<CombatMathUtilities::SweptShape<CombatMathUtilities::Sphere>,CombatM...
 void CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_SweptShape_Sphere_2();
 
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Sphere_6(void)
@@ -1396,7 +1396,7 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShap
 }
 
 // @f4 0x14099cea0  game/ai/combat/CombatMathUtilities.cpp:2093
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CalculateDistanceDispatcher<CombatMathUtilities::AABB,CombatMathUtilities::SweptShape<CombatMath...
 void CombatMathUtilities_CalculateDistance_AABB_SweptShape();
 
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_AABB_SweptShape(void)
@@ -1406,7 +1406,7 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_AABB_Swep
 }
 
 // @f4 0x14099ceb0  game/ai/combat/CombatMathUtilities.cpp:2093
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CalculateDistanceDispatcher<CombatMathUtilities::AABB,CombatMathUtilities::SweptShape<CombatMath...
 void CombatMathUtilities_CalculateDistance_AABB_SweptShape_Box();
 
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_AABB_SweptShape_Box(void)
@@ -1416,7 +1416,7 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_AABB_Swep
 }
 
 // @f4 0x14099cec0  game/ai/combat/CombatMathUtilities.cpp:2093
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CalculateDistanceDispatcher<CombatMathUtilities::AABB,CombatMathUtilities::SweptShape<CombatMath...
 void CombatMathUtilities_CalculateDistance_AABB_SweptShape_Capsule();
 
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_AABB_SweptShape_Capsule(void)
@@ -1426,7 +1426,7 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_AABB_Swep
 }
 
 // @f4 0x14099ced0  game/ai/combat/CombatMathUtilities.cpp:2093
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CalculateDistanceDispatcher<CombatMathUtilities::AABB,CombatMathUtilities::SweptShape<CombatMath...
 void CombatMathUtilities_CalculateDistance_AABB_SweptShape_Cone();
 
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_AABB_SweptShape_Cone(void)
@@ -1436,7 +1436,7 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_AABB_Swep
 }
 
 // @f4 0x14099cee0  game/ai/combat/CombatMathUtilities.cpp:2093
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CalculateDistanceDispatcher<CombatMathUtilities::AABB,CombatMathUtilities::SweptShape<CombatMath...
 void CombatMathUtilities_CalculateDistance_AABB_SweptShape_HalfSpace();
 
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_AABB_SweptShape_HalfSpace(void)
@@ -1446,7 +1446,7 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_AABB_Swep
 }
 
 // @f4 0x14099cef0  game/ai/combat/CombatMathUtilities.cpp:2093
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CalculateDistanceDispatcher<CombatMathUtilities::AABB,CombatMathUtilities::SweptShape<CombatMath...
 void CombatMathUtilities_CalculateDistance_AABB_SweptShape_Point();
 
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_AABB_SweptShape_Point(void)
@@ -1456,7 +1456,7 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_AABB_Swep
 }
 
 // @f4 0x14099cf00  game/ai/combat/CombatMathUtilities.cpp:2093
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CalculateDistanceDispatcher<CombatMathUtilities::AABB,CombatMathUtilities::SweptShape<CombatMath...
 void CombatMathUtilities_CalculateDistance_AABB_SweptShape_Sphere();
 
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_AABB_SweptShape_Sphere(void)
@@ -1466,7 +1466,7 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_AABB_Swep
 }
 
 // @f4 0x14099cf10  game/ai/combat/CombatMathUtilities.cpp:2093
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CalculateDistanceDispatcher<CombatMathUtilities::AABB,CombatMathUtilities::SweptShape<CombatMath...
 void CombatMathUtilities_CalculateDistance_AABB_SweptShape_2();
 
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_AABB_SweptShape_2(void)
@@ -1476,7 +1476,7 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_AABB_Swep
 }
 
 // @f4 0x14099cf20  game/ai/combat/CombatMathUtilities.cpp:2093
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CalculateDistanceDispatcher<CombatMathUtilities::AABB,CombatMathUtilities::SweptShape<CombatMath...
 void CombatMathUtilities_CalculateDistance_AABB_SweptShape_Box_2();
 
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_AABB_SweptShape_Box_2(void)
@@ -1486,7 +1486,7 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_AABB_Swep
 }
 
 // @f4 0x14099cf30  game/ai/combat/CombatMathUtilities.cpp:2093
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CalculateDistanceDispatcher<CombatMathUtilities::AABB,CombatMathUtilities::SweptShape<CombatMath...
 void CombatMathUtilities_CalculateDistance_AABB_SweptShape_Capsule_2();
 
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_AABB_SweptShape_Capsule_2(void)
@@ -1496,7 +1496,7 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_AABB_Swep
 }
 
 // @f4 0x14099cf40  game/ai/combat/CombatMathUtilities.cpp:2093
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CalculateDistanceDispatcher<CombatMathUtilities::AABB,CombatMathUtilities::SweptShape<CombatMath...
 void CombatMathUtilities_CalculateDistance_AABB_SweptShape_Cone_2();
 
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_AABB_SweptShape_Cone_2(void)
@@ -1506,7 +1506,7 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_AABB_Swep
 }
 
 // @f4 0x14099cf50  game/ai/combat/CombatMathUtilities.cpp:2093
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CalculateDistanceDispatcher<CombatMathUtilities::AABB,CombatMathUtilities::SweptShape<CombatMath...
 void CombatMathUtilities_CalculateDistance_AABB_SweptShape_HalfSpace_2();
 
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_AABB_SweptShape_HalfSpace_2(void)
@@ -1516,7 +1516,7 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_AABB_Swep
 }
 
 // @f4 0x14099cf60  game/ai/combat/CombatMathUtilities.cpp:2093
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CalculateDistanceDispatcher<CombatMathUtilities::AABB,CombatMathUtilities::SweptShape<CombatMath...
 void CombatMathUtilities_CalculateDistance_AABB_SweptShape_Point_2();
 
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_AABB_SweptShape_Point_2(void)
@@ -1526,7 +1526,7 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_AABB_Swep
 }
 
 // @f4 0x14099cf70  game/ai/combat/CombatMathUtilities.cpp:2093
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CalculateDistanceDispatcher<CombatMathUtilities::AABB,CombatMathUtilities::SweptShape<CombatMath...
 void CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_AABB_SweptShape();
 
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_AABB_SweptShape_Sphere_2(void)
@@ -1536,7 +1536,7 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_AABB_Swep
 }
 
 // @f4 0x14099cf80  game/ai/combat/CombatMathUtilities.cpp:2093
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CalculateDistanceDispatcher<CombatMathUtilities::AABB,CombatMathUtilities::Box>::CalculateDistance
 void CombatMathUtilities_CalculateDistance_AABB_Box();
 
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_AABB_Box(void)
@@ -1546,7 +1546,7 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_AABB_Box(
 }
 
 // @f4 0x14099cf90  game/ai/combat/CombatMathUtilities.cpp:2093
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CalculateDistanceDispatcher<CombatMathUtilities::AABB,CombatMathUtilities::Capsule>::CalculateDi...
 void CombatMathUtilities_CalculateDistance_AABB_Capsule();
 
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_AABB_Capsule(void)
@@ -1556,7 +1556,7 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_AABB_Caps
 }
 
 // @f4 0x14099cfa0  game/ai/combat/CombatMathUtilities.cpp:2093
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CalculateDistanceDispatcher<CombatMathUtilities::AABB,CombatMathUtilities::Cone>::CalculateDistance
 void CombatMathUtilities_CalculateDistance_AABB_Cone();
 
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_AABB_Cone(void)
@@ -1566,7 +1566,7 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_AABB_Cone
 }
 
 // @f4 0x14099cfb0  game/ai/combat/CombatMathUtilities.cpp:2093
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CalculateDistanceDispatcher<CombatMathUtilities::AABB,CombatMathUtilities::HalfSpace>::Calculate...
 void CombatMathUtilities_CalculateDistance_AABB_HalfSpace();
 
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_AABB_HalfSpace(void)
@@ -1576,7 +1576,7 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_AABB_Half
 }
 
 // @f4 0x14099d030  game/ai/combat/CombatMathUtilities.cpp:2093
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CalculateDistanceDispatcher<CombatMathUtilities::Box,CombatMathUtilities::Box>::CalculateDistance
 void CombatMathUtilities_CalculateDistance_Box();
 
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Box(void)
@@ -1586,7 +1586,7 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Box(void)
 }
 
 // @f4 0x14099d040  game/ai/combat/CombatMathUtilities.cpp:2093
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CalculateDistanceDispatcher<CombatMathUtilities::Box,CombatMathUtilities::SweptShape<CombatMathU...
 void CombatMathUtilities_CalculateDistance_Box_SweptShape_AABB();
 
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Box_SweptShape_AABB(void)
@@ -1596,7 +1596,7 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Box_Swept
 }
 
 // @f4 0x14099d050  game/ai/combat/CombatMathUtilities.cpp:2093
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CalculateDistanceDispatcher<CombatMathUtilities::Box,CombatMathUtilities::SweptShape<CombatMathU...
 void CombatMathUtilities_CalculateDistance_Box_SweptShape();
 
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Box_SweptShape(void)
@@ -1606,7 +1606,7 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Box_Swept
 }
 
 // @f4 0x14099d060  game/ai/combat/CombatMathUtilities.cpp:2093
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CalculateDistanceDispatcher<CombatMathUtilities::Box,CombatMathUtilities::SweptShape<CombatMathU...
 void CombatMathUtilities_CalculateDistance_Box_SweptShape_Capsule();
 
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Box_SweptShape_Capsule(void)
@@ -1616,7 +1616,7 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Box_Swept
 }
 
 // @f4 0x14099d070  game/ai/combat/CombatMathUtilities.cpp:2093
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CalculateDistanceDispatcher<CombatMathUtilities::Box,CombatMathUtilities::SweptShape<CombatMathU...
 void CombatMathUtilities_CalculateDistance_Box_SweptShape_Cone();
 
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Box_SweptShape_Cone(void)
@@ -1626,7 +1626,7 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Box_Swept
 }
 
 // @f4 0x14099d080  game/ai/combat/CombatMathUtilities.cpp:2093
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CalculateDistanceDispatcher<CombatMathUtilities::Box,CombatMathUtilities::SweptShape<CombatMathU...
 void CombatMathUtilities_CalculateDistance_Box_SweptShape_HalfSpace();
 
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Box_SweptShape_HalfSpace(void)
@@ -1636,7 +1636,7 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Box_Swept
 }
 
 // @f4 0x14099d090  game/ai/combat/CombatMathUtilities.cpp:2093
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CalculateDistanceDispatcher<CombatMathUtilities::Box,CombatMathUtilities::SweptShape<CombatMathU...
 void CombatMathUtilities_CalculateDistance_Box_SweptShape_Point();
 
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Box_SweptShape_Point(void)
@@ -1646,7 +1646,7 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Box_Swept
 }
 
 // @f4 0x14099d0a0  game/ai/combat/CombatMathUtilities.cpp:2093
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CalculateDistanceDispatcher<CombatMathUtilities::Box,CombatMathUtilities::SweptShape<CombatMathU...
 void CombatMathUtilities_CalculateDistance_Box_SweptShape_Sphere();
 
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Box_SweptShape_Sphere(void)
@@ -1656,7 +1656,7 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Box_Swept
 }
 
 // @f4 0x14099d0b0  game/ai/combat/CombatMathUtilities.cpp:2093
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CalculateDistanceDispatcher<CombatMathUtilities::Box,CombatMathUtilities::SweptShape<CombatMathU...
 void CombatMathUtilities_CalculateDistance_Box_SweptShape_AABB_2();
 
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Box_SweptShape_AABB_2(void)
@@ -1666,7 +1666,7 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Box_Swept
 }
 
 // @f4 0x14099d0c0  game/ai/combat/CombatMathUtilities.cpp:2093
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CalculateDistanceDispatcher<CombatMathUtilities::Box,CombatMathUtilities::SweptShape<CombatMathU...
 void CombatMathUtilities_CalculateDistance_Box_SweptShape_2();
 
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Box_SweptShape_2(void)
@@ -1676,7 +1676,7 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Box_Swept
 }
 
 // @f4 0x14099d0d0  game/ai/combat/CombatMathUtilities.cpp:2093
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CalculateDistanceDispatcher<CombatMathUtilities::Box,CombatMathUtilities::SweptShape<CombatMathU...
 void CombatMathUtilities_CalculateDistance_Box_SweptShape_Capsule_2();
 
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Box_SweptShape_Capsule_2(void)
@@ -1686,7 +1686,7 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Box_Swept
 }
 
 // @f4 0x14099d0e0  game/ai/combat/CombatMathUtilities.cpp:2093
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CalculateDistanceDispatcher<CombatMathUtilities::Box,CombatMathUtilities::SweptShape<CombatMathU...
 void CombatMathUtilities_CalculateDistance_Box_SweptShape_Cone_2();
 
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Box_SweptShape_Cone_2(void)
@@ -1696,7 +1696,7 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Box_Swept
 }
 
 // @f4 0x14099d0f0  game/ai/combat/CombatMathUtilities.cpp:2093
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CalculateDistanceDispatcher<CombatMathUtilities::Box,CombatMathUtilities::SweptShape<CombatMathU...
 void CombatMathUtilities_CalculateDistance_Box_SweptShape_HalfSpace_2();
 
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Box_SweptShape_HalfSpace_2(void)
@@ -1706,7 +1706,7 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Box_Swept
 }
 
 // @f4 0x14099d100  game/ai/combat/CombatMathUtilities.cpp:2093
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CalculateDistanceDispatcher<CombatMathUtilities::Box,CombatMathUtilities::SweptShape<CombatMathU...
 void CombatMathUtilities_CalculateDistance_Box_SweptShape_Point_2();
 
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Box_SweptShape_Point_2(void)
@@ -1716,7 +1716,7 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Box_Swept
 }
 
 // @f4 0x14099d110  game/ai/combat/CombatMathUtilities.cpp:2093
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CalculateDistanceDispatcher<CombatMathUtilities::Box,CombatMathUtilities::SweptShape<CombatMathU...
 void CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_Box_SweptShape();
 
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Box_SweptShape_Sphere_2(void)
@@ -1726,7 +1726,7 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Box_Swept
 }
 
 // @f4 0x14099d120  game/ai/combat/CombatMathUtilities.cpp:2093
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CalculateDistanceDispatcher<CombatMathUtilities::Box,CombatMathUtilities::AABB>::CalculateDistance
 void CombatMathUtilities_CalculateDistance_Box_AABB();
 
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Box_AABB(void)
@@ -1736,7 +1736,7 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Box_AABB(
 }
 
 // @f4 0x14099d130  game/ai/combat/CombatMathUtilities.cpp:2093
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CalculateDistanceDispatcher<CombatMathUtilities::Box,CombatMathUtilities::Capsule>::CalculateDis...
 void CombatMathUtilities_CalculateDistance_Box_Capsule();
 
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Box_Capsule(void)
@@ -1746,7 +1746,7 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Box_Capsu
 }
 
 // @f4 0x14099d140  game/ai/combat/CombatMathUtilities.cpp:2093
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CalculateDistanceDispatcher<CombatMathUtilities::Box,CombatMathUtilities::Cone>::CalculateDistance
 void CombatMathUtilities_CalculateDistance_Box_Cone();
 
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Box_Cone(void)
@@ -1756,7 +1756,7 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Box_Cone(
 }
 
 // @f4 0x14099d150  game/ai/combat/CombatMathUtilities.cpp:2093
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CalculateDistanceDispatcher<CombatMathUtilities::Box,CombatMathUtilities::HalfSpace>::CalculateD...
 void CombatMathUtilities_CalculateDistance_Box_HalfSpace();
 
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Box_HalfSpace(void)
@@ -1766,7 +1766,7 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Box_HalfS
 }
 
 // @f4 0x14099d230  game/ai/combat/CombatMathUtilities.cpp:2093
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CalculateDistanceDispatcher<CombatMathUtilities::Capsule,CombatMathUtilities::SweptShape<CombatM...
 void CombatMathUtilities_CalculateDistance_Capsule_SweptShape_AABB();
 
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Capsule_SweptShape_AABB(void)
@@ -1776,7 +1776,7 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Capsule_S
 }
 
 // @f4 0x14099d240  game/ai/combat/CombatMathUtilities.cpp:2093
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CalculateDistanceDispatcher<CombatMathUtilities::Capsule,CombatMathUtilities::SweptShape<CombatM...
 void CombatMathUtilities_CalculateDistance_Capsule_SweptShape_Box();
 
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Capsule_SweptShape_Box(void)
@@ -1786,7 +1786,7 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Capsule_S
 }
 
 // @f4 0x14099d250  game/ai/combat/CombatMathUtilities.cpp:2093
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CalculateDistanceDispatcher<CombatMathUtilities::Capsule,CombatMathUtilities::SweptShape<CombatM...
 void CombatMathUtilities_CalculateDistance_Capsule_SweptShape();
 
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Capsule_SweptShape(void)
@@ -1796,7 +1796,7 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Capsule_S
 }
 
 // @f4 0x14099d260  game/ai/combat/CombatMathUtilities.cpp:2093
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CalculateDistanceDispatcher<CombatMathUtilities::Capsule,CombatMathUtilities::SweptShape<CombatM...
 void CombatMathUtilities_CalculateDistance_Capsule_SweptShape_Cone();
 
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Capsule_SweptShape_Cone(void)
@@ -1806,7 +1806,7 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Capsule_S
 }
 
 // @f4 0x14099d270  game/ai/combat/CombatMathUtilities.cpp:2093
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CalculateDistanceDispatcher<CombatMathUtilities::Capsule,CombatMathUtilities::SweptShape<CombatM...
 void CombatMathUtilities_CalculateDistance_Capsule_SweptShape_HalfSpace();
 
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Capsule_SweptShape_HalfSpace(void)
@@ -1816,7 +1816,7 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Capsule_S
 }
 
 // @f4 0x14099d280  game/ai/combat/CombatMathUtilities.cpp:2093
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CalculateDistanceDispatcher<CombatMathUtilities::Capsule,CombatMathUtilities::SweptShape<CombatM...
 void CombatMathUtilities_CalculateDistance_Capsule_SweptShape_Point();
 
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Capsule_SweptShape_Point(void)
@@ -1826,7 +1826,7 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Capsule_S
 }
 
 // @f4 0x14099d290  game/ai/combat/CombatMathUtilities.cpp:2093
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CalculateDistanceDispatcher<CombatMathUtilities::Capsule,CombatMathUtilities::SweptShape<CombatM...
 void CombatMathUtilities_CalculateDistance_Capsule_SweptShape_Sphere();
 
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Capsule_SweptShape_Sphere(void)
@@ -1836,7 +1836,7 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Capsule_S
 }
 
 // @f4 0x14099d2a0  game/ai/combat/CombatMathUtilities.cpp:2093
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CalculateDistanceDispatcher<CombatMathUtilities::Capsule,CombatMathUtilities::SweptShape<CombatM...
 void CombatMathUtilities_CalculateDistance_Capsule_SweptShape_AABB_2();
 
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Capsule_SweptShape_AABB_2(void)
@@ -1846,7 +1846,7 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Capsule_S
 }
 
 // @f4 0x14099d2b0  game/ai/combat/CombatMathUtilities.cpp:2093
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CalculateDistanceDispatcher<CombatMathUtilities::Capsule,CombatMathUtilities::SweptShape<CombatM...
 void CombatMathUtilities_CalculateDistance_Capsule_SweptShape_Box_2();
 
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Capsule_SweptShape_Box_2(void)
@@ -1856,7 +1856,7 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Capsule_S
 }
 
 // @f4 0x14099d2c0  game/ai/combat/CombatMathUtilities.cpp:2093
-// Same code as 0x141654f60 (matched). Original name unknown.
+// Same code as 0x141654f60 (matched). Original: CombatMathUtilities::CalculateDistanceDispatcher<CombatMathUtilities::Capsule,CombatMathUtilities::SweptShape<CombatM...
 
 void CombatMathUtilities_CalculateDistance_SweptShape_Capsule(void*, void*);
 
@@ -1866,7 +1866,7 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Capsule_S
 }
 
 // @f4 0x14099d2d0  game/ai/combat/CombatMathUtilities.cpp:2093
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CalculateDistanceDispatcher<CombatMathUtilities::Capsule,CombatMathUtilities::SweptShape<CombatM...
 void CombatMathUtilities_CalculateDistance_Capsule_SweptShape_Cone_2();
 
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Capsule_SweptShape_Cone_2(void)
@@ -1876,7 +1876,7 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Capsule_S
 }
 
 // @f4 0x14099d2e0  game/ai/combat/CombatMathUtilities.cpp:2093
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CalculateDistanceDispatcher<CombatMathUtilities::Capsule,CombatMathUtilities::SweptShape<CombatM...
 void CombatMathUtilities_CalculateDistance_Capsule_SweptShape_HalfSpace_2();
 
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Capsule_SweptShape_HalfSpace_2(void)
@@ -1886,7 +1886,7 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Capsule_S
 }
 
 // @f4 0x14099d2f0  game/ai/combat/CombatMathUtilities.cpp:2093
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CalculateDistanceDispatcher<CombatMathUtilities::Capsule,CombatMathUtilities::SweptShape<CombatM...
 void CombatMathUtilities_CalculateDistance_Capsule_SweptShape_Point_2();
 
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Capsule_SweptShape_Point_2(void)
@@ -1896,7 +1896,7 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Capsule_S
 }
 
 // @f4 0x14099d300  game/ai/combat/CombatMathUtilities.cpp:2093
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CalculateDistanceDispatcher<CombatMathUtilities::Capsule,CombatMathUtilities::SweptShape<CombatM...
 void CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_Capsule_SweptShape();
 
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Capsule_SweptShape_Sphere_2(void)
@@ -1906,7 +1906,7 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Capsule_S
 }
 
 // @f4 0x14099d310  game/ai/combat/CombatMathUtilities.cpp:2093
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CalculateDistanceDispatcher<CombatMathUtilities::Capsule,CombatMathUtilities::AABB>::CalculateDi...
 void CombatMathUtilities_CalculateDistance_Capsule_AABB();
 
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Capsule_AABB(void)
@@ -1916,7 +1916,7 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Capsule_A
 }
 
 // @f4 0x14099d320  game/ai/combat/CombatMathUtilities.cpp:2093
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CalculateDistanceDispatcher<CombatMathUtilities::Capsule,CombatMathUtilities::Box>::CalculateDis...
 void CombatMathUtilities_CalculateDistance_Capsule_Box();
 
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Capsule_Box(void)
@@ -1926,7 +1926,7 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Capsule_B
 }
 
 // @f4 0x14099d330  game/ai/combat/CombatMathUtilities.cpp:2093
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CalculateDistanceDispatcher<CombatMathUtilities::Capsule,CombatMathUtilities::Cone>::CalculateDi...
 void CombatMathUtilities_CalculateDistance_Capsule_Cone();
 
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Capsule_Cone(void)
@@ -1936,7 +1936,7 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Capsule_C
 }
 
 // @f4 0x14099d340  game/ai/combat/CombatMathUtilities.cpp:2093
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CalculateDistanceDispatcher<CombatMathUtilities::Capsule,CombatMathUtilities::HalfSpace>::Calcul...
 void CombatMathUtilities_CalculateDistance_Capsule_HalfSpace();
 
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Capsule_HalfSpace(void)
@@ -1946,7 +1946,7 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Capsule_H
 }
 
 // @f4 0x14099d3f0  game/ai/combat/CombatMathUtilities.cpp:2093
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CalculateDistanceDispatcher<CombatMathUtilities::Cone,CombatMathUtilities::Cone>::CalculateDistance
 void CombatMathUtilities_CalculateDistance_Cone();
 
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Cone(void)
@@ -1956,7 +1956,7 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Cone(void
 }
 
 // @f4 0x14099d400  game/ai/combat/CombatMathUtilities.cpp:2093
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CalculateDistanceDispatcher<CombatMathUtilities::Cone,CombatMathUtilities::SweptShape<CombatMath...
 void CombatMathUtilities_CalculateDistance_Cone_SweptShape_AABB();
 
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Cone_SweptShape_AABB(void)
@@ -1966,7 +1966,7 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Cone_Swep
 }
 
 // @f4 0x14099d410  game/ai/combat/CombatMathUtilities.cpp:2093
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CalculateDistanceDispatcher<CombatMathUtilities::Cone,CombatMathUtilities::SweptShape<CombatMath...
 void CombatMathUtilities_CalculateDistance_Cone_SweptShape_Box();
 
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Cone_SweptShape_Box(void)
@@ -1976,7 +1976,7 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Cone_Swep
 }
 
 // @f4 0x14099d420  game/ai/combat/CombatMathUtilities.cpp:2093
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CalculateDistanceDispatcher<CombatMathUtilities::Cone,CombatMathUtilities::SweptShape<CombatMath...
 void CombatMathUtilities_CalculateDistance_Cone_SweptShape_Capsule();
 
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Cone_SweptShape_Capsule(void)
@@ -1986,7 +1986,7 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Cone_Swep
 }
 
 // @f4 0x14099d430  game/ai/combat/CombatMathUtilities.cpp:2093
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CalculateDistanceDispatcher<CombatMathUtilities::Cone,CombatMathUtilities::SweptShape<CombatMath...
 void CombatMathUtilities_CalculateDistance_Cone_SweptShape();
 
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Cone_SweptShape(void)
@@ -1996,7 +1996,7 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Cone_Swep
 }
 
 // @f4 0x14099d440  game/ai/combat/CombatMathUtilities.cpp:2093
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CalculateDistanceDispatcher<CombatMathUtilities::Cone,CombatMathUtilities::SweptShape<CombatMath...
 void CombatMathUtilities_CalculateDistance_Cone_SweptShape_HalfSpace();
 
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Cone_SweptShape_HalfSpace(void)
@@ -2006,7 +2006,7 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Cone_Swep
 }
 
 // @f4 0x14099d450  game/ai/combat/CombatMathUtilities.cpp:2093
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CalculateDistanceDispatcher<CombatMathUtilities::Cone,CombatMathUtilities::SweptShape<CombatMath...
 void CombatMathUtilities_CalculateDistance_Cone_SweptShape_Point();
 
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Cone_SweptShape_Point(void)
@@ -2016,7 +2016,7 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Cone_Swep
 }
 
 // @f4 0x14099d460  game/ai/combat/CombatMathUtilities.cpp:2093
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CalculateDistanceDispatcher<CombatMathUtilities::Cone,CombatMathUtilities::SweptShape<CombatMath...
 void CombatMathUtilities_CalculateDistance_Cone_SweptShape_Sphere();
 
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Cone_SweptShape_Sphere(void)
@@ -2026,7 +2026,7 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Cone_Swep
 }
 
 // @f4 0x14099d470  game/ai/combat/CombatMathUtilities.cpp:2093
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CalculateDistanceDispatcher<CombatMathUtilities::Cone,CombatMathUtilities::SweptShape<CombatMath...
 void CombatMathUtilities_CalculateDistance_Cone_SweptShape_AABB_2();
 
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Cone_SweptShape_AABB_2(void)
@@ -2036,7 +2036,7 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Cone_Swep
 }
 
 // @f4 0x14099d480  game/ai/combat/CombatMathUtilities.cpp:2093
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CalculateDistanceDispatcher<CombatMathUtilities::Cone,CombatMathUtilities::SweptShape<CombatMath...
 void CombatMathUtilities_CalculateDistance_Cone_SweptShape_Box_2();
 
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Cone_SweptShape_Box_2(void)
@@ -2046,7 +2046,7 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Cone_Swep
 }
 
 // @f4 0x14099d490  game/ai/combat/CombatMathUtilities.cpp:2093
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CalculateDistanceDispatcher<CombatMathUtilities::Cone,CombatMathUtilities::SweptShape<CombatMath...
 void CombatMathUtilities_CalculateDistance_Cone_SweptShape_Capsule_2();
 
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Cone_SweptShape_Capsule_2(void)
@@ -2056,7 +2056,7 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Cone_Swep
 }
 
 // @f4 0x14099d4a0  game/ai/combat/CombatMathUtilities.cpp:2093
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CalculateDistanceDispatcher<CombatMathUtilities::Cone,CombatMathUtilities::SweptShape<CombatMath...
 void CombatMathUtilities_CalculateDistance_Cone_SweptShape_2();
 
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Cone_SweptShape_2(void)
@@ -2066,7 +2066,7 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Cone_Swep
 }
 
 // @f4 0x14099d4b0  game/ai/combat/CombatMathUtilities.cpp:2093
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CalculateDistanceDispatcher<CombatMathUtilities::Cone,CombatMathUtilities::SweptShape<CombatMath...
 void CombatMathUtilities_CalculateDistance_Cone_SweptShape_HalfSpace_2();
 
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Cone_SweptShape_HalfSpace_2(void)
@@ -2076,7 +2076,7 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Cone_Swep
 }
 
 // @f4 0x14099d4c0  game/ai/combat/CombatMathUtilities.cpp:2093
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CalculateDistanceDispatcher<CombatMathUtilities::Cone,CombatMathUtilities::SweptShape<CombatMath...
 void CombatMathUtilities_CalculateDistance_Cone_SweptShape_Point_2();
 
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Cone_SweptShape_Point_2(void)
@@ -2086,7 +2086,7 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Cone_Swep
 }
 
 // @f4 0x14099d4d0  game/ai/combat/CombatMathUtilities.cpp:2093
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CalculateDistanceDispatcher<CombatMathUtilities::Cone,CombatMathUtilities::SweptShape<CombatMath...
 void CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_Cone_SweptShape();
 
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Cone_SweptShape_Sphere_2(void)
@@ -2096,7 +2096,7 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Cone_Swep
 }
 
 // @f4 0x14099d4e0  game/ai/combat/CombatMathUtilities.cpp:2093
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CalculateDistanceDispatcher<CombatMathUtilities::Cone,CombatMathUtilities::AABB>::CalculateDistance
 void CombatMathUtilities_CalculateDistance_Cone_AABB();
 
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Cone_AABB(void)
@@ -2106,7 +2106,7 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Cone_AABB
 }
 
 // @f4 0x14099d4f0  game/ai/combat/CombatMathUtilities.cpp:2093
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CalculateDistanceDispatcher<CombatMathUtilities::Cone,CombatMathUtilities::Box>::CalculateDistance
 void CombatMathUtilities_CalculateDistance_Cone_Box();
 
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Cone_Box(void)
@@ -2116,7 +2116,7 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Cone_Box(
 }
 
 // @f4 0x14099d500  game/ai/combat/CombatMathUtilities.cpp:2093
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CalculateDistanceDispatcher<CombatMathUtilities::Cone,CombatMathUtilities::Capsule>::CalculateDi...
 void CombatMathUtilities_CalculateDistance_Cone_Capsule();
 
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Cone_Capsule(void)
@@ -2126,7 +2126,7 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Cone_Caps
 }
 
 // @f4 0x14099d510  game/ai/combat/CombatMathUtilities.cpp:2093
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CalculateDistanceDispatcher<CombatMathUtilities::Cone,CombatMathUtilities::HalfSpace>::Calculate...
 void CombatMathUtilities_CalculateDistance_Cone_HalfSpace();
 
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Cone_HalfSpace(void)
@@ -2136,7 +2136,7 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Cone_Half
 }
 
 // @f4 0x14099d590  game/ai/combat/CombatMathUtilities.cpp:2093
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CalculateDistanceDispatcher<CombatMathUtilities::HalfSpace,CombatMathUtilities::HalfSpace>::Calc...
 void CombatMathUtilities_CalculateDistance_HalfSpace();
 
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_HalfSpace(void)
@@ -2146,7 +2146,7 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_HalfSpace
 }
 
 // @f4 0x14099d5a0  game/ai/combat/CombatMathUtilities.cpp:2093
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CalculateDistanceDispatcher<CombatMathUtilities::HalfSpace,CombatMathUtilities::SweptShape<Comba...
 void CombatMathUtilities_CalculateDistance_HalfSpace_SweptShape_AABB();
 
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_HalfSpace_SweptShape_AABB(void)
@@ -2156,7 +2156,7 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_HalfSpace
 }
 
 // @f4 0x14099d5b0  game/ai/combat/CombatMathUtilities.cpp:2093
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CalculateDistanceDispatcher<CombatMathUtilities::HalfSpace,CombatMathUtilities::SweptShape<Comba...
 void CombatMathUtilities_CalculateDistance_HalfSpace_SweptShape_Box();
 
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_HalfSpace_SweptShape_Box(void)
@@ -2166,7 +2166,7 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_HalfSpace
 }
 
 // @f4 0x14099d5c0  game/ai/combat/CombatMathUtilities.cpp:2093
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CalculateDistanceDispatcher<CombatMathUtilities::HalfSpace,CombatMathUtilities::SweptShape<Comba...
 void CombatMathUtilities_CalculateDistance_HalfSpace_SweptShape_Capsule();
 
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_HalfSpace_SweptShape_Capsule(void)
@@ -2176,7 +2176,7 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_HalfSpace
 }
 
 // @f4 0x14099d5d0  game/ai/combat/CombatMathUtilities.cpp:2093
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CalculateDistanceDispatcher<CombatMathUtilities::HalfSpace,CombatMathUtilities::SweptShape<Comba...
 void CombatMathUtilities_CalculateDistance_HalfSpace_SweptShape_Cone();
 
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_HalfSpace_SweptShape_Cone(void)
@@ -2186,7 +2186,7 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_HalfSpace
 }
 
 // @f4 0x14099d5e0  game/ai/combat/CombatMathUtilities.cpp:2093
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CalculateDistanceDispatcher<CombatMathUtilities::HalfSpace,CombatMathUtilities::SweptShape<Comba...
 void CombatMathUtilities_CalculateDistance_HalfSpace_SweptShape();
 
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_HalfSpace_SweptShape(void)
@@ -2196,7 +2196,7 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_HalfSpace
 }
 
 // @f4 0x14099d5f0  game/ai/combat/CombatMathUtilities.cpp:2093
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CalculateDistanceDispatcher<CombatMathUtilities::HalfSpace,CombatMathUtilities::SweptShape<Comba...
 void CombatMathUtilities_CalculateDistance_HalfSpace_SweptShape_Point();
 
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_HalfSpace_SweptShape_Point(void)
@@ -2206,7 +2206,7 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_HalfSpace
 }
 
 // @f4 0x14099d600  game/ai/combat/CombatMathUtilities.cpp:2093
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CalculateDistanceDispatcher<CombatMathUtilities::HalfSpace,CombatMathUtilities::SweptShape<Comba...
 void CombatMathUtilities_CalculateDistance_HalfSpace_SweptShape_Sphere();
 
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_HalfSpace_SweptShape_Sphere(void)
@@ -2216,7 +2216,7 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_HalfSpace
 }
 
 // @f4 0x14099d610  game/ai/combat/CombatMathUtilities.cpp:2093
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CalculateDistanceDispatcher<CombatMathUtilities::HalfSpace,CombatMathUtilities::SweptShape<Comba...
 void CombatMathUtilities_CalculateDistance_HalfSpace_SweptShape_AABB_2();
 
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_HalfSpace_SweptShape_AABB_2(void)
@@ -2226,7 +2226,7 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_HalfSpace
 }
 
 // @f4 0x14099d620  game/ai/combat/CombatMathUtilities.cpp:2093
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CalculateDistanceDispatcher<CombatMathUtilities::HalfSpace,CombatMathUtilities::SweptShape<Comba...
 void CombatMathUtilities_CalculateDistance_HalfSpace_SweptShape_Box_2();
 
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_HalfSpace_SweptShape_Box_2(void)
@@ -2236,7 +2236,7 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_HalfSpace
 }
 
 // @f4 0x14099d630  game/ai/combat/CombatMathUtilities.cpp:2093
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CalculateDistanceDispatcher<CombatMathUtilities::HalfSpace,CombatMathUtilities::SweptShape<Comba...
 void CombatMathUtilities_CalculateDistance_HalfSpace_SweptShape_Capsule_2();
 
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_HalfSpace_SweptShape_Capsule_2(void)
@@ -2246,7 +2246,7 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_HalfSpace
 }
 
 // @f4 0x14099d640  game/ai/combat/CombatMathUtilities.cpp:2093
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CalculateDistanceDispatcher<CombatMathUtilities::HalfSpace,CombatMathUtilities::SweptShape<Comba...
 void CombatMathUtilities_CalculateDistance_HalfSpace_SweptShape_Cone_2();
 
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_HalfSpace_SweptShape_Cone_2(void)
@@ -2256,7 +2256,7 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_HalfSpace
 }
 
 // @f4 0x14099d650  game/ai/combat/CombatMathUtilities.cpp:2093
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CalculateDistanceDispatcher<CombatMathUtilities::HalfSpace,CombatMathUtilities::SweptShape<Comba...
 void CombatMathUtilities_CalculateDistance_HalfSpace_SweptShape_2();
 
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_HalfSpace_SweptShape_2(void)
@@ -2266,7 +2266,7 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_HalfSpace
 }
 
 // @f4 0x14099d660  game/ai/combat/CombatMathUtilities.cpp:2093
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CalculateDistanceDispatcher<CombatMathUtilities::HalfSpace,CombatMathUtilities::SweptShape<Comba...
 void CombatMathUtilities_CalculateDistance_HalfSpace_SweptShape_Point_2();
 
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_HalfSpace_SweptShape_Point_2(void)
@@ -2276,7 +2276,7 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_HalfSpace
 }
 
 // @f4 0x14099d670  game/ai/combat/CombatMathUtilities.cpp:2093
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CalculateDistanceDispatcher<CombatMathUtilities::HalfSpace,CombatMathUtilities::SweptShape<Comba...
 void CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_HalfSpace_SweptShape();
 
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_HalfSpace_SweptShape_Sphere_2(void)
@@ -2286,7 +2286,7 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_HalfSpace
 }
 
 // @f4 0x14099d680  game/ai/combat/CombatMathUtilities.cpp:2093
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CalculateDistanceDispatcher<CombatMathUtilities::HalfSpace,CombatMathUtilities::AABB>::Calculate...
 void CombatMathUtilities_CalculateDistance_HalfSpace_AABB();
 
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_HalfSpace_AABB(void)
@@ -2296,7 +2296,7 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_HalfSpace
 }
 
 // @f4 0x14099d690  game/ai/combat/CombatMathUtilities.cpp:2093
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CalculateDistanceDispatcher<CombatMathUtilities::HalfSpace,CombatMathUtilities::Box>::CalculateD...
 void CombatMathUtilities_CalculateDistance_HalfSpace_Box();
 
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_HalfSpace_Box(void)
@@ -2306,7 +2306,7 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_HalfSpace
 }
 
 // @f4 0x14099d6a0  game/ai/combat/CombatMathUtilities.cpp:2093
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CalculateDistanceDispatcher<CombatMathUtilities::HalfSpace,CombatMathUtilities::Capsule>::Calcul...
 void CombatMathUtilities_CalculateDistance_HalfSpace_Capsule();
 
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_HalfSpace_Capsule(void)
@@ -2316,7 +2316,7 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_HalfSpace
 }
 
 // @f4 0x14099d6b0  game/ai/combat/CombatMathUtilities.cpp:2093
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CalculateDistanceDispatcher<CombatMathUtilities::HalfSpace,CombatMathUtilities::Cone>::Calculate...
 void CombatMathUtilities_CalculateDistance_HalfSpace_Cone();
 
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_HalfSpace_Cone(void)
@@ -2373,7 +2373,7 @@ float CalculateDistanceDispatcher<HalfSpace, Point>::CalculateDistance(const Sha
 }   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_HalfSpace_Point
 
 // @f4 0x14099d750  game/ai/combat/CombatMathUtilities.cpp:2093
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CalculateDistanceDispatcher<CombatMathUtilities::Point,CombatMathUtilities::Point>::CalculateDis...
 void CombatMathUtilities_CalculateDistance_Point();
 
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Point(void)
@@ -2383,7 +2383,7 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Point(voi
 }
 
 // @f4 0x14099d760  game/ai/combat/CombatMathUtilities.cpp:2093
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CalculateDistanceDispatcher<CombatMathUtilities::Point,CombatMathUtilities::SweptShape<CombatMat...
 void CombatMathUtilities_CalculateDistance_Point_SweptShape_AABB();
 
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Point_SweptShape_AABB(void)
@@ -2393,7 +2393,7 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Point_Swe
 }
 
 // @f4 0x14099d770  game/ai/combat/CombatMathUtilities.cpp:2093
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CalculateDistanceDispatcher<CombatMathUtilities::Point,CombatMathUtilities::SweptShape<CombatMat...
 void CombatMathUtilities_CalculateDistance_Point_SweptShape_Box();
 
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Point_SweptShape_Box(void)
@@ -2403,7 +2403,7 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Point_Swe
 }
 
 // @f4 0x14099d780  game/ai/combat/CombatMathUtilities.cpp:2093
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CalculateDistanceDispatcher<CombatMathUtilities::Point,CombatMathUtilities::SweptShape<CombatMat...
 void CombatMathUtilities_CalculateDistance_Point_SweptShape_Capsule();
 
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Point_SweptShape_Capsule(void)
@@ -2413,7 +2413,7 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Point_Swe
 }
 
 // @f4 0x14099d790  game/ai/combat/CombatMathUtilities.cpp:2093
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CalculateDistanceDispatcher<CombatMathUtilities::Point,CombatMathUtilities::SweptShape<CombatMat...
 void CombatMathUtilities_CalculateDistance_Point_SweptShape_Cone();
 
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Point_SweptShape_Cone(void)
@@ -2423,7 +2423,7 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Point_Swe
 }
 
 // @f4 0x14099d7a0  game/ai/combat/CombatMathUtilities.cpp:2093
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CalculateDistanceDispatcher<CombatMathUtilities::Point,CombatMathUtilities::SweptShape<CombatMat...
 void CombatMathUtilities_CalculateDistance_Point_SweptShape_HalfSpace();
 
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Point_SweptShape_HalfSpace(void)
@@ -2433,7 +2433,7 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Point_Swe
 }
 
 // @f4 0x14099d7b0  game/ai/combat/CombatMathUtilities.cpp:2093
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CalculateDistanceDispatcher<CombatMathUtilities::Point,CombatMathUtilities::SweptShape<CombatMat...
 void CombatMathUtilities_CalculateDistance_Point_SweptShape();
 
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Point_SweptShape(void)
@@ -2443,7 +2443,7 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Point_Swe
 }
 
 // @f4 0x14099d7c0  game/ai/combat/CombatMathUtilities.cpp:2093
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CalculateDistanceDispatcher<CombatMathUtilities::Point,CombatMathUtilities::SweptShape<CombatMat...
 void CombatMathUtilities_CalculateDistance_Point_SweptShape_Sphere();
 
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Point_SweptShape_Sphere(void)
@@ -2453,7 +2453,7 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Point_Swe
 }
 
 // @f4 0x14099d7d0  game/ai/combat/CombatMathUtilities.cpp:2093
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CalculateDistanceDispatcher<CombatMathUtilities::Point,CombatMathUtilities::SweptShape<CombatMat...
 void CombatMathUtilities_CalculateDistance_Point_SweptShape_AABB_2();
 
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Point_SweptShape_AABB_2(void)
@@ -2463,7 +2463,7 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Point_Swe
 }
 
 // @f4 0x14099d7e0  game/ai/combat/CombatMathUtilities.cpp:2093
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CalculateDistanceDispatcher<CombatMathUtilities::Point,CombatMathUtilities::SweptShape<CombatMat...
 void CombatMathUtilities_CalculateDistance_Point_SweptShape_Box_2();
 
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Point_SweptShape_Box_2(void)
@@ -2473,7 +2473,7 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Point_Swe
 }
 
 // @f4 0x14099d7f0  game/ai/combat/CombatMathUtilities.cpp:2093
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CalculateDistanceDispatcher<CombatMathUtilities::Point,CombatMathUtilities::SweptShape<CombatMat...
 void CombatMathUtilities_CalculateDistance_Point_SweptShape_Capsule_2();
 
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Point_SweptShape_Capsule_2(void)
@@ -2483,7 +2483,7 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Point_Swe
 }
 
 // @f4 0x14099d800  game/ai/combat/CombatMathUtilities.cpp:2093
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CalculateDistanceDispatcher<CombatMathUtilities::Point,CombatMathUtilities::SweptShape<CombatMat...
 void CombatMathUtilities_CalculateDistance_Point_SweptShape_Cone_2();
 
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Point_SweptShape_Cone_2(void)
@@ -2493,7 +2493,7 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Point_Swe
 }
 
 // @f4 0x14099d810  game/ai/combat/CombatMathUtilities.cpp:2093
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CalculateDistanceDispatcher<CombatMathUtilities::Point,CombatMathUtilities::SweptShape<CombatMat...
 void CombatMathUtilities_CalculateDistance_Point_SweptShape_HalfSpace_2();
 
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Point_SweptShape_HalfSpace_2(void)
@@ -2503,7 +2503,7 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Point_Swe
 }
 
 // @f4 0x14099d820  game/ai/combat/CombatMathUtilities.cpp:2093
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CalculateDistanceDispatcher<CombatMathUtilities::Point,CombatMathUtilities::SweptShape<CombatMat...
 void CombatMathUtilities_CalculateDistance_Point_SweptShape_2();
 
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Point_SweptShape_2(void)
@@ -2513,7 +2513,7 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Point_Swe
 }
 
 // @f4 0x14099d830  game/ai/combat/CombatMathUtilities.cpp:2093
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CalculateDistanceDispatcher<CombatMathUtilities::Point,CombatMathUtilities::SweptShape<CombatMat...
 void CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_Point_SweptShape();
 
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Point_SweptShape_Sphere_2(void)
@@ -2570,7 +2570,7 @@ float CalculateDistanceDispatcher<Point, HalfSpace>::CalculateDistance(const Sha
 }   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Point_HalfSpace
 
 // @f4 0x14099da00  game/ai/combat/CombatMathUtilities.cpp:2093
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CalculateDistanceDispatcher<CombatMathUtilities::Sphere,CombatMathUtilities::SweptShape<CombatMa...
 void CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_Sphere_SweptShape_AABB();
 
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Sphere_SweptShape_AABB(void)
@@ -2580,7 +2580,7 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Sphere_Sw
 }
 
 // @f4 0x14099da10  game/ai/combat/CombatMathUtilities.cpp:2093
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CalculateDistanceDispatcher<CombatMathUtilities::Sphere,CombatMathUtilities::SweptShape<CombatMa...
 void CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_Sphere_SweptShape_Box();
 
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Sphere_SweptShape_Box(void)
@@ -2590,7 +2590,7 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Sphere_Sw
 }
 
 // @f4 0x14099da20  game/ai/combat/CombatMathUtilities.cpp:2093
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CalculateDistanceDispatcher<CombatMathUtilities::Sphere,CombatMathUtilities::SweptShape<CombatMa...
 void CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_Sphere_SweptShape_Capsule();
 
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Sphere_SweptShape_Capsule(void)
@@ -2600,7 +2600,7 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Sphere_Sw
 }
 
 // @f4 0x14099da30  game/ai/combat/CombatMathUtilities.cpp:2093
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CalculateDistanceDispatcher<CombatMathUtilities::Sphere,CombatMathUtilities::SweptShape<CombatMa...
 void CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_Sphere_SweptShape_Cone();
 
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Sphere_SweptShape_Cone(void)
@@ -2610,7 +2610,7 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Sphere_Sw
 }
 
 // @f4 0x14099da40  game/ai/combat/CombatMathUtilities.cpp:2093
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CalculateDistanceDispatcher<CombatMathUtilities::Sphere,CombatMathUtilities::SweptShape<CombatMa...
 void CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_Sphere_SweptShape_HalfSpace();
 
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Sphere_SweptShape_HalfSpace(void)
@@ -2620,7 +2620,7 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Sphere_Sw
 }
 
 // @f4 0x14099da50  game/ai/combat/CombatMathUtilities.cpp:2093
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CalculateDistanceDispatcher<CombatMathUtilities::Sphere,CombatMathUtilities::SweptShape<CombatMa...
 void CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_Sphere_SweptShape_Point();
 
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Sphere_SweptShape_Point(void)
@@ -2630,7 +2630,7 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Sphere_Sw
 }
 
 // @f4 0x14099da60  game/ai/combat/CombatMathUtilities.cpp:2093
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CalculateDistanceDispatcher<CombatMathUtilities::Sphere,CombatMathUtilities::SweptShape<CombatMa...
 void CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_Sphere_SweptShape();
 
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Sphere_SweptShape(void)
@@ -2640,7 +2640,7 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Sphere_Sw
 }
 
 // @f4 0x14099da70  game/ai/combat/CombatMathUtilities.cpp:2093
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CalculateDistanceDispatcher<CombatMathUtilities::Sphere,CombatMathUtilities::SweptShape<CombatMa...
 void CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_Sphere_SweptShape_AABB_2();
 
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Sphere_SweptShape_AABB_2(void)
@@ -2650,7 +2650,7 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Sphere_Sw
 }
 
 // @f4 0x14099da80  game/ai/combat/CombatMathUtilities.cpp:2093
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CalculateDistanceDispatcher<CombatMathUtilities::Sphere,CombatMathUtilities::SweptShape<CombatMa...
 void CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_Sphere_SweptShape_Box_2();
 
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Sphere_SweptShape_Box_2(void)
@@ -2660,7 +2660,7 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Sphere_Sw
 }
 
 // @f4 0x14099da90  game/ai/combat/CombatMathUtilities.cpp:2093
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CalculateDistanceDispatcher<CombatMathUtilities::Sphere,CombatMathUtilities::SweptShape<CombatMa...
 void CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_Sphere_SweptShape_Capsule_2();
 
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Sphere_SweptShape_Capsule_2(void)
@@ -2670,7 +2670,7 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Sphere_Sw
 }
 
 // @f4 0x14099daa0  game/ai/combat/CombatMathUtilities.cpp:2093
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CalculateDistanceDispatcher<CombatMathUtilities::Sphere,CombatMathUtilities::SweptShape<CombatMa...
 void CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_Sphere_SweptShape_Cone_2();
 
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Sphere_SweptShape_Cone_2(void)
@@ -2680,7 +2680,7 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Sphere_Sw
 }
 
 // @f4 0x14099dab0  game/ai/combat/CombatMathUtilities.cpp:2093
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CalculateDistanceDispatcher<CombatMathUtilities::Sphere,CombatMathUtilities::SweptShape<CombatMa...
 void CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_Sphere_SweptShape_HalfSpace_2();
 
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Sphere_SweptShape_HalfSpace_2(void)
@@ -2690,7 +2690,7 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Sphere_Sw
 }
 
 // @f4 0x14099dac0  game/ai/combat/CombatMathUtilities.cpp:2093
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CalculateDistanceDispatcher<CombatMathUtilities::Sphere,CombatMathUtilities::SweptShape<CombatMa...
 void CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_Sphere_SweptShape_Point_2();
 
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Sphere_SweptShape_Point_2(void)
@@ -2700,7 +2700,7 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Sphere_Sw
 }
 
 // @f4 0x14099dad0  game/ai/combat/CombatMathUtilities.cpp:2093
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CalculateDistanceDispatcher<CombatMathUtilities::Sphere,CombatMathUtilities::SweptShape<CombatMa...
 void CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_Sphere_SweptShape_2();
 
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Sphere_SweptShape_2(void)
@@ -8102,7 +8102,7 @@ uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShap
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Sphere_2
 
 // @f4 0x1409a5e90  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::SweptShape<CombatMathUtilities::SweptShape<Comb...
 void CombatMathUtilities_CheckIntersection_SweptShape_AABB_3();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_3(void)
@@ -8112,7 +8112,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShap
 }
 
 // @f4 0x1409a5ea0  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::SweptShape<CombatMathUtilities::SweptShape<Comb...
 void CombatMathUtilities_CheckIntersection_SweptShape_AABB_Box_3();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Box_3(void)
@@ -8122,7 +8122,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShap
 }
 
 // @f4 0x1409a5eb0  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::SweptShape<CombatMathUtilities::SweptShape<Comb...
 void CombatMathUtilities_CheckIntersection_SweptShape_AABB_Capsule_3();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Capsule_3(void)
@@ -8132,7 +8132,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShap
 }
 
 // @f4 0x1409a5ec0  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::SweptShape<CombatMathUtilities::SweptShape<Comb...
 void CombatMathUtilities_CheckIntersection_SweptShape_AABB_Cone_3();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Cone_3(void)
@@ -8142,7 +8142,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShap
 }
 
 // @f4 0x1409a5ed0  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::SweptShape<CombatMathUtilities::SweptShape<Comb...
 void CombatMathUtilities_CheckIntersection_SweptShape_AABB_HalfSpace_3();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_HalfSpace_3(void)
@@ -8152,7 +8152,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShap
 }
 
 // @f4 0x1409a5ee0  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::SweptShape<CombatMathUtilities::SweptShape<Comb...
 void CombatMathUtilities_CheckIntersection_SweptShape_AABB_Point_3();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Point_3(void)
@@ -8162,7 +8162,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShap
 }
 
 // @f4 0x1409a5ef0  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::SweptShape<CombatMathUtilities::SweptShape<Comb...
 void CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_SweptShape_AABB_Sphere();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Sphere_3(void)
@@ -9979,7 +9979,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShap
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_Sphere_2
 
 // @f4 0x1409a7160  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::SweptShape<CombatMathUtilities::SweptShape<Comb...
 void CombatMathUtilities_CheckIntersection_SweptShape_Box_AABB_3();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_AABB_3(void)
@@ -9989,7 +9989,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShap
 }
 
 // @f4 0x1409a7170  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::SweptShape<CombatMathUtilities::SweptShape<Comb...
 void CombatMathUtilities_CheckIntersection_SweptShape_Box_3();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_3(void)
@@ -9999,7 +9999,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShap
 }
 
 // @f4 0x1409a7180  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::SweptShape<CombatMathUtilities::SweptShape<Comb...
 void CombatMathUtilities_CheckIntersection_SweptShape_Box_Capsule_3();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_Capsule_3(void)
@@ -10009,7 +10009,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShap
 }
 
 // @f4 0x1409a7190  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::SweptShape<CombatMathUtilities::SweptShape<Comb...
 void CombatMathUtilities_CheckIntersection_SweptShape_Box_Cone_3();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_Cone_3(void)
@@ -10019,7 +10019,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShap
 }
 
 // @f4 0x1409a71a0  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::SweptShape<CombatMathUtilities::SweptShape<Comb...
 void CombatMathUtilities_CheckIntersection_SweptShape_Box_HalfSpace_3();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_HalfSpace_3(void)
@@ -10029,7 +10029,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShap
 }
 
 // @f4 0x1409a71b0  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::SweptShape<CombatMathUtilities::SweptShape<Comb...
 void CombatMathUtilities_CheckIntersection_SweptShape_Box_Point_3();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_Point_3(void)
@@ -10039,7 +10039,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShap
 }
 
 // @f4 0x1409a71c0  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::SweptShape<CombatMathUtilities::SweptShape<Comb...
 void CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_SweptShape_Box_Sphere();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_Sphere_3(void)
@@ -11017,7 +11017,7 @@ bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShap
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_Sphere_2
 
 // @f4 0x1409a80c0  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::SweptShape<CombatMathUtilities::SweptShape<Comb...
 void CombatMathUtilities_CheckIntersection_SweptShape_Capsule_AABB_3();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_AABB_3(void)
@@ -11027,7 +11027,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShap
 }
 
 // @f4 0x1409a80d0  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::SweptShape<CombatMathUtilities::SweptShape<Comb...
 void CombatMathUtilities_CheckIntersection_SweptShape_Capsule_Box_3();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_Box_3(void)
@@ -11037,7 +11037,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShap
 }
 
 // @f4 0x1409a80e0  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::SweptShape<CombatMathUtilities::SweptShape<Comb...
 void CombatMathUtilities_CheckIntersection_SweptShape_Capsule_4();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_3(void)
@@ -11047,7 +11047,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShap
 }
 
 // @f4 0x1409a80f0  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::SweptShape<CombatMathUtilities::SweptShape<Comb...
 void CombatMathUtilities_CheckIntersection_SweptShape_Capsule_Cone_3();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_Cone_3(void)
@@ -11057,7 +11057,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShap
 }
 
 // @f4 0x1409a8100  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::SweptShape<CombatMathUtilities::SweptShape<Comb...
 void CombatMathUtilities_CheckIntersection_SweptShape_Capsule_HalfSpace_3();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_HalfSpace_3(void)
@@ -11067,7 +11067,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShap
 }
 
 // @f4 0x1409a8110  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::SweptShape<CombatMathUtilities::SweptShape<Comb...
 void CombatMathUtilities_CheckIntersection_SweptShape_Capsule_Point_3();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_Point_3(void)
@@ -11077,7 +11077,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShap
 }
 
 // @f4 0x1409a8120  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::SweptShape<CombatMathUtilities::SweptShape<Comb...
 void CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_SweptShape_Capsule_Sphere();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_Sphere_3(void)
@@ -12382,7 +12382,7 @@ bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShap
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_Sphere_2
 
 // @f4 0x1409a90f0  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::SweptShape<CombatMathUtilities::SweptShape<Comb...
 void CombatMathUtilities_CheckIntersection_SweptShape_Cone_AABB_3();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_AABB_3(void)
@@ -12392,7 +12392,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShap
 }
 
 // @f4 0x1409a9100  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::SweptShape<CombatMathUtilities::SweptShape<Comb...
 void CombatMathUtilities_CheckIntersection_SweptShape_Cone_Box_2();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_Box_3(void)
@@ -12402,7 +12402,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShap
 }
 
 // @f4 0x1409a9110  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::SweptShape<CombatMathUtilities::SweptShape<Comb...
 void CombatMathUtilities_CheckIntersection_SweptShape_Cone_Capsule_3();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_Capsule_3(void)
@@ -12412,7 +12412,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShap
 }
 
 // @f4 0x1409a9120  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::SweptShape<CombatMathUtilities::SweptShape<Comb...
 void CombatMathUtilities_CheckIntersection_SweptShape_Cone_2();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_3(void)
@@ -12422,7 +12422,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShap
 }
 
 // @f4 0x1409a9130  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::SweptShape<CombatMathUtilities::SweptShape<Comb...
 void CombatMathUtilities_CheckIntersection_SweptShape_Cone_HalfSpace_3();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_HalfSpace_3(void)
@@ -12432,7 +12432,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShap
 }
 
 // @f4 0x1409a9140  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::SweptShape<CombatMathUtilities::SweptShape<Comb...
 void CombatMathUtilities_CheckIntersection_SweptShape_Cone_Point_3();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_Point_3(void)
@@ -12442,7 +12442,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShap
 }
 
 // @f4 0x1409a9150  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::SweptShape<CombatMathUtilities::SweptShape<Comb...
 void CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_SweptShape_Cone_Sphere();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_Sphere_3(void)
@@ -13855,7 +13855,7 @@ uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShap
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace_Sphere_2
 
 // @f4 0x1409a9f70  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::SweptShape<CombatMathUtilities::SweptShape<Comb...
 void CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_AABB_3();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace_AABB_3(void)
@@ -13865,7 +13865,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShap
 }
 
 // @f4 0x1409a9f80  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::SweptShape<CombatMathUtilities::SweptShape<Comb...
 void CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Box_3();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace_Box_3(void)
@@ -13875,7 +13875,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShap
 }
 
 // @f4 0x1409a9f90  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::SweptShape<CombatMathUtilities::SweptShape<Comb...
 void CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Capsule_3();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace_Capsule_3(void)
@@ -13885,7 +13885,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShap
 }
 
 // @f4 0x1409a9fa0  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::SweptShape<CombatMathUtilities::SweptShape<Comb...
 void CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Cone_3();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace_Cone_3(void)
@@ -13895,7 +13895,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShap
 }
 
 // @f4 0x1409a9fb0  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::SweptShape<CombatMathUtilities::SweptShape<Comb...
 void CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_3();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace_3(void)
@@ -13905,7 +13905,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShap
 }
 
 // @f4 0x1409a9fc0  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::SweptShape<CombatMathUtilities::SweptShape<Comb...
 void CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Point_3();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace_Point_3(void)
@@ -13915,7 +13915,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShap
 }
 
 // @f4 0x1409a9fd0  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::SweptShape<CombatMathUtilities::SweptShape<Comb...
 void CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_SweptShape_HalfSpace_Sphere();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace_Sphere_3(void)
@@ -15212,7 +15212,7 @@ uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShap
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Point_Sphere_2
 
 // @f4 0x1409aac20  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::SweptShape<CombatMathUtilities::SweptShape<Comb...
 void CombatMathUtilities_CheckIntersection_SweptShape_Point_AABB_3();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Point_AABB_3(void)
@@ -15222,7 +15222,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShap
 }
 
 // @f4 0x1409aac30  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::SweptShape<CombatMathUtilities::SweptShape<Comb...
 void CombatMathUtilities_CheckIntersection_SweptShape_Point_Box_3();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Point_Box_3(void)
@@ -15232,7 +15232,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShap
 }
 
 // @f4 0x1409aac40  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::SweptShape<CombatMathUtilities::SweptShape<Comb...
 void CombatMathUtilities_CheckIntersection_SweptShape_Point_Capsule_3();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Point_Capsule_3(void)
@@ -15242,7 +15242,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShap
 }
 
 // @f4 0x1409aac50  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::SweptShape<CombatMathUtilities::SweptShape<Comb...
 void CombatMathUtilities_CheckIntersection_SweptShape_Point_Cone_3();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Point_Cone_3(void)
@@ -15252,7 +15252,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShap
 }
 
 // @f4 0x1409aac60  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::SweptShape<CombatMathUtilities::SweptShape<Comb...
 void CombatMathUtilities_CheckIntersection_SweptShape_Point_HalfSpace_3();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Point_HalfSpace_3(void)
@@ -15262,7 +15262,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShap
 }
 
 // @f4 0x1409aac70  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::SweptShape<CombatMathUtilities::SweptShape<Comb...
 void CombatMathUtilities_CheckIntersection_SweptShape_Point_3();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Point_3(void)
@@ -15272,7 +15272,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShap
 }
 
 // @f4 0x1409aac80  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::SweptShape<CombatMathUtilities::SweptShape<Comb...
 void CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_SweptShape_Point_Sphere();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Point_Sphere_3(void)
@@ -16589,7 +16589,7 @@ uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShap
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Sphere_2
 
 // @f4 0x1409ab8e0  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::SweptShape<CombatMathUtilities::SweptShape<Comb...
 void CombatMathUtilities_CheckIntersection_SweptShape_Sphere_AABB_3();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Sphere_AABB_3(void)
@@ -16599,7 +16599,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShap
 }
 
 // @f4 0x1409ab8f0  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::SweptShape<CombatMathUtilities::SweptShape<Comb...
 void CombatMathUtilities_CheckIntersection_SweptShape_Sphere_Box_3();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Sphere_Box_3(void)
@@ -16609,7 +16609,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShap
 }
 
 // @f4 0x1409ab900  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::SweptShape<CombatMathUtilities::SweptShape<Comb...
 void CombatMathUtilities_CheckIntersection_SweptShape_Sphere_Capsule_3();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Sphere_Capsule_3(void)
@@ -16619,7 +16619,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShap
 }
 
 // @f4 0x1409ab910  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::SweptShape<CombatMathUtilities::SweptShape<Comb...
 void CombatMathUtilities_CheckIntersection_SweptShape_Sphere_Cone_3();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Sphere_Cone_3(void)
@@ -16629,7 +16629,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShap
 }
 
 // @f4 0x1409ab920  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::SweptShape<CombatMathUtilities::SweptShape<Comb...
 void CombatMathUtilities_CheckIntersection_SweptShape_Sphere_HalfSpace_3();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Sphere_HalfSpace_3(void)
@@ -16639,7 +16639,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShap
 }
 
 // @f4 0x1409ab930  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::SweptShape<CombatMathUtilities::SweptShape<Comb...
 void CombatMathUtilities_CheckIntersection_SweptShape_Sphere_Point_3();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Sphere_Point_3(void)
@@ -16649,7 +16649,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShap
 }
 
 // @f4 0x1409ab940  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::SweptShape<CombatMathUtilities::SweptShape<Comb...
 void CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_SweptShape_Sphere();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Sphere_3(void)
@@ -17921,7 +17921,7 @@ uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShap
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Sphere_5
 
 // @f4 0x1409ac4c0  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::SweptShape<CombatMathUtilities::AABB>,CombatMat...
 void CombatMathUtilities_CheckIntersection_SweptShape_AABB_6();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_6(void)
@@ -17931,7 +17931,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShap
 }
 
 // @f4 0x1409ac4d0  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::SweptShape<CombatMathUtilities::AABB>,CombatMat...
 void CombatMathUtilities_CheckIntersection_SweptShape_AABB_Box_6();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Box_6(void)
@@ -17941,7 +17941,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShap
 }
 
 // @f4 0x1409ac4e0  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::SweptShape<CombatMathUtilities::AABB>,CombatMat...
 void CombatMathUtilities_CheckIntersection_SweptShape_AABB_Capsule_6();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Capsule_6(void)
@@ -17951,7 +17951,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShap
 }
 
 // @f4 0x1409ac4f0  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::SweptShape<CombatMathUtilities::AABB>,CombatMat...
 void CombatMathUtilities_CheckIntersection_SweptShape_AABB_Cone_6();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Cone_6(void)
@@ -17961,7 +17961,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShap
 }
 
 // @f4 0x1409ac500  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::SweptShape<CombatMathUtilities::AABB>,CombatMat...
 void CombatMathUtilities_CheckIntersection_SweptShape_AABB_HalfSpace_6();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_HalfSpace_6(void)
@@ -17971,7 +17971,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShap
 }
 
 // @f4 0x1409ac510  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::SweptShape<CombatMathUtilities::AABB>,CombatMat...
 void CombatMathUtilities_CheckIntersection_SweptShape_AABB_Point_6();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Point_6(void)

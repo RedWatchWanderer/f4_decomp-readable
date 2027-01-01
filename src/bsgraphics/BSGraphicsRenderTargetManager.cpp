@@ -16918,7 +16918,7 @@ void atexit_bForceAllRenderTarget()
 
 // @f4 0x142bff850
 namespace ns_atexit_BSGraphics_gRenderTargetManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSGraphics::gRenderTargetManager'
 
 void atexit_BSGraphics_gRenderTargetManager()
 {

@@ -3219,7 +3219,7 @@ void DestroyINISetting_fSameBinAdjustment_Animation()
 
 // @f4 0x142bfc7c0
 namespace ns_atexit_BSTSingletonImplicit_instance_AnimationSpeedContour {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSTSingletonImplicit<BSTFactoryManager<BSFixedString,IBSTCreator<AnimationSpeedContour>,32,BSTSingletonImplicit> >::Q...'
 
 extern char instance_at_8_AnimationSpeedInformation;
 void BSTScatterTableBase_dtor_AnimationSpeedContour(void *object);

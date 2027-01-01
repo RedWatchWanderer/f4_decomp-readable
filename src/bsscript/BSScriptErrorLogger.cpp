@@ -2647,7 +2647,7 @@ void InitializeWarningFixedString()
 
 // @f4 0x142c07560
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BSScriptErrorLogger {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BSScriptErrorLogger;
 void BSFixedString_dtor(void *object);
@@ -2657,7 +2657,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BSScriptErrorLogger() { BSFixedS
 
 // @f4 0x142c07570
 namespace ns_atexit_BSScript_sEmptyStackTraceC_BSScriptErrorLogger {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::(anonymous namespace)::sEmptyStackTraceC'
 
 extern char sEmptyStackTraceC_BSScriptErrorLogger;
 void BSFixedString_dtor(void *object);
@@ -2667,7 +2667,7 @@ void atexit_BSScript_sEmptyStackTraceC_BSScriptErrorLogger() { BSFixedString_dto
 
 // @f4 0x142c07580
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BSScriptErrorLogger {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BSScriptErrorLogger;
 void BSFixedString_dtor(void *object);
@@ -2677,7 +2677,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BSScriptErrorLogger() { BSFixedS
 
 // @f4 0x142c07590
 namespace ns_atexit_BSScript_sErrorSeverityC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::(anonymous namespace)::sErrorSeverityC'
 
 extern char sErrorSeverityC;
 void BSFixedString_dtor(void *object);
@@ -2687,7 +2687,7 @@ void atexit_BSScript_sErrorSeverityC() { BSFixedString_dtor(&sErrorSeverityC); }
 
 // @f4 0x142c075a0
 namespace ns_atexit_BSScript_sFatalSeverityC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::(anonymous namespace)::sFatalSeverityC'
 
 extern char sFatalSeverityC;
 void BSFixedString_dtor(void *object);
@@ -2697,7 +2697,7 @@ void atexit_BSScript_sFatalSeverityC() { BSFixedString_dtor(&sFatalSeverityC); }
 
 // @f4 0x142c075b0
 namespace ns_atexit_BSScript_sInfoSeverityC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::(anonymous namespace)::sInfoSeverityC'
 
 extern char sInfoSeverityC;
 void BSFixedString_dtor(void *object);
@@ -2707,7 +2707,7 @@ void atexit_BSScript_sInfoSeverityC() { BSFixedString_dtor(&sInfoSeverityC); }
 
 // @f4 0x142c075c0
 namespace ns_atexit_BSScript_sInvalidSeverityC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::(anonymous namespace)::sInvalidSeverityC'
 
 extern char sInvalidSeverityC;
 void BSFixedString_dtor(void *object);
@@ -2716,7 +2716,7 @@ void atexit_BSScript_sInvalidSeverityC() { BSFixedString_dtor(&sInvalidSeverityC
 }   // namespace ns_atexit_BSScript_sInvalidSeverityC
 
 // @f4 0x142c075d0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BSScriptErrorLogger;
 void BSFixedString_dtor(void *object);
@@ -2725,7 +2725,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_BSScriptErrorLogger() { BSFixedStri
 
 // @f4 0x142c075e0
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BSScriptErrorLogger {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BSScriptErrorLogger;
 void BSFixedString_dtor(void *object);
@@ -2735,7 +2735,7 @@ void atexit_BSScript_Constants_sStateVarNameC_BSScriptErrorLogger() { BSFixedStr
 
 // @f4 0x142c075f0
 namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptErrorLogger {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BSScriptErrorLogger;
 void BSFixedString_dtor(void *object);
@@ -2745,7 +2745,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptErrorLogger(
 
 // @f4 0x142c07600
 namespace ns_atexit_BSScript_sWarningSeverityC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::(anonymous namespace)::sWarningSeverityC'
 
 extern char sWarningSeverityC;
 void BSFixedString_dtor(void *object);

@@ -1095,7 +1095,7 @@ bool NiMultiTargetTransformController::NiMultiTargetTransformController_Interpol
 }   // namespace ns_NiMultiTargetTransformController_InterpolatorIsCorrectType
 
 // @f4 0x141c1d0e0  gamebryo/corelibs/nianimation/NiMultiTargetTransformController.cpp:318
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_NiMultiTargetTransformController::Create
 void NiMultiTargetTransformController_CreateObject();
 
 void CreateNS_NiMultiTargetTransformController_Create(void)

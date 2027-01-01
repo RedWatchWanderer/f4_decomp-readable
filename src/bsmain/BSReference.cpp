@@ -467,7 +467,7 @@ bool BSNodeReferences::AddParentRef(BSStream& arStream, NiObject* apObject) {
 }   // namespace ns_BSNodeReferences_AddParentRef
 
 // @f4 0x141cfbc30  bsmain/BSReference.cpp:54
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_BSReference::Create
 void BSReference_CreateObject();
 
 void CreateNS_BSReference_Create(void)
@@ -477,7 +477,7 @@ void CreateNS_BSReference_Create(void)
 }
 
 // @f4 0x141cfbc40  bsmain/BSReference.cpp:154
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_BSNodeReferences::Create
 void BSNodeReferences_CreateObject();
 
 void CreateNS_BSNodeReferences_Create(void)

@@ -6967,7 +6967,7 @@ BSTScatterTableEntry* BSTScatterTableKernel::GetNewEntry(BSTScatterTableEntry* a
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_TerminalFragments
 
 // @f4 0x1412df4d0  bscore/BSTScatterTable.h:148
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: BSTScatterTableKernel<BSTScatterTableTraits<unsigned int,BSTSmartPointer<GameScript::FragmentSystem::BeginEndFragment...
 
 void BSTScatterTableKernel_NoOpFunctor_BeginEndFragments()
 {
@@ -6975,7 +6975,7 @@ void BSTScatterTableKernel_NoOpFunctor_BeginEndFragments()
 
 // @f4 0x1412df4e0  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_Fragment {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: BSTScatterTableKernel<BSTScatterTableTraits<unsigned int,BSTSmartPointer<GameScript::FragmentSystem::Fragment,BSTSmar...
 
 void BSTScatterTableKernel_NoOpFunctor_Fragment()
 {
@@ -6984,7 +6984,7 @@ void BSTScatterTableKernel_NoOpFunctor_Fragment()
 
 // @f4 0x1412df4f0  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_QuestStageFragments {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: BSTScatterTableKernel<BSTScatterTableTraits<unsigned int,BSTSmartPointer<GameScript::FragmentSystem::QuestStageFragme...
 
 void BSTScatterTableKernel_NoOpFunctor_QuestStageFragments()
 {
@@ -9282,7 +9282,7 @@ void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptFragmentS
 
 // @f4 0x142bf6ee0
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSGameScriptFragmentSystem {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BGSGameScriptFragmentSystem;
 void BSFixedString_dtor(void *object);
@@ -9292,7 +9292,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BGSGameScriptFragmentSystem() { 
 
 // @f4 0x142bf6ef0
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSGameScriptFragmentSystem {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BGSGameScriptFragmentSystem;
 void BSFixedString_dtor(void *object);
@@ -9302,7 +9302,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSGameScriptFragmentSystem() { 
 
 // @f4 0x142bf6f00
 namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSGameScriptFragmentSystem {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BGSGameScriptFragmentSystem;
 void BSFixedString_dtor(void *object);
@@ -9312,7 +9312,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_BGSGameScriptFragmentSystem() { BSF
 
 // @f4 0x142bf6f10
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSGameScriptFragmentSystem {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BGSGameScriptFragmentSystem;
 void BSFixedString_dtor(void *object);
@@ -9322,7 +9322,7 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSGameScriptFragmentSystem() { BS
 
 // @f4 0x142bf6f20
 namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptFragmentSystem {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BGSGameScriptFragmentSystem;
 void BSFixedString_dtor(void *object);

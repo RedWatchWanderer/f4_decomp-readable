@@ -211,7 +211,7 @@ void init_bhkConvert_vHk2BSScaleSC_TESRace()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_TESRace
 
 // @f4 0x142b6f430
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'TESRace::AllIdleChatterMinMaxMap'
 
 extern char TESRace_AllIdleChatterMinMaxMap_at_8;
 void BSTScatterTableBase_dtor_TESRace(void *object);
@@ -239,49 +239,49 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TES
 }
 
 // @f4 0x142b6f4a0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESRace()
 {
 }
 
 // @f4 0x142b6f4b0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESRace()
 {
 }
 
 // @f4 0x142b6f4c0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESRace()
 {
 }
 
 // @f4 0x142b6f4d0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSFaceGenDB::FG::CoordData,BSTSm...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_FG_TESRace()
 {
 }
 
 // @f4 0x142b6f4e0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSFaceGenDB::TRI::TriData,BSTSma...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_TRI_TESRace()
 {
 }
 
 // @f4 0x142b6f4f0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESRace()
 {
 }
 
 // @f4 0x142b6f500
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'TESRace::strUnknownBipedObjectName'
 
 extern char TESRace_strUnknownBipedObjectName;
 void BSFixedString_dtor(void *object);
@@ -290,7 +290,7 @@ void atexit_TESRace_strUnknownBipedObjectName() { BSFixedString_dtor(&TESRace_st
 
 // @f4 0x142b6f510
 namespace ns_atexit_ActorTypeCreatureDLC03_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'ActorTypeCreatureDLC03_DO'
 
 extern char ActorTypeCreatureDLC03_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -300,7 +300,7 @@ void atexit_ActorTypeCreatureDLC03_DO() { BGSDefaultObject_dtor(&ActorTypeCreatu
 
 // @f4 0x142b6f520
 namespace ns_atexit_ActorTypeCreatureNukaWorld_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'ActorTypeCreatureNukaWorld_DO'
 
 extern char ActorTypeCreatureNukaWorld_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -310,7 +310,7 @@ void atexit_ActorTypeCreatureNukaWorld_DO() { BGSDefaultObject_dtor(&ActorTypeCr
 
 // @f4 0x142b6f530
 namespace ns_atexit_ActorTypeHuman_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'ActorTypeHuman_DO'
 
 extern char ActorTypeHuman_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -320,7 +320,7 @@ void atexit_ActorTypeHuman_DO() { BGSDefaultObject_dtor(&ActorTypeHuman_DO); }
 
 // @f4 0x142b6f540
 namespace ns_atexit_ActorTypeSynth_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'ActorTypeSynth_DO'
 
 extern char ActorTypeSynth_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -330,7 +330,7 @@ void atexit_ActorTypeSynth_DO() { BGSDefaultObject_dtor(&ActorTypeSynth_DO); }
 
 // @f4 0x142b6f550
 namespace ns_atexit_ActorTypeTurret_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'ActorTypeTurret_DO'
 
 extern char ActorTypeTurret_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -340,7 +340,7 @@ void atexit_ActorTypeTurret_DO() { BGSDefaultObject_dtor(&ActorTypeTurret_DO); }
 
 // @f4 0x142b6f560
 namespace ns_atexit_ChargenOptionSortedList_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'ChargenOptionSortedList_DO'
 
 extern char ChargenOptionSortedList_DO;
 void BGSDefaultObject_dtor(void *object);

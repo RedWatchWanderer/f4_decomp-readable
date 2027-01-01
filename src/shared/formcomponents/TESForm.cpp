@@ -8309,7 +8309,7 @@ void ReleaseObjectHandleTable()
 
 // @f4 0x142b57c70
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESForm {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESForm()
 {
@@ -8318,7 +8318,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESForm()
 
 // @f4 0x142b57c80
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESForm {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESForm()
 {
@@ -8327,7 +8327,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESFo
 
 // @f4 0x142b57c90
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESForm {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESForm()
 {
@@ -8336,7 +8336,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESForm()
 
 // @f4 0x142b57ca0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESForm {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESForm()
 {
@@ -8345,7 +8345,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESForm()
 
 // @f4 0x142b57cb0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESForm {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESForm()
 {
@@ -8354,7 +8354,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESForm()
 
 // @f4 0x142b57cc0
 namespace ns_atexit_ReservedUnloadedFormSet {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::ReservedUnloadedFormSet'
 
 extern char ReservedUnloadedFormSet_at_8;
 void BSTScatterTableBase_dtor_uint_BSTSetKeyValuePolicy(void *object);
@@ -8364,7 +8364,7 @@ void atexit_ReservedUnloadedFormSet() { BSTScatterTableBase_dtor_uint_BSTSetKeyV
 
 // @f4 0x142b57d10
 namespace ns_atexit_BSFixedString_QEmptyString_empty {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSFixedString::QEmptyString::empty'
 
 extern char BSFixedString_QEmptyString_empty;
 void BSFixedString_dtor(void *object);
@@ -8374,7 +8374,7 @@ void atexit_BSFixedString_QEmptyString_empty() { BSFixedString_dtor(&BSFixedStri
 
 // @f4 0x142b57d20
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_TESForm {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_TESForm;
 void BSFixedString_dtor(void *object);
@@ -8384,7 +8384,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_TESForm() { BSFixedString_dtor(&
 
 // @f4 0x142b57d30
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_TESForm {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_TESForm;
 void BSFixedString_dtor(void *object);
@@ -8394,7 +8394,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_TESForm() { BSFixedString_dtor(&
 
 // @f4 0x142b57d40
 namespace ns_atexit_BSScript_Constants_sSelfVarNameC_TESForm {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_TESForm;
 void BSFixedString_dtor(void *object);
@@ -8404,7 +8404,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_TESForm() { BSFixedString_dtor(&sSe
 
 // @f4 0x142b57d50
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_TESForm {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_TESForm;
 void BSFixedString_dtor(void *object);
@@ -8414,7 +8414,7 @@ void atexit_BSScript_Constants_sStateVarNameC_TESForm() { BSFixedString_dtor(&sS
 
 // @f4 0x142b57d60
 namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_TESForm {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_TESForm;
 void BSFixedString_dtor(void *object);

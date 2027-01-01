@@ -4038,7 +4038,7 @@ void InitINISetting_uiSmallNavmeshInfoPathSC_Pathfinding()
 
 // @f4 0x142c02cf0
 namespace ns_atexit_autoRegisterPathBuilderBSPathingRequest {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterPathBuilderBSPathingRequest'
 
 extern char IPathBuilderFactoryBase_vftable;
 extern void* autoRegisterPathBuilderBSPathingRequest;

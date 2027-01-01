@@ -292,7 +292,7 @@ void Object_141c31e60::NiBlendColorInterpolator_InterpolatorIsCorrectType(Inner_
 }
 
 // @f4 0x141c32190  gamebryo/corelibs/nianimation/NiBlendColorInterpolator.cpp:156
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_NiBlendColorInterpolator::Create
 void NiBlendColorInterpolator_CreateObject();
 
 void CreateNS_NiBlendColorInterpolator_Create(void)
