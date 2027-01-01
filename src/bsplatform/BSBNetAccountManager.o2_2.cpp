@@ -10,6 +10,7 @@
 #include <chrono>
 #include <type_traits>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
@@ -793,9 +794,6 @@ struct BSAsyncRequestBase {
 
 struct BSAsyncRequest : public BSAsyncRequestBase {
     Func kCallback;
-    __forceinline void* operator new(size_t sz) {
-        return MemoryManager::Instance().Allocate(sz, 0, false);
-    }
     void operator delete(void* p);
     Func&& SetVtbl(Func&& arCb) { vtbl = BSPlatform_BSAsyncRequest_vftable; return std::move(arCb); }
     BSAsyncRequest(const AsyncOp& arOp, Func&& arCb)
@@ -1794,9 +1792,6 @@ struct BSAsyncRequestBase {
 
 struct BSAsyncRequest : public BSAsyncRequestBase {
     LocalFn kCallback;
-    __forceinline void* operator new(size_t sz) {
-        return MemoryManager::Instance().Allocate(sz, 0, false);
-    }
     void operator delete(void* p);
     LocalFn&& SetVtbl(LocalFn&& arCb) { vtbl = BSPlatform_BSAsyncRequest_vftable; return std::move(arCb); }
     BSAsyncRequest(const AsyncOp& arOp, LocalFn&& arCb)
@@ -1937,9 +1932,6 @@ struct BSAsyncRequestBase {
 
 struct BSAsyncRequest : public BSAsyncRequestBase {
     LocalFn kCallback;
-    __forceinline void* operator new(size_t sz) {
-        return MemoryManager::Instance().Allocate(sz, 0, false);
-    }
     void operator delete(void* p);
     LocalFn&& SetVtbl(LocalFn&& arCb) { vtbl = BSPlatform_BSAsyncRequest_vftable; return std::move(arCb); }
     BSAsyncRequest(const AsyncOp& arOp, LocalFn&& arCb)
@@ -2382,16 +2374,6 @@ public:
 
     virtual ~BSAsyncRequestBase();
 
-    static void* operator new(size_t size) throw()
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
-
-    static void operator delete(void* block)
-    {
-        MemoryManager::Instance().Deallocate(block, false);
-    }
-
 private:
     bnet::AsyncOperationProxy operation;
     int64_t iCreateTime;
@@ -2552,9 +2534,6 @@ struct BSAsyncRequestBase {
 
 struct BSAsyncRequest : public BSAsyncRequestBase {
     Func kCallback;
-    __forceinline void* operator new(size_t sz) {
-        return MemoryManager::Instance().Allocate(sz, 0, false);
-    }
     void operator delete(void* p);
     Func&& SetVtbl(Func&& arCb) { vtbl = BSPlatform_BSAsyncRequest_vftable; return std::move(arCb); }
     BSAsyncRequest(const AsyncOp& arOp, Func&& arCb)
@@ -2694,9 +2673,6 @@ struct BSAsyncRequestBase {
 
 struct BSAsyncRequest : public BSAsyncRequestBase {
     LocalFn kCallback;
-    __forceinline void* operator new(size_t sz) {
-        return MemoryManager::Instance().Allocate(sz, 0, false);
-    }
     void operator delete(void* p);
     LocalFn&& SetVtbl(LocalFn&& arCb) { vtbl = BSPlatform_BSAsyncRequest_vftable_BSEntitlement; return std::move(arCb); }
     BSAsyncRequest(const AsyncOp& arOp, LocalFn&& arCb)

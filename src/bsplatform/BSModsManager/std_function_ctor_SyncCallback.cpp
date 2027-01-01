@@ -1,9 +1,6 @@
 #define _VARIADIC_MAX 10
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
-
-// The engine's operator new: every allocation goes through MemoryManager.
-inline void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
 
 #include <functional>
 

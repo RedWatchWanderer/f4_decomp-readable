@@ -13,6 +13,7 @@
 #include "Actor.h"
 #include "BSTArray_inst.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "TESObjectREFR.h"
 #include "BSSpinLock.h"
 #include "BSPointerHandle.h"
@@ -1276,7 +1277,6 @@ public:
   void AddTargetObject(const NiPointer<NiAVObject> &);
   long IncRef() { return _InterlockedIncrement(&refCount); }
   long DecRef() { return _InterlockedDecrement(&refCount); }
-  static void *operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
   static void operator delete(void *p) { MemoryManager::Instance().Deallocate(p, false); }
 };
 template <class T, template <class> class Policy> class BSTSmartPointer {
@@ -1598,7 +1598,7 @@ struct MemoryContext {
 void VatsMenuObj::RefreshActionPointMeter() {
   MemoryContext context;
   void *storage =
-      MemoryManager::Instance().Allocate(sizeof(HUDActionPointData), 0, false);
+      operator new(sizeof(HUDActionPointData));
   HUDActionPointData *phudData = storage ? new (storage) HUDActionPointData : 0;
   HUDActionPointData *message = phudData;
   Actor *player = pPlayer;
@@ -2244,9 +2244,6 @@ GFxValue* GetChildElement(GFxValue* parent, GFxValue& child, const char* name);
 // size src: reasoned (BSTSmallArrayHeapAllocator<0x118> holds five)
 class BSGFxObject : public GFxValue {
 public:
-    // The game's heap for its movie objects.  src: reasoned (the allocation in make_unique_ptr)
-    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
-    static void operator delete(void* block) { MemoryManager::Instance().Deallocate(block, false); }
 
     // Makes a T from the argument and gives it to the pointer.  src: PC_PDB_2019 (bound name)
     template <class T, class A>

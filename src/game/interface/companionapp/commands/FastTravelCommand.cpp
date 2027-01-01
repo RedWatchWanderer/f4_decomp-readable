@@ -1,6 +1,6 @@
 // Functions of game/interface/companionapp/commands/FastTravelCommand in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include <stdint.h>
 #include <intrin.h>
@@ -140,13 +140,13 @@ PipboyCommandResult const * FastTravelCommand::DoValidate() const
     }
     SendHUDMessage::ShowHUDMessage((char const *)(v3), (char const *)((char *)0x0), true, true);
 LAB:
-    uint8_t *this_00 = ((uint8_t *)(MemoryManager::Instance().Allocate(0x28, 0, false)));
+    uint8_t *this_00 = ((uint8_t *)(operator new(0x28)));
     if (this_00 != nullptr) {
         v2 = (uint8_t *) FastTravelCommandResult_ctor (this_00,*(uint32_t *)(self + 8),bcanFastTravel,bcanFastTravel, (uint8_t *)&fastTravelFailureMessage.f0);
     }
     v3 = fastTravelFailureMessage.f0;
     if (fastTravelFailureMessage.f0 != nullptr) {
-        MemoryManager::Instance().Deallocate((void *)((uint8_t *)(v3)), false);
+        operator delete[]((void *)((uint8_t *)(v3)));
     }
     return (PipboyCommandResult const *)(v2);
 }
@@ -299,7 +299,7 @@ void* CheckHardcoreFastTravelCommand_scalar_deleting_dtor(void* apArg1, int apAr
     PipboyCommand_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -314,7 +314,7 @@ void* FastTravelCommand_scalar_deleting_dtor(void* apArg1, int apArg2)
     PipboyCommand_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

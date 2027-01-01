@@ -5,17 +5,12 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "BSTArray_inst.h"
 #include "TESForm.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "SCRIPT_PARAMETER.h"
 #include "ScriptLocals.h"
 #include "shared/TESDataHandler.h"
 #include "types/TESObjectCELL.h"
 #include "types/SCRIPT_FUNCTION.h"
-
-__forceinline void* operator new(size_t size)
-{
-    return MemoryManager::Instance().Allocate(size, 0, false);
-}
 
 struct FORM_ENUM_STRING {
     void* pad;

@@ -27,6 +27,7 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141384750  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSActiveEffectBindings_lambda_3917b636_operator_call {
@@ -664,7 +665,7 @@ struct BSTSmartPointer_BSScript_Object
         if (object && BSScript_Object_DecRef(object) == 0)
         {
             BSScript_Object_dtor(object);
-            MemoryManager::Instance().Deallocate(object, false);
+            ourFree(object);
         }
     }
 
@@ -1076,7 +1077,7 @@ Obj* BSScript_NativeFunction0_ActiveEffect_Actor_scalar_deleting_dtor(Obj* self,
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -1093,7 +1094,7 @@ Obj* BSScript_NativeFunction0_ActiveEffect_EffectSetting_scalar_deleting_dtor(Ob
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -1110,7 +1111,7 @@ Obj* BSScript_NativeFunction0_ActiveEffect_void_scalar_deleting_dtor(Obj* self, 
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }

@@ -13,7 +13,7 @@
 #include "types/NiCollisionObject.h"
 #include "types/NiRTTI.h"
 #include "shared/NiBinaryStream.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141c780d0  gamebryo/corelibs/niparticle/NiPSysRotationModifier.cpp:154
 namespace ns_NiPSysRotationModifier_CopyMembers {
@@ -489,7 +489,7 @@ void *ObjStub::DestroyAndRelease(unsigned int mode)
     NiPSysModifier_dtor(this);
 
     if (mode & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
 
     return this;

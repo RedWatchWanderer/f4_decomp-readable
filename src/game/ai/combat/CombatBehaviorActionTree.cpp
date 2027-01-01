@@ -7,6 +7,7 @@
 #include <stdint.h>
 #include <string.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSFixedString.h"
 #include <windows.h>
 #include <emmintrin.h>
@@ -744,7 +745,7 @@ void CombatBehaviorTree_AddNode(void* result, const char* text, Node* node);
 // Builds a node, registers the name on the owner and hands the node to the result.
 void* CombatBehaviorTree_AddValueNodeT_TYPE(void* result, const char* apName, void** arValue, CombatBehaviorTreeNode* apNode)
 {
-    Node* memory = static_cast<Node*>(MemoryManager::Instance().Allocate(0x38, 0, false));
+    Node* memory = static_cast<Node*>(operator new(0x38));
     Node* node;
     if (memory) {
         CombatBehaviorTreeNode_ctor(memory);
@@ -795,7 +796,7 @@ void CombatBehaviorTree_AddNode(void* result, const char* text, Node* node);
 // Builds a node, registers the name on the owner and hands the node to the result.
 void* CombatBehaviorTree_AddValueNodeT_CombatBehaviorUnaryExpression_CombatBehaviorEquipContext(void* result, const char* apName, void** arValue, CombatBehaviorTreeNode* apNode)
 {
-    Node* memory = static_cast<Node*>(MemoryManager::Instance().Allocate(0x38, 0, false));
+    Node* memory = static_cast<Node*>(operator new(0x38));
     Node* node;
     if (memory) {
         CombatBehaviorTreeNode_ctor(memory);
@@ -839,10 +840,6 @@ public:
     CombatBehaviorTreeCreateContextNodeBase_CombatBehaviorTreeNode_ctor() throw();
     virtual ~CombatBehaviorTreeCreateContextNodeBase_CombatBehaviorTreeNode_ctor();
 
-    static void* operator new(size_t size)
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
     static void operator delete(void* memory);
 
     char pad08[0x28 - 0x8];
@@ -1233,7 +1230,7 @@ struct TreeNode {
 
 static inline void* AllocateFromHeap(uint32_t size)
 {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 // Allocates a node, constructs its base, and stores the flag and a copy of the source value.
@@ -1266,7 +1263,7 @@ extern void CombatBehaviorTreeNode_ctor(Node* node);
 // Allocates and constructs a node holding a copy of the source value.
 Node* CombatBehaviorTree_CreateContext_CombatBehaviorThread(uint64_t* arData1)
 {
-    Node* node = static_cast<Node*>(MemoryManager::Instance().Allocate(0x30, 0, false));
+    Node* node = static_cast<Node*>(operator new(0x30));
     if (node != 0) {
         CombatBehaviorTreeNode_ctor(node);
         node->vtable = &CombatBehaviorTreeCreateContextNode1_vftable_CombatBehaviorThread;
@@ -1591,7 +1588,7 @@ struct CombatNode {
 
 CombatNode* CombatBehaviorTree_CreateObject_CombatBehaviorSpawnParallel(void* arData1, void* arData2)
 {
-    CombatNode* node = (CombatNode*)MemoryManager::Instance().Allocate(0x38, 0, false);
+    CombatNode* node = (CombatNode*)operator new(0x38);
     if (node) {
         CombatBehaviorTreeNode_ctor(node);
         node->vfptr = &CombatBehaviorTreeNodeObject2_vftable_CombatBehaviorSpawnParallel;
@@ -1718,7 +1715,7 @@ void CombatBehaviorTreeNode_ctor(EvaluateEquipNode* node);
 EvaluateEquipNode* CombatBehaviorTree_EvaluateFunction_CombatBehaviorEquipContext(const EquipPredicate& arFunction)
 {
     EvaluateEquipNode* node = static_cast<EvaluateEquipNode*>(
-        MemoryManager::Instance().Allocate(sizeof(EvaluateEquipNode), 0, false));
+        operator new(sizeof(EvaluateEquipNode)));
     if (node)
     {
         CombatBehaviorTreeNode_ctor(node);
@@ -2650,7 +2647,7 @@ void* ScalarDeletingDestructor(CombatBehaviorTreeConditionalNode<CombatBehaviorE
 {
     CombatBehaviorTreeNode_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2665,7 +2662,7 @@ void* CombatBehaviorTreeCreateContextNode1_scalar_deleting_dtor_CombatBehaviorTh
     CombatBehaviorTreeNode_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2685,7 +2682,7 @@ void* ScalarDeletingDestructor(CombatBehaviorTreeCreateContextNode<CombatBehavio
 {
     CombatBehaviorTreeNode_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2709,7 +2706,7 @@ void* ScalarDeletingDestructor(CombatBehaviorTreeNodeEvaluateFunction<CombatBeha
 {
     CombatBehaviorTreeNode_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2724,7 +2721,7 @@ void* CombatBehaviorTreeNodeObject2_scalar_deleting_dtor_CombatBehaviorSpawnPara
     CombatBehaviorTreeNode_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2746,7 +2743,7 @@ void* ScalarDeletingDestructor(CombatBehaviorTreeNodeObject<CombatBehaviorChildS
 {
     CombatBehaviorTreeNode_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2766,7 +2763,7 @@ void* ScalarDeletingDestructor(CombatBehaviorTreeNodeObject<CombatBehaviorDynami
 {
     CombatBehaviorTreeNode_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2786,7 +2783,7 @@ void* ScalarDeletingDestructor(CombatBehaviorTreeNodeObject<CombatBehaviorEquipO
 {
     CombatBehaviorTreeNode_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2806,7 +2803,7 @@ void* ScalarDeletingDestructor(CombatBehaviorTreeNodeObject<CombatBehaviorEquipR
 {
     CombatBehaviorTreeNode_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2826,7 +2823,7 @@ void* ScalarDeletingDestructor(CombatBehaviorTreeNodeObject<CombatBehaviorEquipS
 {
     CombatBehaviorTreeNode_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2846,7 +2843,7 @@ void* ScalarDeletingDestructor(CombatBehaviorTreeNodeObject<CombatBehaviorPause>
 {
     CombatBehaviorTreeNode_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2868,7 +2865,7 @@ void* ScalarDeletingDestructor(CombatBehaviorTreeNodeObjectBase<CombatBehaviorCh
 {
     CombatBehaviorTreeNode_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2888,7 +2885,7 @@ void* ScalarDeletingDestructor(CombatBehaviorTreeNodeObjectBase<CombatBehaviorDy
 {
     CombatBehaviorTreeNode_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2908,7 +2905,7 @@ void* ScalarDeletingDestructor(CombatBehaviorTreeNodeObjectBase<CombatBehaviorEq
 {
     CombatBehaviorTreeNode_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2928,7 +2925,7 @@ void* ScalarDeletingDestructor(CombatBehaviorTreeNodeObjectBase<CombatBehaviorEq
 {
     CombatBehaviorTreeNode_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2948,7 +2945,7 @@ void* ScalarDeletingDestructor(CombatBehaviorTreeNodeObjectBase<CombatBehaviorEq
 {
     CombatBehaviorTreeNode_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2968,7 +2965,7 @@ void* ScalarDeletingDestructor(CombatBehaviorTreeNodeObjectBase<CombatBehaviorPa
 {
     CombatBehaviorTreeNode_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2988,7 +2985,7 @@ void* ScalarDeletingDestructor(CombatBehaviorTreeNodeObjectBase<CombatBehaviorSp
 {
     CombatBehaviorTreeNode_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3020,7 +3017,7 @@ void* ScalarDeletingDestructor(CombatBehaviorTreeValueNodeT<unsigned int, Combat
 {
     CombatBehaviorTreeNode_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3035,7 +3032,7 @@ void* CombatBehaviorTreeValueNodeT_scalar_deleting_dtor_CombatBehaviorEquipConte
     CombatBehaviorTreeNode_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3063,7 +3060,7 @@ void* ScalarDeletingDestructor(CombatBehaviorTreeValueNodeT<unsigned int, Combat
 {
     CombatBehaviorTreeNode_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3083,7 +3080,7 @@ void* ScalarDeletingDestructor(CombatBehaviorTreeValueNodeT<unsigned int, COMBAT
 {
     CombatBehaviorTreeNode_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3098,7 +3095,7 @@ void* CombatBehaviorTreeValueNodeT_scalar_deleting_dtor_CombatInventoryItem_TYPE
     CombatBehaviorTreeNode_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3113,7 +3110,7 @@ void* CombatBehaviorDynamicConditionalNode_scalar_deleting_dtor(void* apArg1, in
     CombatBehaviorDynamicConditionalNode_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3128,7 +3125,7 @@ void* CombatBehaviorEquipContext_scalar_deleting_dtor(void* apArg1, int apArg2)
     CombatBehaviorEquipContext_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3143,7 +3140,7 @@ void* CombatBehaviorSpawnParallel_scalar_deleting_dtor(void* apArg1, int apArg2)
     CombatBehaviorParallel_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

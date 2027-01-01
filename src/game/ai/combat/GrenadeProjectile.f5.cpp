@@ -10,6 +10,7 @@
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiMatrix3.h"
 #include "NiPoint3.h"
 #include "TESObjectREFR.h"
@@ -191,7 +192,7 @@ GrenadeProjectile::GrenadeProjectile(const ProjectileLaunchData& arLaunchData) :
         }
         TESObjectREFR_SetAngleOnReference(this, refAngle);
     }
-    void* pMem = MemoryManager::Instance().Allocate(sizeof(BGSDecalGroup), 0, false);   // the decal group's storage, tested before the placement construction (the PDB lists no such local)
+    void* pMem = operator new(sizeof(BGSDecalGroup));   // the decal group's storage, tested before the placement construction (the PDB lists no such local)
     pDecalGroup = pMem ? new (pMem) BGSDecalGroup(true, true) : 0;
 }
 }   // namespace ns_GrenadeProjectile_ctor_ProjectileLaunchData

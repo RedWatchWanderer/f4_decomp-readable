@@ -1,6 +1,7 @@
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "BSFixedString.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTSingletonSDM.h"
 #include "BSTEventSource.h"
 #include "BSSpinLock.h"
@@ -184,7 +185,7 @@ bool BSInputEnableManager::LoadGame(const BSStorage &akLoadBuffer) {
             BSTArray_BSInputEnableManager_EnableLayer_BSTArrayHeapAllocator_SetSize(&kLayers, newSize);
             BSTArray_SetSize_BSInputEnableLayer(&kLayerWrappers, newSize);
             for (unsigned i = oldSize; i < newSize; ++i) {
-                void *memory = MemoryManager::Instance().Allocate(sizeof(BSInputEnableLayer), 0, false);
+                void *memory = operator new(sizeof(BSInputEnableLayer));
                 BSInputEnableLayer *layer = new (memory) BSInputEnableLayer(i);
                 static_cast<LayerHandle *>(kLayerWrappers.data)[i].set(layer);
             }

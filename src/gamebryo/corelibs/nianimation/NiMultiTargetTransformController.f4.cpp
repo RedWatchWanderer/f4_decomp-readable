@@ -5,7 +5,7 @@
 #include <intrin.h>
 #include <string.h>
 #include "types/NiBlendTransformInterpolator.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141c1c4a0  gamebryo/corelibs/nianimation/NiMultiTargetTransformController.cpp:318
 namespace ns_NiMultiTargetTransformController_CreateObject {
@@ -48,7 +48,7 @@ public:
 NiObject* NiMultiTargetTransformController::CreateObject()
 {
     MemoryContextScope context(0x74);
-    void* memory = MemoryManager::Instance().Allocate(sizeof(NiMultiTargetTransformController), 0, false);
+    void* memory = operator new(sizeof(NiMultiTargetTransformController));
     if (memory) {
         return new (memory) NiMultiTargetTransformController;
     }
@@ -73,10 +73,6 @@ struct NiBlendTransformInterpolator
     }
     ~NiBlendTransformInterpolator() {}
 
-    static void* operator new[](size_t aSize)
-    {
-        return MemoryManager::Instance().Allocate(aSize, 0, false);
-    }
 };
 
 struct NiMultiTargetTransformController

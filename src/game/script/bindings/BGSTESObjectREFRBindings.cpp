@@ -22,6 +22,7 @@
 #include "TESObjectREFR.h"
 #include "BSFixedString.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "Actor.h"
 #include <new>
 #include "BSSimpleList.h"
@@ -4606,7 +4607,7 @@ void BGSTESObjectREFRBindings_lambda_d82ec403_operator_call(TextDisplaySource* a
 {
 	BSExtraData* data = ExtraDataList_GetTextData(arExtra);
 	if (!data) {
-		void* memory = MemoryManager::Instance().Allocate(0x48, 0, false);
+		void* memory = operator new(0x48);
 		data = memory ? static_cast<ExtraTextDisplayData*>(memory)->ExtraTextDisplayData_ctor_ExtraDataList() : 0;
 		BSWriteLockGuard guard(&arExtra->ExtraRWLock);
 		arExtra->extra.AddExtra(data);
@@ -9219,7 +9220,7 @@ bool latentMem_ObjectReference_OpenWorkshopSettlementMenu(BSScript::IVirtualMach
 
     char* textBuffer = text.pString;
     if (textBuffer != 0) {
-        MemoryManager::Instance().Deallocate(textBuffer, false);
+        operator delete[](textBuffer);
     }
     return true;
 }
@@ -9255,7 +9256,7 @@ uint32_t GameScript_mem_ObjectReference_RaidTargetsAvailable(uint8_t *apVM,uint3
     uint32_t returnVal = nsWS_Caravan_CanShowMenu(apSelf->TESObjectREFR_GetHandle(),arg1,(uint8_t *)&text.f0, arg3,arg4,arg5,arg6,arg7,arg8,arg9,arg10,apVM, auiStackID);
     uint8_t *v1 = text.f0;
     if (text.f0 != nullptr) {
-        MemoryManager::Instance().Deallocate(v1,false);
+        operator delete[](v1);
     }
     return returnVal;
 }
@@ -10632,7 +10633,7 @@ struct TESObjectREFR
 void* ActorCause_ctor_Actor(void* memory, void* arg) throw();
 inline void* NewItem(void* source)
 {
-    void* memory = MemoryManager::Instance().Allocate(0x18, 0, false);
+    void* memory = operator new(0x18);
     return memory ? ActorCause_ctor_Actor(memory, source) : 0;
 }
 //(void* memory, void* arg) throw();
@@ -11302,9 +11303,6 @@ struct SetMotionTypeFunctor : DelayFunctor {
   unsigned motionType;
   BSScript::IVirtualMachine *vm;
   bool allowActivate;
-  static void *operator new(size_t size) throw() {
-    return MemoryManager::Instance().Allocate(size, 0, false);
-  }
   SetMotionTypeFunctor(BSScript::IVirtualMachine *, unsigned, const BSPointerHandle_TESObjectREFR &,
                        unsigned, bool) throw();
 };
@@ -12600,7 +12598,7 @@ struct BSTSmartPointer_BSScript_Object
         if (object && BSScript_Object_DecRef(object) == 0)
         {
             BSScript_Object_dtor(object);
-            MemoryManager::Instance().Deallocate(object, false);
+            ourFree(object);
         }
     }
 
@@ -12934,7 +12932,7 @@ struct BSTSmartPointer_BSScript_Object
         if (object && BSScript_Object_DecRef(object) == 0)
         {
             BSScript_Object_dtor(object);
-            MemoryManager::Instance().Deallocate(object, false);
+            ourFree(object);
         }
     }
 
@@ -13222,7 +13220,7 @@ inline void ReleaseObject(ObjectTypeInfo* object)
     if (object != 0) {
         if (BSScript_Object_DecRef(object) == 0) {
             BSScript_Object_dtor(object);
-            MemoryManager::Instance().Deallocate(object, false);
+            ourFree(object);
         }
     }
 }

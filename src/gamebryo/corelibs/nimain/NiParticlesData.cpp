@@ -4,6 +4,7 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include "NiPoint3.h"
 #include "BSTArray.h"
@@ -175,7 +176,7 @@ NiParticlesData* NiParticlesData_CreateObject()
 {
     SavedContext saved = {etMemContextS};
     etMemContextS = 0x3b;
-    void* memory = MemoryManager::Instance().Allocate(0x90, 0, false);
+    void* memory = operator new(0x90);
     if (memory) {
         NiParticlesData* object = static_cast<NiParticlesData*>(memory)->NiParticlesData_ctor();
         etMemContextS = saved.context;
@@ -371,10 +372,10 @@ extern "C" void NiParticlesData_dtor(NiParticlesData* self)
     NiFree_NiMemoryDefines(self->m_pfRotationAngles);
 
     void* p30 = self->m_pkRotations;
-    MemoryManager::Instance().Deallocate(p30, false);
+    operator delete[](p30);
 
     void* p60 = self->m_pkRotationAxes;
-    MemoryManager::Instance().Deallocate(p60, false);
+    operator delete[](p60);
 
     if (self->m_pucTextureIndices != nullptr) {
         NiFree_NiMemoryDefines(self->m_pucTextureIndices);
@@ -542,7 +543,7 @@ struct NiParticlesData {
 extern "C" void NiParticlesData_ReplaceRotations(NiParticlesData* self, NiQuaternion* pkRotations)
 {
     void* old = self->m_pkRotations;
-    MemoryManager::Instance().Deallocate(old, false);
+    operator delete[](old);
     self->m_pkRotations = pkRotations;
 }
 }   // namespace ns_NiParticlesData_ReplaceRotations
@@ -579,7 +580,7 @@ struct NiParticlesData
 void NiParticlesData::ReplaceRotationAxes(unsigned __int64 pkRotationAxes)
 {
 	unsigned __int64 u602 = m_pkRotationAxes;
-	MemoryManager::Instance().Deallocate((void*)u602, false);
+	operator delete[]((void*)u602);
 	m_pkRotationAxes = pkRotationAxes;
 }
 }   // namespace ns_NiParticlesData_ReplaceRotationAxes
@@ -754,7 +755,7 @@ void* ScalarDeletingDestructor(NiParticlesData* object, unsigned int flags)
 {
     NiParticlesData_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

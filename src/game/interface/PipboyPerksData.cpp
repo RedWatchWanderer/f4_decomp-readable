@@ -8,7 +8,7 @@
 #include <atomic>
 #include "BSTEventSource.h"
 #include <windows.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include "shared/BlockTree.h"
 #include "shared/HandleEntry.h"
@@ -1223,7 +1223,7 @@ void* BSTScrapSet_Entry_scalar_deleting_dtor_BGSPerk(void* apArg1, unsigned char
 {
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1241,7 +1241,7 @@ void* ScalarDeletingDestructor(PipboyPerksData* object, unsigned int flags)
 {
     PipboyPerksData_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

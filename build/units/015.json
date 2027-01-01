@@ -150965,6 +150965,8 @@
 "??1BSFixedString@ns_BSResource_EntryDBBase_ForceLoadEntry_BSModelDB@@QEAA@XZ":"0x141b41e60",
 "??1BSFixedString@ns_BSResource_Streamer_ReleaseRequestList_NiNode@@QEAA@XZ":"0x141b41e60",
 "??1BSPathingLocation@ns_BGSDeferredPathHelper_BuildDeferredPath@@QEAA@XZ":"0x1424891c0",
+"??2@YAPEAX_K@Z":"0x1400030d0",
+"??3@YAXPEAX@Z":"0x140003110",
 "??4BSPathingLocation@ns_BGSDeferredPathHelper_BuildDeferredPath@@QEAAAEAV01@AEBV01@@Z":"0x1424891f0",
 "?Add@?$PtrMultiProdCons@UStreamRequest@?$StreamerTraits@V?$RHandleType@V?$Entry@V?$NiPointer@VNiNode@@@@UCArgs@?$EntryDBTraits@UDBTraits@BSModelDB@ns_BSResource_Streamer_ReleaseRequestList_NiNode@@V?$EntryDB@UDBTraits@BSModelDB@ns_BSResource_Streamer_ReleaseRequestList_NiNode@@@BSResource@3@@BSResource@ns_BSResource_Streamer_ReleaseRequestList_NiNode@@@BSResource@ns_BSResource_Streamer_ReleaseRequestList_NiNode@@V?$EntryDB@UDBTraits@BSModelDB@ns_BSResource_Streamer_ReleaseRequestList_NiNode@@@23@@BSResource@ns_BSResource_Streamer_ReleaseRequestList_NiNode@@$0BAAA@@BSResource@ns_BSResource_Streamer_ReleaseRequestList_NiNode@@$0CAAA@$0A@@BSTLocklessQueue@ns_BSResource_Streamer_ReleaseRequestList_NiNode@@QEAAXPEAUStreamRequest@?$StreamerTraits@V?$RHandleType@V?$Entry@V?$NiPointer@VNiNode@@@@UCArgs@?$EntryDBTraits@UDBTraits@BSModelDB@ns_BSResource_Streamer_ReleaseRequestList_NiNode@@V?$EntryDB@UDBTraits@BSModelDB@ns_BSResource_Streamer_ReleaseRequestList_NiNode@@@BSResource@3@@BSResource@ns_BSResource_Streamer_ReleaseRequestList_NiNode@@@BSResource@ns_BSResource_Streamer_ReleaseRequestList_NiNode@@V?$EntryDB@UDBTraits@BSModelDB@ns_BSResource_Streamer_ReleaseRequestList_NiNode@@@23@@BSResource@ns_BSResource_Streamer_ReleaseRequestList_NiNode@@$0BAAA@@BSResource@3@@Z":"0x14000dc20",
 "?Add@?$PtrMultiProdCons@UStreamRequest@?$StreamerTraits@V?$RHandleType@V?$Entry@V?$NiPointer@VNiNode@ns_BSResource_Streamer_ReleaseRequestList_NiNode@@@@UCArgs@?$EntryDBTraits@UDBTraits@BSModelDB@ns_BSResource_Streamer_ReleaseRequestList_NiNode@@V?$EntryDB@UDBTraits@BSModelDB@ns_BSResource_Streamer_ReleaseRequestList_NiNode@@@BSResource@3@@BSResource@ns_BSResource_Streamer_ReleaseRequestList_NiNode@@@BSResource@ns_BSResource_Streamer_ReleaseRequestList_NiNode@@V?$EntryDB@UDBTraits@BSModelDB@ns_BSResource_Streamer_ReleaseRequestList_NiNode@@@23@@BSResource@ns_BSResource_Streamer_ReleaseRequestList_NiNode@@$0BAAA@@BSResource@ns_BSResource_Streamer_ReleaseRequestList_NiNode@@$0CAAA@$0A@@BSTLocklessQueue@ns_BSResource_Streamer_ReleaseRequestList_NiNode@@QEAAXPEAUStreamRequest@?$StreamerTraits@V?$RHandleType@V?$Entry@V?$NiPointer@VNiNode@ns_BSResource_Streamer_ReleaseRequestList_NiNode@@@@UCArgs@?$EntryDBTraits@UDBTraits@BSModelDB@ns_BSResource_Streamer_ReleaseRequestList_NiNode@@V?$EntryDB@UDBTraits@BSModelDB@ns_BSResource_Streamer_ReleaseRequestList_NiNode@@@BSResource@3@@BSResource@ns_BSResource_Streamer_ReleaseRequestList_NiNode@@@BSResource@ns_BSResource_Streamer_ReleaseRequestList_NiNode@@V?$EntryDB@UDBTraits@BSModelDB@ns_BSResource_Streamer_ReleaseRequestList_NiNode@@@23@@BSResource@ns_BSResource_Streamer_ReleaseRequestList_NiNode@@$0BAAA@@BSResource@3@@Z":"0x14000dc20",
@@ -173810,6 +173812,8 @@
 }
 ],
 "symbols":{
+"??2@YAPEAX_K@Z":"0x1400030d0",
+"??3@YAXPEAX@Z":"0x140003110",
 "??_7?$AutoRegisterCreator@VBGSProcedureDialogueActivate@ns_AutoRegisterCreator_ctor_BGSProcedureDialogueActivate@@V?$BSTCreateFactoryManager@VBSFixedString@@VIProcedure@@$0BAA@@2@@ns_AutoRegisterCreator_ctor_BGSProcedureDialogueActivate@@6B@":"0x142cf2e48",
 "??_7?$AutoRegisterCreator@VBGSProcedureDialogueActivate@ns_AutoRegisterCreator_ctor_BGSProcedureDialogueActivate@@V?$BSTCreateFactoryManager@VBSFixedString@ns_AutoRegisterCreator_ctor_BGSProcedureDialogueActivate@@VIProcedure@2@$0BAA@@2@@ns_AutoRegisterCreator_ctor_BGSProcedureDialogueActivate@@6B@":"0x142cf2e48",
 "??_7?$AutoRegisterCreator@VBGSProcedureDialogueActivate@ns_BGSProcedureDialogueActivate_InitSDM@@V?$BSTCreateFactoryManager@VBSFixedString@ns_BGSProcedureDialogueActivate_InitSDM@@VIProcedure@2@$0BAA@@2@@ns_BGSProcedureDialogueActivate_InitSDM@@6B@":"0x142cf2e48",
@@ -173873,6 +173877,7 @@
 "?ActionEscortWaitDO_SC@ns_init_ActionEscortWaitDO_SC@@3PAEA":"0x145a051c8",
 "?Actor_GetProcessLevel@ns_BGSProcedureEatExecState_Process@@YAHPEAX@Z":"0x140db8920",
 "?Allocate@BGSAIWorldLocationRefRadius@ns_BGSProcedureDialogueActivate_InitExecState@@SAPEAV12@AEBV?$NiPointer@VTESObjectREFR@ns_BGSProcedureDialogueActivate_InitExecState@@@2@M@Z":"0x14000be80",
+"?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z":"0x141b0efd0",
 "?AllocateLocation@BGSProcedureBase@ns_BGSProcedureDialogueActivate_InitExecState@@QEBAPEAVIPackageDataAIWorldLocationHandle@2@AEAVBGSProcessContext@2@IAEAPEBVIAIWorldLocation@2@@Z":"0x1406c0780",
 "?AllocateLocation@BGSProcedureBase@ns_BGSProcedureDialogueActivate_InitExecState@@QEBAPEAVIPackageDataAIWorldLocationHandle@@AEAVBGSProcessContext@2@IAEAPEBVIAIWorldLocation@2@@Z":"0x1406c0780",
 "?AutoRegisterFactory_vftable_BGSProcedureDialogueActivate@ns_AutoRegisterFactory_ctor_BGSProcedureDialogueActivate@@3QBEB":"0x142cf2e28",
@@ -178284,6 +178289,8 @@
 "symbols":{
 "??0ObjectListItem@ns_BGSProcedureFind_Process@@QEAA@XZ":"0x1406ae930",
 "??1ObjectListItem@ns_BGSProcedureFind_Process@@UEAA@XZ":"0x1406ae530",
+"??2@YAPEAX_K@Z":"0x1400030d0",
+"??3@YAXPEAX@Z":"0x140003110",
 "??_7BGSProcedureBase@ns_BSTDerivedCreator_BGSProcedureEscort_IProcedure_Create@@6B@":"0x142c49878",
 "??_7BGSProcedureEscort@ns_BSTDerivedCreator_BGSProcedureEscort_IProcedure_Create@@6B@":"0x142cf34f8",
 "??_7BGSProcedureEscortExecState@ns_BGSProcedureEscortExecState_ctor@@6B@":"0x142cf3678",
@@ -178300,6 +178307,7 @@
 "?Clear@BGSPackageDataObjectList@ns_BGSProcedureFind_Process@@QEAAXXZ":"0x1406af4f0",
 "?ClearCurrentPackage@AIProcess@ns_BGSProcedureEscortExecState_CleanUp@@QEAAXAEAVActor@2@@Z":"0x140e2a670",
 "?Deallocate@BSTArrayHeapAllocator@@QEAAXXZ":"0x141b111f0",
+"?Deallocate@MemoryManager@@QEAAXPEAX_N@Z":"0x141b0f2e0",
 "?EnumReferencesCloseToPoint@TESObjectCELL@ns_BGSProcedureFind_Process@@QEAA_NAEBVNiPoint3@@M0MP6A_NPEAVTESObjectREFR@2@_J@Z2@Z":"0x1403ba850",
 "?EnumReferencesCloseToPoint@TESWorldSpace@ns_BGSProcedureFind_Process@@QEAAXAEBVNiPoint3@@M0MP6A_NPEAVTESObjectREFR@2@_J@Z2@Z":"0x140497b20",
 "?EvaluateReferenceforFind@BGSProcedureFind@ns_BGSProcedureFind_Process@@SA_NPEAVTESObjectREFR@2@_J@Z":"0x1406d2390",
@@ -178532,6 +178540,8 @@
 "??0BSActorPathingMessage@@QEAA@XZ":"0x1424a4430",
 "??0PathingLockData@@QEAA@PEBI_N@Z":"0x140779cf0",
 "??0PathingRequest@@QEAA@XZ":"0x14077b570",
+"??2@YAPEAX_K@Z":"0x1400030d0",
+"??3@YAXPEAX@Z":"0x140003110",
 "?Actor_GetActorHandle@@YAAEAV?$BSPointerHandle@VActor@@V?$BSUntypedPointerHandle@$0BF@$04@@@@PEAVActor@@AEAV1@@Z":"0x140d89690",
 "?Actor_GetPathingRadius@@YAMPEBVActor@@@Z":"0x140d86500",
 "?Actor_GetTraversalFlags@@YAEPEBVActor@@@Z":"0x140d71b70",
@@ -178552,6 +178562,7 @@
 "?ComputeTotalPathLength@BSPathingSolution@@QEBAMXZ":"0x14249d2e0",
 "?Deallocate@MemoryManager@@QEAAXPEAX_N@Z":"0x141b0f2e0",
 "?GetEscortFollowDistance@TESPackage@@QEAAHXZ":"0x14071d430",
+"?Instance@MemoryManager@@SAAEAV1@XZ":"0x1400048a0",
 "?IsValid@BSPathingSolution@@QEBA_NXZ":"0x14249ca00",
 "?MakePathingLocation@Pathing@@QEAAAEAVBSPathingLocation@@AEAV2@PEBVActor@@@Z":"0x140768570",
 "?Push@BSActorPathingMessageQueue@@QEAA_NAEBVBSActorPathingMessage@@@Z":"0x1424a4540",
@@ -186346,6 +186357,8 @@
 ],
 "symbols":{
 "??1Setting@@UEAA@XZ":"0x141c91ef0",
+"??2@YAPEAX_K@Z":"0x1400030d0",
+"??3@YAXPEAX@Z":"0x140003110",
 "??_7?$SettingT@VINISettingCollection@@@@6B@":"0x142c4a930",
 "??_7BGSProcedureBase@ns_BSTDerivedCreator_BGSProcedureFlightGrab_IProcedure_Create@@6B@":"0x142c49878",
 "??_7BGSProcedureBase@ns_BSTDerivedCreator_BGSProcedureFollowTo_IProcedure_Create@@6B@":"0x142c49878",
@@ -186375,6 +186388,7 @@
 "?BSTArrayHeapAllocator_ctor@ns_BSTDerivedCreator_BGSProcedureFlightGrab_IProcedure_Create@@YAPEAVBSTArrayHeapAllocator@@PEAV2@@Z":"0x141b10fd0",
 "?BSTArrayHeapAllocator_ctor@ns_BSTDerivedCreator_BGSProcedureFollowTo_IProcedure_Create@@YAXPEAVBSTArrayHeapAllocator@@@Z":"0x141b10fd0",
 "?BSTArrayHeapAllocator_ctor@ns_BSTDerivedCreator_BGSProcedureFollow_IProcedure_Create@@YAPEAVBSTArrayHeapAllocator@@PEAV2@@Z":"0x141b10fd0",
+"?Deallocate@MemoryManager@@QEAAXPEAX_N@Z":"0x141b0f2e0",
 "?GetSmartPointer@?$BSPointerHandleManagerInterface@VTESObjectREFR@@VHandleManager@@@ns_BGSProcedureFollowTo_InitExecState@@SA_NAEAV?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BF@$04@ns_BGSProcedureFollowTo_InitExecState@@@@AEAV?$NiPointer@VTESObjectREFR@@@2@@Z":"0x14000ab60",
 "?GetSmartPointer@?$BSPointerHandleManagerInterface@VTESObjectREFR@@VHandleManager@@@ns_BGSProcedureFollowTo_InitExecState@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BF@$04@ns_BGSProcedureFollowTo_InitExecState@@@@AEAV?$NiPointer@VTESObjectREFR@@@2@@Z":"0x14000ac90",
 "?GetSmartPointer@?$BSPointerHandleManagerInterface@VTESObjectREFR@@VHandleManager@@@ns_BGSProcedureFollow_InitExecState@@SA_NAEAV?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BF@$04@ns_BGSProcedureFollow_InitExecState@@@2@AEAV?$NiPointer@VTESObjectREFR@@@@@Z":"0x14000ab60",
@@ -187232,6 +187246,8 @@
 }
 ],
 "symbols":{
+"??2@YAPEAX_K@Z":"0x1400030d0",
+"??3@YAXPEAX@Z":"0x140003110",
 "??_7?$AutoRegisterCreator@VBGSProcedureForceGreet@ns_AutoRegisterCreator_ctor_BGSProcedureForceGreet@@V?$BSTCreateFactoryManager@VBSFixedString@@VIProcedure@@$0BAA@@2@@ns_AutoRegisterCreator_ctor_BGSProcedureForceGreet@@6B@":"0x142cf54d8",
 "??_7?$AutoRegisterCreator@VBGSProcedureForceGreet@ns_AutoRegisterCreator_ctor_BGSProcedureForceGreet@@V?$BSTCreateFactoryManager@VBSFixedString@ns_AutoRegisterCreator_ctor_BGSProcedureForceGreet@@VIProcedure@2@$0BAA@@2@@ns_AutoRegisterCreator_ctor_BGSProcedureForceGreet@@6B@":"0x142cf54d8",
 "??_7?$AutoRegisterCreator@VBGSProcedureForceGreet@ns_BGSProcedureForceGreet_InitSDM@@V?$BSTCreateFactoryManager@VBSFixedString@ns_BGSProcedureForceGreet_InitSDM@@VIProcedure@2@$0BAA@@2@@ns_BGSProcedureForceGreet_InitSDM@@6B@":"0x142cf54d8",
@@ -187288,6 +187304,7 @@
 "??_C@_0P@LPCNODLM@WarnOnlyRadius?$AA@":"0x142cf5b90",
 "?ActorState_DoGetMoveMode@ns_ActorState_GetMoveMode@@YAXXZ":"0x140e23040",
 "?Actor_GetProcessLevel@ns_EnterIntoCombatToProtectLeaderFunctor_operator_call@@YAHPEAVActor@1@@Z":"0x140db8920",
+"?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z":"0x141b0efd0",
 "?AllocateLocation@BGSProcedureBase@ns_BGSProcedureForceGreet_InitExecState@@QEBAPEAVIPackageDataAIWorldLocationHandle@2@AEAVBGSProcessContext@2@IAEAPEBVIAIWorldLocation@2@@Z":"0x1406c0780",
 "?AllocateLocation@BGSProcedureBase@ns_BGSProcedureForceGreet_InitExecState@@QEBAPEAVIPackageDataAIWorldLocationHandle@2@AEAVBGSProcessContext@2@IAEAPEBVIAIWorldLocation@@@Z":"0x1406c0780",
 "?AllocateLocation@BGSProcedureBase@ns_BGSProcedureForceGreet_InitExecState@@QEBAPEAVIPackageDataAIWorldLocationHandle@@AEAVBGSProcessContext@2@IAEAPEBVIAIWorldLocation@@@Z":"0x1406c0780",
@@ -188297,6 +188314,8 @@
 }
 ],
 "symbols":{
+"??2@YAPEAX_K@Z":"0x1400030d0",
+"??3@YAXPEAX@Z":"0x140003110",
 "??_7BGSProcedureBase@@6B@":"0x142c49878",
 "??_7BGSProcedureBase@ns_BSTDerivedCreator_BGSProcedureForceGreet_IProcedure_Create@@6B@":"0x142c49878",
 "??_7BGSProcedureForceGreet@@6B@":"0x142cf5348",
@@ -188306,6 +188325,7 @@
 "?BSTArrayBase_ctor@ns_BSTDerivedCreator_BGSProcedureForceGreet_IProcedure_Create@@YAPEAUBSTArrayBase@@PEAU2@@Z":"0x141b10d00",
 "?BSTArrayHeapAllocator_ctor@@YAPEAVBSTArrayHeapAllocator@@PEAV1@@Z":"0x141b10fd0",
 "?BSTArrayHeapAllocator_ctor@ns_BSTDerivedCreator_BGSProcedureForceGreet_IProcedure_Create@@YAPEAVBSTArrayHeapAllocator@@PEAV2@@Z":"0x141b10fd0",
+"?Deallocate@MemoryManager@@QEAAXPEAX_N@Z":"0x141b0f2e0",
 "?Instance@MemoryManager@@SAAEAV1@XZ":"0x1400048a0",
 "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z":"0x141b0f450",
 "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA":"0x1438cc980",
@@ -193546,6 +193566,8 @@
 }
 ],
 "symbols":{
+"??2@YAPEAX_K@Z":"0x1400030d0",
+"??3@YAXPEAX@Z":"0x140003110",
 "??_7BGSProcedureBase@@6B@":"0x142c49878",
 "??_7BGSProcedureBase@ns_BSTDerivedCreator_BGSProcedureHoldPosition_IProcedure_Create@@6B@":"0x142c49878",
 "??_7BGSProcedureHoldPosition@@6B@":"0x142cf5f28",
@@ -193555,6 +193577,7 @@
 "?BSTArrayBase_ctor@ns_BSTDerivedCreator_BGSProcedureHoldPosition_IProcedure_Create@@YAPEAUBSTArrayBase@@PEAU2@@Z":"0x141b10d00",
 "?BSTArrayHeapAllocator_ctor@@YAPEAVBSTArrayHeapAllocator@@PEAV1@@Z":"0x141b10fd0",
 "?BSTArrayHeapAllocator_ctor@ns_BSTDerivedCreator_BGSProcedureHoldPosition_IProcedure_Create@@YAPEAVBSTArrayHeapAllocator@@PEAV2@@Z":"0x141b10fd0",
+"?Deallocate@MemoryManager@@QEAAXPEAX_N@Z":"0x141b0f2e0",
 "?Instance@MemoryManager@@SAAEAV1@XZ":"0x1400048a0",
 "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z":"0x141b0f450",
 "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA":"0x1438cc980",
@@ -200238,6 +200261,8 @@
 }
 ],
 "symbols":{
+"??2@YAPEAX_K@Z":"0x1400030d0",
+"??3@YAXPEAX@Z":"0x140003110",
 "??_7BGSProcedureBase@@6B@":"0x142c49878",
 "??_7BGSProcedureBase@ns_BSTDerivedCreator_BGSProcedureOrbit_IProcedure_Create@@6B@":"0x142c49878",
 "??_7BGSProcedureOrbit@@6B@":"0x142cf7358",
@@ -200248,6 +200273,7 @@
 "?BSTArrayBase_ctor@ns_BSTDerivedCreator_BGSProcedureOrbit_IProcedure_Create@@YAPEAUBSTArrayBase@@PEAU2@@Z":"0x141b10d00",
 "?BSTArrayHeapAllocator_ctor@@YAPEAVBSTArrayHeapAllocator@@PEAV1@@Z":"0x141b10fd0",
 "?BSTArrayHeapAllocator_ctor@ns_BSTDerivedCreator_BGSProcedureOrbit_IProcedure_Create@@YAPEAVBSTArrayHeapAllocator@@PEAV2@@Z":"0x141b10fd0",
+"?Deallocate@MemoryManager@@QEAAXPEAX_N@Z":"0x141b0f2e0",
 "?GetActor@BGSLoadFormData@ns_BGSProcedureOrbitExecState_InitLoadGame@@QEAAPEAVActor@@XZ":"0x140d064c0",
 "?Instance@MemoryManager@@SAAEAV1@XZ":"0x1400048a0",
 "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z":"0x141b0f450",
@@ -202634,6 +202660,8 @@
 "??1BSPathingLocation@ns_BGSProcedurePatrol_AtRef@@QEAA@XZ":"0x1424891c0",
 "??1BSPathingSolution@ns_BGSProcedurePatrolExecState_LoadGame@@QEAA@XZ":"0x14249c4f0",
 "??1PathingStreamLoadGame@ns_BGSProcedurePatrolExecState_LoadGame@@UEAA@XZ":"0x140f3fa40",
+"??2@YAPEAX_K@Z":"0x1400030d0",
+"??3@YAXPEAX@Z":"0x140003110",
 "??4?$BSTSmartPointer@VPathingRequest@ns_BGSProcedurePatrol_AtRef@@UBSTSmartPointerIntrusiveRefCount@2@@ns_BGSProcedurePatrol_AtRef@@QEAAAEBV01@PEAVPathingRequest@1@@Z":"0x1406d13a0",
 "??4?$BSTSmartPointer@VPathingRequest@ns_BGSProcedurePatrol_ProcessHigh@@UBSTSmartPointerIntrusiveRefCount@2@@ns_BGSProcedurePatrol_ProcessHigh@@QEAAAEBV01@PEAVPathingRequest@1@@Z":"0x1406d13a0",
 "??_7BGSPackageDataRef@ns_BGSProcedurePatrolExecState_ctor@@6BIAIWorldLocationHandle@1@@":"0x142cef2d8",
@@ -214621,6 +214649,8 @@
 }
 ],
 "symbols":{
+"??2@YAPEAX_K@Z":"0x1400030d0",
+"??3@YAXPEAX@Z":"0x140003110",
 "?AIProcess_CalculateAndStoreWalkingFurnitureEntryInfo@@YAXPEAVAIProcess@@MM@Z":"0x140e75800",
 "?AIProcess_LoadFurnitureSubGraph@@YAXPEAVAIProcess@@AEBVActor@@AEAVTESObjectREFR@@_N@Z":"0x140e39170",
 "?AIProcess_SetFurniture@@YAXPEAVAIProcess@@AEAVActor@@AEBV?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BF@$04@@@@@Z":"0x140e77e90",
@@ -214650,6 +214680,8 @@
 "?BSTSingletonSDMBase_pinstanceS_Calendar@@3PEAVCalendar@@EA":"0x1458d0ac0",
 "?BSUntypedPointerHandle_21_5_hNull@@3IA":"0x1438cce04",
 "?Calendar_GetHour@@YAMPEBVCalendar@@@Z":"0x140d1dae0",
+"?Deallocate@MemoryManager@@QEAAXPEAX_N@Z":"0x141b0f2e0",
+"?Instance@MemoryManager@@SAAEAV1@XZ":"0x1400048a0",
 "?SubgraphIdentifier_ctor_BSSubGraphDataTypes@@YAXPEAUSubgraphIdentifier@@@Z":"0x1414a5bd0",
 "?TESObjectREFR_GetMarkerUser@@YAAEBV?$BSPointerHandle@VActor@@V?$BSUntypedPointerHandle@$0BF@$04@@@@PEBVTESObjectREFR@@AEAV1@I_N@Z":"0x14047bd90",
 "?TESObjectREFR_SetFirstFreeMarkerReserved@@YAIPEAVTESObjectREFR@@PEAVActor@@_N@Z":"0x14047c6e0",

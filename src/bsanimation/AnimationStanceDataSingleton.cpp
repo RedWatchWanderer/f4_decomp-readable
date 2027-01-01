@@ -6,7 +6,7 @@
 #include <cstdint>
 #include <string.h>
 #include <stdint.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include "BSSpinLock.h"
 #include "BSFixedString.h"
@@ -469,7 +469,7 @@ void BSTScatterTableBase_KillTable_SubgraphIdentifier_IAnimationStanceData(BSTSc
         }
         if (abFreeMemory) {
             BSTScatterTableEntry* storage = table->pTable;
-            MemoryManager::Instance().Deallocate(storage, false);
+            ourFree(storage);
             table->uiSize = 0;
             table->pTable = 0;
         }
@@ -975,8 +975,6 @@ struct IBSTCreator
 {
     virtual ~IBSTCreator() {}
 
-    static void operator delete(void* block) { MemoryManager::Instance().Deallocate(block, false); }
-
     void* AutoRegisterCreator_scalar_deleting_dtor_AnimationStanceDataSingletonDBData(uint32_t flags);
 };
 
@@ -1009,7 +1007,7 @@ void* IBSTCreator<BSAnimationDBData>::AutoRegisterFactory_scalar_deleting_dtor_A
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -1033,7 +1031,7 @@ IBSTCreator<BSAnimationDBData>* BSTDerivedCreator_AnimationStanceDataSingletonDB
 {
     creator->IBSTCreator<BSAnimationDBData>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -1078,7 +1076,7 @@ ObjectOwner* ObjectOwner::BSTScatterTableEntry_scalar_deleting_dtor_SubgraphIden
     this->ObjectOwner::~ObjectOwner();
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -1094,7 +1092,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_IBSTCreator_IAnimationStanceData
     BSFixedString_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1120,7 +1118,7 @@ void* AnimationStanceDataHelperSingleton_scalar_deleting_dtor(AnimationStanceDat
     BSTSingletonSDMBase_pinstanceS_AnimationStanceDataHelperSingleton = 0;
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1151,7 +1149,7 @@ void* AnimationStanceDataSingletonDBData_scalar_deleting_dtor(AnimationStanceDat
     BSAnimationDBData_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1199,7 +1197,7 @@ void SubgraphIdentifier_ctor_BSSubGraphDataTypes(void*);
 
 Result1* BSTDerivedCreator_Create_AnimationStanceDataSingletonDBData()
 {
-	Result1* r1 = static_cast<Result1*>(MemoryManager::Instance().Allocate(0x10, 0, false));
+	Result1* r1 = static_cast<Result1*>(operator new(0x10));
 	if (r1)
 	{
 	r1->pVtable = AnimationStanceDataSingletonDBData_vftable;

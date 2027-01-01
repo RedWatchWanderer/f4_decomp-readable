@@ -6,7 +6,7 @@
 #include <string.h>
 #include "shared/PolymorphicObject.h"
 #include "BaseFormComponent.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x14015af70  shared/formcomponents/TESImageSpaceModifiableForm.cpp:31
 extern void* TESImageSpaceModifiableForm_vftable[];
@@ -135,7 +135,7 @@ void* TESImageSpaceModifiableForm_scalar_deleting_dtor(PolymorphicObject* object
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;

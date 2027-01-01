@@ -10,7 +10,7 @@
 #include "shared/Dispatcher.h"
 #include "shared/IFormFactory.h"
 #include "shared/ManagedObject.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "TESFileContainer.h"
 #include "fields/BGSLocation.h"
 #include "Actor.h"
@@ -1082,7 +1082,7 @@ ConcreteFormFactory<BGSEncounterZone, 106>* ConcreteFormFactory_BGSEncounterZone
 {
     object->ConcreteFormFactory<BGSEncounterZone, 106>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1113,7 +1113,7 @@ ConcreteFormFactory<BGSEncounterZone, 106>* ConcreteObjectFormFactory_BGSEncount
 {
     object->ConcreteFormFactory<BGSEncounterZone, 106>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1138,7 +1138,7 @@ void* BGSEncounterZone::BGSEncounterZone_scalar_deleting_dtor(unsigned int flags
 {
 	this->BGSEncounterZone::~BGSEncounterZone();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -1191,7 +1191,7 @@ public:
 template<>
 // src: PC_PDB_2019 0x140373800
 TESForm* ConcreteFormFactory<BGSEncounterZone, 106>::Create() {
-    void* storage = MemoryManager::Instance().Allocate(sizeof(BGSEncounterZone), 0, false);
+    void* storage = operator new(sizeof(BGSEncounterZone));
     return new (storage) BGSEncounterZone;
 }
 }   // namespace ns_ConcreteFormFactory_BGSEncounterZone_106_Create

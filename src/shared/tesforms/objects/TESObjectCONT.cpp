@@ -38,7 +38,7 @@
 #include "enums/BSContainer.h"
 #include "enums/OBJECT_TYPE.h"
 #include "enums/OBJECT_CATEGORY_TYPE.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x140338c10  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESObjectCONT_lambda_3917b636_operator_call {
@@ -1330,7 +1330,7 @@ ContainerFormFactory* ConcreteFormFactory_TESObjectCONT_31_scalar_deleting_dtor(
     factory->ContainerFormFactory::~ContainerFormFactory();
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(factory, false);
+        operator delete(factory);
     }
     return factory;
 }
@@ -1360,7 +1360,7 @@ ConcreteFormFactory<TESObjectCONT, 31>* ConcreteObjectFormFactory_TESObjectCONT_
 {
     object->ConcreteFormFactory<TESObjectCONT, 31>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1377,7 +1377,7 @@ void* TESObjectCONT_scalar_deleting_dtor(void* object, uint32_t flags)
     TESObjectCONT_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1406,7 +1406,7 @@ TESObjectCONT* ConcreteFormFactory<TESObjectCONT, static_cast<ENUM_FORM_ID>(31)>
     const int initialized = 2;
 
     const size_t formSize = 0x170;
-    void* storage = MemoryManager::Instance().Allocate(formSize, 0, false);
+    void* storage = operator new(formSize);
     if (storage) {
         return TESObjectCONT_ctor(storage);
     }

@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include <new>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiObject.h"
 #include "types/NiCloningProcess.h"
 
@@ -23,14 +23,6 @@ private:
 class NiObject : public NiRefObject
 {
 public:
-    static void* operator new(size_t size) throw()
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
-    static void operator delete(void* memory)
-    {
-        MemoryManager::Instance().Deallocate(memory, false);
-    }
 };
 
 
@@ -109,7 +101,7 @@ public:
 NiObject* NiPSysBoxEmitter::CreateObject()
 {
     MemoryContextScope context(0x3E);
-    void* memory = MemoryManager::Instance().Allocate(sizeof(NiPSysBoxEmitter), 0, false);
+    void* memory = operator new(sizeof(NiPSysBoxEmitter));
     if (memory) {
         return new (memory) NiPSysBoxEmitter;
     }

@@ -25,6 +25,7 @@
 #include <stdint.h>
 #include <type_traits>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/BSInputEventUser.h"
 #include "shared/Counts.h"
 #include "shared/DatabaseHandles.h"
@@ -1876,10 +1877,6 @@ public:
     VatsEffectTarget(NiAVObject* apObject) throw();
     ~VatsEffectTarget() throw();
 
-    static void* operator new(size_t aSize) throw() {
-        return MemoryManager::Instance().Allocate(aSize, 0, false);
-    }
-
     static void operator delete(void* apPtr) throw() {
         MemoryManager::Instance().Deallocate(apPtr, false);
     }
@@ -1985,11 +1982,6 @@ public:
 
     void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
     long DecRefCount() { return _InterlockedDecrement(&m_uiRefCount); }
-
-    static void* operator new(size_t size)
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
 
     static void operator delete(void* pMemory)
     {
@@ -3303,7 +3295,7 @@ namespace ns_Inventory3DManager_lambda_69226b11_operator_call {
 // checksum, then requests "<model>_1.nif" (falling back to the third-person model) and adds the handle to the queue.
 
 inline void MemoryManagerFree(void* memory) {
-    MemoryManager::Instance().Deallocate(memory, false);
+    operator delete(memory);
 }
 
 // std::string as laid out by VC++ 2012, released through the game's memory manager.
@@ -6647,7 +6639,7 @@ QueuedCollection* BSQueuedResourceCollection_scalar_deleting_dtor_BSTextureDB_1(
 // @f4 0x141293f80
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_Inventory3DManager {
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_Inventory3DManager(void** self, uint32_t flags) {
@@ -6687,7 +6679,7 @@ BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr* BSTScatterTableEntry_scala
 	}
 	if (auiFlags & 1)
 	{
-		MemoryManager::Instance().Deallocate(apThis, false);
+		operator delete(apThis);
 	}
 	return apThis;
 }
@@ -6702,7 +6694,7 @@ void* BSTTuple_BSFixedString_bool_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSFixedString_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -6768,7 +6760,7 @@ HandleEntry* BSQueuedResourceCollection_HandleEntry_scalar_deleting_dtor_BSMater
     }
     if (deleteFlag & 1)
     {
-        MemoryManager::Instance().Deallocate(this_, false);
+        operator delete(this_);
     }
     return this_;
 }
@@ -6819,7 +6811,7 @@ void* BSQueuedResourceCollection_HandleEntry::BSQueuedResourceCollection_HandleE
     }
 
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
 
     return this;
@@ -6835,7 +6827,7 @@ void* Inventory3DManager_scalar_deleting_dtor(void* apArg1, int apArg2)
     Inventory3DManager_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -6850,7 +6842,7 @@ void* LoadedInventoryModel_scalar_deleting_dtor(void* apArg1, int apArg2)
     BaseLoadedInventoryModel_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -6865,7 +6857,7 @@ void* nsInventory3DManager_NewInventoryMenuItemMaterialSwapMaterialLoadTask_scal
     nsInventory3DManager_NewInventoryMenuItemMaterialSwapMaterialLoadTask_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -6882,7 +6874,7 @@ void* nsInventory3DManager_NewInventoryMenuItemMaterialSwapTextureLoadTask_scala
     nsInventory3DManager_NewInventoryMenuItemMaterialSwapTextureLoadTask_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

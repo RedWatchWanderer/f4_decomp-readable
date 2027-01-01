@@ -4,7 +4,7 @@
 #include <stdint.h>
 #include <intrin.h>
 #include "BSTArray.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSSpinLock.h"
 #include <windows.h>
 #include <new>
@@ -482,7 +482,7 @@ void* ScalarDeletingDestructor(PlayerRegionState* object, unsigned int flags)
 {
     PlayerRegionState_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

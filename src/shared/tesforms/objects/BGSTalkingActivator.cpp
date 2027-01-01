@@ -20,6 +20,7 @@
 #include "layout/BGSTalkingActivator.h"
 #include "layout/TESObjectREFR.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x140305d60  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSTalkingActivator_lambda_3917b636_operator_call {
@@ -712,7 +713,7 @@ ConcreteFormFactory<BGSTalkingActivator, 28>* ConcreteFormFactory_BGSTalkingActi
 {
     object->ConcreteFormFactory<BGSTalkingActivator, 28>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -789,7 +790,7 @@ void* BGSTalkingActivator_scalar_deleting_dtor(void* object, uint32_t flags)
     BGSTalkingActivator_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -816,7 +817,7 @@ BGSTalkingActivator* ConcreteFormFactory<BGSTalkingActivator, static_cast<ENUM_F
     const int initialized = 2;
 
     const size_t formSize = 0x158;
-    void* storage = MemoryManager::Instance().Allocate(formSize, 0, false);
+    void* storage = operator new(formSize);
     if (storage) {
         return BGSTalkingActivator_ctor(storage);
     }

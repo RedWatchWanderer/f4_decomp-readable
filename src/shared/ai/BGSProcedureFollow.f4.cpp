@@ -1,6 +1,6 @@
 // Functions of shared/ai/BGSProcedureFollow in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include "BSHandleRefObject.h"
@@ -743,10 +743,6 @@ struct ParameterArray
 class BGSProcedureBase
 {
 public:
-    void* operator new(size_t size)
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
     void operator delete(void* memory);
 
     BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
@@ -815,7 +811,7 @@ template<>
 // src: PC_PDB_2019 0x1406e0780
 IProcedure* BSTDerivedCreator<BGSProcedureFollowTo, IProcedure>::Create() const
 {
-    void* storage = MemoryManager::Instance().Allocate(sizeof(BGSProcedureFollowTo), 0, false);
+    void* storage = operator new(sizeof(BGSProcedureFollowTo));
     return new (storage) BGSProcedureFollowTo;
 }
 }   // namespace ns_BSTDerivedCreator_BGSProcedureFollowTo_IProcedure_Create

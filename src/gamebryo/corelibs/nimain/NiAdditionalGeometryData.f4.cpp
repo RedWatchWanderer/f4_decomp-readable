@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include <new>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiObject.h"
 
 // @f4 0x141bd91b0  gamebryo/corelibs/nimain/NiAdditionalGeometryData.cpp:929
@@ -50,7 +50,7 @@ public:
 NiObject* NiAdditionalGeometryData::CreateObject()
 {
     MemoryContextScope context(0x3B);
-    void* memory = MemoryManager::Instance().Allocate(sizeof(NiAdditionalGeometryData), 0, false);
+    void* memory = operator new(sizeof(NiAdditionalGeometryData));
     if (memory) {
         return new (memory) NiAdditionalGeometryData;
     }
@@ -78,16 +78,6 @@ private:
             m_ucDataBlock = 0;
             m_uiStride = m_uiOffset = 0;
             m_ucAccess = 2;
-        }
-
-        static void* operator new[](size_t size)
-        {
-            return MemoryManager::Instance().Allocate(size, 0, false);
-        }
-
-        static void operator delete[](void* memory)
-        {
-            MemoryManager::Instance().Deallocate(memory, false);
         }
 
     private:

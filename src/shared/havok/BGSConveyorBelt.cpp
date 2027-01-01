@@ -24,6 +24,7 @@
 #include "BSReadWriteLock.h"
 #include "shared/BSAutoLockReadLockPolicy.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "fields/hknpWorld.h"
 #include "types/InitActionI.h"
 #include "types/ExtraInitActions.h"
@@ -1427,7 +1428,7 @@ IBSTCreator<InitActionI>* AutoRegisterCreator_scalar_deleting_dtor_BGSConveyorBe
 {
     object->IBSTCreator<InitActionI>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1454,7 +1455,7 @@ ConveyorBeltActionRegistrar* ConveyorBeltActionRegistrar::AutoRegisterFactory_sc
     IBSTCreator<InitActionI>::~IBSTCreator();
     if (deletionFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -1476,7 +1477,7 @@ IBSTCreator<InitActionI>* BSTDerivedCreator_scalar_deleting_dtor_BGSConveyorBelt
 {
     object->IBSTCreator<InitActionI>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1499,7 +1500,7 @@ IBSTCreator<InitActionI>* IBSTCreator_InitActionI_scalar_deleting_dtor(IBSTCreat
 {
     object->IBSTCreator<InitActionI>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1547,7 +1548,7 @@ InitActionI* InitActionI::InitActionI_scalar_deleting_dtor(unsigned int a_flags)
 {
     this->InitActionI::~InitActionI();
     if (a_flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }

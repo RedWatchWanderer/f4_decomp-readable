@@ -13,6 +13,7 @@
 #include "BSFixedString.h"
 #include <type_traits>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
 #include "TESObjectREFR.h"
@@ -1863,7 +1864,7 @@ void std_unique_ptr_dtor_JobListManager(std_unique_ptr_JobListManager_ManagerJL*
     if (value1 != 0) {
         reinterpret_cast<void (*)(char*)>(imp_CloseHandle)(reinterpret_cast<char*>(value1->JobsDone.hEvent));
         BSJobs_JobList_dtor(reinterpret_cast<char*>(value1));
-        MemoryManager::Instance().Deallocate(value1, false);
+        operator delete(value1);
     }
 }
 }   // namespace ns_std_unique_ptr_dtor_JobListManager
@@ -2079,7 +2080,7 @@ void std_default_delete_JobListManager_ManagerJL_operator_call(char* self, char*
     if (_Ptr != 0) {
         reinterpret_cast<void (*)(char*)>(imp_CloseHandle)(*reinterpret_cast<char**>((_Ptr + 0x8)));
         BSJobs_JobList_dtor(_Ptr);
-        MemoryManager::Instance().Deallocate(_Ptr, false);
+        operator delete(_Ptr);
     }
 }
 }   // namespace ns_std_default_delete_JobListManager_ManagerJL_operator_call
@@ -2093,7 +2094,7 @@ void* BSResource_Entry_scalar_deleting_dtor_BSShaderData(void* apArg1, int apArg
     BSResource_EntryBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2115,7 +2116,7 @@ extern "C" ManagerJL* JobListManager_ManagerJL_scalar_deleting_dtor(ManagerJL* s
     CloseHandle(self->JobsDone);
     BSJobs_JobList_dtor(self);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -2147,7 +2148,7 @@ void* JobListManager_ServingThread_scalar_deleting_dtor(ServingThread* apArg1, i
     BSThread_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2202,7 +2203,7 @@ void BSResource_REntryCache_Destroy_BSShaderData(void* unused, void* apEntry)
 
     BSResource_EntryBase_dtor((LocalOwnedObject*)apEntry);
 
-    MemoryManager::Instance().Deallocate((OwnedObject*)apEntry, false);
+    operator delete((OwnedObject*)apEntry);
 }
 }   // namespace ns_BSResource_REntryCache_Destroy_BSShaderData
 
@@ -2635,7 +2636,7 @@ void std_unique_ptr_Delete_JobListManager(char* self)
     if (value1 != 0) {
         reinterpret_cast<void (*)(char*)>(imp_CloseHandle)(*reinterpret_cast<char**>((value1 + 0x8)));
         BSJobs_JobList_dtor(value1);
-        MemoryManager::Instance().Deallocate(value1, false);
+        operator delete(value1);
     }
 }
 }   // namespace ns_std_unique_ptr_Delete_JobListManager
@@ -2653,7 +2654,7 @@ void std_unique_ptr_reset_JobListManager(char* self, char* _Ptr)
         if (value1 != 0) {
             reinterpret_cast<void (*)(char*)>(imp_CloseHandle)(*reinterpret_cast<char**>((value1 + 0x8)));
             BSJobs_JobList_dtor(value1);
-            MemoryManager::Instance().Deallocate(value1, false);
+            operator delete(value1);
         }
         *reinterpret_cast<char**>(self) = _Ptr;
     }
@@ -3668,11 +3669,6 @@ class Worker_BSJobs_JobList_dtor
 public:
     ~Worker_BSJobs_JobList_dtor() throw();
 
-    static void operator delete(void* memory)
-    {
-        MemoryManager::Instance().Deallocate(memory, false);
-    }
-
     void* pad00;
     void* handle;       // 0x08
 };
@@ -3714,7 +3710,7 @@ void DestroySession()
         CloseHandle(session->m_handle);
         BSJobs_JobList_dtor(session);
 
-        MemoryManager::Instance().Deallocate(session, false);
+        operator delete(session);
     }
 }
 }   // namespace ns_atexit_JobListManager_pPostPhysicsUpdateJobList

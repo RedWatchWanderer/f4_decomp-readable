@@ -60,7 +60,7 @@
 #include "enums/OBJECT_TYPE.h"
 #include "BSTArray.inl"
 #include "BSTEventSource.inl"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x140335c80  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESObjectBOOK_lambda_3917b636_operator_call {
@@ -2378,7 +2378,7 @@ ConcreteFormFactory<TESObjectBOOK, 30>* ConcreteFormFactory_TESObjectBOOK_30_sca
 {
     object->ConcreteFormFactory<TESObjectBOOK, 30>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2423,7 +2423,7 @@ ConcreteObjectFormFactory<T, FORM_TYPE, OBJECT_TYPE, UNK>::ConcreteObjectFormFac
 {
     this->ConcreteObjectFormFactory::~ConcreteObjectFormFactory();
     if (a_flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -2442,7 +2442,7 @@ void* TESObjectBOOK_scalar_deleting_dtor(void* object, uint32_t flags)
     TESObjectBOOK_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2483,7 +2483,7 @@ TESObjectBOOK* ConcreteFormFactory<TESObjectBOOK, static_cast<ENUM_FORM_ID>(30)>
     const int initialized = 2;
 
     const size_t formSize = 0x1a8;
-    void* storage = MemoryManager::Instance().Allocate(formSize, 0, false);
+    void* storage = operator new(formSize);
     if (storage) {
         return TESObjectBOOK_ctor(storage);
     }

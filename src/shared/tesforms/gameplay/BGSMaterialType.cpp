@@ -4,7 +4,7 @@
 #include <intrin.h>
 #include <new>
 #include <stdint.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <string.h>
 #include "BSSpinLock.h"
 #include "shared/HashMap.h"
@@ -926,7 +926,7 @@ BSTScatterTableEntry_unsigned_int_BGSMaterialType_ptr* BSTScatterTableEntry_unsi
 {
     pNext = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -950,7 +950,7 @@ BGSMaterialTypeFormFactory* BGSMaterialTypeFormFactory_DeletingDestructor(BGSMat
     IFormFactory_UnregisterFormFactory(0x66);
     IFormFactory_dtor(factory);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(factory, false);
+        operator delete(factory);
     }
     return factory;
 }
@@ -968,7 +968,7 @@ void* DeleteConcreteObjectFormFactoryOfBGSMaterialType(void* object, uint32_t fl
     IFormFactory_UnregisterFormFactory(102);
     IFormFactory_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -984,7 +984,7 @@ void* BGSMaterialType_scalar_deleting_dtor(void* object, uint32_t flags)
     BGSMaterialType_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1016,7 +1016,7 @@ BGSMaterialType* ConcreteFormFactory<BGSMaterialType, static_cast<ENUM_FORM_ID>(
     const int initialized = 2;
 
     const size_t formSize = 0x80;
-    void* storage = MemoryManager::Instance().Allocate(formSize, 0, false);
+    void* storage = operator new(formSize);
     if (storage) {
         return BGSMaterialType_ctor(storage);
     }

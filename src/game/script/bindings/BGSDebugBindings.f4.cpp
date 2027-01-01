@@ -34,7 +34,7 @@
 #include "types/PositionPlayerEvent.h"
 #include "BSTSingletonSDM.h"
 #include "NiPoint3.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1413b9130  game/script/bindings/BGSDebugBindings.cpp:51
 namespace ns_GameScript_st_Debug_CenterOnCell {
@@ -185,10 +185,6 @@ public:
     BSLog(const char* apName, const char* apPath, bool abTimestamp, unsigned int auiFlags, unsigned int auiBufferSize);
     bool WriteEntry(const char* apText, bool abFlush);
 
-    static void* operator new(size_t auiSize)
-    {
-        return MemoryManager::Instance().Allocate(auiSize, 0, false);
-    }
     static void operator delete(void* apBlock);
 
     char m_pad00[0x58];

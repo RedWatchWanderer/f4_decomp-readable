@@ -3,7 +3,7 @@
 #include "BSSpinLock.h"
 #include <windows.h>
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include "BSTArray.h"
 #include <emmintrin.h>
@@ -476,7 +476,7 @@ void* ScalarDeletingDestructor(BSTasklet* object, unsigned int flags)
 {
     object->BSTasklet::~BSTasklet();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -496,7 +496,7 @@ void* ScalarDeletingDestructor(BSTaskletData* object, unsigned int flags)
 {
     object->BSTaskletData::~BSTaskletData();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -516,7 +516,7 @@ void* ScalarDeletingDestructor(BSTaskletGroupData* object, unsigned int flags)
 {
     object->BSTaskletGroupData::~BSTaskletGroupData();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -536,7 +536,7 @@ void* ScalarDeletingDestructor(BSTaskletManagerCallback* object, unsigned int fl
 {
     object->BSTaskletManagerCallback::~BSTaskletManagerCallback();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

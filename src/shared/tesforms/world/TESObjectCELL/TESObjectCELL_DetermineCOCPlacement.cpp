@@ -4,7 +4,7 @@
 #include "BSPointerHandle.h"
 #include "TESObjectREFR.h"
 #include "BSTArray_inst.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <float.h>
 #include "types/TESFullName.h"
 #include "types/EXTERIOR_DATA.h"
@@ -67,8 +67,6 @@ struct MemoryContextScope {
 class TESObjectLAND : public TESForm {
 public:
     TESObjectLAND();
-    void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
-    void operator delete(void* p) { MemoryManager::Instance().Deallocate(p, false); }
     void SetCell(TESObjectCELL* apCell);
     bool GetLandHeight(const NiPoint3& coord, float& height);
     unsigned char landData[0x28];

@@ -1,6 +1,6 @@
 // Functions of bsmain/BSPSysStripUpdateModifier in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiObject.h"
 #include "NiPoint3.h"
 #include <stdint.h>
@@ -295,7 +295,7 @@ void* BSPSysStripUpdateModifier::BSPSysStripUpdateModifier_scalar_deleting_dtor(
 {
 	this->BSPSysStripUpdateModifier::~BSPSysStripUpdateModifier();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }

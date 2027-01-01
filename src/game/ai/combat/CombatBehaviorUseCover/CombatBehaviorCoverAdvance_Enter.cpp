@@ -16,7 +16,7 @@
 #include "AITimer.h"
 #include "AITimeStamp.h"
 #include "NiPoint3.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSHandleRefObject.h"
 #include "Setting.h"
 #include "NiPointer.h"
@@ -792,14 +792,13 @@ void CombatBehaviorCoverAdvance::Enter()
             if (CombatController_CheckMovement_NiPoint3(GetCombatController(), targetLocation, fMaximumRange))
             {
                 void* const pSearchStorage =
-                    MemoryManager::Instance().Allocate(sizeof(CombatCoverSearch), 0, false);
+                    operator new(sizeof(CombatCoverSearch));
                 spCoverSearch = pSearchStorage != 0
                     ? new (pSearchStorage) CombatCoverSearch(CombatCoverSearchData(
                           GetCombatController(), 0x201, coverRange, maximumCoverRange))
                     : 0;
 
-                void* const pResultStorage = MemoryManager::Instance().Allocate(
-                    sizeof(CombatCoverSearchResult), 0, false);
+                void* const pResultStorage = operator new(sizeof(CombatCoverSearchResult));
                 spCoverSearchResult = pResultStorage != 0
                     ? new (pResultStorage) CombatCoverSearchResult(spCoverSearch)
                     : 0;

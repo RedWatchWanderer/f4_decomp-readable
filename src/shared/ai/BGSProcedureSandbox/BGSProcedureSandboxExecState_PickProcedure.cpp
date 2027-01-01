@@ -2,7 +2,7 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "Actor.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <float.h>
@@ -176,9 +176,6 @@ class BSActorPathingMessageQueue {
 public:
   long uiRefCount;
 
-  static void *operator new(size_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
-  }
   struct Messages {
     unsigned capacity;
     __declspec(align(8)) char localMessages[24];

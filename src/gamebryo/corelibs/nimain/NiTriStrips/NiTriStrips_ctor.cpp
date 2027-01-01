@@ -1,7 +1,7 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "shared/NiColorA.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // src: PC_PDB_2019 0x141bd7a60
 // NiTriStrips constructor: allocates the strip data for the given vertices and
@@ -11,12 +11,6 @@
 extern char NiTriStrips_vftable;        // NiTriStrips vftable
 
 void NiTriBasedGeom_ctor_NiTriBasedGeomData(void* pSelf, void* pkData);
-
-// The engine's allocation entry point; the manager initialises on first use.
-inline void* operator new(size_t uiSize)
-{
-    return MemoryManager::Instance().Allocate(uiSize, 0, false);
-}
 
 
 

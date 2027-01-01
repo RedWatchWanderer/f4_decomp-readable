@@ -2,7 +2,7 @@
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiRefObject.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "Setting.h"
 #include "types/BSRenderPass.h"
 #include "shared/NiColor.h"
@@ -43,15 +43,7 @@ private:
 class NiObject : public NiRefObject
 {
 public:
-    static void* operator new(size_t size) throw()
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
 
-    static void operator delete(void* memory)
-    {
-        MemoryManager::Instance().Deallocate(memory, false);
-    }
 };
 
 class NiCloningProcess;
@@ -132,7 +124,7 @@ BSLightingShaderProperty::~BSLightingShaderProperty()
 {
     if ((flags & 0x400000) > 0) {
         void* data = pEmitColor;
-        MemoryManager::Instance().Deallocate(data, false);
+        operator delete(data);
     }
     BSRenderPass* pass = pDepthRenderPass;
     if (pass) {
