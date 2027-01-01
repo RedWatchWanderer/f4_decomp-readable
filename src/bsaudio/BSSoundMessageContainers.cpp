@@ -13,7 +13,6 @@ void SoundMessageList_Clear();
 void SoundMessageList_dtor(void)
 {
     SoundMessageList_Clear();
-    return;
 }
 
 // @f4 0x141aee570  bsaudio/BSSoundMessageContainers.cpp:36
@@ -196,7 +195,6 @@ void SoundMessageStack_Clear();
 void SoundMessageStack_dtor(void)
 {
     SoundMessageStack_Clear();
-    return;
 }
 
 // @f4 0x141aee7d0  bsaudio/BSSoundMessageContainers.cpp:159

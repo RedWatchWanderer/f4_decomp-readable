@@ -10462,11 +10462,10 @@ uint64_t BSTIntrusiveRBTree_Insert_LocalHeap(uint64_t, FreeBlock*, uint64_t);
 
 void BSTextureStreamer_LocalHeap_InsertFreeBlock(LocalHeap* self, FreeBlock* apFreeBlock)
 {
-    uint64_t outputValue1;
-    outputValue1 = 0;
+    uint64_t outputValue1 = 0;
     BSTIntrusiveRBTree_Insert_LocalHeap((reinterpret_cast<uint64_t>(&self->pFreeList)), apFreeBlock, reinterpret_cast<uintptr_t>(&outputValue1));
     const uint64_t value3 = outputValue1;
-    if (!(value3 != reinterpret_cast<uint64_t>(apFreeBlock))) {
+    if (value3 == reinterpret_cast<uint64_t>(apFreeBlock)) {
         apFreeBlock->pRightSibling = apFreeBlock;
         apFreeBlock->pLeftSibling = apFreeBlock;
         apFreeBlock->uiSizeFlags = (apFreeBlock->uiSizeFlags | 0x4000000000000000ULL);
@@ -10588,9 +10587,8 @@ uint64_t BSBTreeFile_MemoryPager_AllocatePage(uint64_t, uint64_t);
 
 uint64_t BSBTreeFile_BPTree_NewPage_BSTextureStreamer(uint64_t self, uint64_t arResult)
 {
-    uint64_t outputValue1;
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self);
-    outputValue1 = 0;
+    uint64_t outputValue1 = 0;
     const uint64_t callResult1 = BSBTreeFile_MemoryPager_AllocatePage(value1, reinterpret_cast<uintptr_t>(&outputValue1));
     const uint64_t value4 = outputValue1;
     *reinterpret_cast<uint64_t*>(arResult) = value4;
@@ -11674,47 +11672,25 @@ namespace ns_BSTextureStreamer_Manager_ScheduleList {
 void BSTIntrusiveRBTree_Insert_TextureRequest(uint64_t, uint64_t, uint64_t);
 
 void BSTextureStreamer_Manager_ScheduleList(int64_t self,int64_t *appList)
-
 {
-
-  int64_t value1;
-
   int64_t value2;
 
   uint8_t auStackX_10 [8];
-
-  value1 = *appList;
-
+  int64_t value1 = *appList;
   while (value1 != 0) {
-
     *appList = *(int64_t *)(value1 + 0xb0);
-
     *(uint64_t *)(value1 + 0xb0) = 0;
-
     value2 = *(int64_t *)(self + 0x98d98);
-
     if ((value2 == 0) ||
-
        ((((int64_t)*(int *)(value1 + 0x104) << 0x1c | (uint64_t)*(uint32_t *)(value1 + 0xec)) << 0x20 |
-
         (uint64_t)*(uint32_t *)(value1 + 0xf0)) <
-
         (((int64_t)*(int *)(value2 + 0x104) << 0x1c | (uint64_t)*(uint32_t *)(value2 + 0xec)) << 0x20 |
-
         (uint64_t)*(uint32_t *)(value2 + 0xf0)))) {
-
       *(int64_t *)(self + 0x98d98) = value1;
-
     }
-
     BSTIntrusiveRBTree_Insert_TextureRequest((uint64_t)(self + 0x98d90),(uint64_t)(value1),(uint64_t)(auStackX_10));
-
     value1 = *appList;
-
   }
-
-  return;
-
 }
 }   // namespace ns_BSTextureStreamer_Manager_ScheduleList
 
@@ -12327,8 +12303,8 @@ struct FreeBlock
 
 void BSTextureStreamer_LocalHeap_FreeBlockAccess_SetParent(FreeBlock* apBlock, unsigned __int64 apParent)
 {
-	apBlock->uiParentAndBlack = apBlock->uiParentAndBlack & 1;
-	apBlock->uiParentAndBlack = apBlock->uiParentAndBlack | apParent;
+	apBlock->uiParentAndBlack &= 1;
+	apBlock->uiParentAndBlack |= apParent;
 }
 }   // namespace ns_BSTextureStreamer_LocalHeap_FreeBlockAccess_SetParent
 
@@ -12344,8 +12320,8 @@ struct TextureRequest
 
 void BSTextureStreamer_TextureRequestAccess_SetParent(TextureRequest* apReq, unsigned __int64 apParent)
 {
-	apReq->uiParentAndBlack = apReq->uiParentAndBlack & 1;
-	apReq->uiParentAndBlack = apReq->uiParentAndBlack | apParent;
+	apReq->uiParentAndBlack &= 1;
+	apReq->uiParentAndBlack |= apParent;
 }
 }   // namespace ns_BSTextureStreamer_TextureRequestAccess_SetParent
 
@@ -12775,16 +12751,16 @@ bool BSTextureStreamer_Manager_TryAddToBatch(uint8_t* self, uint8_t* arBatch, ui
     uint64_t preq;
     uint8_t* t2;
     uint64_t t3;
-    if (((uint64_t)apTexture != (uint64_t)0)) {
+    if ((uint64_t)apTexture != (uint64_t)0) {
         t0 = *(uint64_t*)(arBatch);
         preq = (uint64_t)((BSTextureStreamer::TextureModifyBatch *)arBatch)->AllocRequest();
         t2 = *(uint8_t**)((uint8_t*)(uint8_t*)t0 + 0x8);
-        if ((preq != (uint64_t)0)) {
+        if (preq != (uint64_t)0) {
             t3 = *(uint64_t*)((uint8_t*)(uint8_t*)preq + 0xc8);
-            if ((t3 != (uint64_t)apTexture)) {
+            if (t3 != (uint64_t)apTexture) {
                 _InterlockedIncrement((long*)(apTexture + 0x8));
                 *(uint64_t*)((uint8_t*)(uint8_t*)preq + 0xc8) = (uint64_t)apTexture;
-                if ((t3 != (uint64_t)0)) {
+                if (t3 != (uint64_t)0) {
                     ((NiRefObject *)t3)->DecRefCount();
                 }
             }

@@ -1340,7 +1340,6 @@ void BSAudioManager_SetLocationOverride(uint64_t self, uint64_t apAVObj, uint64_
         return;
     }
     BSAudioManager_ComposeMessage(self, static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x32), 0, 0, apAVObj, 0, arLoc);
-    return;
 }
 }   // namespace ns_BSAudioManager_SetLocationOverride
 
@@ -1843,7 +1842,6 @@ void BSAudioManager_SetSoundCategory(uint64_t self, uint64_t auiSoundID, uint64_
         return;
     }
     BSAudioManager_ComposeMessage(self, MSET_CATEGORY, static_cast<uint32_t>(auiSoundID), static_cast<uint32_t>(static_cast<uint16_t>(ausTransitionOver)), apCategory, 0, reinterpret_cast<uintptr_t>(NiPoint3_ZERO));
-    return;
 }
 }   // namespace ns_BSAudioManager_SetSoundCategory
 
@@ -1859,7 +1857,6 @@ void BSAudioManager_SetSoundOutputModel(uint64_t self, uint64_t auiSoundID, uint
         return;
     }
     BSAudioManager_ComposeMessage(self, static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x2b), static_cast<uint32_t>(auiSoundID), 0, apOutputModel, 0, reinterpret_cast<uintptr_t>(NiPoint3_ZERO));
-    return;
 }
 }   // namespace ns_BSAudioManager_SetSoundOutputModel
 
@@ -3494,7 +3491,7 @@ unsigned char BSAudioManager::DropOrDeferMessage(BSSoundMessage& arMsg, Arg2* ar
 	{
 	arpExtractedSound->u0 = (unsigned __int64)hv0;
 	unsigned int v1 = hv0->uiStateFlags >> 4;
-	if (((unsigned char)(v1) & 1))
+	if ((unsigned char)(v1) & 1)
 	{
 	return 0;
 	}
@@ -7903,10 +7900,6 @@ void BSCRC32_GenerateCRC_2(__int64, int, int);
 
 int BSTObjectArena_ForEach_lambda_67678690(__int64 obj, __int64 aFunctor)
 {
-    __int64 ptr;
-    unsigned int count;
-    __int64 cursor;
-    __int64 value;
     unsigned int value2;
     __int64 ptr2;
     __int64 value3;
@@ -7921,10 +7914,10 @@ int BSTObjectArena_ForEach_lambda_67678690(__int64 obj, __int64 aFunctor)
     __int64 ptr7;
     __int64 value8;
     __int64 value9;
-    ptr = *(__int64*)(obj + 8);
-    count = *(int*)(obj + 0x38);
-    cursor = *(__int64*)(obj + 0x30);
-    value = ptr + 128;
+    __int64 ptr = *(__int64*)(obj + 8);
+    unsigned int count = *(int*)(obj + 0x38);
+    __int64 cursor = *(__int64*)(obj + 0x30);
+    __int64 value = ptr + 128;
     while (count != 0) {
         value2 = *(int*)cursor;
         ptr2 = *(__int64*)aFunctor;
@@ -12602,8 +12595,7 @@ Object* BSTArray_BSGameSound_BSTSmallArrayHeapAllocator_32_ctor(Object* apArg1, 
     functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_32_vftable;
     functor.allocator = apArg1;
     BSTArrayBase_InitialReserve(&apArg1->m28, *(BSTArrayBase::IAllocatorFunctor*)&functor, aCopy->iSize, 8);
-    uint32_t count;
-    count = aCopy->iSize;
+    uint32_t count = aCopy->iSize;
     void* __restrict first;
     if (count == 0)
     {
@@ -12620,12 +12612,11 @@ Object* BSTArray_BSGameSound_BSTSmallArrayHeapAllocator_32_ctor(Object* apArg1, 
             first = *(void**)((uint8_t*)aCopy + 8);
         }
     }
-    void* last;
-    last = 0;
+    void* last = 0;
     if (0 != count)
     {
         void* src = aCopy;
-        if (!((aCopy->m0 & 0x80000000) == 0)) {
+        if ((aCopy->m0 & 0x80000000) != 0) {
             src = (uint8_t*)aCopy + 8;
         } else {
             src = *(void**)((uint8_t*)aCopy + 8);
@@ -12653,8 +12644,7 @@ Object* BSTArray_BSGameSound_BSTSmallArrayHeapAllocator_32_ctor(Object* apArg1, 
                 {
                     destBase = *(void**)((uint8_t*)apArg1 + 8);
                 }
-                void* dest;
-                dest = (uint8_t*)destBase + (uint64_t)index * 8;
+                void* dest = (uint8_t*)destBase + (uint64_t)index * 8;
                 if (dest != 0)
                 {
                     *(void**)dest = *(void**)cur;

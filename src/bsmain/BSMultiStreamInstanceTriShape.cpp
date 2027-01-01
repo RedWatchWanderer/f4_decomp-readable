@@ -103,45 +103,24 @@ BSMultiStreamInstanceTriShape::BSMultiStreamInstanceTriShape() :
 
 // @f4 0x141cc3380  bsmain/BSMultiStreamInstanceTriShape.cpp:668
 int BSMultiStreamInstanceTriShape_GetRenderableTris(int64_t self)
-
 {
-
   int64_t value1;
-
-  int value2;
-
   int64_t *value3;
-
-  uint64_t value4;
-
-  value4 = (uint64_t)((fields::BSMultiStreamInstanceTriShape *)self)->GroupsA_iSize;
-
-  value2 = 0;
+  uint64_t value4 = (uint64_t)((fields::BSMultiStreamInstanceTriShape *)self)->GroupsA_iSize;
+  int value2 = 0;
 
   if (((fields::BSMultiStreamInstanceTriShape *)self)->GroupsA_iSize != 0) {
-
     value3 = *(int64_t * *)&((fields::BSMultiStreamInstanceTriShape *)self)->GroupsA_pBuffer;
-
     do {
-
       value1 = *value3;
-
       if ((value1 != 0) && (*(char *)(value1 + 0x50) != '\0')) {
-
-        value2 = value2 + *(int *)(value1 + 0x48);
-
+        value2 += *(int *)(value1 + 0x48);
       }
-
-      value3 = value3 + 1;
-
-      value4 = value4 - 1;
-
+      ++value3;
+      --value4;
     } while (value4 != 0);
-
   }
-
   return value2;
-
 }
 
 // @f4 0x141cc33c0  bsmain/BSMultiStreamInstanceTriShape.cpp:179

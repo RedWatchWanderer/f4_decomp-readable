@@ -395,7 +395,6 @@ void Close_RAD_3D_image_pow2();
 void Movie_HandleDelete(void)
 {
     Close_RAD_3D_image_pow2();
-    return;
 }
 
 // @f4 0x142485500  bsmovie/win32/MoviePlayer_Win32.cpp:1061

@@ -91,9 +91,9 @@ void BSGraphics::RenderTargetManager::UpdateDynamicResolution(const NiPoint3& aC
 void BSGraphics_RenderTargetManager_UpdateDynamicResolution_part(uint64_t arg1, uint64_t arg2, float arg3)
 {
     const float value1 = *reinterpret_cast<const float*>(arg1 + 0xf8c);
-    if (!(arg3 != value1)) {
+    if (arg3 == value1) {
         const float value91 = *reinterpret_cast<const float*>(arg1 + 0xf88);
-        if (!(arg3 != value91)) {
+        if (arg3 == value91) {
             *reinterpret_cast<uint8_t*>(arg1 + 0xfa8) = 0;
         } else {
             *reinterpret_cast<uint8_t*>(arg1 + 0xfa8) = 1;

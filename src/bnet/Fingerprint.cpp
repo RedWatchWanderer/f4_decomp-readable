@@ -495,11 +495,10 @@ extern int CryptLibrary_Hasher_160_AddData(unsigned __int64 *rcx, unsigned __int
 
 int __fastcall bnet_Fingerprint_retrieveMacAddress(unsigned __int64 *a1)
 {
-    unsigned long result;
     unsigned long SizePointer = 0;
 
     // First call to GetAdaptersAddresses (get adapter list size?)
-    result = GetAdaptersAddresses(0, 0x20u, 0, 0, (unsigned __int64)&SizePointer);
+    unsigned long result = GetAdaptersAddresses(0, 0x20u, 0, 0, (unsigned __int64)&SizePointer);
 
     if (result == 111) // 0x6f – the original treats this as “need to allocate”
     {

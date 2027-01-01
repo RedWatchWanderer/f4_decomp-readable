@@ -372,7 +372,6 @@ void TGenerateCombinedShape_hkLocalArray_hknpBodyCinfo();
 void bhkUtilFunctions_GenerateCombinedShape_hkLocalArray(void)
 {
     TGenerateCombinedShape_hkLocalArray_hknpBodyCinfo();
-    return;
 }
 
 // @f4 0x141d8c7b0  bshavok/bhkUtilFunctions.cpp:1623
@@ -381,7 +380,6 @@ void TGenerateCombinedShape();
 void bhkUtilFunctions_GenerateCombinedShape_BSTObjectArena(void)
 {
     TGenerateCombinedShape();
-    return;
 }
 
 // @f4 0x141d8ce00  bshavok/bhkUtilFunctions.cpp:724
@@ -3348,9 +3346,8 @@ uint64_t BSTBTreePolicy_IterateNode_lambda_352b0f28(uint64_t, uint64_t);
 
 void BSTScrapSet_unsigned_int_ForEach_lambda_352b0f28(uint64_t self, uint64_t arFunctor)
 {
-    uint64_t outputValue1;
     const uint64_t value61 = *reinterpret_cast<const uint64_t*>(self + 0x10);
-    outputValue1 = arFunctor;
+    uint64_t outputValue1 = arFunctor;
     if (value61 == 0) {
         return;
     } else {
@@ -3377,7 +3374,7 @@ void BSTScrapSet_unsigned_int_ForEach_lambda_352b0f28(uint64_t self, uint64_t ar
                             continue;
                         } else {
                             const uint64_t value1001 = *reinterpret_cast<const uint64_t*>(loopValue2);
-                            if (!(value1001 == 0)) {
+                            if (value1001 != 0) {
                                 const uint64_t callResult1131 = BSTBTreePolicy_IterateNode_lambda_352b0f28(value1001, reinterpret_cast<uintptr_t>(&outputValue1));
                             }
                             return;
@@ -3401,7 +3398,7 @@ void BSTScrapSet_unsigned_int_ForEach_lambda_352b0f28(uint64_t self, uint64_t ar
                                 continue;
                             } else {
                                 const uint64_t value1001 = *reinterpret_cast<const uint64_t*>(loopValue2);
-                                if (!(value1001 == 0)) {
+                                if (value1001 != 0) {
                                     const uint64_t callResult1131 = BSTBTreePolicy_IterateNode_lambda_352b0f28(value1001, reinterpret_cast<uintptr_t>(&outputValue1));
                                 }
                                 return;
@@ -5872,7 +5869,7 @@ extern "C" int ScaleDynamicMassFunctor_operator_call(float* self, void* apObject
     float value = bhkNPCollisionObject_GetMass(pco);
     bool flag = bhkNPCollisionObject_IsBodyStaticOrKeyframed(pco);
     if (!flag && value > 0.0f) {
-        value = value * *self;
+        value *= *self;
         bhkNPCollisionObject_SetMass(pco, value);
     }
     return BSVisit::Continue;
@@ -5980,13 +5977,11 @@ extern uint64_t BSTObjectArena_hknpBody_BSTObjectArenaScrapAlloc_32_Reserve(void
 
 int BSTObjectArena_hknpBody_BSTObjectArenaScrapAlloc_32_Add(int64_t self,uint64_t *amValue)
 {
-  uint64_t *value1;
-
-  value1 = (uint64_t *)BSTObjectArena_hknpBody_BSTObjectArenaScrapAlloc_32_Reserve();
-  if (value1 != (uint64_t *)0x0) {
+  uint64_t *value1 = (uint64_t *)BSTObjectArena_hknpBody_BSTObjectArenaScrapAlloc_32_Reserve();
+  if (value1 != nullptr) {
     *value1 = *amValue;
   }
-  return *(int *)(self + 0x38) + -1;
+  return *(int *)(self + 0x38) - 1;
 }
 
 // @f4 0x141d949a0  bscore/BSTArray.inl:731
@@ -6943,7 +6938,7 @@ hknpBSMaterial& hkArrayBase<hknpBSMaterial>::_expandOne(hkMemoryAllocator& alloc
         material->m_uiMaterialCRC = 0;
     }
     hknpBSMaterial* added = &m_data[m_size];
-    m_size = m_size + 1;
+    ++m_size;
     return *added;
 }
 }   // namespace ns_hkArrayBase_hknpBSMaterial_expandOne

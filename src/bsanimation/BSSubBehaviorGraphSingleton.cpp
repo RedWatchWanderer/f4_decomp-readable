@@ -1190,22 +1190,20 @@ extern void BSFixedString_ctor_char(uint64_t, uint64_t);
 
 void BSTArray_BSFixedString_BSTArrayHeapAllocator_ConstructItems_hkStringPtr(layout::BSTArray_BSFixedString_BSTArrayHeapAllocator* self,uint32_t aiStartIndex,uint32_t aiCount,layout::hkStringPtr* aP0)
 {
-  int64_t ploc;
   uint64_t value2;
 
-  ploc = reinterpret_cast<int64_t>(self->pBuffer) + (uint64_t)aiStartIndex * 8;
+  int64_t ploc = reinterpret_cast<int64_t>(self->pBuffer) + (uint64_t)aiStartIndex * 8;
   if (aiCount != 0) {
     value2 = (uint64_t)aiCount;
     do {
       if (ploc != 0) {
         BSFixedString_ctor_char((uint64_t)(ploc), (uint64_t)(reinterpret_cast<uint64_t>(aP0->m_stringAndFlag) & 0xfffffffffffffffe));
       }
-      ploc = ploc + 8;
-      value2 = value2 - 1;
+      ploc += 8;
+      --value2;
     } while (value2 != 0);
   }
   hkStringPtr_dtor((uint64_t)(aP0));
-  return;
 }
 }   // namespace ns_BSTArray_BSFixedString_BSTArrayHeapAllocator_ConstructItems_hkStringPtr
 
@@ -1996,7 +1994,7 @@ struct hkbAnimationBindingWithTriggers {
             oldValue = m_memSizeAndRefCount;
             RefCountWord word;
             word.raw = oldValue;
-            word.bits.count = word.bits.count + 1;
+            ++word.bits.count;
             newValue = word.raw;
         } while (_InterlockedCompareExchange(&m_memSizeAndRefCount, newValue, oldValue) != oldValue);
     }
@@ -2294,13 +2292,13 @@ void BSAutoQueuedResourceCollection_QueuedSubBehaviorHandles_dtor(BSAutoQueuedRe
 {
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BSAutoQueuedResourceCollection_QueuedSubBehaviorHandles_vftable);
     QueuedSubBehaviorHandles* value191 = self->spCollection.pPtr;
-    if (!(value191 == 0)) {
+    if (value191 != 0) {
         QueuedFile_QueueMe(reinterpret_cast<uint64_t>(value191));
     }
     QueuedSubBehaviorHandles* value331 = self->spCollection.pPtr;
-    if (!(value331 == 0)) {
+    if (value331 != 0) {
         const uint32_t atomicValue421 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(&value331->iRefCount)->fetch_sub(1) - 1);
-        if (!(atomicValue421 != 0)) {
+        if (atomicValue421 == 0) {
             const uint64_t value481 = *reinterpret_cast<const uint64_t*>(value331);
             reinterpret_cast<IOTask*>(value331)->Invoke(1);
         }
@@ -2529,17 +2527,14 @@ int IDDQueueCollection_UnregisterQueue(__int64, __int64);
 
 __int64 CleanupQueue_dtor_BSSubBehaviorGraphSingletonDataQueuePolicy(__int64 self)
 {
-    __int64 zero;
     union {
     IOTask* item;
     unsigned char pad_1[4]; };
     long refs;
 
-    IOTask** p;
-    int i;
 
 
-    zero = 0;
+    __int64 zero = 0;
     *(__int64*)((self)) = (__int64)CleanupQueue_vftable_BSSubBehaviorGraphSingletonDataQueuePolicy;
 
     unsigned char popped;
@@ -2553,16 +2548,15 @@ __int64 CleanupQueue_dtor_BSSubBehaviorGraphSingletonDataQueuePolicy(__int64 sel
                 item->DeleteThis(1);
         }
     } while (popped != 0);
-    __int64 coll;
 
-    coll = *(__int64*)BSTSingletonExplicit_IDDQueueCollection_QinstancePtr_pInstanceS;
+    __int64 coll = *(__int64*)BSTSingletonExplicit_IDDQueueCollection_QinstancePtr_pInstanceS;
     if (coll != 0)
         IDDQueueCollection_UnregisterQueue(coll, self);
 
     BSTObjectArena_dtor_BSSubBehaviorGraphSingletonData(self + 0xe88);
 
-    p = (IOTask**)(self + 0x280);
-    i = 63;
+    IOTask** p = (IOTask**)(self + 0x280);
+    int i = 63;
     do {
         IOTask* obj = *--p;
         if (obj != 0) {
@@ -2571,9 +2565,8 @@ __int64 CleanupQueue_dtor_BSSubBehaviorGraphSingletonDataQueuePolicy(__int64 sel
                 obj->DeleteThis(1);
         }
     } while (--i >= 0);
-    __int64 vt;
 
-    vt = (__int64)IGCQueue_vftable;
+    __int64 vt = (__int64)IGCQueue_vftable;
     *(__int64*)BSTSingletonSDMBase_pinstanceS_BSSubBehaviorGraphSingletonDataQueuePolicy = zero;
     *(__int64*)(self) = vt;
     return vt;
@@ -2766,7 +2759,7 @@ void BSSubBehaviorGraphSingletonData_dtor(BSSubBehaviorGraphSingletonData* apThi
             {
                 BSFixedString_dtor(cur);
                 cur = (uint8_t*)cur + 0x8;
-                cur2 = cur2 - 1;
+                --cur2;
             } while ((cur2) != 0);
             value8 = cur;
         }
@@ -2791,7 +2784,7 @@ void BSSubBehaviorGraphSingletonData_dtor(BSSubBehaviorGraphSingletonData* apThi
             {
                 BSFixedString_dtor(cur3);
                 cur3 = (uint8_t*)cur3 + 0x8;
-                cur4 = cur4 - 1;
+                --cur4;
             } while ((cur4) != 0);
             value19 = cur3;
         }
@@ -2850,8 +2843,7 @@ void BSSubBehaviorGraphSingletonDataAddToDeferredDeleterTask_dtor(BSSubBehaviorG
         value2 = value;
     }
     {
-        void* tmp;
-        tmp = value2;
+        void* tmp = value2;
         AddSubBehaviorGraphSingletonDataToQueue(&tmp);
     }
     if (apArg1->spDataToDelete != 0)

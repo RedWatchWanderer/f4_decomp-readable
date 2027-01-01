@@ -117,7 +117,6 @@ void BSBehaviorGraphSwapSingleton::KillSDM()
     }
     reinterpret_cast<DispatchInterface_41*>(value7)->Invoke(0);
     BSTSingletonSDMBase_pinstanceS_GlobalTransitionDataQueuePolicy = static_cast<uint64_t>(0);
-    return;
 }
 
 
@@ -1047,7 +1046,6 @@ unsigned int TryRemoveBehaviorGraphSwap(const BShkbAnimationGraph& arAnimationGr
         if (pState == 0 || *(int32_t*)((uint8_t*)pState + 0x14) == 0)
         {
             void* prootBehavior = *(void**)((uint8_t*)&arAnimationGraph + 0x248);
-            bool bfreeToRemove;
             Object4* pclone;
 
             if (prootBehavior != 0 && arSwapData.SubBehaviorA[auiIndex].m8 != 0 && arSwapData.SubBehaviorA[auiIndex].m8->mC0 != 0)
@@ -1059,7 +1057,7 @@ unsigned int TryRemoveBehaviorGraphSwap(const BShkbAnimationGraph& arAnimationGr
                 pclone = 0;
             }
 
-            bfreeToRemove = pclone == 0;
+            bool bfreeToRemove = pclone == 0;
             if (bfreeToRemove)
             {
                 if (arSwapData.spSwapStateMachineClone != 0 &&
@@ -1316,8 +1314,8 @@ void CalculateStateIndexLookup(Object4* arSubA, hkbStateMachine* __restrict apSt
                     }
                     value6 = value4;
                 }
-                cur2 = cur2 + 8;
-                i = i + 1;
+                cur2 += 8;
+                ++i;
             } while ((i) < apStateMachineCloneC->m_states_m_size);
         }
     }
@@ -1337,7 +1335,7 @@ void CalculateStateIndexLookup(Object4* arSubA, hkbStateMachine* __restrict apSt
                         result2->m0 = cur3;
                     }
                 }
-                cur3 = cur3 + 1;
+                ++cur3;
             } while (((unsigned int)(cur3)) < arSubA->iSize);
         }
     }
@@ -3810,7 +3808,7 @@ uint64_t BehaviorGraphSwapData_dtor(uint64_t self)
         const uint64_t callResult311 = BSSubBehaviorGraphSingleton_RemoveSubGraph(value241, self);
     } else {
         const uint8_t value151 = *reinterpret_cast<const uint8_t*>(self + 0x41);
-        if (!(value151 == 0)) {
+        if (value151 != 0) {
             const uint64_t value241 = BSTSingletonSDMBase_pinstanceS_BSSubBehaviorGraphSingleton;
             const uint64_t callResult311 = BSSubBehaviorGraphSingleton_RemoveSubGraph(value241, self);
         }
@@ -6635,18 +6633,15 @@ void BSTArrayBase_MoveItems(int*, void*, uint32_t, uint32_t, uint32_t, uint32_t)
 
 void BSTArray_BehaviorGraphSwapData_BSTArrayHeapAllocator_RemoveFast(Object* object, uint32_t aiIndex, uint32_t aiHowMany)
 {
-    uint32_t index;
-    uint32_t flags;
-
-    index = object->iSize - aiIndex - aiHowMany;
-    flags = aiHowMany;
+    uint32_t index = object->iSize - aiIndex - aiHowMany;
+    uint32_t flags = aiHowMany;
     if (index < aiHowMany)
     {
         flags = index;
     }
     BSTArray_BehaviorGraphSwapData_BSTArrayHeapAllocator_DestructItems(object, aiIndex, aiHowMany);
     BSTArrayBase_MoveItems(&object->iSize, object->pBuffer, aiIndex, object->iSize - flags, flags, 0x48);
-    object->iSize = object->iSize - aiHowMany;
+    object->iSize -= aiHowMany;
 }
 }   // namespace ns_BSTArray_BehaviorGraphSwapData_BSTArrayHeapAllocator_RemoveFast
 

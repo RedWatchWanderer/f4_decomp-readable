@@ -278,15 +278,13 @@ extern uint64_t BSTArray_BSGraphics_CameraStateData_BSTArrayHeapAllocator_Add(ui
 void BSGraphics_State_CacheCameraData(State* self,uint64_t apCamera,bool aAddJitter)
 {
   uint32_t add;
-  int64_t value2;
 
-  value2 = BSGraphics_State_FindCameraStateData();
+  int64_t value2 = BSGraphics_State_FindCameraStateData();
   if (value2 == 0) {
     add = (uint32_t)(BSTArray_BSGraphics_CameraStateData_BSTArrayHeapAllocator_Add((uint64_t)(&self->kCameraDataCacheA)));
     value2 = (uint64_t)add * 0x250 + reinterpret_cast<int64_t>(self->kCameraDataCacheA.pBuffer);
   }
   BSGraphics_State_BuildCameraStateData((uint64_t)(self), (uint64_t)(value2), (uint64_t)(apCamera), (uint64_t)(aAddJitter));
-  return;
 }
 }   // namespace ns_BSGraphics_State_CacheCameraData
 
@@ -295,8 +293,7 @@ uint64_t BSTArray_ForEach_CameraStateData(uint64_t, uint64_t);
 
 void BSGraphics_State_UpdateAllPreviousFrameCameraData(uint64_t self)
 {
-    uint64_t outputValue1;
-    outputValue1 = self;
+    uint64_t outputValue1 = self;
     BSTArray_ForEach_CameraStateData((self + 0x140), reinterpret_cast<uintptr_t>(&outputValue1));
 }
 
@@ -1419,7 +1416,7 @@ void* BSTArray_BSGraphics_CameraStateData_BSTArrayHeapAllocator_begin(Source* se
 uint64_t BSTArray_BSGraphics_CameraStateData_BSTArrayHeapAllocator_end(layout::BSTArray_CameraStateData* arg1, uint64_t arg2)
 {
     const uint32_t value1 = arg1->iSize;
-    if (!(value1 != 0)) {
+    if (value1 == 0) {
         *reinterpret_cast<uint64_t*>(arg2) = 0;
         return arg2;
     }

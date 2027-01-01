@@ -697,7 +697,7 @@ uint64_t BSCompoundFrustum_ProcessPlane(uint64_t, uint64_t);
 uint64_t BSCompoundFrustum_ProcessOcclusionShape(uint64_t self, uint64_t apShape)
 {
     const uint64_t callResult1 = reinterpret_cast<BSOcclusionShape*>(apShape)->GetIsPlane();
-    if (!(static_cast<uint8_t>(callResult1) == 0)) {
+    if (static_cast<uint8_t>(callResult1) != 0) {
         return BSCompoundFrustum_ProcessPlane(self, apShape);
     }
     BSOcclusionBox_UpdateVertices(apShape);
@@ -819,7 +819,7 @@ extern "C" void BSCompoundFrustum_StartGroupUnion(BSCompoundFrustum* self)
     uint64_t idx = static_cast<uint32_t>(self->iFreeOp);
     self->bPrethreaded = 0;
     self->kFunctionOperators_pBuffer[idx * 3] = 5;
-    self->iFreeOp = self->iFreeOp + 1;
+    ++self->iFreeOp;
 }
 }   // namespace ns_BSCompoundFrustum_StartGroupUnion
 
@@ -1397,7 +1397,7 @@ void BSCompoundFrustum::MakeIntoIntersection()
             }
         }
         if (opindex == iFreeOp && depth == 0) {
-            iFreeOp = iFreeOp - 1;
+            --iFreeOp;
             return;
         }
     }
@@ -1613,29 +1613,27 @@ extern "C" __declspec(dllimport) void __stdcall DebugBreak();
 void BSCompoundFrustum_VerifyGroups(int64_t self)
 {
     int op;
-    int igroupstack;
-    uint32_t i;
 
-    igroupstack = 0;
-    i = 0;
+    int igroupstack = 0;
+    uint32_t i = 0;
     if (0 < ((fields::BSCompoundFrustum *)self)->iFreeOp) {
         do {
             op = *(int*)(*(int64_t *)&((fields::BSCompoundFrustum *)self)->kFunctionOperators_pBuffer + (uint64_t)i * 0xc);
             if ((unsigned int)(op - 4) > 1) {
                 if (op == 6) {
-                    igroupstack = igroupstack - 1;
+                    --igroupstack;
                 }
                 else if ((unsigned int)(op - 7) <= 1) {
-                    i = i + 1;
+                    ++i;
                 }
             }
             else {
-                igroupstack = igroupstack + 1;
+                ++igroupstack;
             }
             if (igroupstack < 0) {
                 DebugBreak();
             }
-            i = i + 1;
+            ++i;
         } while ((int)i < ((fields::BSCompoundFrustum *)self)->iFreeOp);
         if (igroupstack != 0) {
             DebugBreak();

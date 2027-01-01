@@ -221,7 +221,7 @@ UI::~UI()
             {
                 BSFixedString_dtor(cur);
                 cur = (uint8_t*)cur + 0x8;
-                cur2 = cur2 - 1;
+                --cur2;
             } while ((cur2) != 0);
             value9 = cur;
         }
@@ -1521,7 +1521,6 @@ void UI::UpdateMenuMode(const BSFixedString& aMenuName, bool abFlag)
 {
     typedef BSTHashMap<BSFixedString, UIMenuEntry>::Entry Entry;
     IMenu* pMenu = nullptr;
-    Entry* pEntry;
     BSReadWriteLock_LockForRead((__int64)&MenuMapRWLock);
     unsigned int uiHash;
     BSCRC32::GenerateCRC(uiHash, reinterpret_cast<unsigned __int64>(aMenuName.pData), 0);
@@ -1541,7 +1540,7 @@ void UI::UpdateMenuMode(const BSFixedString& aMenuName, bool abFlag)
         }
         return pFound;
     };
-    pEntry = findEntry();
+    Entry* pEntry = findEntry();
     if (pEntry) {
         if (pEntry->value.spMenu.pObject) {
             pEntry->value.spMenu.pObject->AddRef();
@@ -2257,7 +2256,7 @@ int UI_lambda_5be6560c_operator_call(void* apArg1, IMenu* arMenu)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
-        BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
+        BSFixedString_QEmptyString_local_static_guard |= 1;
         BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
@@ -2325,9 +2324,9 @@ bool UI_lambda_b5de1dde_operator_call(uint64_t self, uint64_t arMenu)
 {
     const uint64_t value131 = *reinterpret_cast<const uint64_t*>(self + 0x8);
     const uint64_t callResult311 = reinterpret_cast<IMenu*>(arMenu)->PassesRenderConditionText(4, value131);
-    if (!(static_cast<uint8_t>(callResult311) == 0)) {
+    if (static_cast<uint8_t>(callResult311) != 0) {
         const uint64_t callResult411 = IMenu_IsMenuDisplayEnabled(arMenu);
-        if (!(static_cast<uint8_t>(callResult411) == 0)) {
+        if (static_cast<uint8_t>(callResult411) != 0) {
             const uint64_t value501 = *reinterpret_cast<const uint64_t*>(self);
             *reinterpret_cast<uint8_t*>(value501) = 1;
         }
@@ -2450,7 +2449,7 @@ int UI_lambda_608bdc14_operator_call(void* apArg1, IMenu* arMenu)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
-        BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
+        BSFixedString_QEmptyString_local_static_guard |= 1;
         BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
@@ -2504,7 +2503,7 @@ int UI_lambda_ea11dcdf_operator_call(void* apArg1, IMenu* arMenu)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
-        BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
+        BSFixedString_QEmptyString_local_static_guard |= 1;
         BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
@@ -2546,7 +2545,7 @@ int UI_lambda_fbafdd68_operator_call(void* apArg1, IMenu* arMenu)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
-        BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
+        BSFixedString_QEmptyString_local_static_guard |= 1;
         BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
@@ -2590,7 +2589,7 @@ int UI_lambda_fbafdd68_helper_func_cdecl(IMenu* arMenu)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
-        BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
+        BSFixedString_QEmptyString_local_static_guard |= 1;
         BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
@@ -2822,7 +2821,7 @@ extern "C" void UI_EnumerateMenuStack_lambda_98c18928(UI* self, RenderLambda con
     ((BSReadWriteLock *) & Scaleform_System_HasMemoryLeaks[0x10])->LockForRead();
     for (Scaleform_Ptr_IMenu& entry : self->MenuStack)
     {
-        if ((entry.pObject))
+        if (entry.pObject)
         {
             entry.pObject->AddRef();
         }
@@ -2831,7 +2830,7 @@ extern "C" void UI_EnumerateMenuStack_lambda_98c18928(UI* self, RenderLambda con
         {
             uint8_t displayEnabled;
             displayEnabled =(menu->IsMenuDisplayEnabled());
-            if (!((displayEnabled) == 0))
+            if ((displayEnabled) != 0)
             {
                 * apfRenderFunc.bFoundAtLeastOneMovieToRender = 1;
             }
@@ -2841,7 +2840,7 @@ extern "C" void UI_EnumerateMenuStack_lambda_98c18928(UI* self, RenderLambda con
         }
         menu->Release();
     }
-    ((BSReadWriteLock *) & *((((Scaleform_System_HasMemoryLeaks))) +((0x10))))->UnlockRead();
+    ((BSReadWriteLock *) & *((Scaleform_System_HasMemoryLeaks) +((0x10))))->UnlockRead();
 }
 }   // namespace ns_UI_EnumerateMenuStack_lambda_98c18928
 
@@ -5151,10 +5150,9 @@ extern void BSUIMessageData_SendUIStringMessage(uint64_t, uint64_t, uint64_t);
 uint64_t CloseAllMenusFunctor_operator_call(CloseAllMenusFunctor* argument1,BSFixedString* arMenuName,uint64_t arEntry)
 {
   char value1;
-  int64_t *value2;
   uint64_t closingAllMenus;
 
-  value2 = (int64_t *)InterfaceStrings_QHUDMenu();
+  int64_t *value2 = (int64_t *)InterfaceStrings_QHUDMenu();
   if ((((reinterpret_cast<int64_t>(arMenuName->pData) != *value2) && (value2 = (int64_t *)InterfaceStrings_QPowerArmorHUDMenu(), reinterpret_cast<int64_t>(arMenuName->pData) != *value2)) &&
       (value2 = (int64_t *)InterfaceStrings_QDebugTextMenu(), reinterpret_cast<int64_t>(arMenuName->pData) != *value2)) &&
      ((value2 = (int64_t *)InterfaceStrings_QCursorMenu(), reinterpret_cast<int64_t>(arMenuName->pData) != *value2 &&

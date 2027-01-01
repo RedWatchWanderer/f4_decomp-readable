@@ -87,7 +87,6 @@ void NiTimeController_RegisterStreamables();
 void BSLagBoneController_RegisterStreamables(void)
 {
     NiTimeController_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141cfeb10  bsmain/BSLagBoneController.cpp:124
@@ -265,7 +264,6 @@ void BSLagBoneController_CreateObject();
 void CreateNS_BSLagBoneController_Create(void)
 {
     BSLagBoneController_CreateObject();
-    return;
 }
 
 // @f4 0x141cff460

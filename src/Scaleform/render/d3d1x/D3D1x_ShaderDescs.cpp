@@ -1017,11 +1017,10 @@ extern uint8_t * pcre_free;
 
 uint32_t expand_workspace(int64_t a1)
 {
-    int v1;
     int64_t v2;
     struct { int v; } w_v3;
 
-    v1 = *(int *)(a1 + 0x60);
+    int v1 = *(int *)(a1 + 0x60);
     w_v3.v = v1 * 2;
     if (0x64000 < w_v3.v) {
         w_v3.v = 0x64000;
@@ -1032,7 +1031,7 @@ uint32_t expand_workspace(int64_t a1)
             return 0x15;
         }
         memcpy((void *)(v2),(const void *)(*(uint64_t *)(a1 + 0x20)),(int64_t)*(int *)(a1 + 0x60));
-        *(int64_t *)(a1 + 0x48) = *(int64_t *)(a1 + 0x48) + (v2 - *(int64_t *)(a1 + 0x20));
+        *(int64_t *)(a1 + 0x48) += (v2 - *(int64_t *)(a1 + 0x20));
         if (0x1000 < *(int *)(a1 + 0x60)) {
             ((void (*)(int64_t))(pcre_free))(*(int64_t *)(a1 + 0x20));
         }

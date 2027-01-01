@@ -1093,7 +1093,6 @@ float DirectX_D3DX_BC6H_RoughMSE(const BC6HEncoder* encoder, DirectX_D3DX_BC6H_E
 
 // @f4 0x141d5e3a0  bsgraphics/win32/directxtex/BC6HBC7.cpp:1912
 namespace ns_DirectX_D3DX_BC7_Decode {
-
 extern const int DirectX_g_aWeights2[4];                 // g_aWeights2
 extern const int DirectX_g_aWeights3[8];                 // g_aWeights3
 extern const int DirectX_g_aWeights4[16];                // g_aWeights4
@@ -1105,7 +1104,6 @@ extern const uint8_t g_aPartitionTable[3][64][16];     // g_aPartitionTable
 
 namespace DirectX
 {
-
 const size_t BC7_NUM_CHANNELS = 4;
 const uint32_t BC67_WEIGHT_MAX = 64;
 const uint32_t BC67_WEIGHT_SHIFT = 6;
@@ -1328,7 +1326,7 @@ private:
 
     static uint8_t Unquantize(uint8_t comp, size_t uPrec)
     {
-        comp = comp << (8 - uPrec);
+        comp <<= (8 - uPrec);
         return comp | (comp >> uPrec);
     }
 
@@ -1344,7 +1342,6 @@ private:
 
     void EmitBlock(const EncodeParams* pEP, size_t uShape, size_t uRotation, size_t uIndexMode, const LDREndPntPair aEndPts[], const size_t aIndex[], const size_t aIndex2[]);
 };
-
 }
 
 extern const DirectX::BC7ModeInfo DirectX_D3DX_BC7_ms_aInfo[];   // ms_aInfo
@@ -1353,7 +1350,6 @@ namespace DirectX
 {
 void D3DX_BC7::Decode(HDRColorA* pOut) const
 {
-
     size_t uFirst = 0;
     while(uFirst < 128 && !GetBit(uFirst)) {}
     uint8_t uMode = uint8_t(uFirst - 1);
@@ -1522,7 +1518,6 @@ void D3DX_BC7::Decode(HDRColorA* pOut) const
         FillWithErrorColors( pOut );
     }
 }
-
 }
 }   // namespace ns_DirectX_D3DX_BC7_Decode
 
@@ -1829,7 +1824,6 @@ extern const uint8_t g_aPartitionTable[3][64][16];     // g_aPartitionTable
 
 namespace DirectX
 {
-
 const size_t BC7_NUM_CHANNELS = 4;
 const uint32_t BC67_WEIGHT_MAX = 64;
 const uint32_t BC67_WEIGHT_SHIFT = 6;
@@ -2052,7 +2046,7 @@ private:
 
     static uint8_t Unquantize(uint8_t comp, size_t uPrec)
     {
-        comp = comp << (8 - uPrec);
+        comp <<= (8 - uPrec);
         return comp | (comp >> uPrec);
     }
 
@@ -2068,7 +2062,6 @@ private:
 
     void EmitBlock(const EncodeParams* pEP, size_t uShape, size_t uRotation, size_t uIndexMode, const LDREndPntPair aEndPts[], const size_t aIndex[], const size_t aIndex2[]);
 };
-
 }
 
 extern const DirectX::BC7ModeInfo DirectX_D3DX_BC7_ms_aInfo[];   // ms_aInfo
@@ -2444,7 +2437,6 @@ void DirectX_D3DX_BC7_Encode();
 void DirectX_D3DXEncodeBC7(void)
 {
     DirectX_D3DX_BC7_Encode();
-    return;
 }
 
 // @f4 0x141d62be0  bsgraphics/win32/directxtex/BC6HBC7.cpp:620
@@ -2700,9 +2692,9 @@ struct DirectX_INTColor
 
 DirectX_INTColor* DirectX_INTColor_operator_add_assign(DirectX_INTColor* apThis, Arg1* c)
 {
-	apThis->r = apThis->r + c->r;
-	apThis->g = apThis->g + c->g;
-	apThis->b = apThis->b + c->b;
+	apThis->r += c->r;
+	apThis->g += c->g;
+	apThis->b += c->b;
 	return apThis;
 }
 }   // namespace ns_DirectX_INTColor_operator_add_assign
@@ -2728,9 +2720,9 @@ struct DirectX_INTColor
 
 DirectX_INTColor* DirectX_INTColor_operator_sub_assign(DirectX_INTColor* apThis, Arg1* c)
 {
-	apThis->r = apThis->r - c->r;
-	apThis->g = apThis->g - c->g;
-	apThis->b = apThis->b - c->b;
+	apThis->r -= c->r;
+	apThis->g -= c->g;
+	apThis->b -= c->b;
 	return apThis;
 }
 }   // namespace ns_DirectX_INTColor_operator_sub_assign
@@ -2756,9 +2748,9 @@ struct DirectX_INTColor
 
 DirectX_INTColor* DirectX_INTColor_operator_and_assign(DirectX_INTColor* apThis, Arg1* c)
 {
-	apThis->r = apThis->r & c->r;
-	apThis->g = apThis->g & c->g;
-	apThis->b = apThis->b & c->b;
+	apThis->r &= c->r;
+	apThis->g &= c->g;
+	apThis->b &= c->b;
 	return apThis;
 }
 }   // namespace ns_DirectX_INTColor_operator_and_assign

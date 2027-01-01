@@ -797,12 +797,11 @@ void Scaleform::Render::DICommand::ExecuteRT(Scaleform::Render::DICommandContext
     uint8_t *self = (uint8_t *)this;
     uint8_t * a1 = (uint8_t *)&context;
     uint8_t *v1;
-    uint8_t v2;
     bool v3;
     uint32_t v4;
     uint32_t v5;
 
-    v2 = (uint8_t)((*(vfunc_t *)(*(vfunc_t **)(*(int64_t *)self + 0x18)))(self));
+    uint8_t v2 = (uint8_t)((*(vfunc_t *)(*(vfunc_t **)(*(int64_t *)self + 0x18)))(self));
     if ((v2 & 5) == 1) {
         struct { uint64_t f0; uint64_t f1; } images;
         ((Scaleform::Render::DICommandQueue *)(*(uint8_t **)(*(int64_t *)(self + 8) + 0x50)))->updateGPUModifiedImagesRT();
@@ -831,7 +830,6 @@ void Scaleform::Render::DICommand::ExecuteRT(Scaleform::Render::DICommandContext
             return;
         }
     }
-    return;
 }
 }   // namespace ns_Scaleform_Render_DICommand_ExecuteRT
 

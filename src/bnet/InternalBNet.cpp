@@ -247,7 +247,6 @@ void bnet_Network_Pump();
 void bnet_InternalBNet_State_Running(void)
 {
     bnet_Network_Pump();
-    return;
 }
 
 // @f4 0x1425fb4d0

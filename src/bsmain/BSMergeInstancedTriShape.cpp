@@ -60,7 +60,6 @@ void BSTriShape_LinkObject();
 void BSMergeInstancedTriShape_LinkObject(void)
 {
     BSTriShape_LinkObject();
-    return;
 }
 
 // @f4 0x141cd7d00  bsmain/BSMergeInstancedTriShape.cpp:97
@@ -69,7 +68,6 @@ void BSTriShape_RegisterStreamables();
 void BSMergeInstancedTriShape_RegisterStreamables(void)
 {
     BSTriShape_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141cd7d10  bsmain/BSMergeInstancedTriShape.cpp:102
@@ -475,7 +473,6 @@ void BSMergeInstancedTriShape_GetNumPrimitivesAtLodMode();
 void BSMergeInstancedTriShape_GetRenderableTris(void)
 {
     BSMergeInstancedTriShape_GetNumPrimitivesAtLodMode();
-    return;
 }
 
 // @f4 0x141cd83f0  bsmain/BSMergeInstancedTriShape.h:73

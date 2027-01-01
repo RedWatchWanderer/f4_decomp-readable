@@ -48,7 +48,7 @@ extern "C" void* BSPrecisionTimerInitializer_ctor(BSPrecisionTimerInitializer* s
     long long freq;
     QueryPerformanceFrequency(&freq);
     float xmm1 = static_cast<float>(freq);
-    xmm1 = xmm1 * 0.001f;
+    xmm1 *= 0.001f;
     float xmm0 = 1.0f / xmm1;
     BSPrecisionTimer_fFrequencyMS = xmm1;
     BSPrecisionTimer_fFrequencyMSRecip = xmm0;

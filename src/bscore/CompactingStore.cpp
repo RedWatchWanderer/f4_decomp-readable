@@ -384,7 +384,7 @@ Store* CompactingStore_Store_ctor(Store* apArg1, void* auiSize, void* auiPrecomm
         else
         {
             value7 = ((uint32_t)(uint64_t)value3 + 0xffff) & 0xffff0000;
-            value7 = value7 - 0x10000;
+            value7 -= 0x10000;
         }
     }
 
@@ -3127,7 +3127,7 @@ extern "C" void BSTObjectArena_ClearFront_CompactingStore(Cls* self)
 {
     *self->unk30 = 0;
     uint64_t limit = self->unk08 + 0x100;
-    self->unk30 = self->unk30 + 1;
+    ++self->unk30;
     if (self->unk30 >= reinterpret_cast<uint64_t*>(limit)) {
         BSTObjectArena_RemoveHeadPage_CompactingStore(self);
     }

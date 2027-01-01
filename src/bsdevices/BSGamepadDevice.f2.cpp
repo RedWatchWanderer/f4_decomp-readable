@@ -201,7 +201,7 @@ void BSGamepadDevice::ProcessThumbstickValueNormalized(float afXNormalized, floa
 
 float BSGamepadDevice_NormalizeTriggerValue(uint64_t self,int aiValue,float afDeadZoneThreshold)
 {
-  afDeadZoneThreshold = afDeadZoneThreshold * 255.0f;
+  afDeadZoneThreshold *= 255.0f;
   if (((float)aiValue >= afDeadZoneThreshold) && (afDeadZoneThreshold != 255.0f)) {
     return ((float)aiValue - afDeadZoneThreshold) / (255.0f - afDeadZoneThreshold);
   }

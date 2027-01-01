@@ -1071,7 +1071,6 @@ void hknpWorld_detachBodies();
 void hknpBSWorld_detachBodies(void)
 {
     hknpWorld_detachBodies();
-    return;
 }
 
 // @f4 0x141d6d860  bshavok/bhkWorld.cpp:3341
@@ -1094,7 +1093,6 @@ void hknpWorld_getActionManager();
 void hknpBSWorld_getActionManager(void)
 {
     hknpWorld_getActionManager();
-    return;
 }
 
 // @f4 0x141d6d890  bshavok/bhkWorld.cpp:3381
@@ -2070,8 +2068,7 @@ bool bhkWorld_SetCollisionGroup(NiAVObject* apObject, unsigned int aiGroup, bool
             if ((af1) == 0) goto done;
         }
         {
-          __int64 zero;
-          zero = (unsigned int)((unsigned int)0);
+          __int64 zero = (unsigned int)((unsigned int)0);
           *(__int64*)((char*)((__int64)&recData)) = (__int64)(zero);
           *(unsigned char*)((char*)((__int64)&recData) + 0x38) = (unsigned char)((unsigned char)(abRecurse));
           *(int*)((char*)((__int64)&recData) + 0x8) = (int)((int)6);
@@ -2334,8 +2331,7 @@ bool bhkWorld_IsActive(NiAVObject* apObject, bool abRecurse, bool abForce)
             if ((af1) == 0) goto done;
         }
         {
-          __int64 zero;
-          zero = (unsigned int)((unsigned int)0);
+          __int64 zero = (unsigned int)((unsigned int)0);
           *(unsigned char*)((char*)((__int64)&recData) + 0x38) = (unsigned char)((unsigned char)(abRecurse));
           *(__int64*)((char*)((__int64)&recData)) = (__int64)(zero);
           *(int*)((char*)((__int64)&recData) + 0x8) = (int)((int)7);
@@ -3896,9 +3892,9 @@ uint64_t bhkUtilFunctions_GetAVObjectFromBodyID(uint64_t, uint32_t, uint64_t, ui
 uint64_t bhkPickData_GetNiAVObject_bhkWorld(uint64_t self, uint64_t arg2, uint64_t arg3, uint64_t arg4)
 {
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0xbc);
-    if (!(value1 == 0)) {
+    if (value1 != 0) {
         const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0xc0);
-        if (!(value2 == 0)) {
+        if (value2 != 0) {
             const uint32_t value3 = *reinterpret_cast<const uint32_t*>(self + 0xa0);
             return bhkUtilFunctions_GetAVObjectFromBodyID(value2, value3, arg3, arg4);
         }
@@ -4519,7 +4515,6 @@ void bhkTaskSchedule_Process();
 void ProcessTaskScheduleFn(void)
 {
     bhkTaskSchedule_Process();
-    return;
 }
 }   // namespace ns_ProcessTaskScheduleFn
 
@@ -4876,7 +4871,6 @@ int bhkWorld_lambda_dfcf8f7c_helper_func_cdecl(hknpBSWorld* apWorld)
 
 // @f4 0x141d74730  bshavok/bhkWorld.cpp:3152
 namespace ns_bhkWorld_lambda_7f50d2d3_operator_call {
-
 union ReferenceWord
 {
     long raw;
@@ -4916,7 +4910,7 @@ public:
                 oldValue = memSizeAndRefCount;
                 ReferenceWord word;
                 word.raw = oldValue;
-                word.bits.count = word.bits.count - 1;
+                --word.bits.count;
                 newValue = word.raw;
             } while (_InterlockedCompareExchange(&memSizeAndRefCount, newValue, oldValue) != oldValue);
             if (static_cast<uint16_t>(newValue) == 0)
@@ -8899,17 +8893,16 @@ void BSTAlignedHeapArrayAllocatorBase_dtor(uint64_t);
 void BSTArray_dtor_bhkCharRigidBodyManager_ThreadLocalCharRBDeferredCmds(BSTArray* self)
 
 {
-  int64_t value1;
   uint64_t value2;
 
-  value1 = reinterpret_cast<int64_t>(self->pBuffer);
+  int64_t value1 = reinterpret_cast<int64_t>(self->pBuffer);
   if (value1 != 0) {
     if (self->iSize != 0) {
       value2 = (uint64_t)self->iSize;
       do {
         bhkCharRigidBodyManager_ThreadLocalCharRBDeferredCmds_dtor((uint64_t)(value1));
-        value1 = value1 + 0x48;
-        value2 = value2 - 1;
+        value1 += 0x48;
+        --value2;
       } while (value2 != 0);
     }
     BSTAlignedHeapArrayAllocatorBase_Deallocate((uint64_t)(self));
@@ -8917,7 +8910,6 @@ void BSTArray_dtor_bhkCharRigidBodyManager_ThreadLocalCharRBDeferredCmds(BSTArra
   }
   BSTArrayBase_dtor((uint64_t)(reinterpret_cast<int64_t*>(self) + 2));
   BSTAlignedHeapArrayAllocatorBase_dtor((uint64_t)(self));
-  return;
 }
 }   // namespace ns_BSTArray_dtor_bhkCharRigidBodyManager_ThreadLocalCharRBDeferredCmds
 
@@ -11156,7 +11148,6 @@ struct Result4
 
 class hkMemoryAllocator
 {
-
 public:
 	virtual void V0();
 	virtual void blockAlloc();
@@ -11179,11 +11170,10 @@ Object* bhkBlockStreamAllocator_2048_scalar_deleting_dtor(Object* apThis, unsign
 	Result2* r2 = (Result2*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
 	hkMemoryRouter_alignedFree(r2->u58, u182);
 	apThis->pVtable = hkBaseObject_vftable;
-	if (((unsigned char)((unsigned int)auiArg1) & 1))
+	if ((unsigned char)((unsigned int)auiArg1) & 1)
 	{
 	unsigned short v2 = apThis->ua;
-	unsigned int v3;
-	v3 = 0x38;
+	unsigned int v3 = 0x38;
 	if ((unsigned short)v2 != 0xffff)
 	{
 	v3 = (unsigned short)v2;
@@ -12126,7 +12116,6 @@ static inline void HkRemoveReference(void* p)
 
 void BSTArray_Clear_hknpBSScaleConvexShapeCommand(BSTArray* self,char abFreeMemory)
 {
-
   int64_t *pl2;
   int64_t *pl3;
   uint64_t u4;
@@ -12137,12 +12126,12 @@ void BSTArray_Clear_hknpBSScaleConvexShapeCommand(BSTArray* self,char abFreeMemo
       u4 = (uint64_t)self->iSize;
       do {
         pl2 = (int64_t *)*pl3;
-        if ((pl2 != (int64_t *)0x0)) {
+        if (pl2 != nullptr) {
           HkRemoveReference(pl2);
         }
         *pl3 = 0;
-        pl3 = pl3 + 8;
-        u4 = u4 - 1;
+        pl3 += 8;
+        --u4;
       } while (u4 != 0);
     }
     if (abFreeMemory != '\0') {
@@ -12150,7 +12139,6 @@ void BSTArray_Clear_hknpBSScaleConvexShapeCommand(BSTArray* self,char abFreeMemo
     }
     self->iSize = 0;
   }
-  return;
 }
 }   // namespace ns_BSTArray_Clear_hknpBSScaleConvexShapeCommand
 
@@ -12324,7 +12312,7 @@ void BSTArray_Clear_DeferredHkObjectInteractionsCmd(BSTArray* apArg1, unsigned c
                 ((Object3*)((uint8_t*)cur - 0xc))->m0 = 0;
                 ((Object3*)((uint8_t*)cur - 0xc))->mc = 0x80000000;
                 cur = (Object3*)((uint8_t*)cur + 0x18);
-                cur2 = cur2 - 1;
+                --cur2;
             } while ((cur2) != 0);
             value7 = cur;
         }

@@ -46,7 +46,6 @@ void BSRangeNode_LoadBinary();
 void BSDebrisNode_LoadBinary(void)
 {
     BSRangeNode_LoadBinary();
-    return;
 }
 
 // @f4 0x141cc0620  bsmain/BSDebrisNode.cpp:84
@@ -55,7 +54,6 @@ void BSRangeNode_LinkObject();
 void BSDebrisNode_LinkObject(void)
 {
     BSRangeNode_LinkObject();
-    return;
 }
 
 // @f4 0x141cc0630  bsmain/BSDebrisNode.cpp:96
@@ -73,7 +71,6 @@ void BSRangeNode_SaveBinary();
 void BSDebrisNode_SaveBinary(void)
 {
     BSRangeNode_SaveBinary();
-    return;
 }
 
 // @f4 0x141cc0660  bsmain/BSDebrisNode.cpp:120
@@ -82,7 +79,6 @@ void BSRangeNode_IsEqual();
 void BSDebrisNode_IsEqual(void)
 {
     BSRangeNode_IsEqual();
-    return;
 }
 
 // @f4 0x141cc0670  bsmain/BSDebrisNode.cpp:131
@@ -124,7 +120,6 @@ void BSDebrisNode_CreateObject();
 void CreateNS_BSDebrisNode_Create(void)
 {
     BSDebrisNode_CreateObject();
-    return;
 }
 
 // @f4 0x141cc06f0  bsmain/BSDebrisNode.h:42

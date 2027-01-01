@@ -227,7 +227,6 @@ struct MeshKeySet
 
 class MemoryHeap
 {
-
 public:
 	virtual void V0();
 	virtual void V1();
@@ -260,7 +259,7 @@ MeshKeySet* Scaleform_Render_MeshKeySet_scalar_deleting_dtor(MeshKeySet* apThis,
 	Scaleform_RefCountImpl_Release(u182);
 	}
 	apThis->p0 = Scaleform_Render_MeshProvider_vftable;
-	if (((unsigned char)((unsigned int)auiArg1) & 1))
+	if ((unsigned char)((unsigned int)auiArg1) & 1)
 	{
 	Scaleform_Memory_pGlobalHeap->Free(apThis);
 	}
@@ -435,7 +434,6 @@ void Scaleform_Render_MeshBase_ClearProvider(uint64_t self)
     }
     reinterpret_cast<DispatchInterface_15*>(value1)->Release();
     *reinterpret_cast<uint64_t*>(self + 0x58) = 0;
-    return;
 }
 
 // @f4 0x14236de40  Scaleform/render/Render_MeshKey.cpp:344
@@ -2527,7 +2525,6 @@ void Scaleform_Render_MeshKeySet_releaseDelegate_RenderThread(uint64_t self)
     }
     Scaleform_RefCountImpl_Release(atomicValue3);
     *reinterpret_cast<uint64_t*>(self + 0x20) = 0;
-    return;
 }
 
 // @f4 0x142b31850  Scaleform/kernel/sf_array.h:61

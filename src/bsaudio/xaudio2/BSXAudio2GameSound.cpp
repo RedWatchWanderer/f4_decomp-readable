@@ -1105,15 +1105,12 @@ int BSXAudio2GameSound_StartXAudio2Voice(BSXAudio2GameSound*, unsigned int);
 
 void BSXAudio2GameSound_PlayImpl(BSXAudio2GameSound* apArg1)
 {
-    unsigned int flags;
-    unsigned int flags2;
     unsigned int uicurrentSamples;
-    BSXAudio2StreamState* stream;
 
     if (apArg1->pSourceVoice == 0)
         return;
 
-    flags = apArg1->uiStateFlags;
+    unsigned int flags = apArg1->uiStateFlags;
     if (((uint8_t)(flags >> 10) & 1) != 0)
         return;
 
@@ -1140,8 +1137,8 @@ void BSXAudio2GameSound_PlayImpl(BSXAudio2GameSound* apArg1)
     if (BSXAudio2GameSound_StartXAudio2Voice(apArg1, uicurrentSamples) < 0)
         return;
 
-    flags2 = apArg1->uiStateFlags;
-    stream = apArg1->spStreamState;
+    unsigned int flags2 = apArg1->uiStateFlags;
+    BSXAudio2StreamState* stream = apArg1->spStreamState;
     flags2 |= 0x80u;
     (&apArg1->uiStateFlags)[0] = flags2;
     flags2 &= ~0x200u;
@@ -3078,7 +3075,6 @@ void BSISoundOutputModel_GetReverbSendLevel(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
     ((BSISoundOutputModel*)((__int64)(self)))->DoGetReverbSendLevel();
-    return;
 }
 }   // namespace ns_BSISoundOutputModel_GetReverbSendLevel
 
@@ -3096,7 +3092,6 @@ void BSISoundOutputModel_GetSpeakerBias(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
     ((BSISoundOutputModel*)((__int64)(self)))->DoGetSpeakerBias();
-    return;
 }
 }   // namespace ns_BSISoundOutputModel_GetSpeakerBias
 
@@ -3122,7 +3117,6 @@ void BSISoundOutputModel_GetSupportsMonitor(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
     ((BSISoundOutputModel*)((__int64)(self)))->DoGetSupportsMonitor();
-    return;
 }
 }   // namespace ns_BSISoundOutputModel_GetSupportsMonitor
 
@@ -3142,7 +3136,6 @@ void BSISoundOutputModel_GetUseDoppler(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
     ((BSISoundOutputModel*)((__int64)(self)))->DoGetUseDoppler();
-    return;
 }
 }   // namespace ns_BSISoundOutputModel_GetUseDoppler
 
@@ -3511,7 +3504,7 @@ unsigned char BSXAudio2GameSound::QStreamDriver()
 	if (spStreamState)
 	{
 	unsigned int v0 = uiStateFlags >> 0x12;
-	if (((unsigned char)(v0) & 1))
+	if ((unsigned char)(v0) & 1)
 	{
 	return 1;
 	}
@@ -3572,7 +3565,6 @@ void BSXAudio2DataSrc_DoQueuedSyncOpen();
 void BSAudioDataSrc_BSXAudio2DataSrc_QueuedSyncOpen(void)
 {
     BSXAudio2DataSrc_DoQueuedSyncOpen();
-    return;
 }
 
 // @f4 0x141b00500  bscore/BSTScatterTable.h:916

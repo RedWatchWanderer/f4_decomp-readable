@@ -298,7 +298,6 @@ void BSClothUtils_BSInstantiationUtil_instantiateBSTriShapeBuffer();
 void BSClothUtils_BSInstantiationUtil_getUserDisplayBuffer(void)
 {
     BSClothUtils_BSInstantiationUtil_instantiateBSTriShapeBuffer();
-    return;
 }
 }   // namespace ns_BSClothUtils_BSInstantiationUtil_getUserDisplayBuffer
 
@@ -309,7 +308,6 @@ void BSClothUtils_BSInstantiationUtil_instantiateBSTriShapeBuffer();
 void BSClothUtils_BSInstantiationUtil_getUserStaticBuffer(void)
 {
     BSClothUtils_BSInstantiationUtil_instantiateBSTriShapeBuffer();
-    return;
 }
 }   // namespace ns_BSClothUtils_BSInstantiationUtil_getUserStaticBuffer
 
@@ -2217,8 +2215,7 @@ unsigned int BSClothUtils_lambda_fbc51225_operator_call(Object* apThis, Arg1* ap
 	unsigned __int64 v0 = apSkeleton->u10 & 0xfffffffffffffffe;
 	unsigned int u102 = hkStringPtr_getLength(&apSkeleton->u10);
 	unsigned int r1 = (unsigned int)strncmp((const char*)apThis->ptransformSetName, (const char*)v0, (int)((unsigned int)u102));
-	Type2_0* v2;
-	v2 = (Type2_0*)r1;
+	Type2_0* v2 = (Type2_0*)r1;
 	if (!(unsigned int)r1)
 	{
 	Type2_0* v1 = apThis->ptransformSetSkel;
@@ -2266,8 +2263,7 @@ unsigned int BSClothUtils_lambda_0e919126_operator_call(Object* apThis, Arg1* ar
 	unsigned __int64 v0 = apThis->apBufferDefinition->m_name & 0xfffffffffffffffe;
 	unsigned int u102 = hkStringPtr_getLength(&apThis->apBufferDefinition->m_name);
 	unsigned int r1 = (unsigned int)strncmp((const char*)arMesh->u0, (const char*)v0, (int)((unsigned int)u102));
-	Type3_0* v2;
-	v2 = (Type3_0*)r1;
+	Type3_0* v2 = (Type3_0*)r1;
 	if (!(unsigned int)r1)
 	{
 	Type3_0* v1 = apThis->pmesh;
@@ -3080,12 +3076,10 @@ namespace hkAlgorithm
     template<typename T, typename L>
     void quickSortRecursive(T* pArr, int d, int h, L cmpLess)
     {
-        int i;
-        int j;
         T str;
     begin:
-        i = d;
-        j = h;
+        int i = d;
+        int j = h;
         str = pArr[(d + h) >> 1];
         do
         {
@@ -3226,28 +3220,23 @@ void hclBuffer_ctor(BSTriShapeBuffer*);
 
 void* BSClothUtils_BSTriShapeBuffer_ctor(BSTriShapeBuffer* apArg1, BSTriShape* arTriShape, hclBufferDefinition* arBufferDefinition)
 {
-    int64_t mask;
-    mask = 0;
+    int64_t mask = 0;
     hclBuffer_ctor(apArg1);
-    int64_t mask2;
     *(void**)apArg1 = BSClothUtils_BSTriShapeBuffer_vftable;
     (&apArg1->spTriShape)[0] = (Object4*)(arTriShape);
     if (0 != arTriShape)
     {
         _InterlockedIncrement((long*)&arTriShape->m_uiRefCount);
     }
-    Object4* ts;
-    ts = apArg1->spTriShape;
+    Object4* ts = apArg1->spTriShape;
     Object3* sub = (Object3*)&apArg1->m118;
     apArg1->pNormalBuffer = (void*)mask;
     (&apArg1->pBiNormalBuffer)[0] = (void*)mask;
     apArg1->pTangentBuffer = (void*)mask;
     sub->m0 = (void*)mask;
     BSClothUtils_BSTriShapeBuffer_setupTempBuffer(apArg1, &apArg1->m10, ((ts->VertexCount)), sub);
-    Object4* ts2;
-    ts2 = (&apArg1->spTriShape)[0];
-    int32_t value3;
-    value3 = ts2->TriangleCount;
+    Object4* ts2 = (&apArg1->spTriShape)[0];
+    int32_t value3 = ts2->TriangleCount;
     apArg1->m_triangles_m_bufferStart = (void*)mask;
     (&apArg1->m_triangles_m_stride)[0] = 0x2;
     apArg1->m_triangles_m_use16BitsIndices = 0x1;
@@ -3257,7 +3246,7 @@ void* BSClothUtils_BSTriShapeBuffer_ctor(BSTriShapeBuffer* apArg1, BSTriShape* a
     {
         BSClothUtils_BSTriShapeBuffer_setupTempBuffer(apArg1, &apArg1->m38, apArg1->spTriShape->VertexCount, &apArg1->pNormalBuffer);
     }
-    mask2 = 0x401000000000000;
+    int64_t mask2 = 0x401000000000000;
     if ((&arBufferDefinition->m34)[0] != 0xfa && (mask2 & BSGeometry_GetVertexDesc((&apArg1->spTriShape)[0])) != 0)
     {
         auto t1 = apArg1->spTriShape->VertexCount;
@@ -3961,7 +3950,6 @@ struct Result1
 
 class hkMemoryAllocator
 {
-
 public:
 	virtual void V0();
 	virtual void blockAlloc();
@@ -3977,11 +3965,10 @@ BSInstantiationUtil* BSClothUtils_BSInstantiationUtil_scalar_deleting_dtor(BSIns
 {
 	BSTObjectArena_dtor_BSClothUtils(&apThis->k28);
 	apThis->pVtable = hkBaseObject_vftable;
-	if (((unsigned char)((unsigned int)auiArg1) & 1))
+	if ((unsigned char)((unsigned int)auiArg1) & 1)
 	{
 	unsigned short v0 = apThis->ua;
-	unsigned int v1;
-	v1 = 0x68;
+	unsigned int v1 = 0x68;
 	if ((unsigned short)v0 != 0xffff)
 	{
 	v1 = (unsigned short)v0;
@@ -4068,7 +4055,6 @@ struct Result1
 
 class hkMemoryAllocator
 {
-
 public:
 	virtual void V0();
 	virtual void blockAlloc();
@@ -4082,7 +4068,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 unsigned __int64 hclTransformSetUsage_TransformTracker_scalar_deleting_dtor(unsigned __int64 auiArg0, unsigned int auiArg1)
 {
 	hclTransformSetUsage_TransformTracker_dtor();
-	if (((unsigned char)((unsigned int)auiArg1) & 1))
+	if ((unsigned char)((unsigned int)auiArg1) & 1)
 	{
 	if (auiArg0)
 	{
@@ -4115,7 +4101,6 @@ struct Result0
 
 class hkMemoryAllocator
 {
-
 public:
 	virtual void V0();
 	virtual void blockAlloc();
@@ -4129,11 +4114,10 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 hclInstantiationUtil* hclInstantiationUtil_scalar_deleting_dtor(hclInstantiationUtil* apThis, unsigned char auiArg1)
 {
 	apThis->pVtable = hkBaseObject_vftable;
-	if (((unsigned char)auiArg1 & 1))
+	if ((unsigned char)auiArg1 & 1)
 	{
 	unsigned short v0 = apThis->ua;
-	unsigned int v1;
-	v1 = 0x20;
+	unsigned int v1 = 0x20;
 	if ((unsigned short)v0 != 0xffff)
 	{
 	v1 = (unsigned short)v0;
@@ -4184,7 +4168,7 @@ uint64_t BSTArrayBase_ctor(uint64_t);
 uint64_t BSTObjectArena_Allocate_BSClothUtils()
 {
     const uint64_t callResult1 = BSTObjectArena_Mesh_BSTObjectArenaScrapAlloc_Reserve();
-    if (!(callResult1 == 0)) {
+    if (callResult1 != 0) {
         *reinterpret_cast<uint64_t*>(callResult1 + 0x8) = static_cast<uint64_t>(0);
         *reinterpret_cast<uint64_t*>(callResult1 + 0x10) = static_cast<uint64_t>(0);
         *reinterpret_cast<uint32_t*>(callResult1 + 0x18) = 0;

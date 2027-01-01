@@ -21,11 +21,8 @@ extern uint64_t Scaleform_Render_Text_ParagraphFormat_HashFunctor_CalcHash(uint6
 
 void Scaleform_HashSetBase_Add_ParagraphFormat(uint64_t self,uint64_t pmemAddr,uint64_t *key)
 {
-  uint64_t calcHash;
-
-  calcHash = Scaleform_Render_Text_ParagraphFormat_HashFunctor_CalcHash((uint64_t)(*key));
+  uint64_t calcHash = Scaleform_Render_Text_ParagraphFormat_HashFunctor_CalcHash((uint64_t)(*key));
   Scaleform_HashSetBase_add_ParagraphFormat((uint64_t)(self), (uint64_t)(pmemAddr), (uint64_t)(key), (uint64_t)(calcHash));
-  return;
 }
 
 // @f4 0x14226dc80  Scaleform/kernel/sf_hash.h:283
@@ -34,11 +31,8 @@ extern uint64_t Scaleform_Render_Text_TextFormat_HashFunctor_CalcHash(uint64_t);
 
 void Scaleform_HashSetBase_Add_TextFormat(uint64_t self,uint64_t pmemAddr,uint64_t *key)
 {
-  uint64_t calcHash;
-
-  calcHash = Scaleform_Render_Text_TextFormat_HashFunctor_CalcHash((uint64_t)(*key));
+  uint64_t calcHash = Scaleform_Render_Text_TextFormat_HashFunctor_CalcHash((uint64_t)(*key));
   Scaleform_HashSetBase_add_TextFormat_74((uint64_t)(self), (uint64_t)(pmemAddr), (uint64_t)(key), (uint64_t)(calcHash));
-  return;
 }
 
 // @f4 0x14226dcf0  Scaleform/kernel/sf_hash.h:355
@@ -192,7 +186,7 @@ void HashSetBase<FormatPtr, FormatHash, FormatHash, AllocatorLH<FormatPtr, 74>, 
 
     unsigned __int64 naturalIndex = index;
     __int64 prevIndex = -1;
-    while ((e->GetCachedHash(ptable->SizeMask) != naturalIndex) || !(e->Value == k))
+    while ((e->GetCachedHash(ptable->SizeMask) != naturalIndex) || e->Value != k)
     {
         prevIndex = index;
         index = e->NextInChain;
@@ -312,7 +306,7 @@ void HashSetBase<FormatPtr, FormatHash, FormatHash, AllocatorLH<FormatPtr, 74>, 
 
     unsigned __int64 naturalIndex = index;
     __int64 prevIndex = -1;
-    while ((e->GetCachedHash(pTable->SizeMask) != naturalIndex) || !(e->Value == key))
+    while ((e->GetCachedHash(pTable->SizeMask) != naturalIndex) || e->Value != key)
     {
         prevIndex = index;
         index = e->NextInChain;
@@ -344,7 +338,6 @@ void HashSetBase<FormatPtr, FormatHash, FormatHash, AllocatorLH<FormatPtr, 74>, 
 // @f4 0x14226df40  Scaleform/kernel/sf_hash.h:567
 namespace ns_Scaleform_HashSetBase_Iterator_RemoveAlt_Render {
 namespace Scaleform {
-
 typedef size_t UPInt;
 typedef ptrdiff_t SPInt;
 
@@ -369,7 +362,6 @@ public:
 
 namespace Render {
 namespace Text {
-
 class TextFormat {
 public:
     struct HashFunctor {
@@ -377,7 +369,6 @@ public:
         static UPInt CalcHash(const TextFormat& data);
     };
 };
-
 } // namespace Text
 } // namespace Render
 
@@ -402,7 +393,7 @@ public:
             }
             SPInt naturalIndex = index;
             SPInt prevIndex = -1;
-            while (e->GetCachedHash(phash->pTable->SizeMask) != static_cast<UPInt>(naturalIndex) || !(e->Value == key)) {
+            while (e->GetCachedHash(phash->pTable->SizeMask) != static_cast<UPInt>(naturalIndex) || e->Value != key) {
                 prevIndex = index;
                 index = e->NextInChain;
                 if (index == -1) {
@@ -439,7 +430,6 @@ template void HashSetBase<Render::Text::TextFormat*, Render::Text::TextFormat::H
                           AllocatorLH<Render::Text::TextFormat*, 74>,
                           HashsetCachedEntry<Render::Text::TextFormat*, Render::Text::TextFormat::HashFunctor> >::Iterator::
     RemoveAlt<Render::Text::TextFormat*>(Render::Text::TextFormat* const& key);
-
 } // namespace Scaleform
 }   // namespace ns_Scaleform_HashSetBase_Iterator_RemoveAlt_Render
 
@@ -1753,8 +1743,7 @@ extern void Scaleform_String_Clear(uint64_t);
 void Scaleform_Render_Text_TextFormat_ClearUrl(layout::Text_TextFormat* self)
 {
   Scaleform_String_Clear((uint64_t)(&self->Url));
-  self->PresentMask = self->PresentMask & 0xfeff;
-  return;
+  self->PresentMask &= 0xfeff;
 }
 
 // @f4 0x14226f650  Scaleform/render/text/Text_Core.cpp:572
@@ -2441,7 +2430,7 @@ namespace Scaleform
         {
             DataDescUnion bits;
             bits.pData = pData;
-            bits.HeapTypeBits = bits.HeapTypeBits & ~(unsigned __int64)HT_Mask;
+            bits.HeapTypeBits &= ~(unsigned __int64)HT_Mask;
             return bits.pData;
         }
         const char* ToCStr() const { return GetData()->Data; }
@@ -2573,9 +2562,7 @@ extern void Scaleform_HashSetBase_RemoveAlt_ParagraphFormat(uint64_t, uint64_t);
 
 void Scaleform_Render_Text_Allocator_Remove_ParagraphFormat(int64_t self,uint64_t pfmt)
 {
-
   Scaleform_HashSetBase_RemoveAlt_ParagraphFormat((uint64_t)(self + 0x18), (uint64_t)(&pfmt));
-  return;
 }
 
 // @f4 0x142271230  Scaleform/render/text/Text_Core.cpp:713
@@ -2583,9 +2570,7 @@ extern void Scaleform_HashSetBase_RemoveAlt_TextFormat(uint64_t, uint64_t);
 
 void Scaleform_Render_Text_Allocator_Remove_TextFormat(int64_t self,uint64_t pfmt)
 {
-
   Scaleform_HashSetBase_RemoveAlt_TextFormat((uint64_t)(self + 0x10), (uint64_t)(&pfmt));
-  return;
 }
 
 // @f4 0x1422712d0  Scaleform/render/text/Text_Core.cpp:232
@@ -2760,7 +2745,6 @@ void Scaleform_Render_Text_TextFormat_SetFontList_String();
 void Scaleform_Render_Text_TextFormat_SetFontName_String(void)
 {
     Scaleform_Render_Text_TextFormat_SetFontList_String();
-    return;
 }
 
 // @f4 0x1422717e0  Scaleform/render/text/Text_Core.cpp:169
@@ -2795,7 +2779,6 @@ void Scaleform_Render_Text_TextFormat_SetFontName_wchar_t(uint64_t self,uint64_t
     fontNameSz = Scaleform_SFwcslen((uint64_t)(pfontName));
   }
   Scaleform_Render_Text_TextFormat_SetFontList_wchar_t((uint64_t)(self), (uint64_t)(pfontName), (uint64_t)(fontNameSz));
-  return;
 }
 
 // @f4 0x142271840  Scaleform/render/text/Text_Core.h:282
@@ -2815,7 +2798,7 @@ void TextFormat::SetFontSize(float fontSize)
 {
     if (3276.8f > fontSize)
     {
-        fontSize = fontSize * real_41a00000;
+        fontSize *= real_41a00000;
         PresentMask |= 8;
         FontSize = (uint16_t)(int64_t)fontSize;
     }
@@ -3226,13 +3209,10 @@ void ParagraphFormat::SetTabStops(uint32_t* psrcTabStops)
 // @f4 0x142271b20  Scaleform/render/text/Text_Core.cpp:535
 void Scaleform_Render_Text_ParagraphFormat_SetTabStopsElement(layout::Text_ParagraphFormat* self,uint32_t idx,uint32_t val)
 {
-  uint32_t *value1;
-
-  value1 = reinterpret_cast<uint32_t*>(self->pTabStops);
-  if ((value1 != (uint32_t *)0x0) && (idx < *value1)) {
+  uint32_t *value1 = reinterpret_cast<uint32_t*>(self->pTabStops);
+  if ((value1 != nullptr) && (idx < *value1)) {
     value1[idx + 1] = val;
   }
-  return;
 }
 
 // @f4 0x142271b40  Scaleform/render/text/Text_Core.cpp:270
@@ -3268,8 +3248,7 @@ extern void Scaleform_String_operator_assign_SF_String(uint64_t);
 void Scaleform_Render_Text_TextFormat_SetUrl_String(int64_t self)
 {
   Scaleform_String_operator_assign_SF_String((uint64_t)(self + 0x20));
-  *(uint16_t *)(self + 0x4a) = *(uint16_t *)(self + 0x4a) | 0x100;
-  return;
+  *(uint16_t *)(self + 0x4a) |= 0x100;
 }
 
 // @f4 0x142271b90  Scaleform/render/text/Text_Core.cpp:205
@@ -3281,13 +3260,12 @@ void Scaleform_Render_Text_TextFormat_SetUrl_char(layout::Text_TextFormat* self,
   if (urlSz == -1) {
     urlSz = -1;
     do {
-      urlSz = urlSz + 1;
+      ++urlSz;
     } while (*(char *)(purl + urlSz) != '\0');
   }
   Scaleform_String_Clear((uint64_t)(&self->Url));
   Scaleform_String_AppendString_char((uint64_t)(&self->Url), (uint64_t)(purl), (uint64_t)(urlSz));
-  self->PresentMask = self->PresentMask | 0x100;
-  return;
+  self->PresentMask |= 0x100;
 }
 
 // @f4 0x142271c00  Scaleform/render/text/Text_Core.cpp:215
@@ -3302,21 +3280,19 @@ void Scaleform_Render_Text_TextFormat_SetUrl_wchar_t(layout::Text_TextFormat* se
   }
   Scaleform_String_Clear((uint64_t)(&self->Url));
   Scaleform_String_AppendString_wchar_t((uint64_t)(&self->Url), (uint64_t)(purl), (uint64_t)(urlSz));
-  self->PresentMask = self->PresentMask | 0x100;
-  return;
+  self->PresentMask |= 0x100;
 }
 
 // @f4 0x142271c70  Scaleform/render/text/Text_Core.cpp:556
 bool Scaleform_Render_Text_ParagraphFormat_TabStopsEqual(layout::Text_ParagraphFormat* self,uint32_t *psrcTabStops)
 {
-  uint32_t *value1;
   int value2;
 
-  value1 = reinterpret_cast<uint32_t*>(self->pTabStops);
+  uint32_t *value1 = reinterpret_cast<uint32_t*>(self->pTabStops);
   if (value1 == psrcTabStops) {
     return true;
   }
-  if ((value1 != (uint32_t *)0x0) && (psrcTabStops != (uint32_t *)0x0)) {
+  if ((value1 != nullptr) && (psrcTabStops != nullptr)) {
     if (*value1 == *psrcTabStops) {
       value2 = memcmp((const void *)(value1 + 1), (const void *)(psrcTabStops + 1), (size_t)(((uint64_t)*value1) << 2));
       return value2 == 0;
@@ -3435,7 +3411,7 @@ namespace Scaleform
                 const __int64 homeIndex = index;
                 __int64 before = -1;
 
-                while (entry->GetCachedHash(owner->pTable->SizeMask) != static_cast<unsigned __int64>(homeIndex) || !(entry->Value == key))
+                while (entry->GetCachedHash(owner->pTable->SizeMask) != static_cast<unsigned __int64>(homeIndex) || entry->Value != key)
                 {
                     before = index;
                     index = entry->NextInChain;

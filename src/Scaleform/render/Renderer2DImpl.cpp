@@ -1323,7 +1323,7 @@ void** Scaleform_Render_VertexPath_scalar_deleting_dtor(void** apThis, unsigned 
 void Scaleform_Render_Renderer2DImpl_AddComplexMeshToUpdateList(uint64_t self, uint64_t meshNode)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(meshNode);
-    if (!(value1 != 0)) {
+    if (value1 == 0) {
         const uint64_t value2 = *reinterpret_cast<const uint64_t*>((self + 0xe18));
         *reinterpret_cast<uint64_t*>(meshNode + 0x8) = (self + 0xe18);
         *reinterpret_cast<uint64_t*>(meshNode) = value2;
@@ -1501,7 +1501,6 @@ void Scaleform_Render_Renderer2DImpl_EntryDestroy(uint64_t self, uint64_t p)
     }
     delete reinterpret_cast<DispatchInterface_1a*>(value1);
     *reinterpret_cast<uint64_t*>(p + 0x18) = 0;
-    return;
 }
 
 // @f4 0x142324ec0  Scaleform/render/Renderer2DImpl.cpp:231

@@ -1385,7 +1385,6 @@ extern void (*imp_DeleteCriticalSection)(void);
 void Umbra_callDestructor_Umbra_ImpCriticalSection(void)
 {
     imp_DeleteCriticalSection();
-    return;
 }
 
 // @f4 0x14291be00
@@ -1588,10 +1587,10 @@ public:
 uint64_t Umbra_Thread_scalar_deleting_dtor(uint64_t arg1, uint32_t arg2)
 {
     const uint64_t value151 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
-    if (!(value151 == 0)) {
+    if (value151 != 0) {
         Umbra_ImpThread_waitToFinish(value151, (arg2 | 0xffffffffu));
         const uint64_t value401 = *reinterpret_cast<const uint64_t*>(value151 + 0x30);
-        if (!(value401 == 0)) {
+        if (value401 != 0) {
             DeleteCriticalSection(reinterpret_cast<CRITICAL_SECTION*>(value401));
             const uint64_t value551 = *reinterpret_cast<const uint64_t*>(value151 + 0x28);
             const uint64_t value591 = *reinterpret_cast<const uint64_t*>(value151 + 0x30);
@@ -1603,7 +1602,7 @@ uint64_t Umbra_Thread_scalar_deleting_dtor(uint64_t arg1, uint32_t arg2)
         const uint64_t value761 = *reinterpret_cast<const uint64_t*>(value691);
         reinterpret_cast<DispatchInterface_4f*>(value691)->Invoke(value721);
     }
-    if (!((static_cast<uint8_t>(arg2) & 1) == 0)) {
+    if ((static_cast<uint8_t>(arg2) & 1) != 0) {
         operator_delete_BGSAIWorldLocation(arg1);
     }
     return arg1;

@@ -317,7 +317,7 @@ unsigned int bhkRagdollPenetrationUtil_lambda_0feebe27_operator_call(void*, unsi
 {
 	Local18 kLocal18;
 	hknpBody* body = bhkNPCollisionObject_GetBody(arColObj);
-	if ((body->m_flags & 0x100))
+	if (body->m_flags & 0x100)
 	{
 	hknpBodyId* bodyId = bhkNPCollisionObject_GetBodyId(arColObj, &kLocal18);
 	unsigned __int64 accessWorld = bhkNPCollisionObject_AccessWorld(arColObj);
@@ -358,7 +358,7 @@ unsigned int bhkRagdollPenetrationUtil_lambda_0feebe27_helper_func_cdecl(unsigne
 {
 	Local10 kLocal10;
 	Result0* body = bhkNPCollisionObject_GetBody();
-	if ((body->u40 & 0x100))
+	if (body->u40 & 0x100)
 	{
 	hknpBodyId* bodyId = bhkNPCollisionObject_GetBodyId(arColObj, &kLocal10);
 	unsigned __int64 accessWorld = bhkNPCollisionObject_AccessWorld(arColObj);
@@ -387,7 +387,6 @@ unsigned char bhkNPCollisionObject_IsAddedToWorld(__int64);
 
 int bhkRagdollPenetrationUtil_lambda_b0ca7cc4_operator_call(__int64 obj, int aiBoneIdx, __int64 arColObj)
 {
-    short idx;
     __int64 i;
     __int64 ptr;
     __int64 ptr2;
@@ -399,7 +398,7 @@ int bhkRagdollPenetrationUtil_lambda_b0ca7cc4_operator_call(__int64 obj, int aiB
     if (bhkNPCollisionObject_IsAddedToWorld(arColObj) != 0) {
         if (((unsigned char)((unsigned int)*(int*)bhkNPCollisionObject_GetCollisionFilterInfo(arColObj, (__int64)&value8) >> 14) & 1) == 0) return 1;
     }
-    idx = *(short*)((char*)*(__int64*)((char*)*(__int64*)*(__int64*)obj + 0x18) + (__int64)aiBoneIdx * 2);
+    short idx = *(short*)((char*)*(__int64*)((char*)*(__int64*)*(__int64*)obj + 0x18) + (__int64)aiBoneIdx * 2);
     if (idx != -1) {
         i = idx;
         ptr = hkaPose_accessUnsyncedPoseModelSpace(*(__int64*)(obj + 8));
@@ -1005,7 +1004,6 @@ extern uint64_t bhkNPCollisionObject_AccessWorld(uint64_t);
 
 void bhkPhysicsSystem_ForEachBody_lambda_0feebe27(int64_t self)
 {
-  int64_t spSystemInstance_m_pntr2;
   uint64_t pcolObj;
   layout::hknpBody* value3;
   uint32_t * value4;
@@ -1013,7 +1011,7 @@ void bhkPhysicsSystem_ForEachBody_lambda_0feebe27(int64_t self)
   int value6;
   uint8_t buffer8 [8];
 
-  spSystemInstance_m_pntr2 = *(int64_t *)&((fields::bhkPhysicsSystem *)self)->spSystemInstance_m_pntr;
+  int64_t spSystemInstance_m_pntr2 = *(int64_t *)&((fields::bhkPhysicsSystem *)self)->spSystemInstance_m_pntr;
   int64_t value1_copy = spSystemInstance_m_pntr2;
   if ((spSystemInstance_m_pntr2) && (value6 = 0, 0 < *(int *)(spSystemInstance_m_pntr2 + 0x28))) {
     do {
@@ -1025,10 +1023,9 @@ void bhkPhysicsSystem_ForEachBody_lambda_0feebe27(int64_t self)
         accessWorld = bhkNPCollisionObject_AccessWorld((uint64_t)(pcolObj));
         hknpWorld_disableBodyFlags((uint64_t)(accessWorld), (uint64_t)(*value4), (uint64_t)(0x100), (uint64_t)(0));
       }
-      value6 = value6 + 1;
+      ++value6;
     } while (value6 < *(int *)(spSystemInstance_m_pntr2 + 0x28));
   }
-  return;
 }
 }   // namespace ns_bhkPhysicsSystem_ForEachBody_lambda_0feebe27
 
@@ -1802,7 +1799,6 @@ struct Result1
 
 class hkMemoryAllocator
 {
-
 public:
 	virtual void V0();
 	virtual void blockAlloc();
@@ -1816,7 +1812,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 unsigned __int64 hkaNpRagdollPenetrationDetector_BonePenetration_scalar_deleting_dtor(unsigned __int64 auiArg0, unsigned int auiArg1)
 {
 	hkaNpRagdollPenetrationDetector_BonePenetration_dtor();
-	if (((unsigned char)((unsigned int)auiArg1) & 1))
+	if ((unsigned char)((unsigned int)auiArg1) & 1)
 	{
 	if (auiArg0)
 	{
@@ -1949,13 +1945,11 @@ extern uint64_t BSTObjectArena_Reserve_bhkRagdollPenetrationUtil(void);
 
 int BSTObjectArena_Add_bhkRagdollPenetrationUtil(BSTObjectArena* self,uint64_t *arElem)
 {
-  uint64_t *value1;
-
-  value1 = (uint64_t *)BSTObjectArena_Reserve_bhkRagdollPenetrationUtil();
-  if (value1 != (uint64_t *)0x0) {
+  uint64_t *value1 = (uint64_t *)BSTObjectArena_Reserve_bhkRagdollPenetrationUtil();
+  if (value1 != nullptr) {
     *value1 = *arElem;
   }
-  return static_cast<int>(self->Size) + -1;
+  return static_cast<int>(self->Size) - 1;
 }
 }   // namespace ns_BSTObjectArena_Add_bhkRagdollPenetrationUtil
 
@@ -1964,13 +1958,11 @@ extern uint64_t BSTObjectArena_NiAVObject_BSTObjectArenaScrapAlloc_32_Reserve(vo
 
 int BSTObjectArena_NiAVObject_BSTObjectArenaScrapAlloc_32_Add_bhkRagdollPenetrationUtil(int64_t self,uint64_t *amValue)
 {
-  uint64_t *value1;
-
-  value1 = (uint64_t *)BSTObjectArena_NiAVObject_BSTObjectArenaScrapAlloc_32_Reserve();
-  if (value1 != (uint64_t *)0x0) {
+  uint64_t *value1 = (uint64_t *)BSTObjectArena_NiAVObject_BSTObjectArenaScrapAlloc_32_Reserve();
+  if (value1 != nullptr) {
     *value1 = *amValue;
   }
-  return *(int *)(self + 0x38) + -1;
+  return *(int *)(self + 0x38) - 1;
 }
 
 // @f4 0x141db8230  bscore/BSTObjectArena.h:185
@@ -1981,13 +1973,11 @@ extern uint64_t BSTObjectArena_bhkRagdollSystem_BSTObjectArenaScrapAlloc_32_Rese
 
 int BSTObjectArena_bhkRagdollSystem_BSTObjectArenaScrapAlloc_32_Add(BSTObjectArena_bhkRagdollSystem_ptr_BSTObjectArenaScrapAlloc_32* self,uint64_t *amValue)
 {
-  uint64_t *value1;
-
-  value1 = (uint64_t *)BSTObjectArena_bhkRagdollSystem_BSTObjectArenaScrapAlloc_32_Reserve();
-  if (value1 != (uint64_t *)0x0) {
+  uint64_t *value1 = (uint64_t *)BSTObjectArena_bhkRagdollSystem_BSTObjectArenaScrapAlloc_32_Reserve();
+  if (value1 != nullptr) {
     *value1 = *amValue;
   }
-  return static_cast<int>(self->Size) + -1;
+  return static_cast<int>(self->Size) - 1;
 }
 }   // namespace ns_BSTObjectArena_bhkRagdollSystem_BSTObjectArenaScrapAlloc_32_Add
 
@@ -2563,7 +2553,6 @@ void* BSTObjectArena_Reserve_bhkRagdollPenetrationUtil(BSTObjectArena* apArg1)
     void* result;
     Object5* sub;
     void* value6;
-    Object7* value8;
     if (apArg1->pCurr == 0 || !(apArg1->pCurrAddPos != (void*)&apArg1->pCurr->pNext))
     {
         Object4* value3;
@@ -2596,7 +2585,7 @@ void* BSTObjectArena_Reserve_bhkRagdollPenetrationUtil(BSTObjectArena* apArg1)
             apArg1->pCurrHeadPos = value3;
         }
     }
-    value8 = apArg1->pCurrAddPos;
+    Object7* value8 = apArg1->pCurrAddPos;
     ++apArg1->Size;
     apArg1->pCurrAddPos = (Object7*)&value8->m8;
     return value8;
@@ -2666,7 +2655,6 @@ void* BSTObjectArena_bhkRagdollSystem_BSTObjectArenaScrapAlloc_32_Reserve(BSTObj
     void* result;
     Object5* sub;
     void* value6;
-    Object7* value8;
     if (apArg1->pCurr == 0 || !(apArg1->pCurrAddPos != (void*)&apArg1->pCurr->pNext))
     {
         Object4* value3;
@@ -2699,7 +2687,7 @@ void* BSTObjectArena_bhkRagdollSystem_BSTObjectArenaScrapAlloc_32_Reserve(BSTObj
             apArg1->pCurrHeadPos = value3;
         }
     }
-    value8 = apArg1->pCurrAddPos;
+    Object7* value8 = apArg1->pCurrAddPos;
     ++apArg1->Size;
     apArg1->pCurrAddPos = (Object7*)&value8->m8;
     return value8;

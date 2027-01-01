@@ -267,7 +267,6 @@ void NiExtraData_RegisterStreamables();
 void BSConnectPoint_Children_RegisterStreamables(void)
 {
     NiExtraData_RegisterStreamables();
-    return;
 }
 }   // namespace ns_BSConnectPoint_Children_RegisterStreamables
 
@@ -485,7 +484,6 @@ void NiExtraData_IsEqual();
 void BSConnectPoint_Children_IsEqual(void)
 {
     NiExtraData_IsEqual();
-    return;
 }
 
 // @f4 0x141d66970  bshavok/BSConnectPoint.cpp:342
@@ -974,7 +972,6 @@ void NiExtraData_RegisterStreamables();
 void BSConnectPoint_Parents_RegisterStreamables(void)
 {
     NiExtraData_RegisterStreamables();
-    return;
 }
 }   // namespace ns_BSConnectPoint_Parents_RegisterStreamables
 
@@ -1054,7 +1051,6 @@ void NiExtraData_IsEqual();
 void BSConnectPoint_Parents_IsEqual(void)
 {
     NiExtraData_IsEqual();
-    return;
 }
 
 // @f4 0x141d67870  bshavok/BSConnectPoint.cpp:945
@@ -5598,7 +5594,7 @@ void BSTScatterTableKernel_ConstructEntry_BSFlattenedBoneRef(int64_t *apEntry,in
 {
   int64_t value1;
 
-  if (apEntry != (int64_t *)0x0) {
+  if (apEntry != nullptr) {
     *apEntry = *aKey;
     value1 = *aKey;
     if (value1 != 0) {
@@ -5614,7 +5610,6 @@ void BSTScatterTableKernel_ConstructEntry_BSFlattenedBoneRef(int64_t *apEntry,in
     *(int *)(apEntry + 2) = (int)aValue[1];
     apEntry[3] = apNext;
   }
-  return;
 }
 
 // @f4 0x141d6b590  bscore/bststatichashmap.h:59
@@ -5993,9 +5988,8 @@ bool BSTScatterTableKernel::QContainsKey(const BSTScatterTableEntry* apTable, ui
     BSTScatterTableEntry* found = 0;
     if (apTable != 0)
     {
-        BSTScatterTableEntry* entry;
         auto t1 = (uint8_t*)apTable;
-        entry = (BSTScatterTableEntry*)((t1) + ((uint64_t)(uiSize - 1) & (uint64_t)auiHashValue) * 32);
+        BSTScatterTableEntry* entry = (BSTScatterTableEntry*)((t1) + ((uint64_t)(uiSize - 1) & (uint64_t)auiHashValue) * 32);
         if (entry)
         {
             if (entry->pNext)

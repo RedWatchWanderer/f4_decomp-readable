@@ -346,9 +346,7 @@ void DirectX_OptimizeRGB_BC(HDRColorA *pX, HDRColorA *pY,
         Pt.g = (pPoints[iPoint].g - Mid.g) * Dir.g;
         Pt.b = (pPoints[iPoint].b - Mid.b) * Dir.b;
 
-        float f;
-
-        f = Pt.r + Pt.g + Pt.b;
+        float f = Pt.r + Pt.g + Pt.b;
         fDir[0] += f * f;
 
         f = Pt.r + Pt.g - Pt.b;
@@ -626,9 +624,7 @@ namespace DirectX
             Pt.g = (pPoints[iPoint].g - Mid.g) * Dir.g;
             Pt.b = (pPoints[iPoint].b - Mid.b) * Dir.b;
 
-            float f;
-
-            f = Pt.r + Pt.g + Pt.b;
+            float f = Pt.r + Pt.g + Pt.b;
             fDir[0] += f * f;
 
             f = Pt.r + Pt.g - Pt.b;
@@ -795,9 +791,7 @@ namespace DirectX
         Color.g = (pColor->g < 0.0f) ? 0.0f : (pColor->g > 1.0f) ? 1.0f : pColor->g;
         Color.b = (pColor->b < 0.0f) ? 0.0f : (pColor->b > 1.0f) ? 1.0f : pColor->b;
 
-        uint16_t w;
-
-        w = (uint16_t)((static_cast<int32_t>(Color.r * 31.0f + 0.5f) << 11) |
+        uint16_t w = (uint16_t)((static_cast<int32_t>(Color.r * 31.0f + 0.5f) << 11) |
                        (static_cast<int32_t>(Color.g * 63.0f + 0.5f) << 5) |
                        (static_cast<int32_t>(Color.b * 31.0f + 0.5f) << 0));
 
@@ -1099,7 +1093,6 @@ namespace DirectX
 
         pBC->bitmap = dw;
     }
-
 }
 }   // namespace ns_DirectX_EncodeBC1
 #pragma pop_macro("NDEBUG")

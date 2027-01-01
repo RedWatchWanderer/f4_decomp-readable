@@ -363,8 +363,6 @@ struct BSPortalGraphEntry
 // BSPortalGraphEntry::ClearVisibility  // src: PDB 1.10.155
 void BSPortalGraphEntry::ClearVisibility()
 {
-    int count;
-    BSMultiBoundRoom* room;
     BSTScatterTableEntry_void_ptr_BSCompoundFrustum_ptr** p_pNext;
     BSTScatterTableEntry_void_ptr_BSCompoundFrustum_ptr* pTable = nullptr;
     int uiSize;
@@ -395,12 +393,12 @@ void BSPortalGraphEntry::ClearVisibility()
         kVisibilityMap.uiSize = 0;
     }
 
-    count = kVisibilityMap.uiSize;
+    int count = kVisibilityMap.uiSize;
     kVisibilityMap.uiFree = count;
     kVisibilityMap.uiLastFree = count;
     BSReadWriteLock_UnlockWrite(VisMapLock);
 
-    room = spMultiBoundRoomRoot.m_pObject;
+    BSMultiBoundRoom* room = spMultiBoundRoomRoot.m_pObject;
     if (room != nullptr)
     {
         spMultiBoundRoomRoot.m_pObject = nullptr;
@@ -435,7 +433,6 @@ void BSPortalGraphEntry_SetPortalGraph(uint64_t self, uint64_t apPortalGraph)
         return;
     }
     reinterpret_cast<NiRefObject*>(value2)->DeleteThis();
-    return;
 }
 }   // namespace ns_BSPortalGraphEntry_SetPortalGraph
 
@@ -566,8 +563,7 @@ void BSReadWriteLock_UnlockRead(void*);
 unsigned __int64 BSPortalGraphEntry::GetVisibilityFromMap(unsigned __int64 apSpace)
 {
 	BSReadWriteLock_LockForRead(VisMapLock);
-	unsigned __int64 hv0;
-	hv0 = 0;
+	unsigned __int64 hv0 = 0;
 	Get(kVisibilityMap, apSpace, hv0);
 	BSReadWriteLock_UnlockRead(VisMapLock);
 	return hv0;
@@ -956,14 +952,14 @@ uint64_t BSPointerAllocator_Allocate(uint64_t);
 
 void BSPortalGraph_AddPortal(uint64_t self, uint64_t apPortal)
 {
-    if (!(apPortal == 0)) {
+    if (apPortal != 0) {
         const uint64_t callResult301 = BSPointerAllocator_Allocate((self + 0x38));
         *reinterpret_cast<uint64_t*>(callResult301 + 0x10) = apPortal;
         *reinterpret_cast<uint64_t*>(callResult301) = 0;
         const uint64_t value461 = *reinterpret_cast<const uint64_t*>(self + 0x30);
         *reinterpret_cast<uint64_t*>(callResult301 + 0x8) = value461;
         const uint64_t value541 = *reinterpret_cast<const uint64_t*>(self + 0x30);
-        if (!(value541 == 0)) {
+        if (value541 != 0) {
             *reinterpret_cast<uint64_t*>(value541) = callResult301;
         } else {
             *reinterpret_cast<uint64_t*>(self + 0x28) = callResult301;

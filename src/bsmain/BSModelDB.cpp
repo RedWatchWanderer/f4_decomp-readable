@@ -773,7 +773,7 @@ void BSModelDB_AddModel(const char* apNameText,layout::NiPointer_NiNode* arModel
     uint8_t NameID[16];
     struct { char f0 [264]; char *f1; } ctx;
 
-    if ((apNameText != (char *)0x0) && (*apNameText != '\0')) {
+    if ((apNameText != nullptr) && (*apNameText != '\0')) {
         ctx.f1 = ((char *)(BSResource::PrepareName(ctx.f0, 0x104, (char const *)(apNameText), (char const *)("meshes\\"))));
         BSResource_ID_ctor_char_BSResourceID(NameID,ctx.f1);
         niNode = BSResource_REntryCache_AcquireFresh_NiNode((uint8_t *)(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x180),NameID);
@@ -792,7 +792,6 @@ void BSModelDB_AddModel(const char* apNameText,layout::NiPointer_NiNode* arModel
         }
         BSResource::EntryDBBaseUtil::PostDemandEntryAction((BSResource::EntryBase *)(niNode));
     }
-    return;
 }
 }   // namespace ns_BSModelDB_AddModel
 

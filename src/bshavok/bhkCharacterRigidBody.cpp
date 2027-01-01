@@ -118,7 +118,6 @@ void hknpBSCharacterRigidBody_addWorldSubscriptions(uint64_t self)
     const uint64_t callResult3 = hknpWorld_getEventSignal_hknpBodyId(value7, hknpEventType::MANIFOLD_PROCESSED, value6);
     hkSignal2_subscribe_hknpBSCharacterRigidBody_hknpCharacterRigidBody(callResult3, self, reinterpret_cast<uintptr_t>(hknpCharacterRigidBody_vcall_32), reinterpret_cast<uintptr_t>("hknpBSCharacterRigidBody manifold processed"));
     *reinterpret_cast<uint8_t*>(self + 0xa8) = 1;
-    return;
 }
 }   // namespace ns_hknpBSCharacterRigidBody_addWorldSubscriptions
 
@@ -144,7 +143,6 @@ void hknpBSCharacterRigidBody_removeWorldSubscriptions(uint64_t self)
     const uint64_t callResult3 = hknpWorld_getEventSignal_hknpBodyId(value7, hknpEventType::MANIFOLD_PROCESSED, value6);
     hkSignal_unsubscribeAll(callResult3, self);
     *reinterpret_cast<uint8_t*>(self + 0xa8) = 0;
-    return;
 }
 
 // @f4 0x141e1e560  bshavok/bhkCharacterRigidBody.cpp:231

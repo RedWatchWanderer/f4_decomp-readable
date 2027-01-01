@@ -325,7 +325,6 @@ namespace Scaleform
             unsigned char unknown000[0x10];
             PrimitiveFillData Data;
         };
-
     }
 
     // src: PDB 1.10.155 (class template, member pTable, the table header)
@@ -368,7 +367,7 @@ namespace Scaleform
         ptrdiff_t homeIndex = index;
         ptrdiff_t priorIndex = -1;
 
-        while ((entry->GetCachedHash(pTable->SizeMask) != (size_t)homeIndex) || !(entry->Value == key))
+        while ((entry->GetCachedHash(pTable->SizeMask) != (size_t)homeIndex) || entry->Value != key)
         {
             priorIndex = index;
             index = entry->NextInChain;
@@ -1196,39 +1195,23 @@ struct FillRecord   // the members used here
 };
 
 FillRecord* Scaleform_Render_ComplexMesh_FillRecord_ctor_Render_Primitive(FillRecord* self,FillRecord* argument2)
-
 {
-
   int *destination1;
 
   if (argument2->pFill.pObject != 0) {
-
     destination1 = (int *)(reinterpret_cast<int64_t>(argument2->pFill.pObject) + 8);
-
-    *destination1 = *destination1 + 1;
-
+    ++*destination1;
   }
-
   self->pFill.pObject = argument2->pFill.pObject;
-
   self->pFormats[0] = argument2->pFormats[0];
-
   self->pFormats[1] = argument2->pFormats[1];
-
   self->IndexOffset = (int)reinterpret_cast<int64_t*>(argument2)[3];
-
   self->IndexCount = argument2->IndexCount;
-
   self->VertexByteOffset = argument2->VertexByteOffset;
-
   self->VertexCount = (int)reinterpret_cast<int64_t*>(argument2)[5];
-
   *(uint64_t *)(&self->FillMatrixIndex) = *(uint64_t *)(&argument2->FillMatrixIndex);
-
   self->MergeFlags = argument2->MergeFlags;
-
   return self;
-
 }
 }   // namespace ns_Scaleform_Render_ComplexMesh_FillRecord_ctor_Render_Primitive
 
@@ -1387,17 +1370,7 @@ struct PrimitiveHead
 
 __int64 Scaleform_Render_MeshBase_ctor(__int64 self, __int64 prenderer, __int64 provider, __int64 viewMatrix, float morphRatio, unsigned int layer, unsigned int meshGenFlags)
 {
-    __int64 zero;
-    unsigned int v0;
-    unsigned int v1;
-    unsigned int v2;
-    unsigned int v3;
-    unsigned int v4;
-    unsigned int v5;
-    unsigned int v6;
-    unsigned int v7;
-    float ratio;
-    zero = 0;
+    __int64 zero = 0;
     ((PrimitiveHead*)self)->vptr = Scaleform_RefCountImplCore_vftable;
     ((PrimitiveHead*)self)->refCount = 1;
     *(__int64*)((char*)(self) + 0x28) = zero;
@@ -1411,24 +1384,24 @@ __int64 Scaleform_Render_MeshBase_ctor(__int64 self, __int64 prenderer, __int64 
     if (provider != 0) {
         ((Scaleform::Render::MeshProvider *)provider)->AddRef();
     }
-    ratio = morphRatio;
-    v0 = *(unsigned int*)(viewMatrix);
+    float ratio = morphRatio;
+    unsigned int v0 = *(unsigned int*)(viewMatrix);
     *(__int64*)((char*)(self) + 0x58) = provider;
     *(unsigned int*)((char*)(self) + 0x70) = v0;
-    v1 = *(unsigned int*)((char*)(viewMatrix) + 4);
+    unsigned int v1 = *(unsigned int*)((char*)(viewMatrix) + 4);
     *(__int64*)((char*)(self) + 0x60) = zero;
     *(unsigned int*)((char*)(self) + 0x74) = v1;
-    v2 = *(unsigned int*)((char*)(viewMatrix) + 8);
+    unsigned int v2 = *(unsigned int*)((char*)(viewMatrix) + 8);
     *(unsigned int*)((char*)(self) + 0x78) = v2;
-    v3 = *(unsigned int*)((char*)(viewMatrix) + 12);
+    unsigned int v3 = *(unsigned int*)((char*)(viewMatrix) + 12);
     *(unsigned int*)((char*)(self) + 0x7c) = v3;
-    v4 = *(unsigned int*)((char*)(viewMatrix) + 16);
+    unsigned int v4 = *(unsigned int*)((char*)(viewMatrix) + 16);
     *(unsigned int*)((char*)(self) + 0x80) = v4;
-    v5 = *(unsigned int*)((char*)(viewMatrix) + 20);
+    unsigned int v5 = *(unsigned int*)((char*)(viewMatrix) + 20);
     *(unsigned int*)((char*)(self) + 0x84) = v5;
-    v6 = *(unsigned int*)((char*)(viewMatrix) + 24);
+    unsigned int v6 = *(unsigned int*)((char*)(viewMatrix) + 24);
     *(unsigned int*)((char*)(self) + 0x88) = v6;
-    v7 = *(unsigned int*)((char*)(viewMatrix) + 28);
+    unsigned int v7 = *(unsigned int*)((char*)(viewMatrix) + 28);
     *(unsigned int*)((char*)(self) + 0x8c) = v7;
     *(unsigned int*)((char*)(self) + 0x94) = layer;
     (&*(float*)((char*)(self) + 0x90))[0] = ratio;
@@ -1564,23 +1537,14 @@ __int64 Scaleform_Render_Primitive_ctor(__int64 self, __int64 phal, __int64 pfil
 
 // @f4 0x14232a8f0  Scaleform/render/Render_Primitive.h:508
 uint32_t * Scaleform_Render_PrimitiveFillData_ctor_PrimitiveFillType_VertexFormat(uint32_t *self,uint32_t type,uint64_t format)
-
 {
-
   *self = type;
-
   self[1] = 0;
-
   *(uint16_t *)(self + 2) = 0;
-
   *(uint64_t *)(self + 4) = 0;
-
   *(uint64_t *)(self + 6) = 0;
-
   *(uint64_t *)(self + 8) = format;
-
   return self;
-
 }
 
 // @f4 0x14232a910  Scaleform/render/Render_Primitive.h:516
@@ -2647,8 +2611,7 @@ unsigned char Scaleform_Render_GradientData_operator_eq(unsigned __int64, Type1_
 unsigned char Scaleform_Render_operator_eq_GradientImage(Scaleform_Render_GradientImage* img, Scaleform_Render_GradientKey* key)
 {
 	unsigned char r0 = Scaleform_Render_GradientData_operator_eq(img->pData, key->pData);
-	Type1_0* v2;
-	v2 = (Type1_0*)r0;
+	Type1_0* v2 = (Type1_0*)r0;
 	if ((unsigned char)r0)
 	{
 	Type1_0* v0 = key->pData;
@@ -3338,7 +3301,6 @@ struct MeshBase
 
 class MeshProvider
 {
-
 public:
 	virtual void V0();
 	virtual void AddRef();
@@ -3347,7 +3309,6 @@ public:
 
 class MemoryHeap
 {
-
 public:
 	virtual void V0();
 	virtual void V1();
@@ -3383,7 +3344,7 @@ MeshBase* Scaleform_Render_MeshBase_scalar_deleting_dtor(MeshBase* apThis, unsig
 	}
 	apThis->p10 = Scaleform_Render_MeshStagingNode_vftable;
 	Scaleform_RefCountImplCore_dtor(apThis);
-	if (((unsigned char)((unsigned int)auiArg1) & 1))
+	if ((unsigned char)((unsigned int)auiArg1) & 1)
 	{
 	Scaleform_Memory_pGlobalHeap->Free(apThis);
 	}
@@ -4719,7 +4680,6 @@ void Scaleform_Render_MaskPrimitive_EmitToHAL(uint64_t self, uint64_t arg2, layo
     }
     layout::Render_HAL* value2 = qp->pHAL;
     reinterpret_cast<DispatchInterface_14*>(value2)->PushMask_BeginSubmit((self + 0xfffffffffffffff0ULL));
-    return;
 }
 
 // @f4 0x14232ce90  Scaleform/render/Render_Primitive.cpp:1095
@@ -6175,12 +6135,11 @@ uint32_t StateWatcher::Scaleform_Render_BlendPrimitive_Prepare(void* unused, Eve
 
 // @f4 0x14232dd00  Scaleform/render/Render_Primitive.cpp:1024
 namespace ns_Scaleform_Render_FilterPrimitive_Prepare {
-
 uint32_t Scaleform_Render_FilterPrimitive_Prepare(uint64_t self, uint64_t arg2, uint64_t qp)
 {
     const uint64_t value181 = *reinterpret_cast<const uint64_t*>(qp);
     const uint64_t callResult311 = reinterpret_cast<Scaleform::Render::HAL*>(value181)->shouldRenderFilters(reinterpret_cast<const Scaleform::Render::FilterPrimitive*>(self - 0x10));
-    if (!(static_cast<uint8_t>(callResult311) == 0)) {
+    if (static_cast<uint8_t>(callResult311) != 0) {
         const uint64_t value411 = *reinterpret_cast<const uint64_t*>(qp);
         const uint64_t value441 = *reinterpret_cast<const uint64_t*>(self + 0x40);
         reinterpret_cast<Scaleform::Render::HAL*>(value411)->PrepareCacheable(reinterpret_cast<Scaleform::Render::CacheablePrimitive*>(self - 0x10), value441 == 0);
@@ -6552,7 +6511,6 @@ void Scaleform_ArrayBase_RemoveMultipleAt_Primitive(ArrayBase* self,int64_t inde
   Scaleform_ConstructorMov_DestructArray_Primitive((uint64_t)(reinterpret_cast<int64_t>(self->Data.Data) + index * 0x10), (uint64_t)(num));
   memmove((void *)(reinterpret_cast<int64_t>(self->Data.Data) + index * 0x10), (const void *)((index + num) * 0x10 + reinterpret_cast<int64_t>(self->Data.Data)), (size_t)(((static_cast<int64_t>(self->Data.Size) - index) - num) * 0x10));
   self->Data.Size -= num;
-  return;
 }
 }   // namespace ns_Scaleform_ArrayBase_RemoveMultipleAt_Primitive
 
@@ -7500,7 +7458,6 @@ void Scaleform_ArrayDataBase_ResizeNoConstruct_Primitive(Scaleform_ArrayDataBase
         return;
     }
     self->Size = newSize;
-    return;
 }
 }   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_Primitive
 
@@ -8521,35 +8478,19 @@ void Scaleform_Render_CacheablePrimitive_uncachePrimitive()
 
 // @f4 0x14232f740  Scaleform/render/Render_Primitive.cpp:701
 void Scaleform_Render_Primitive_updateMeshIndicies_Impl(layout::Render_Primitive* self)
-
 {
-
   uint64_t *value1;
-
-  uint32_t value2;
-
-  value2 = *(uint32_t *)(reinterpret_cast<int64_t>(self) + 0x48);
+  uint32_t value2 = *(uint32_t *)(reinterpret_cast<int64_t>(self) + 0x48);
 
   if (self->ModifyIndex < value2) {
-
     for (value1 = *(uint64_t **)(&self->Batches); value1 != (uint64_t *)(&self->Batches);
-
         value1 = (uint64_t *)*value1) {
-
-      value2 = value2 - *(int *)(value1 + 9);
-
+      value2 -= *(int *)(value1 + 9);
       *(uint32_t *)((int64_t)value1 + 0x4c) = value2;
-
       if (value2 < self->ModifyIndex) break;
-
     }
-
     self->ModifyIndex = *(uint32_t *)(reinterpret_cast<int64_t>(self) + 0x48);
-
   }
-
-  return;
-
 }
 
 // @f4 0x142b24920  Scaleform/kernel/SF_RefCount.h:402

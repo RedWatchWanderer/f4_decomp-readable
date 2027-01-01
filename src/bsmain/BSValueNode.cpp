@@ -226,7 +226,6 @@ void NiNode_LinkObject();
 void BSValueNode_LinkObject(void)
 {
     NiNode_LinkObject();
-    return;
 }
 
 // @f4 0x141cae1c0  bsmain/BSValueNode.cpp:138
@@ -764,7 +763,6 @@ void BSValueNode_CreateObject();
 void CreateNS_BSValueNode_Create(void)
 {
     BSValueNode_CreateObject();
-    return;
 }
 }   // namespace ns_CreateNS_BSValueNode_Create
 

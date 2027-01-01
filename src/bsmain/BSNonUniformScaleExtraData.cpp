@@ -71,7 +71,6 @@ void NiExtraData_LinkObject();
 void BSNonUniformScaleExtraData_LinkObject(void)
 {
     NiExtraData_LinkObject();
-    return;
 }
 
 // @f4 0x141cff630  bsmain/BSNonUniformScaleExtraData.cpp:77
@@ -80,7 +79,6 @@ void NiExtraData_RegisterStreamables();
 void BSNonUniformScaleExtraData_RegisterStreamables(void)
 {
     NiExtraData_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141cff640  bsmain/BSNonUniformScaleExtraData.cpp:84
@@ -186,7 +184,6 @@ void BSNonUniformScaleExtraData_CreateObject();
 void CreateNS_BSNonUniformScaleExtraData_Create(void)
 {
     BSNonUniformScaleExtraData_CreateObject();
-    return;
 }
 }   // namespace ns_CreateNS_BSNonUniformScaleExtraData_Create
 

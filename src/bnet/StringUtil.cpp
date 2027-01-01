@@ -32,7 +32,6 @@ extern void (*imp_stricmp)(void);
 void bnet_impl_StringUtil_AsciiCaseCompare(void)
 {
     imp_stricmp();
-    return;
 }
 
 // @f4 0x14259b6e0
@@ -41,7 +40,6 @@ extern void (*imp_strnicmp)(void);
 void bnet_impl_StringUtil_AsciiCaseCompare_uint64(void)
 {
     imp_strnicmp();
-    return;
 }
 
 // @f4 0x14259b6f0
@@ -82,7 +80,6 @@ void bnet_impl_implCompare_char();
 void bnet_impl_StringUtil_Compare_char(void)
 {
     bnet_impl_implCompare_char();
-    return;
 }
 
 // @f4 0x14259b790
@@ -175,7 +172,6 @@ extern void (*imp_wcschr)(void);
 void bnet_impl_StringUtil_FindChar_wchar_t(void)
 {
     imp_wcschr();
-    return;
 }
 
 // @f4 0x14259b880
@@ -193,7 +189,6 @@ extern void (*imp_wcschr)(void);
 void bnet_impl_StringUtil_FindChar_wchar_t_2(void)
 {
     imp_wcschr();
-    return;
 }
 
 // @f4 0x14259b8a0
@@ -202,7 +197,6 @@ extern void (*imp_strstr)(void);
 void bnet_impl_StringUtil_FindString(void)
 {
     imp_strstr();
-    return;
 }
 
 // @f4 0x14259b8b0
@@ -211,7 +205,6 @@ extern void (*imp_strstr)(void);
 void bnet_impl_StringUtil_FindString_2(void)
 {
     imp_strstr();
-    return;
 }
 
 // @f4 0x14259b8c0
@@ -233,9 +226,9 @@ bool IsUrlUnreservedCharacter(char c)
 // @f4 0x14259b920
 void bnet_impl_StringUtil_SafeCopy_char(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
 {
-    if (!(arg2 == 0)) {
-        if (!(arg3 == 0)) {
-            if (!(arg1 != 0)) {
+    if (arg2 != 0) {
+        if (arg3 != 0) {
+            if (arg1 == 0) {
                 *reinterpret_cast<uint8_t*>(arg2) = static_cast<uint8_t>(arg1);
                 return;
             }
@@ -244,7 +237,6 @@ void bnet_impl_StringUtil_SafeCopy_char(uint64_t arg1, uint64_t arg2, uint64_t a
         }
         return;
     }
-    return;
 }
 
 // @f4 0x14259b950

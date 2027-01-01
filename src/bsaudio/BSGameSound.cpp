@@ -240,23 +240,19 @@ __int64 FindFirstGreaterThanSorted_unsigned_int_BSTArrayHeapAllocator(__int64, _
 
 int BSGameSound_CalcEnvFastSeekSample(int value, int value2, int value3, int value4, __int64 obj, const char* apDebugID)
 {
-    unsigned int uiprevCue;
-    unsigned int value6;
-    unsigned int value7;
-    unsigned int result;
     __int64 bSTArrayHeapAllocator;
     __int64 value9;
-    uiprevCue = value3;
-    value6 = *(int*)(obj + 0x10);
-    value7 = value;
-    result = value4;
+    unsigned int uiprevCue = value3;
+    unsigned int value6 = *(int*)(obj + 0x10);
+    unsigned int value7 = value;
+    unsigned int result = value4;
     if (value6 != 0) {
         bSTArrayHeapAllocator = FindFirstGreaterThanSorted_unsigned_int_BSTArrayHeapAllocator(obj, (__int64)&value);
         if ((unsigned int)bSTArrayHeapAllocator == -1) {
-            value9 = value6 + -1;
+            value9 = value6 - 1;
         } else {
             if ((unsigned int)bSTArrayHeapAllocator == 0) goto done;
-            value9 = (unsigned int)bSTArrayHeapAllocator + -1;
+            value9 = (unsigned int)bSTArrayHeapAllocator - 1;
         }
         uiprevCue = *(int*)((char*)*(__int64*)obj + value9 * 4);
         done:
@@ -735,7 +731,6 @@ void BSGameSound_Pause(BSGameSound* self, uint64_t abFromCategory)
         return;
     }
     reinterpret_cast<DispatchInterface_1e*>(self)->PauseImpl();
-    return;
 }
 
 // @f4 0x141aef480  bsaudio/BSGameSound.cpp:141
@@ -776,11 +771,11 @@ public:
 
 void BSGameSound_UnPause(BSGameSound* self, uint64_t abFromCategory)
 {
-    if (!(static_cast<uint8_t>(abFromCategory) != 0)) {
+    if (static_cast<uint8_t>(abFromCategory) == 0) {
         self->uiStateFlags = (self->uiStateFlags & 0xfff7ffffu);
     }
     const uint32_t value231 = self->uiStateFlags;
-    if (!((static_cast<uint8_t>((value231 >> 9)) & 1) == 0)) {
+    if ((static_cast<uint8_t>((value231 >> 9)) & 1) != 0) {
         if (static_cast<uint8_t>(abFromCategory) == 0) {
             const uint64_t value501 = reinterpret_cast<uint64_t>(self->pCategory);
             if (value501 == 0) {
@@ -789,13 +784,13 @@ void BSGameSound_UnPause(BSGameSound* self, uint64_t abFromCategory)
             } else {
                 const uint64_t value591 = *reinterpret_cast<const uint64_t*>(value501);
                 const uint64_t callResult621 = reinterpret_cast<DispatchInterface_3e*>(value501)->CategoryPaused();
-                if (!(static_cast<uint8_t>(callResult621) != 0)) {
+                if (static_cast<uint8_t>(callResult621) == 0) {
                     const uint64_t value691 = *reinterpret_cast<const uint64_t*>(self);
                     reinterpret_cast<DispatchInterface_50*>(self)->PlayImpl();
                 }
             }
         } else {
-            if (!((static_cast<uint8_t>((value231 >> 0x13)) & 1) != 0)) {
+            if ((static_cast<uint8_t>((value231 >> 0x13)) & 1) == 0) {
                 const uint64_t value501 = reinterpret_cast<uint64_t>(self->pCategory);
                 if (value501 == 0) {
                     const uint64_t value691 = *reinterpret_cast<const uint64_t*>(self);
@@ -803,7 +798,7 @@ void BSGameSound_UnPause(BSGameSound* self, uint64_t abFromCategory)
                 } else {
                     const uint64_t value591 = *reinterpret_cast<const uint64_t*>(value501);
                     const uint64_t callResult621 = reinterpret_cast<DispatchInterface_3e*>(value501)->CategoryPaused();
-                    if (!(static_cast<uint8_t>(callResult621) != 0)) {
+                    if (static_cast<uint8_t>(callResult621) == 0) {
                         const uint64_t value691 = *reinterpret_cast<const uint64_t*>(self);
                         reinterpret_cast<DispatchInterface_50*>(self)->PlayImpl();
                     }
@@ -1638,7 +1633,6 @@ void BSISoundOutputModel_GetAttenuatesWithDistance(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
     ((BSISoundOutputModel*)((__int64)(self)))->DoGetAttenuatesWithDistance();
-    return;
 }
 }   // namespace ns_BSISoundOutputModel_GetAttenuatesWithDistance
 
@@ -1666,7 +1660,6 @@ void BSISoundOutputModel_GetEffectChain(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
     ((BSISoundOutputModel*)((__int64)(self)))->DoGetEffectChain();
-    return;
 }
 }   // namespace ns_BSISoundOutputModel_GetEffectChain
 
@@ -1718,7 +1711,6 @@ void BSISoundOutputModel_GetStaticAttenuation(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
     ((BSISoundOutputModel*)((__int64)(self)))->DoGetStaticAttenuation();
-    return;
 }
 }   // namespace ns_BSISoundOutputModel_GetStaticAttenuation
 
@@ -1734,7 +1726,6 @@ void BSISoundOutputModel_GetUsesHRTF(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
     ((BSISoundOutputModel*)((__int64)(self)))->DoGetUsesHRTF();
-    return;
 }
 }   // namespace ns_BSISoundOutputModel_GetUsesHRTF
 

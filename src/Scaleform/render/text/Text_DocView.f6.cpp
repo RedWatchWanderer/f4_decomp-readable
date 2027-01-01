@@ -12,7 +12,6 @@ namespace ns_Scaleform_Render_Text_DocView_Format {
 // src: PC_PDB_2019 0x1422861a0
 
 namespace Scaleform {
-
 typedef unsigned __int64 UPInt;
 typedef __int64          SPInt;
 typedef unsigned int     UInt32;
@@ -172,7 +171,6 @@ public:
 };
 
 namespace Render {
-
 namespace Text {
 template <typename T> inline T PixelsToFixp(T x) { return T((x) * T(20.)); }
 }
@@ -232,7 +230,6 @@ public:
 };
 
 namespace Text {
-
 class TextFormat;
 class CompositionStringBase;
 
@@ -911,7 +908,7 @@ void DocView::Format()
                     }
                     continue;
                 }
-                else if ((ppara->GetId() == curLine.GetParagraphId() && ppara->GetModCounter() != curLine.GetParagraphModId()))
+                else if (ppara->GetId() == curLine.GetParagraphId() && ppara->GetModCounter() != curLine.GetParagraphModId())
                 {
                     unsigned l = 0;
                     for(LineBuffer::Iterator it = linesIt; !it.IsFinished(); ++l, ++it)
@@ -1228,7 +1225,6 @@ inline unsigned DocView::GetMaxHScroll()
     }
     return GetMaxHScrollValue();
 }
-
 }}} // Scaleform::Render::Text
 }   // namespace ns_Scaleform_Render_Text_DocView_Format
 #pragma pop_macro("GFX_EDIT_HSCROLL_DELTA")

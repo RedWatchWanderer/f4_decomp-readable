@@ -130,7 +130,6 @@ void NiExtraData_LinkObject();
 void BSBoneLODExtraData_LinkObject(void)
 {
     NiExtraData_LinkObject();
-    return;
 }
 
 // @f4 0x141cf8e50  bsmain/BSBoneLODExtraData.cpp:119
@@ -224,7 +223,6 @@ void NiExtraData_IsEqual();
 void BSBoneLODExtraData_IsEqual(void)
 {
     NiExtraData_IsEqual();
-    return;
 }
 
 // @f4 0x141cf9070  bsmain/BSBoneLODExtraData.cpp:31
@@ -311,7 +309,6 @@ void BSBoneLODExtraData_CreateObject();
 void CreateNS_BSBoneLODExtraData_Create(void)
 {
     BSBoneLODExtraData_CreateObject();
-    return;
 }
 
 // @f4 0x141cf9240  bscore/BSTArray.inl:1352

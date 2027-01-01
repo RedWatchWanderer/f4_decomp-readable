@@ -709,14 +709,13 @@ struct bhkMemorySystem {
 
 void bhkMemorySystem::threadInit(hkMemoryRouter& arRouter, void* unused, hkFlags_hkMemorySystem_FlagBits_int aFlags)
 {
-    uint32_t flags;
     void* puser = arRouter.m_userData;
     void* pthreadAlloc = f10;
     if (puser) {
         hkThreadMemory_setMemory(puser, pthreadAlloc, 8);
         pthreadAlloc = puser;
     }
-    flags = aFlags.m_storage;
+    uint32_t flags = aFlags.m_storage;
     if (flags & 1) {
         arRouter.m_heap = pthreadAlloc;
         arRouter.m_debug = pthreadAlloc;

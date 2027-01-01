@@ -541,7 +541,6 @@ void LoadStringHelper_BSFixedString();
 void SaveLoadBinaryHelpers_LoadFixedString(void)
 {
     LoadStringHelper_BSFixedString();
-    return;
 }
 
 // @f4 0x1416ebdf0  bsanimation/AnimationSpeedInformation.cpp:448
@@ -550,7 +549,6 @@ void LoadStringHelper_BSStaticStringT_260();
 void SaveLoadBinaryHelpers_LoadStringA(void)
 {
     LoadStringHelper_BSStaticStringT_260();
-    return;
 }
 
 // @f4 0x1416ec560  bscore/BSScrapArray.inl:84

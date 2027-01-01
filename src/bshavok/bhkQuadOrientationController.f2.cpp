@@ -267,7 +267,7 @@ float bhkQuadOrientationController::ComputeTiltUsingSupport(bhkCharacterControll
         float fSpeed = arCharCon.fSpeedPct;
         float fClamped = fSpeed > 1.0f ? 1.0f : fSpeed;
         float fBlend = fClamped < 0.25f ? 0.25f : fClamped;
-        fResult = fResult + fdeltaAngleC * afTiltMult * fBlend;
+        fResult += fdeltaAngleC * afTiltMult * fBlend;
     }
     return fResult;
 }

@@ -93,7 +93,7 @@ void* BSAnimationGraphEventUtils_QStateEnterPayload()
 {
     if ((S2_BShkbAnimationGraph & 1) == 0)
     {
-        S2_BShkbAnimationGraph = S2_BShkbAnimationGraph | 1;
+        S2_BShkbAnimationGraph |= 1;
         BSFixedString_ctor_char(StateEnterPayloadNameSC, "Enter");
         atexit_atonexit(atexit_BSAnimationGraphEventUtils_QStateEnterPayload_StateEnterPayloadNameSC);
     }
@@ -354,7 +354,7 @@ void* BShkbAnimationGraph_dtor(BShkbAnimationGraph* apArg1)
             const uint32_t& q = value26->m22a00 + 0x1f;
             uint64_t slot = q % 32;
             uint64_t offset = slot * 3;
-            offset = offset + 0x44e0;
+            offset += 0x44e0;
             BSResource_EntryQueue_Push_BSAnimationDBData((uint8_t*)value26 + offset * 8, handle);
         }
     }
@@ -1037,7 +1037,7 @@ uint64_t BShkbAnimationGraph_SyncNonTransControllers(uint64_t, uint64_t);
 
 void BShkbAnimationGraph_PostGenerate(uint64_t self, uint64_t apResults)
 {
-    if (!(apResults == 0)) {
+    if (apResults != 0) {
         const uint64_t value141 = *reinterpret_cast<const uint64_t*>(self + 0x390);
         const uint64_t value211 = *reinterpret_cast<const uint64_t*>(value141);
         *reinterpret_cast<uint32_t*>(value211 + 0x38) = 0x3f800000;
@@ -1199,7 +1199,7 @@ void BShkbAnimationGraph_RescanNonTransTargets(int64_t self)
         HkAddReference((void *)l3);
     }
     int64_t *pskel = *(int64_t **)(characterInstance_m_setup_m_pntr + 0x20);
-    if (pskel != (int64_t *)0x0) {
+    if (pskel != nullptr) {
         uint64_t u5 = *(uint64_t *)&((fields::BShkbAnimationGraph *)self)->spSkeletonRoot_m_pObject;
         HkAddReference(pskel);
         int64_t *h8 = pskel;
@@ -1207,7 +1207,7 @@ void BShkbAnimationGraph_RescanNonTransTargets(int64_t self)
         NonTransControllerTargetFinder_ctor((int64_t *)tfinder, (int64_t *)&h8, u5);
         BSTArray_ForEach_BShkNonTransformController((int64_t *)(self + 0x2b8), (int64_t *)tfinder);
         *(uint8_t *)&((fields::BShkbAnimationGraph *)self)->bDirtyNonTransTargets = 0;
-        if (tfinder[0] != (int64_t *)0x0) {
+        if (tfinder[0] != nullptr) {
             HkReferencedObject* o = (HkReferencedObject*)tfinder[0];
             if (((o->m8 >> 16) & 0xffff) != 0)
             {
@@ -2368,7 +2368,7 @@ void BShkbAnimationGraph::PublishChannelsImpl(ChannelArena& arChannelsA)
     while (arChannelsA.Size != 0) {
         BSFixedString_dtor(arChannelsA.pCurrHeadPos);
         ArenaPage* page = arChannelsA.pHead;
-        arChannelsA.pCurrHeadPos = arChannelsA.pCurrHeadPos + 8;
+        arChannelsA.pCurrHeadPos += 8;
         if (arChannelsA.pCurrHeadPos >= reinterpret_cast<char*>(&arChannelsA.pHead->pNext)) {
             ArenaPage* next = page->pNext;
             if (page == arChannelsA.pCurr) {
@@ -2726,7 +2726,6 @@ void BShkbAnimationGraph_SetWordVariableImplHelper_bool();
 void BShkbAnimationGraph_SetVariableImpl_bool(void)
 {
     BShkbAnimationGraph_SetWordVariableImplHelper_bool();
-    return;
 }
 }   // namespace ns_BShkbAnimationGraph_SetVariableImpl_bool
 
@@ -2737,7 +2736,6 @@ void BShkbAnimationGraph_SetWordVariableImplHelper_float();
 void BShkbAnimationGraph_SetVariableImpl_float(void)
 {
     BShkbAnimationGraph_SetWordVariableImplHelper_float();
-    return;
 }
 }   // namespace ns_BShkbAnimationGraph_SetVariableImpl_float
 
@@ -2748,7 +2746,6 @@ void BShkbAnimationGraph_SetWordVariableImplHelper_int();
 void BShkbAnimationGraph_SetVariableImpl_int(void)
 {
     BShkbAnimationGraph_SetWordVariableImplHelper_int();
-    return;
 }
 }   // namespace ns_BShkbAnimationGraph_SetVariableImpl_int
 
@@ -2811,7 +2808,6 @@ void BShkbAnimationGraph_GetWordVariableImplHelper_bool();
 void BShkbAnimationGraph_GetVariableImpl_bool(void)
 {
     BShkbAnimationGraph_GetWordVariableImplHelper_bool();
-    return;
 }
 }   // namespace ns_BShkbAnimationGraph_GetVariableImpl_bool
 
@@ -2822,7 +2818,6 @@ void BShkbAnimationGraph_GetWordVariableImplHelper_float();
 void BShkbAnimationGraph_GetVariableImpl_float(void)
 {
     BShkbAnimationGraph_GetWordVariableImplHelper_float();
-    return;
 }
 }   // namespace ns_BShkbAnimationGraph_GetVariableImpl_float
 
@@ -2833,7 +2828,6 @@ void BShkbAnimationGraph_GetWordVariableImplHelper_int();
 void BShkbAnimationGraph_GetVariableImpl_int(void)
 {
     BShkbAnimationGraph_GetWordVariableImplHelper_int();
-    return;
 }
 }   // namespace ns_BShkbAnimationGraph_GetVariableImpl_int
 
@@ -2902,7 +2896,6 @@ void BShkbAnimationGraph_GetQuadVariableImplHelper_hkQuaternionf();
 void BShkbAnimationGraph_GetVariableImpl_hkQuaternionf(void)
 {
     BShkbAnimationGraph_GetQuadVariableImplHelper_hkQuaternionf();
-    return;
 }
 }   // namespace ns_BShkbAnimationGraph_GetVariableImpl_hkQuaternionf
 

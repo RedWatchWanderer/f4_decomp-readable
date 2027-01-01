@@ -532,10 +532,8 @@ unsigned char BSPathBuilder_BuildDetailedPath(void*, int);
 
 int BSPathBuilder::UpdatePathMoveToHigh(unsigned int aiCurrentVirtualNodeIndex)
 {
-    int inewLastLoadedNodeIndex;
-    int inewFirstLoadedNodeIndex;
-    inewFirstLoadedNodeIndex = -1;
-    inewLastLoadedNodeIndex = -1;
+    int inewFirstLoadedNodeIndex = -1;
+    int inewLastLoadedNodeIndex = -1;
     if ((BSPathBuilder_FindLoadedNodeIndices(this, aiCurrentVirtualNodeIndex, &inewFirstLoadedNodeIndex, &inewLastLoadedNodeIndex)) == 0)
     {
         return BSPathing_UPDATE_DETAILED_PATH_RESULT::NO_CHANGE;
@@ -558,7 +556,7 @@ int BSPathBuilder::UpdatePathMoveToHigh(unsigned int aiCurrentVirtualNodeIndex)
             }
             BSPathingLocation_ClearTriangleData((uint8_t*)value4 + (((unsigned __int64)(unsigned int)cur2) * 0x38));
             value = spSolution;
-            cur2 = cur2 + 1;
+            ++cur2;
         } while ((unsigned int)cur2 < value->VirtualPathingNodes_iSize);
     }
     int value10 = inewFirstLoadedNodeIndex;
@@ -580,7 +578,7 @@ int BSPathBuilder::UpdatePathMoveToHigh(unsigned int aiCurrentVirtualNodeIndex)
                 value9 = spSolution->VirtualPathingNodes_ExtendedBuffer_Core_Buffer;
             }
             BSVirtualPathingNode_UpdateNode((uint8_t*)value9 + (((unsigned __int64)(unsigned int)i) * 0x38));
-            i = i + 1;
+            ++i;
         } while ((i) <= value7);
         value10 = i;
         value11 = value7;
@@ -1153,10 +1151,8 @@ bool BSPathBuilder::TryBuildStraightPath(BSPathingLocation& aStartLocation, BSPa
 {
     CheckLineOfSightTriangleFlagFiltersAdapter triangleFlagsAdapter;
     BSNavmeshFlagFilters flagFilters;
-    BSTSmallArrayHeapAllocatorCore* pCore;
-    bool result;
 
-    pCore = &flagFilters.FlagCostsA.ExtendedBuffer.Core;
+    BSTSmallArrayHeapAllocatorCore* pCore = &flagFilters.FlagCostsA.ExtendedBuffer.Core;
     pCore->uiAllocSize = 0;
     pCore->uiUsingInternalBuffer = 1;
     BSTArrayBase_ctor(&flagFilters.FlagCostsA);
@@ -1165,7 +1161,7 @@ bool BSPathBuilder::TryBuildStraightPath(BSPathingLocation& aStartLocation, BSPa
     CreateFilters(&this->spRequest, &flagFilters);
     triangleFlagsAdapter.__vftable = (CheckLineOfSightFilter_vtbl*)CheckLineOfSightTriangleFlagFiltersAdapter_vftable;
     triangleFlagsAdapter.rFlagFilters = &flagFilters;
-    result = BSPathing_BuildStraightPath(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, &aStartLocation, &aGoalLocation, this->spRequest.pPtr,
+    bool result = BSPathing_BuildStraightPath(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, &aStartLocation, &aGoalLocation, this->spRequest.pPtr,
                            &triangleFlagsAdapter, this->spSolution.pPtr);
     triangleFlagsAdapter.__vftable = (CheckLineOfSightFilter_vtbl*)BSPathing_CheckLineOfSightFilter_vftable;
     if (pCore->uiUsingInternalBuffer != 0 || pCore->Buffer.pExternal != nullptr)
@@ -1671,7 +1667,6 @@ void SetAllowedNavmeshArray(short aiPass,int64_t arOutAllowedMeshesA,uint64_t ar
     UseAllLoadedNavmeshes((uint64_t)(arOutAllowedMeshesA), (uint64_t)(aspLoadedNavmeshes));
     return;
   }
-  return;
 }
 }   // namespace ns_SetAllowedNavmeshArray
 
@@ -1837,22 +1832,20 @@ extern void BSPathingNode_ctor_BSPathingLocation_NiPoint3(uint64_t, uint64_t, ui
 
 void BSTArray_ConstructItems_BSPathingNode_BSScrapArrayAllocator_BSPathingLocation(layout::BSTArray_BSPathingNode_BSScrapArrayAllocator* self,uint64_t aiStartIndex,uint32_t aiCount,uint64_t aP0)
 {
-  int64_t value1;
   uint64_t value2;
 
-  value1 = reinterpret_cast<int64_t>(self->pBuffer) + (aiStartIndex & 0xffffffff) * 0x48;
+  int64_t value1 = reinterpret_cast<int64_t>(self->pBuffer) + (aiStartIndex & 0xffffffff) * 0x48;
   if (aiCount != 0) {
     value2 = (uint64_t)aiCount;
     do {
       if (value1 != 0) {
         BSPathingNode_ctor_BSPathingLocation_NiPoint3((uint64_t)(value1), (uint64_t)(aP0), (uint64_t)(NiPoint3_ZERO));
       }
-      value1 = value1 + 0x48;
-      value2 = value2 - 1;
+      value1 += 0x48;
+      --value2;
     } while (value2 != 0);
   }
   BSPathingLocation_dtor((uint64_t)(aP0));
-  return;
 }
 }   // namespace ns_BSTArray_ConstructItems_BSPathingNode_BSScrapArrayAllocator_BSPathingLocation
 

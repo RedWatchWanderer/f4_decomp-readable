@@ -252,9 +252,8 @@ void BSInputEnableManager_AllocateNewLayerImpl(void*, void*, void*);
 void BSInputEnableManager_AllocateNewLayer(BSInputEnableManager* apArg1, void* arpNewLayer, void* asDebugName)
 {
     StackObj20 tmp;
-    void* tmp2;
     int value = etMemContextS;
-    tmp2 = &asDebugName;
+    void* tmp2 = &asDebugName;
     (&tmp.m0)[0] = BSInputEnableManager_DebugNameFunctor_lambda_51898d9d_vftable;
     (&tmp.m8)[0] = &tmp2;
     etMemContextS = 0x56;
@@ -1307,12 +1306,12 @@ uint8_t BSInputEnableManager_EnableLayer_Load(uint64_t self, uint64_t akLoadBuff
 {
     uint32_t outputValue1;
     const uint64_t callResult1 = reinterpret_cast<DispatchInterface_20*>(akLoadBuffer)->Read(4, reinterpret_cast<uintptr_t>(&outputValue1));
-    if (!(static_cast<uint32_t>(callResult1) != 0)) {
+    if (static_cast<uint32_t>(callResult1) == 0) {
         const uint32_t value3 = outputValue1;
         *reinterpret_cast<uint32_t*>(self) = value3;
         const uint64_t value5 = *reinterpret_cast<const uint64_t*>(akLoadBuffer);
         const uint64_t callResult2 = reinterpret_cast<DispatchInterface_3d*>(akLoadBuffer)->Read(4, reinterpret_cast<uintptr_t>(&outputValue1));
-        if (!(static_cast<uint32_t>(callResult2) != 0)) {
+        if (static_cast<uint32_t>(callResult2) == 0) {
             const uint32_t value7 = outputValue1;
             *reinterpret_cast<uint32_t*>(self + 0x4) = value7;
             return 1;

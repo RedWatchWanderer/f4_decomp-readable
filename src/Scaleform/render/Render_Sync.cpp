@@ -577,7 +577,6 @@ void Scaleform_ListAllocBase_Alloc_Fence()
     *reinterpret_cast<uint64_t*>(callResult1) = 0;
     callResult1->HasData = 0;
     callResult1->RefCount = 1;
-    return;
 }
 
 // @f4 0x142326ae0  Scaleform/kernel/sf_listalloc.h:122
@@ -1398,7 +1397,6 @@ void Scaleform_ArrayDataBase_ResizeNoConstruct_Fence(ArrayDataBase* self, uint64
         return;
     }
     self->Size = newSize;
-    return;
 }
 }   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_Fence
 
@@ -1574,7 +1572,6 @@ extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void* Scaleform_ListAllocBase_allocate_FenceFrame(Scaleform_ListAllocBase* apArg1)
 {
-    int tmp;
     if (apArg1->FirstEmptySlot != 0)
     {
         void* value = apArg1->FirstEmptySlot;
@@ -1584,11 +1581,11 @@ void* Scaleform_ListAllocBase_allocate_FenceFrame(Scaleform_ListAllocBase* apArg
     if (apArg1->NumElementsInPage < 0x7f)
     {
         void* value2 = (uint8_t*)apArg1->LastPage + (((unsigned __int64)(unsigned int)apArg1->NumElementsInPage) << 6);
-        apArg1->NumElementsInPage = apArg1->NumElementsInPage + 1;
+        ++apArg1->NumElementsInPage;
         return value2;
     }
     void* value4 = apArg1->pHeapOrPtr;
-    tmp = 2;
+    int tmp = 2;
     Object4* result = (Object4*)(Scaleform_Memory_pGlobalHeap->AllocAutoHeap(value4, 0x1fc8, &tmp));
     result->m1fc0 = 0;
     if (apArg1->LastPage != 0)

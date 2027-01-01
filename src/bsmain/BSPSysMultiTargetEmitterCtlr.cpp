@@ -125,7 +125,6 @@ void NiPSysEmitterCtlr_LinkObject();
 void BSPSysMultiTargetEmitterCtlr_LinkObject(void)
 {
     NiPSysEmitterCtlr_LinkObject();
-    return;
 }
 
 // @f4 0x141ce52b0  bsmain/BSPSysMultiTargetEmitterCtlr.cpp:361
@@ -420,7 +419,6 @@ void BSPSysMultiTargetEmitterCtlr_CreateObject();
 void CreateNS_BSPSysMultiTargetEmitterCtlr_Create(void)
 {
     BSPSysMultiTargetEmitterCtlr_CreateObject();
-    return;
 }
 
 // @f4 0x141ce5b00

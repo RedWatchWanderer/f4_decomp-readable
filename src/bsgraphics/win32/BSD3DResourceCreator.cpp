@@ -747,14 +747,13 @@ void BSTLocklessQueue_PtrMultiProdCons_Add_Request(void*, BSD3DResourceCreator_R
 BSD3DResourceCreator_Request* BSTLocklessQueue_PtrMultiProdCons_Next_Request(void*) throw();
 void BSD3DResourceCreator::AddDeferredTextureCopy(Texture* apTexture, unsigned int aDegradeLevel, D3D11_SUBRESOURCE_DATA* apSubResourceData)
 {
-    BSD3DResourceCreator_Request* result2;
     auto t2 = RequestAvailable;
-    WaitForSingleObject((((t2))), 0xffffffffu);
+    WaitForSingleObject((t2), 0xffffffffu);
     auto t4 = (int8_t*)this;
-    result2 = BSTLocklessQueue_PtrMultiProdCons_Next_Request((t4) + 0x48300);
+    BSD3DResourceCreator_Request* result2 = BSTLocklessQueue_PtrMultiProdCons_Next_Request((t4) + 0x48300);
     (&result2->RequestId)[0] = 4;
     auto t1 = DeferredTextureCopyCache_pAlloc;
-    Object3* __restrict pDeferredTextureCopyInfo = BSSmallBlockAllocatorUtil_TLockingUserPool_Allocate_40_BSGraphics(((t1)));
+    Object3* __restrict pDeferredTextureCopyInfo = BSSmallBlockAllocatorUtil_TLockingUserPool_Allocate_40_BSGraphics((t1));
     BSGraphics_Renderer_IncRef_Texture(BSGraphics_gRenderer, apTexture);
     pDeferredTextureCopyInfo->m0 = apTexture;
     pDeferredTextureCopyInfo->m20 = (uint32_t)aDegradeLevel;
@@ -762,10 +761,8 @@ void BSD3DResourceCreator::AddDeferredTextureCopy(Texture* apTexture, unsigned i
     pDeferredTextureCopyInfo->m8 = 0;
     pDeferredTextureCopyInfo->m10 = 0;
     (&result2->m18)[0] = pDeferredTextureCopyInfo;
-    int64_t exchangeResult;
-    exchangeResult = _InterlockedExchangeAdd64(&CurrentEventFlagIndex, (int)1);
-    void** eventArray;
-    eventArray = pEventFlagsA;
+    int64_t exchangeResult = _InterlockedExchangeAdd64(&CurrentEventFlagIndex, (int)1);
+    void** eventArray = pEventFlagsA;
     void** eventSlot = &eventArray[0xfff & (1 + exchangeResult)];
     ResetEvent(*eventSlot);
     (&apTexture->pRequestEventToWait)[0] = eventSlot;
@@ -774,7 +771,7 @@ void BSD3DResourceCreator::AddDeferredTextureCopy(Texture* apTexture, unsigned i
     auto t5 = (uint8_t*)this;
     BSTLocklessQueue_PtrMultiProdCons_Add_Request((t5) + 0x38100, result2);
     auto t3 = RequestAdded;
-    SetEvent((((t3))));
+    SetEvent((t3));
 }
 }   // namespace ns_BSD3DResourceCreator_AddDeferredTextureCopy
 
@@ -6004,7 +6001,6 @@ void BSSmallBlockAllocatorUtil_UserPoolBase_dtor();
 void StoreBlockAlloc_dtor(void)
 {
     BSSmallBlockAllocatorUtil_UserPoolBase_dtor();
-    return;
 }
 }   // namespace ns_StoreBlockAlloc_dtor
 
@@ -7657,7 +7653,6 @@ void BSTIntrusiveRBTree_Iterate_FreeAccess();
 void BSTIntrusiveRBTree_GetSuccessor_FreeAccess(void)
 {
     BSTIntrusiveRBTree_Iterate_FreeAccess();
-    return;
 }
 
 // @f4 0x141d4e9b0  bsgraphics/bsgraphicsresourcecache.h:59
@@ -8128,16 +8123,13 @@ extern "C" bool BSTIntrusiveRBTree_ResolveInsertUpwards_StoreBlock_uint_AddrAcce
 
 void BSTIntrusiveRBTree_StoreBlock_unsigned_int_A0xae24bf95_AddrAccess_Insert(__int64 arpTreeRoot, __int64 apInsertNode, __int64 arpCurrent)
 {
-    __int64 pcurrent;
     __int64 pparent;
-    unsigned int k;
     unsigned int kn;
-    unsigned char bFound;
     unsigned char cRed;
     __int64 pcurrentLocal;
     __int64 pInsertLocal;
 
-    pcurrent = *(__int64*)arpTreeRoot;
+    __int64 pcurrent = *(__int64*)arpTreeRoot;
     if (pcurrent == 0)
     {
         *(__int64*)apInsertNode = 0;
@@ -8149,8 +8141,8 @@ void BSTIntrusiveRBTree_StoreBlock_unsigned_int_A0xae24bf95_AddrAccess_Insert(__
         return;
     }
 
-    k = *(unsigned int*)(apInsertNode + 0x50);
-    bFound = 0;
+    unsigned int k = *(unsigned int*)(apInsertNode + 0x50);
+    unsigned char bFound = 0;
 
     while (1)
     {

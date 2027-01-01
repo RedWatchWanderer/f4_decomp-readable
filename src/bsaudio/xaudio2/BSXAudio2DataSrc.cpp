@@ -750,7 +750,7 @@ unsigned int BSXAudio2DataSrc::GetSampleIndexForDataOffset(unsigned int auiDataO
         unsigned int block = auiDataOffset / (unsigned int)XA2Format.nBlockAlign;
         if (block != 0)
             result = pDPDSArray[block - 1];
-        result = result / bytesPerBlock;
+        result /= bytesPerBlock;
         break;
     }
     }
@@ -1336,7 +1336,7 @@ extern "C" uint32_t BSXAudio2StreamState_GetActivePacketCount(BSXAudio2StreamSta
         do {
             Elem* elem = *reinterpret_cast<Elem**>(begin);
             uint32_t v = elem->flags;
-            v = v >> 1;
+            v >>= 1;
             if (static_cast<uint8_t>(v) & 1) {
                 ++uiactivePackets;
             }

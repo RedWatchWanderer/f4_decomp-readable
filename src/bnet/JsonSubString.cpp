@@ -1569,11 +1569,6 @@ int bnet_impl_StringUtil_Compare_char_uint64(__int64, __int64, __int64, __int64)
 
 unsigned char bnet_JsonSubString_operator_eq_char(__int64 a0, __int64 a1)
 {
-    __int64 selfPtr;
-    __int64 textPtr;
-    __int64 textCopy;
-    __int64 value;
-    __int64 fieldValue;
     __int64 firstPtr;
     __int64 firstValue;
     __int64 secondValue;
@@ -1583,12 +1578,11 @@ unsigned char bnet_JsonSubString_operator_eq_char(__int64 a0, __int64 a1)
     __int64 firstField;
     __int64 chosenValue;
     unsigned char returnTrue;
-    unsigned char returnFalse;
-    selfPtr = (__int64)((__int64)(a0));
-    textPtr = (__int64)((__int64)(a1));
-    textCopy = (__int64)((__int64)(a1));
-    value = (__int64)bnet_impl_StringUtil_CodePointLength_char((__int64)(textPtr));
-    fieldValue = (__int64)(*(__int64*)((char*)(selfPtr) + 8));
+    __int64 selfPtr = (__int64)((__int64)(a0));
+    __int64 textPtr = (__int64)((__int64)(a1));
+    __int64 textCopy = (__int64)((__int64)(a1));
+    __int64 value = (__int64)bnet_impl_StringUtil_CodePointLength_char((__int64)(textPtr));
+    __int64 fieldValue = (__int64)(*(__int64*)((char*)(selfPtr) + 8));
     if (fieldValue == value) {
         firstPtr = (__int64)((__int64)&firstValue);
         firstValue = (__int64)(value);
@@ -1604,7 +1598,7 @@ unsigned char bnet_JsonSubString_operator_eq_char(__int64 a0, __int64 a1)
             return (unsigned char)(returnTrue);
         }
     }
-    returnFalse = (unsigned char)((unsigned char)0);
+    unsigned char returnFalse = (unsigned char)((unsigned char)0);
     return (unsigned char)(returnFalse);
 }
 

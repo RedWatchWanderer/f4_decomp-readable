@@ -402,7 +402,7 @@ void bhkCharacterPointCollector::ClearCollisionData()
                     }
                 }
                 cur = (Object4*)((uint8_t*)cur + 0x80);
-                cur2 = cur2 - 1;
+                --cur2;
             } while ((cur2) != 0);
             value7 = cur;
         }
@@ -950,7 +950,7 @@ void BSTArray_dtor_bhkCharacterPointCollector(BSTArray* apArg1)
                     }
                 }
                 cur = (Object3*)((uint8_t*)cur + 0x80);
-                cur2 = cur2 - 1;
+                --cur2;
             } while ((cur2) != 0);
             value6 = cur;
         }
@@ -1470,7 +1470,7 @@ void* hkArray_hknpCollisionResult_hkContainerHeapAllocator_expandOne(hkArray_hkn
         sub->m50 = 0;
     }
     void* value4 = (uint8_t*)apArg1->m_data + ((__int64)apArg1->m_size * 96);
-    apArg1->m_size = apArg1->m_size + 1;
+    ++apArg1->m_size;
     return value4;
 }
 }   // namespace ns_hkArray_hknpCollisionResult_hkContainerHeapAllocator_expandOne

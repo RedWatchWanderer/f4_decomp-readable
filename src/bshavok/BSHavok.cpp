@@ -492,12 +492,10 @@ struct EntryOwner
 unsigned char BSTScatterTableBase_SetAtImpl_NoOpPreviousValueFunctor(EntryOwner* self, void** item, void* arg3, void* arg4)
 {
     unsigned int slot;
-    unsigned int index;
-    unsigned char bresult;
 
     BSCRC32_GenerateCRC_uint64(&slot, *item, 0);
-    index = slot;
-    bresult = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSThread_BSTTuple_BSHavok(self, self->pTable, index, item, arg3, arg4);
+    unsigned int index = slot;
+    unsigned char bresult = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSThread_BSTTuple_BSHavok(self, self->pTable, index, item, arg3, arg4);
     while (bresult == 0)
     {
         BSTScatterTableBase_Rehash_BSThread(self);
@@ -1295,19 +1293,13 @@ void BSTScatterTableKernel_ConditionalRemoveAt_BSThread(uint64_t, uint64_t, uint
 void BSTScatterTableBase_RemoveAtImpl_BSThread(int64_t self,uint64_t *aKey,uint64_t aValue)
 
 {
-
   uint32_t auStackX_8 [2];
-
-  uint64_t uStackX_18;
 
   BSCRC32_GenerateCRC_uint64((uint64_t)(auStackX_8),(uint64_t)(*aKey),(uint64_t)(0));
 
-  uStackX_18 = aValue;
+  uint64_t uStackX_18 = aValue;
 
   BSTScatterTableKernel_ConditionalRemoveAt_BSThread((uint64_t)(self),(uint64_t)(*(uint64_t *)(self + 0x1018)),(uint64_t)(auStackX_8[0]),(uint64_t)(aKey),(uint64_t)(&uStackX_18));
-
-  return;
-
 }
 }   // namespace ns_BSTScatterTableBase_RemoveAtImpl_BSThread
 

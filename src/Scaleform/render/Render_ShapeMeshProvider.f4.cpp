@@ -2228,7 +2228,6 @@ void* Obj::LocalGetVal() {
 namespace ns_Scaleform_Render_MorphInterpolator_GetStrokeStyle {
 namespace Scaleform {
 namespace Render {
-
 void Scaleform_RefCountImpl_Release(void* obj);   // Scaleform::RefCountVImpl::Release (not in symbol map)
 
 template <class T>
@@ -2301,12 +2300,11 @@ void MorphInterpolator::GetStrokeStyle(unsigned idx, StrokeStyleType* s1) const
     {
         StrokeStyleType s2;
         pMorphData->pShape->GetStrokeStyle(idx, &s2);
-        s1->Width = s1->Width + (s2.Width - s1->Width) * MorphRatio;
+        s1->Width += (s2.Width - s1->Width) * MorphRatio;
         if (!s1->pFill)
             s1->color = Color::Blend(s1->color, s2.color, MorphRatio);
     }
 }
-
 } }
 }   // namespace ns_Scaleform_Render_MorphInterpolator_GetStrokeStyle
 

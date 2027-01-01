@@ -57,15 +57,13 @@ struct Slot4 {
 
 uint64_t BSDistantObjectInstanceDataBlock_ctor_uint(uint64_t self, uint32_t auiObject, uint32_t auiInstanceCount)
 {
-    uint8_t* r0;
-    uint8_t* r1;
     NiObject_ctor((uint8_t*)self);
     ((BSDistantObjectInstanceDataBlock*)self)->uiObject = auiObject;
     *(uint64_t*)((uint8_t*)(uint8_t*)self) = (uint64_t)BSDistantObjectInstanceDataBlock_vftable;
     *(uint32_t*)((uint8_t*)(uint8_t*)self + 0x20) = auiInstanceCount;
-    r0 = (uint8_t*)new Slot32[auiInstanceCount];
+    uint8_t* r0 = (uint8_t*)new Slot32[auiInstanceCount];
     ((BSDistantObjectInstanceDataBlock*)self)->pData = (uint64_t)r0;
-    r1 = (uint8_t*)new Slot4[auiInstanceCount];
+    uint8_t* r1 = (uint8_t*)new Slot4[auiInstanceCount];
     *(uint64_t*)((uint8_t*)(uint8_t*)self + 0x18) = (uint64_t)r1;
     return self;
 }
@@ -298,36 +296,24 @@ struct Slot4 {
 
 void BSDistantObjectInstanceDataBlock_LoadBinary(uint8_t* self, uint8_t* kStream)
 {
-    uint64_t t0;
-    uint64_t t3;
-    uint32_t t6;
-    uint8_t* r7;
-    uint32_t t8;
-    uint64_t t9;
-    uint64_t r11;
-    uint32_t t12;
-    uint8_t* r13;
-    uint32_t t14;
-    uint64_t t15;
-    uint64_t r17;
     NiObject_LoadBinary();
-    t0 = *(uint64_t*)(kStream + 0x398);
+    uint64_t t0 = *(uint64_t*)(kStream + 0x398);
     reinterpret_cast<NiBinaryStream*>(t0)->Read(reinterpret_cast<void*>(self + 0x24), 4);
-    t3 = *(uint64_t*)(kStream + 0x398);
+    uint64_t t3 = *(uint64_t*)(kStream + 0x398);
     reinterpret_cast<NiBinaryStream*>(t3)->Read(reinterpret_cast<void*>(self + 0x20), 4);
-    t6 = ((fields::BSDistantObjectInstanceDataBlock *)self)->uiInstanceCount;
-    r7 = (uint8_t*)new Slot32[t6];
-    t8 = ((fields::BSDistantObjectInstanceDataBlock *)self)->uiInstanceCount;
+    uint32_t t6 = ((fields::BSDistantObjectInstanceDataBlock *)self)->uiInstanceCount;
+    uint8_t* r7 = (uint8_t*)new Slot32[t6];
+    uint32_t t8 = ((fields::BSDistantObjectInstanceDataBlock *)self)->uiInstanceCount;
     *(uint64_t *)&((fields::BSDistantObjectInstanceDataBlock *)self)->pData = (uint64_t)r7;
-    t9 = *(uint64_t*)(kStream + 0x398);
-    r11 = ((NiBinaryStream *)t9)->DoRead(r7, ((uint64_t)t8 << (uint8_t)0x5));
+    uint64_t t9 = *(uint64_t*)(kStream + 0x398);
+    uint64_t r11 = ((NiBinaryStream *)t9)->DoRead(r7, ((uint64_t)t8 << (uint8_t)0x5));
     *(uint64_t*)((uint8_t*)(uint8_t*)t9 + 0x8) = (*(uint64_t*)((uint8_t*)(uint8_t*)t9 + 0x8) + r11);
-    t12 = ((fields::BSDistantObjectInstanceDataBlock *)self)->uiInstanceCount;
-    r13 = (uint8_t*)new Slot4[t12];
-    t14 = ((fields::BSDistantObjectInstanceDataBlock *)self)->uiInstanceCount;
+    uint32_t t12 = ((fields::BSDistantObjectInstanceDataBlock *)self)->uiInstanceCount;
+    uint8_t* r13 = (uint8_t*)new Slot4[t12];
+    uint32_t t14 = ((fields::BSDistantObjectInstanceDataBlock *)self)->uiInstanceCount;
     *(uint64_t *)&((fields::BSDistantObjectInstanceDataBlock *)self)->pIDs = (uint64_t)r13;
-    t15 = *(uint64_t*)(kStream + 0x398);
-    r17 = ((NiBinaryStream *)t15)->DoRead(r13, ((uint64_t)t14 << (uint8_t)0x2));
+    uint64_t t15 = *(uint64_t*)(kStream + 0x398);
+    uint64_t r17 = ((NiBinaryStream *)t15)->DoRead(r13, ((uint64_t)t14 << (uint8_t)0x2));
     *(uint64_t*)((uint8_t*)(uint8_t*)t15 + 0x8) = (*(uint64_t*)((uint8_t*)(uint8_t*)t15 + 0x8) + r17);
 }
 }   // namespace ns_BSDistantObjectInstanceDataBlock_LoadBinary
@@ -338,7 +324,6 @@ void NiObject_LinkObject();
 void BSDistantObjectInstanceDataBlock_LinkObject(void)
 {
     NiObject_LinkObject();
-    return;
 }
 
 // @f4 0x141d02b60  bsmain/BSDistantObjectInstanceDataBlock.cpp:65
@@ -347,7 +332,6 @@ void NiObject_RegisterStreamables();
 void BSDistantObjectInstanceDataBlock_RegisterStreamables(void)
 {
     NiObject_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141d02b70  bsmain/BSDistantObjectInstanceDataBlock.cpp:39
@@ -540,7 +524,6 @@ void NiObject_IsEqual();
 void BSDistantObjectInstanceDataBlock_IsEqual(void)
 {
     NiObject_IsEqual();
-    return;
 }
 
 // @f4 0x141d02d00  bsmain/BSDistantObjectInstanceDataBlock.cpp:85
@@ -550,7 +533,6 @@ void BSDistantObjectInstanceDataBlock_CreateObject();
 void CreateNS_BSDistantObjectInstanceDataBlock_Create(void)
 {
     BSDistantObjectInstanceDataBlock_CreateObject();
-    return;
 }
 
 // @f4 0x141d02d10  gamebryo/corelibs/nisystem/nibinaryloadsave.h:36

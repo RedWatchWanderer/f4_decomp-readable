@@ -5842,7 +5842,7 @@ uint32_t BSTArray_Add_SavedLookAtModifierBoneData(uint64_t self, uint64_t aValue
     const uint32_t value281 = *reinterpret_cast<const uint32_t*>(self + 0x10);
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocatorFunctor1(reinterpret_cast<BSScrapArrayAllocator*>(self));
     const uint32_t iindex = reinterpret_cast<BSTArrayBase*>((self + 0x18))->AddUninitialized(allocatorFunctor1, static_cast<uint32_t>(value281), static_cast<uint32_t>(0xfc));
-    if (!(iindex == 0xffffffffu)) {
+    if (iindex != 0xffffffffu) {
         BSTArray_ConstructItems_SavedLookAtModifierBoneData(self, iindex, 1, aValue);
     }
     return iindex;
@@ -7225,10 +7225,10 @@ void BSTArray_Clear_SavedActiveTransitionInfo(int64_t self,char abFreeMemory)
       do {
         BSFixedString_dtor((uint64_t)(value1 + 8));
         BSFixedString_dtor((uint64_t)(value1));
-        BSFixedString_dtor((uint64_t)(value1 + -0x10));
-        BSFixedString_dtor((uint64_t)(value1 + -0x20));
-        value1 = value1 + 0x48;
-        value2 = value2 - 1;
+        BSFixedString_dtor((uint64_t)(value1 - 0x10));
+        BSFixedString_dtor((uint64_t)(value1 - 0x20));
+        value1 += 0x48;
+        --value2;
       } while (value2 != 0);
     }
     if (abFreeMemory != '\0') {
@@ -7236,7 +7236,6 @@ void BSTArray_Clear_SavedActiveTransitionInfo(int64_t self,char abFreeMemory)
     }
     *(uint32_t *)(self + 0x18) = 0;
   }
-  return;
 }
 }   // namespace ns_BSTArray_Clear_SavedActiveTransitionInfo
 
@@ -7248,18 +7247,17 @@ void BSScrapArrayAllocator_Deallocate(uint64_t);
 void BSTArray_Clear_SavedIntervalTransitionInfo(int64_t self,char abFreeMemory)
 
 {
-  int64_t value1;
   uint64_t value2;
 
-  value1 = *(int64_t *)(self + 8);
+  int64_t value1 = *(int64_t *)(self + 8);
   if (value1 != 0) {
     if (*(uint32_t *)(self + 0x18) != 0) {
       value2 = (uint64_t)*(uint32_t *)(self + 0x18);
       do {
         BSFixedString_dtor((uint64_t)(value1 + 8));
         BSFixedString_dtor((uint64_t)(value1));
-        value1 = value1 + 0x18;
-        value2 = value2 - 1;
+        value1 += 0x18;
+        --value2;
       } while (value2 != 0);
     }
     if (abFreeMemory != '\0') {
@@ -7267,7 +7265,6 @@ void BSTArray_Clear_SavedIntervalTransitionInfo(int64_t self,char abFreeMemory)
     }
     *(uint32_t *)(self + 0x18) = 0;
   }
-  return;
 }
 }   // namespace ns_BSTArray_Clear_SavedIntervalTransitionInfo
 
@@ -9028,7 +9025,6 @@ void BSTObjectArena_ClearFront_BSTTuple_BSFixedString_BSTObjectArenaScrapAlloc_B
         return;
     }
     self->Size = (self->Size - 1);
-    return;
 }
 }   // namespace ns_BSTObjectArena_ClearFront_BSTTuple_BSFixedString_BSTObjectArenaScrapAlloc_BShkbAnimationGraph
 
@@ -9155,7 +9151,6 @@ void BSTObjectArena_ClearFront_SavedActiveTransitionInfo(BSTObjectArena* self, u
         return;
     }
     self->Size = (self->Size - 1);
-    return;
 }
 }   // namespace ns_BSTObjectArena_ClearFront_SavedActiveTransitionInfo
 
@@ -9446,7 +9441,7 @@ uint64_t BSTScatterTableDefaultKVStorage_ctor_SavedDirectAtModifierData(uint64_t
 
 void BSTScatterTableKernel_ConstructEntry_SavedDirectAtModifierData(uint64_t apEntry, uint64_t apNext, uint64_t aKey, uint64_t aValue)
 {
-    if (!(apEntry == 0)) {
+    if (apEntry != 0) {
         BSTScatterTableDefaultKVStorage_ctor_SavedDirectAtModifierData(apEntry, aKey, aValue);
         *reinterpret_cast<uint64_t*>(apEntry + 0x90) = apNext;
     }
@@ -9550,7 +9545,7 @@ uint64_t BSTScatterTableDefaultKVStorage_ctor_SavedTweenerModifierData(uint64_t,
 
 void BSTScatterTableKernel_ConstructEntry_SavedTweenerModifierData(uint64_t apEntry, uint64_t apNext, uint64_t aKey, uint64_t aValue)
 {
-    if (!(apEntry == 0)) {
+    if (apEntry != 0) {
         BSTScatterTableDefaultKVStorage_ctor_SavedTweenerModifierData(apEntry, aKey, aValue);
         *reinterpret_cast<uint64_t*>(apEntry + 0x70) = apNext;
     }

@@ -170,7 +170,6 @@ void AbstractHeap_GetHeapStats();
 void MemoryHeap_GetHeapStats(void)
 {
     AbstractHeap_GetHeapStats();
-    return;
 }
 
 // @f4 0x141b1a340  bscore/MemoryHeap.cpp:212

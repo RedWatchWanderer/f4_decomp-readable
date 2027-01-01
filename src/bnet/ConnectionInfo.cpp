@@ -926,7 +926,6 @@ void bnet_ConnectionInfo_SetServer_ServerInfo_Protocol(const char* format, const
 
 // @f4 0x1426458d0
 namespace ns_bnet_ConnectionInfo_SetServer_2 {
-
 extern void* bnet_ConnectionInfo_HTTP_PREFIX;
 extern void* bnet_ConnectionInfo_HTTPS_PREFIX;
 extern void* bnet_ConnectionInfo_WS_PREFIX;
@@ -963,7 +962,6 @@ struct bnet_ConnectionInfo_SetServer_2_Target
 void bnet_ConnectionInfo_SetServer_2(uint64_t obj, uint16_t value, uint64_t arg3, bnet_ConnectionInfo_SetServer_2_Target* target)
 {
     uint64_t result[2];
-    uint64_t count;
     uint32_t status;
 
     {
@@ -972,7 +970,7 @@ void bnet_ConnectionInfo_SetServer_2(uint64_t obj, uint16_t value, uint64_t arg3
         pair[1] = bnet_impl_StringUtil_CodePointLength_char(obj);
         bnet_UrlUtil_FindProtocol_char(result, pair);
     }
-    count = result[1];
+    uint64_t count = result[1];
 
     if (count == 0)
     {

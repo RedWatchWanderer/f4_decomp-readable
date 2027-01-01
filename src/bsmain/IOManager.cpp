@@ -673,15 +673,14 @@ extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(uint8_t *)
 
 void IOManager_dtor(uint8_t *self)
 {
-    uint64_t *v1;
     struct { uint8_t *v; } w_v2;
 
     *(uint8_t ***)self = (uint8_t **)(&IOManager_vftable);
     if (uiIOManagerShutdown == 0) {
         ((IOManager *)(self))->Shutdown();
     }
-    v1 = *(uint64_t * *)&((fields::IOManager *)self)->pThread;
-    if (v1 != (uint64_t *)0x0) {
+    uint64_t *v1 = *(uint64_t * *)&((fields::IOManager *)self)->pThread;
+    if (v1 != nullptr) {
         (*(void (**)(uint64_t *, uint64_t))*v1)(v1,1);
     }
     w_v2.v = *(uint8_t * *)&((fields::IOManager *)self)->pBucketCounts;
@@ -698,7 +697,7 @@ void IOManager_dtor(uint8_t *self)
     BSTArrayHeapAllocator_dtor((uint8_t *)(self + 0x1380));
     ((IOManager::ProcessQueue *)((uint8_t *)(self + 0x100)))->RemoveAll();
     w_v2.v = *(uint8_t * *)&((fields::IOManager *)self)->PostProcessQueue_pMemoryRoot;
-    if (w_v2.v != (uint8_t *)0x0) {
+    if (w_v2.v != nullptr) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
         }
@@ -706,7 +705,6 @@ void IOManager_dtor(uint8_t *self)
     }
     BSTEventSource_BSTaskManagerTaskCycleComleteEvent_dtor ((uint8_t *)(self + 0x60));
     BSTEventSource_BSTaskManagerWaitAction_dtor((uint8_t *)(self + 8));
-    return;
 }
 }   // namespace ns_IOManager_dtor
 

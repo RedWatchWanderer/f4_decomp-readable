@@ -413,7 +413,7 @@ uint64_t Scaleform_RefCountImpl_Release(uint64_t);
 uint64_t Scaleform_Ptr_Scaleform_Render_MaskPrimitive_operator_assign_Render_TextPrimitiveBundle(uint64_t self, uint64_t src)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self);
-    if (!(value1 == 0)) {
+    if (value1 != 0) {
         Scaleform_RefCountImpl_Release(value1);
         *reinterpret_cast<uint64_t*>(self) = src;
         return self;
@@ -429,10 +429,10 @@ uint64_t Scaleform_RefCountImpl_Release(uint64_t);
 uint64_t Scaleform_Ptr_Scaleform_Render_TextLayerPrimitive_scalar_deleting_dtor(uint64_t arg1, uint32_t arg2)
 {
     const uint64_t value131 = *reinterpret_cast<const uint64_t*>(arg1);
-    if (!(value131 == 0)) {
+    if (value131 != 0) {
         Scaleform_RefCountImpl_Release(value131);
     }
-    if (!((static_cast<uint8_t>(arg2) & 1) == 0)) {
+    if ((static_cast<uint8_t>(arg2) & 1) != 0) {
         operator_delete_BGSAIWorldLocation(arg1);
     }
     return arg1;
@@ -1051,7 +1051,6 @@ void Scaleform_Render_Bundle_InsertEntry();
 void Scaleform_Render_TextPrimitiveBundle_InsertEntry(void)
 {
     Scaleform_Render_Bundle_InsertEntry();
-    return;
 }
 
 // @f4 0x1424782d0  Scaleform/render/Render_TextMeshProvider.h:427
@@ -1175,15 +1174,13 @@ extern void Scaleform_Render_TextPrimitiveBundle_startPrimitive(uint64_t, uint64
 
 uint64_t Scaleform_Render_TextPrimitiveBundle_Prepare(int64_t self,int64_t item,int64_t qp,uint8_t waitForCache)
 {
-  uint64_t processPrimitive;
-
   if (*(int *)(qp + 0x2c) != 0) {
     return Scaleform::Render::RenderQueueItem_QIPrepareResult::QIP_Done;
   }
   if (item != *(int64_t *)(qp + 0x48)) {
-    Scaleform_Render_TextPrimitiveBundle_startPrimitive((uint64_t)(self + -0x38), (uint64_t)(item), (uint64_t)(qp + 0x48), (uint64_t)(qp));
+    Scaleform_Render_TextPrimitiveBundle_startPrimitive((uint64_t)(self - 0x38), (uint64_t)(item), (uint64_t)(qp + 0x48), (uint64_t)(qp));
   }
-  processPrimitive = Scaleform_Render_TextPrepareBuffer_ProcessPrimitive((uint64_t)(qp + 0x48), (uint64_t)(waitForCache));
+  uint64_t processPrimitive = Scaleform_Render_TextPrepareBuffer_ProcessPrimitive((uint64_t)(qp + 0x48), (uint64_t)(waitForCache));
   return processPrimitive;
 }
 
@@ -1996,9 +1993,7 @@ extern int64_t * Scaleform_Memory_pGlobalHeap;
 
 int64_t Scaleform_Render_ArrayReserveLH_Mov_allocInsertCopy_Ptr(uint64_t self,uint64_t index,int64_t source,uint64_t size, int64_t allocSize)
 {
-  int64_t value1;
-
-  value1 = (uint64_t)((Scaleform::MemoryHeap *)Scaleform_Memory_pGlobalHeap)->AllocAutoHeap((const void *)self, (uint64_t)(allocSize * 8), nullptr);
+  int64_t value1 = (uint64_t)((Scaleform::MemoryHeap *)Scaleform_Memory_pGlobalHeap)->AllocAutoHeap((const void *)self, (uint64_t)(allocSize * 8), nullptr);
   if (value1 != 0) {
     if (index != 0) {
       memcpy((void *)(value1), (const void *)(source), (size_t)(index * 8));
@@ -2483,7 +2478,6 @@ void* malloc_2(void*);
 void* png_malloc_warn(Object* apArg1, void* apArg2)
 {
     void* value6;
-    int value;
     void* result;
     void* result2;
     void* result3;
@@ -2491,8 +2485,8 @@ void* png_malloc_warn(Object* apArg1, void* apArg2)
     {
         return 0;
     }
-    value = apArg1->m158;
-    apArg1->m158 = apArg1->m158 | 0x100000;
+    int value = apArg1->m158;
+    apArg1->m158 |= 0x100000;
     if (apArg2 != 0)
     {
         void* value4;

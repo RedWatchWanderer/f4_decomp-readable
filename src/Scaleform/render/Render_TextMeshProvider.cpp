@@ -449,7 +449,6 @@ void Scaleform_ArrayDataBase_dtor_TextMeshEntry();
 void Scaleform_ArrayBase_dtor_TextMeshEntry(void)
 {
     Scaleform_ArrayDataBase_dtor_TextMeshEntry();
-    return;
 }
 
 // @f4 0x1424697f0
@@ -848,11 +847,11 @@ uint64_t Scaleform_Render_Fence_Release(layout::Render_Fence*);
 layout::Ptr_Fence* Scaleform_Ptr_Scaleform_Render_Fence_operator_assign_Render_TextMeshProvider(layout::Ptr_Fence* self, layout::Ptr_Fence* src)
 {
     layout::Render_Fence* value101 = src->pObject;
-    if (!(value101 == 0)) {
+    if (value101 != 0) {
         value101->RefCount = (value101->RefCount + 1);
     }
     layout::Render_Fence* value281 = self->pObject;
-    if (!(value281 == 0)) {
+    if (value281 != 0) {
         Scaleform_Render_Fence_Release(value281);
     }
     layout::Render_Fence* value411 = src->pObject;
@@ -917,10 +916,10 @@ uint64_t Scaleform_RefCountNTSImpl_Release(uint64_t);
 uint64_t Scaleform_Render_TextMeshEntry_scalar_deleting_dtor(uint64_t arg1, uint32_t arg2)
 {
     const uint64_t value131 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
-    if (!(value131 == 0)) {
+    if (value131 != 0) {
         Scaleform_RefCountNTSImpl_Release(value131);
     }
-    if (!((static_cast<uint8_t>(arg2) & 1) == 0)) {
+    if ((static_cast<uint8_t>(arg2) & 1) != 0) {
         operator_delete_BGSAIWorldLocation(arg1);
     }
     return arg1;
@@ -1029,7 +1028,7 @@ struct TextMeshProvider { char pad00[0x18]; layout::Render_GlyphCache* pCache; u
 void Scaleform_Render_TextMeshProvider_AddToInUseList(TextMeshProvider* self)
 {
     const uint32_t value1 = self->Flags;
-    if (!((static_cast<uint8_t>(value1) & 6) != 0)) {
+    if ((static_cast<uint8_t>(value1) & 6) == 0) {
         layout::Render_GlyphCache* value2 = self->pCache;
         self->Flags = (value1 | 2);
         const uint64_t value4 = *reinterpret_cast<const uint64_t*>(&value2->TextInUse);
@@ -2615,7 +2614,6 @@ void Scaleform_Render_TextMeshProvider_Clear();
 void Scaleform_Render_TextMeshProvider_OnEvictSlots(void)
 {
     Scaleform_Render_TextMeshProvider_Clear();
-    return;
 }
 }   // namespace ns_Scaleform_Render_TextMeshProvider_OnEvictSlots
 
@@ -3620,7 +3618,6 @@ void Scaleform_ArrayDataBase_ResizeNoConstruct_TextMeshLayer(Scaleform_ArrayData
         return;
     }
     self->Size = newSize;
-    return;
 }
 }   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_TextMeshLayer
 
@@ -3645,11 +3642,9 @@ extern void Scaleform_Render_GlyphQueue_UnpinSlot(uint64_t, uint64_t);
 
 void Scaleform_Render_TextMeshProvider_UnpinSlots(int64_t self)
 {
-  int64_t latestFence;
-
-  latestFence = Scaleform_Render_TextMeshProvider_GetLatestFence();
+  int64_t latestFence = Scaleform_Render_TextMeshProvider_GetLatestFence();
   if (latestFence != 0) {
-    *(short *)(latestFence + 8) = *(short *)(latestFence + 8) + 1;
+    ++*(short *)(latestFence + 8);
   }
   for (uint64_t index = 0; index < *(uint64_t *)(self + 0x30); ++index) {
     Scaleform_Render_GlyphQueue_UnpinSlot((uint64_t)(*(uint64_t *)(*(int64_t *)(*(int64_t *)(self + 0x28) + index * 8) + 0x18)), (uint64_t)(latestFence));
@@ -3657,7 +3652,6 @@ void Scaleform_Render_TextMeshProvider_UnpinSlots(int64_t self)
   if (latestFence != 0) {
     Scaleform_Render_Fence_Release((uint64_t)(latestFence));
   }
-  return;
 }
 
 // @f4 0x14246d790  Scaleform/render/Render_TextMeshProvider.cpp:1372
@@ -5197,7 +5191,7 @@ void* ReserveSlot(Scaleform_Render_ArrayPaged* table, unsigned long long nb)
             void** grown = (void**)Scaleform_Render_LinearHeap_Alloc(table->pHeap, table->MaxPages * 16);
             memcpy_2(grown, table->Pages, table->NumPages * 8);
             table->Pages = grown;
-            table->MaxPages = table->MaxPages + table->MaxPages;
+            table->MaxPages += table->MaxPages;
         } else {
             table->MaxPages = 0x4;
             table->Pages = (void**)Scaleform_Render_LinearHeap_Alloc(table->pHeap, 0x20);
@@ -5205,7 +5199,7 @@ void* ReserveSlot(Scaleform_Render_ArrayPaged* table, unsigned long long nb)
     }
     void* slot = Scaleform_Render_LinearHeap_Alloc(table->pHeap, 0xc00);
     table->Pages[nb] = slot;
-    table->NumPages = table->NumPages + 1;
+    ++table->NumPages;
     return slot;
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_allocPage_TmpTextMeshEntry
@@ -5232,7 +5226,7 @@ void* ReserveSlot(Scaleform_Render_ArrayPaged* table, unsigned long long nb)
             void** grown = (void**)Scaleform_Render_LinearHeap_Alloc(table->pHeap, table->MaxPages * 16);
             memcpy_2(grown, table->Pages, table->NumPages * 8);
             table->Pages = grown;
-            table->MaxPages = table->MaxPages + table->MaxPages;
+            table->MaxPages += table->MaxPages;
         } else {
             table->MaxPages = 0x4;
             table->Pages = (void**)Scaleform_Render_LinearHeap_Alloc(table->pHeap, 0x20);
@@ -5240,7 +5234,7 @@ void* ReserveSlot(Scaleform_Render_ArrayPaged* table, unsigned long long nb)
     }
     void* slot = Scaleform_Render_LinearHeap_Alloc(table->pHeap, 0x180);
     table->Pages[nb] = slot;
-    table->NumPages = table->NumPages + 1;
+    ++table->NumPages;
     return slot;
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_allocPage_TmpTextMeshLayer

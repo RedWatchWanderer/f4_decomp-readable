@@ -283,17 +283,12 @@ struct Vol_0_uint64_t
 uint64_t BSGFxFunctionBase_ctor(uint8_t* self, uint64_t arOwner, uint64_t arFuncName, uint64_t arFlashTarget)
 {
     uint64_t v0;
-    uint64_t t0;
-    uint64_t t1;
-    uint64_t r2;
-    uint8_t* t3;
-    uint64_t t4;
     *(uint64_t*)(self) = (uint64_t)BSGFxFunctionBase_vftable;
-    t0 = Scaleform_Memory_pGlobalHeap;
-    t1 = *(uint64_t*)((uint8_t*)(uint8_t*)t0);
-    r2 = ((uint64_t (*)(uint64_t, uint32_t, uint32_t))*(uint8_t**)((uint8_t*)(uint8_t*)t1 + 0x50))(t0, (0 + 0x60), 0);
-    t3 = *(uint8_t**)((uint8_t*)(uint8_t*)t1 + 0x50);
-    if ((r2 != (uint64_t)0)) {
+    uint64_t t0 = Scaleform_Memory_pGlobalHeap;
+    uint64_t t1 = *(uint64_t*)((uint8_t*)(uint8_t*)t0);
+    uint64_t r2 = ((uint64_t (*)(uint64_t, uint32_t, uint32_t))*(uint8_t**)((uint8_t*)(uint8_t*)t1 + 0x50))(t0, (0 + 0x60), 0);
+    uint8_t* t3 = *(uint8_t**)((uint8_t*)(uint8_t*)t1 + 0x50);
+    if (r2 != (uint64_t)0) {
         *(uint64_t*)((uint8_t*)(uint8_t*)r2) = (uint64_t)Scaleform_RefCountImplCore_vftable;
         ((Vol_8_uint32_t*)((uint8_t*)(uint8_t*)r2))->f = 1;
         ((Vol_0_uint64_t*)((uint8_t*)(uint8_t*)r2))->f = (uint64_t)BSGFxFunctionHandler_vftable;
@@ -309,7 +304,7 @@ uint64_t BSGFxFunctionBase_ctor(uint8_t* self, uint64_t arOwner, uint64_t arFunc
     }
     *(uint64_t *)&((fields::BSGFxFunctionBase *)self)->pHandler_pObject = v0;
     BSFixedStringCS_ctor_2((self + 0x10), (uint8_t*)arFuncName);
-    t4 = *(uint64_t *)&((fields::BSGFxFunctionBase *)self)->pHandler_pObject;
+    uint64_t t4 = *(uint64_t *)&((fields::BSGFxFunctionBase *)self)->pHandler_pObject;
     *(uint64_t *)&((fields::BSGFxFunctionBase *)self)->rOwner = arOwner;
     BSGFxFunctionHandler_InitFunctionHandler((uint8_t*)t4, self, (uint8_t*)arFuncName, (uint8_t*)arFlashTarget);
     return (uint64_t)self;

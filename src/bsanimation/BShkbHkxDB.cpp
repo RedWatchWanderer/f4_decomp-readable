@@ -790,12 +790,11 @@ void AnimationSystemUtils_BSAnimationKillSDM();
 void BShkbHkxDB_KillSDM()
 {
     uint64_t pDB;
-    char* ptr;
     BSResource_UnregisterDBExtension(HkxID_uiExt, &pDB);
     BSResource_UnregisterDBExtension(HktID_uiExt, &pDB);
 
     uint64_t count = 0x20;
-    ptr = (char*)(*&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x100;
+    char* ptr = (char*)(*&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x100;
     void* object = ptr + 0x22600;
 
     for (; count != 0; --count)
@@ -2419,12 +2418,10 @@ struct EntryOwner
 unsigned char BSTScatterTableBase_BSFixedString_IBSTCreator_ptr_BSAnimationDBData_SetAtImpl_NoOpPreviousValueFunctor(EntryOwner* self, BSFixedString* item, void* arg3, void* arg4)
 {
     unsigned int slot;
-    unsigned int index;
-    unsigned char bresult;
 
     BSCRC32_GenerateCRC_uint64(&slot, item->pData, 0);
-    index = slot;
-    bresult = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BShkbHkxDB(self, self->pTable, index, item, arg3, arg4);
+    unsigned int index = slot;
+    unsigned char bresult = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BShkbHkxDB(self, self->pTable, index, item, arg3, arg4);
     while (bresult == 0)
     {
         BSTScatterTableBase_Rehash_BSAnimationDBData(self);

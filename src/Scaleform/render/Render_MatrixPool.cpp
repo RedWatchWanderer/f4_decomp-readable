@@ -70,8 +70,7 @@ MatrixPool* Scaleform_Render_MatrixPoolImpl_MatrixPool_ctor(MatrixPool* apArg1, 
     apArg1->m0 = ownVtable;
     (&apArg1->HandleTable_pHeap)[0] = heap;
     apArg1->HandleTable_pPool = apArg1;
-    Object2* sub;
-    sub = (Object2*)&apArg1->m40;
+    Object2* sub = (Object2*)&apArg1->m40;
     sub->m0 = &apArg1->m40;
     (&sub->m8)[0] = sub;
     Object3* sub2 = (Object3*)&apArg1->m50;
@@ -93,7 +92,6 @@ void Scaleform_RefCountImplCore_dtor();
 void Scaleform_RefCountBase_dtor(void)
 {
     Scaleform_RefCountImplCore_dtor();
-    return;
 }
 
 // @f4 0x14233f1d0
@@ -2335,7 +2333,7 @@ void Scaleform_Render_MatrixPoolImpl_MatrixPool_freeDataPage(uint64_t self, uint
     const uint64_t value9 = *reinterpret_cast<const uint64_t*>(self + 0x80);
     *reinterpret_cast<uint64_t*>(self + 0x18) = (*reinterpret_cast<const uint64_t*>(self + 0x18) + 0xfffffffffffff020ULL);
     *reinterpret_cast<uint64_t*>(self + 0x20) = (*reinterpret_cast<const uint64_t*>(self + 0x20) - 1);
-    if (!(value9 == 0)) {
+    if (value9 != 0) {
         const uint64_t value12 = Scaleform_Memory_pGlobalHeap;
         const uint64_t value13 = *reinterpret_cast<const uint64_t*>(value12);
         reinterpret_cast<MemoryHeap*>(value12)->Free(value9, value4);
@@ -2354,7 +2352,6 @@ namespace Scaleform
 {
 namespace Render
 {
-
 template<typename T> class Matrix2x4Data;
 template<typename T> class Matrix3x4Data;
 
@@ -2441,7 +2438,6 @@ extern Matrix2x4<float> Scaleform_Render_Matrix2x4_float_Identity;
 
 namespace MatrixPoolImpl
 {
-
 struct EntryHandle;
 class DataHeader;
 
@@ -2618,14 +2614,13 @@ bool MatrixPool::reallocMatrixData(EntryHandle* handle, unsigned formatBits)
         oldHeader->pHandle = 0;
         oldHeader->RefCount = 0;
         unsigned short& pageFreeMiddle = oldHeader->GetDataPage()->FreeMiddle;
-        pageFreeMiddle = pageFreeMiddle + freedBytes;
+        pageFreeMiddle += freedBytes;
         FreedSpace += freedBytes;
     }
 
     handle->pHeader = newHeader;
     return true;
 }
-
 } // namespace MatrixPoolImpl
 } // namespace Render
 } // namespace Scaleform
@@ -3027,9 +3022,8 @@ extern unsigned char Scaleform_Render_MatrixPoolImpl_HMatrix_DefaultMatrixData_D
 
 void init_Scaleform_Render_MatrixPoolImpl_HMatrix_DefaultMatrixData()
 {
-    Object* sub;
     auto t1 = Scaleform_Render_MatrixPoolImpl_HMatrix_DefaultMatrixData_DataBytes_16;
-    sub = (Object*)(t1 + ((__int64)(Scaleform_Render_MatrixPoolImpl_HMatrixConstants_MatrixElementSizeTable_0_Offsets_4 << 4)));
+    Object* sub = (Object*)(t1 + ((__int64)(Scaleform_Render_MatrixPoolImpl_HMatrixConstants_MatrixElementSizeTable_0_Offsets_4 << 4)));
     sub->m0 = Scaleform_Render_Matrix2x4_float_Identity;
     sub->m4 = Scaleform_Render_Matrix2x4_float_Identity_M_0_1;
     sub->m8 = Scaleform_Render_Matrix2x4_float_Identity_M_0_2;

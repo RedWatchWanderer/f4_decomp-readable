@@ -742,7 +742,7 @@ extern layout::BSGraphics_Context* BSGraphics_pDefaultContext;
 uint32_t BSGraphics_RenderTargetManager_QCurrentRenderTarget()
 {
     const uint64_t value241 = BSGraphics_pCurContext;
-    if (!(value241 == 0)) {
+    if (value241 != 0) {
         const uint32_t value331 = *reinterpret_cast<const uint32_t*>(value241 + 0x1bf4);
         return value331;
     } else {
@@ -1444,7 +1444,7 @@ extern layout::BSGraphics_Context* BSGraphics_pDefaultContext;
 uint32_t BSGraphics_RenderTargetManager_QCurrentCubeMapRenderTarget()
 {
     const uint64_t value241 = BSGraphics_pCurContext;
-    if (!(value241 == 0)) {
+    if (value241 != 0) {
         const uint32_t value331 = *reinterpret_cast<const uint32_t*>(value241 + 0x1bfc);
         return value331;
     } else {
@@ -12630,12 +12630,11 @@ void BSGraphics_Renderer_SetRenderTarget(int64_t self,uint32_t *arShadowState,ui
     arShadowState[(uint64_t)auiIndex + 0xb] = aiTarget;
     arShadowState[0x15] = 0xffffffff;
     arShadowState[(uint64_t)auiIndex + 0x17] = aeMode;
-    *arShadowState = *arShadowState | 1;
+    *arShadowState |= 1;
   }
   if (auiIndex == 0) {
-    BSGraphics_gState_uiFrameID = BSGraphics_gState_uiFrameID + 1;
+    ++BSGraphics_gState_uiFrameID;
   }
-  return;
 }
 }   // namespace ns_BSGraphics_Renderer_SetRenderTarget
 

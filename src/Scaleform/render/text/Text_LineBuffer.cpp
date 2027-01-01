@@ -118,7 +118,7 @@ extern "C" void* Scaleform_Alg_LowerBoundSliced_float(void* self, int64_t lo, in
             int64_t mid = half + pos;
             if (cmp(data[mid], k)) {
                 pos = mid + 1;
-                count = count + (-1 - half);
+                count += (-1 - half);
             } else {
                 count = half;
             }
@@ -154,7 +154,6 @@ void Scaleform_Render_Text_LineBuffer_GlyphIterator_UpdateDesc(uint8_t*);
 uint64_t Scaleform_Render_Text_LineBuffer_GlyphIterator_ctor_Highlighter(uint8_t* self, uint64_t pglyphs, uint32_t glyphsCount, uint64_t pfmtData, uint64_t highlighter, uint64_t lineStartPos)
 {
     uint64_t l68[12];
-    uint64_t posIterator;
     *(uint64_t*)(self + 0x30) = 0xffffffffffffffffull;
     *(uint64_t*)(self + 0x40) = 0xffffffffffffffffull;
     *(uint64_t*)(self + 0x38) = (uint64_t)0;
@@ -170,7 +169,7 @@ uint64_t Scaleform_Render_Text_LineBuffer_GlyphIterator_ctor_Highlighter(uint8_t
     *(uint64_t*)(self + 0x80) = (uint64_t)0;
     *(uint64_t*)(self + 0x88) = (uint64_t)0;
     *(uint64_t*)(self + 0x90) = (uint64_t)0;
-    posIterator = Scaleform_Render_Text_Highlighter_GetPosIterator(highlighter, ((uint8_t*)l68), lineStartPos, 0xffffffffffffffffull);
+    uint64_t posIterator = Scaleform_Render_Text_Highlighter_GetPosIterator(highlighter, ((uint8_t*)l68), lineStartPos, 0xffffffffffffffffull);
     *(uint64_t*)(self + 0x18) = *(uint64_t*)((uint8_t*)(uint8_t*)posIterator);
     *(uint64_t*)(self + 0x20) = *(uint64_t*)((uint8_t*)(uint8_t*)posIterator + 0x8);
     *(uint64_t*)(self + 0x28) = *(uint64_t*)((uint8_t*)(uint8_t*)posIterator + 0x10);
@@ -3016,17 +3015,17 @@ void Scaleform_Render_Text_LineBuffer_ReleasePartOfLine(uint64_t pglyphs, uint64
         uint64_t loopValue3 = static_cast<uint64_t>(static_cast<uint32_t>(n));
         for (;;) {
             const uint16_t value321 = *reinterpret_cast<const uint16_t*>(loopValue2);
-            if (!((static_cast<uint8_t>(((static_cast<uint64_t>(static_cast<uint32_t>(static_cast<uint16_t>(static_cast<uint32_t>(value321)))) & 0xffffffffffff0000ULL) | (static_cast<uint16_t>(static_cast<uint32_t>(static_cast<uint16_t>(static_cast<uint32_t>(value321)))) >> 14))) & 1) == 0)) {
-                if (!((static_cast<uint8_t>(((static_cast<uint64_t>(static_cast<uint32_t>(value321)) & 0xffffffffffff0000ULL) | (static_cast<uint16_t>(static_cast<uint32_t>(value321)) >> 13))) & 1) == 0)) {
+            if ((static_cast<uint8_t>(((static_cast<uint64_t>(static_cast<uint32_t>(static_cast<uint16_t>(static_cast<uint32_t>(value321)))) & 0xffffffffffff0000ULL) | (static_cast<uint16_t>(static_cast<uint32_t>(static_cast<uint16_t>(static_cast<uint32_t>(value321)))) >> 14))) & 1) != 0) {
+                if ((static_cast<uint8_t>(((static_cast<uint64_t>(static_cast<uint32_t>(value321)) & 0xffffffffffff0000ULL) | (static_cast<uint16_t>(static_cast<uint32_t>(value321)) >> 13))) & 1) != 0) {
                     const uint64_t value551 = *reinterpret_cast<const uint64_t*>(loopValue1);
                     Scaleform_RefCountImpl_Release(value551);
                     loopValue1 = (loopValue1 + 8);
                 }
                 const uint16_t value671 = *reinterpret_cast<const uint16_t*>(loopValue2);
-                if (!((static_cast<uint8_t>(((static_cast<uint64_t>(static_cast<uint32_t>(static_cast<uint16_t>(static_cast<uint32_t>(value671)))) & 0xffffffffffff0000ULL) | (static_cast<uint16_t>(static_cast<uint32_t>(static_cast<uint16_t>(static_cast<uint32_t>(value671)))) >> 12))) & 1) == 0)) {
+                if ((static_cast<uint8_t>(((static_cast<uint64_t>(static_cast<uint32_t>(static_cast<uint16_t>(static_cast<uint32_t>(value671)))) & 0xffffffffffff0000ULL) | (static_cast<uint16_t>(static_cast<uint32_t>(static_cast<uint16_t>(static_cast<uint32_t>(value671)))) >> 12))) & 1) != 0) {
                     loopValue1 = (loopValue1 + 8);
                 }
-                if (!((static_cast<uint8_t>(((static_cast<uint64_t>(static_cast<uint32_t>(value671)) & 0xffffffffffff0000ULL) | (static_cast<uint16_t>(static_cast<uint32_t>(value671)) >> 11))) & 1) == 0)) {
+                if ((static_cast<uint8_t>(((static_cast<uint64_t>(static_cast<uint32_t>(value671)) & 0xffffffffffff0000ULL) | (static_cast<uint16_t>(static_cast<uint32_t>(value671)) >> 11))) & 1) != 0) {
                     const uint64_t value941 = *reinterpret_cast<const uint64_t*>(loopValue1);
                     Scaleform_RefCountNTSImpl_Release(value941);
                     loopValue1 = (loopValue1 + 8);

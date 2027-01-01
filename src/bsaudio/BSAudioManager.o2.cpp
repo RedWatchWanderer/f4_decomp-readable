@@ -344,7 +344,7 @@ void DeferMessage(BSSoundMessage* arMsgToDefer) {
                         if (type == 0x12 && node->word4 == 0x18)
                             node->flags = (node->flags & 0x80000018) | 0x18;
                         else
-                            node->flags = node->flags & 0x80000000;
+                            node->flags &= 0x80000000;
                     }
                 }
                 node = node->pNext;
@@ -2742,7 +2742,6 @@ void BSISoundOutputModel_GetUseSoSDelay(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
     ((vc0*)((__int64)(self)))->DoGetUseSoSDelay();
-    return;
 }
 
 // @f4 0x141ae4bc0  bsaudio/BSSoundMessage.h:73
@@ -3013,10 +3012,10 @@ struct BSGameSound
 
 unsigned char BSGameSound::IsFinishedOneShot()
 {
-	if (((unsigned char)(uiSoundTypeFlags >> 4) & 1))
+	if ((unsigned char)(uiSoundTypeFlags >> 4) & 1)
 	{
 	unsigned int u982 = uiStateFlags;
-	if (((unsigned char)(u982 >> 8) & 1))
+	if ((unsigned char)(u982 >> 8) & 1)
 	{
 	if (!((unsigned char)(u982 >> 7) & 1))
 	{
@@ -3584,7 +3583,7 @@ void* BSGameSound_QDebugIdentifier()
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
-        BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
+        BSFixedString_QEmptyString_local_static_guard |= 1;
         BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
@@ -7513,14 +7512,14 @@ uint64_t BSSoundMessage_SetSPData(BSSoundMessage* self, layout::NiPointer_NiAVOb
 {
     uint64_t outputValue1;
     NiAVObject* value151 = self->spData.m_pObject;
-    if (!(value151 == 0)) {
+    if (value151 != 0) {
         outputValue1 = reinterpret_cast<uint64_t>(value151);
         _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value151)->value);
         NiObjectGarbage_Add(reinterpret_cast<uintptr_t>(&outputValue1));
         const uint64_t value491 = outputValue1;
-        if (!(value491 == 0)) {
+        if (value491 != 0) {
             const uint32_t atomicValue591 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value491)->value));
-            if (!(atomicValue591 != 0)) {
+            if (atomicValue591 == 0) {
                 const uint64_t value651 = *reinterpret_cast<const uint64_t*>(value491);
                 reinterpret_cast<DispatchInterface_44*>(value491)->DeleteThis();
             }
@@ -7531,7 +7530,7 @@ uint64_t BSSoundMessage_SetSPData(BSSoundMessage* self, layout::NiPointer_NiAVOb
     if (value711 == value751) {
         return reinterpret_cast<uint64_t>(value751);
     } else {
-        if (!(value751 == 0)) {
+        if (value751 != 0) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value751)->value);
         }
         self->spData.m_pObject = value751;

@@ -85,13 +85,12 @@ void bhkCollisionQuery_InitSDM()
     const uint64_t callResult1 = reinterpret_cast<uintptr_t>(TlsGetValue(static_cast<DWORD>(value1)));
     const uint64_t value21 = *reinterpret_cast<const uint64_t*>(callResult1 + 0x58);
     const uint64_t callResult2 = reinterpret_cast<hkMemoryAllocator*>(value21)->blockAlloc(static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x8));
-    if (!(callResult2 == 0)) {
+    if (callResult2 != 0) {
         const uint64_t callResult3 = hkSemaphore_ctor(callResult2, 0, 0x3e8, 0);
         pBusyWaitSema = callResult3;
         return;
     }
     pBusyWaitSema = static_cast<uint64_t>(0);
-    return;
 }
 }   // namespace ns_bhkCollisionQuery_InitSDM
 
@@ -143,12 +142,9 @@ uint64_t* bhkCollisionQueryRequest_operator_assign(void*, void*);
 
 uint64_t* bhkCollisionQuery_RequestQuery(uint64_t* a1, int64_t arRequest)
 {
-  uint64_t u1;
-  int i3;
-
   BSReadWriteLock_LockForWrite(RequestBufferALock);
-  i3 = 7;
-  u1 = 0xffffffffffffffff;
+  int i3 = 7;
+  uint64_t u1 = 0xffffffffffffffff;
   if (((uint32_t)(*(uint32_t*)(arRequest + 0x44) & 7) == 0) && (ullRayCastRequestedEnd - ullRayCastRequestedBegin < 0x100)) {
     bhkCollisionQueryRequest_operator_assign(RayCastRequestA + (ullRayCastRequestedEnd & 0xff) * 0x50, (void*)arRequest);
     u1 = ullRayCastRequestedEnd++;
@@ -1113,7 +1109,7 @@ void InitializeCollisionFilter(hknpCollisionQuery& arCollisionQuery,
 
     hknpBSCustomCollisionFilter* pFilter =
         &arCustomCollisionFilterA.m_data[arCustomCollisionFilterA.m_size];
-    arCustomCollisionFilterA.m_size = arCustomCollisionFilterA.m_size + 1;
+    ++arCustomCollisionFilterA.m_size;
     const uint64_t layers = arQueryRequest.CustomCollideLayers;
     pFilter->CustomFilter = 0;
     pFilter->CollideAgainstLayers = layers;
@@ -2654,7 +2650,7 @@ hkLocalArray<hknpBSCustomCollisionFilter>::~hkLocalArray()
 
     int initial = m_initialCapacity;
     char* local = (char*)m_localMemory;
-    initial = initial + initial * 4;
+    initial += initial * 4;
     int bytes = initial * 8 + 127;
     bytes &= 0xffffff80;
     hkLifoAllocator* lifo = (hkLifoAllocator*)imp_TlsGetValue(hkMemoryRouter_s_memoryRouter);
@@ -2984,7 +2980,7 @@ void* hkArrayBase_hknpBSCustomCollisionFilter_expandOne(hkArrayBase_hknpBSCustom
         sub->m24 = 0;
     }
     void* value5 = (uint8_t*)apArg1->m_data + (__int64)apArg1->m_size * 40;
-    apArg1->m_size = apArg1->m_size + 1;
+    ++apArg1->m_size;
     return value5;
 }
 }   // namespace ns_hkArrayBase_hknpBSCustomCollisionFilter_expandOne
@@ -3158,7 +3154,7 @@ hknpBSCustomCollisionFilter& hkArray<hknpBSCustomCollisionFilter, hkContainerHea
         filter->IgnoreNoCollisionFlag = false;
     }
     hknpBSCustomCollisionFilter* added = &m_data[m_size];
-    m_size = m_size + 1;
+    ++m_size;
     return *added;
 }
 }   // namespace ns_hkArray_hknpBSCustomCollisionFilter_hkContainerHeapAllocator_expandOne

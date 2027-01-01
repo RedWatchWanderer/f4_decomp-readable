@@ -7884,7 +7884,7 @@ void bnet_impl_detail_FixedString_reserve_wchar_t(const ObservedLayout1* typed1,
 {
     if (!(arg2 <= 0xfd0)) {
         const uint64_t value231 = bnet_Logger_s_logFct;
-        if (!(value231 == 0)) {
+        if (value231 != 0) {
             const uint32_t value391 = bnet_Logger_s_minSeverity;
             if (!(static_cast<int32_t>(value391) > static_cast<int32_t>(4))) {
                 const uint32_t value481 = bnet_Logger_s_maxDetail;

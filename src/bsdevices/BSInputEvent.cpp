@@ -110,7 +110,7 @@ void ButtonEvent::Init(int aeDevice, int aDeviceID, int aiButtonID, float afValu
     fHeldDownSecs = afHeldDownSecs;
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
-        BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
+        BSFixedString_QEmptyString_local_static_guard |= 1;
         BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "", aDeviceID, aiButtonID);
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }

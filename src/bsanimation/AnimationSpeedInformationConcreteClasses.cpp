@@ -1314,12 +1314,10 @@ struct BSTScatterTableBase
 unsigned char ResolveEntryAndInvoke(BSTScatterTableBase* self, BSFixedString* aKey, void* aValue, void* arPreviousValue)
 {
     unsigned int slot;
-    unsigned int index;
-    unsigned char bresult;
 
     BSCRC32_GenerateCRC_uint64(&slot, aKey->pData, 0);
-    index = slot;
-    bresult = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationSpeedInformationConcreteC(self, self->pTable, index, aKey, aValue, arPreviousValue);
+    unsigned int index = slot;
+    unsigned char bresult = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationSpeedInformationConcreteC(self, self->pTable, index, aKey, aValue, arPreviousValue);
     while (bresult == 0)
     {
         BSTScatterTableBase_Rehash_AnimationSpeedContour_32(self);
@@ -2495,11 +2493,10 @@ void BSTArrayHeapAllocator_dtor(uint64_t);
 void BSTArray_Clear_BSSpeedSampleStateData(BSTArray_BSSpeedSampleStateData_DirectionSampleData* self,char abFreeMemory)
 
 {
-  int64_t *value1;
   uint64_t value2;
 
-  value1 = (int64_t *)self->pBuffer;
-  if (value1 != (int64_t *)0x0) {
+  int64_t *value1 = (int64_t *)self->pBuffer;
+  if (value1 != nullptr) {
     if (self->iSize != 0) {
       value2 = (uint64_t)self->iSize;
       do {
@@ -2509,8 +2506,8 @@ void BSTArray_Clear_BSSpeedSampleStateData(BSTArray_BSSpeedSampleStateData_Direc
         }
         BSTArrayBase_dtor((uint64_t)(value1 + 2));
         BSTArrayHeapAllocator_dtor((uint64_t)(value1));
-        value1 = value1 + 4;
-        value2 = value2 - 1;
+        value1 += 4;
+        --value2;
       } while (value2 != 0);
     }
     if (abFreeMemory != '\0') {
@@ -2518,7 +2515,6 @@ void BSTArray_Clear_BSSpeedSampleStateData(BSTArray_BSSpeedSampleStateData_Direc
     }
     self->iSize = 0;
   }
-  return;
 }
 }   // namespace ns_BSTArray_Clear_BSSpeedSampleStateData
 

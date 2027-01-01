@@ -812,7 +812,7 @@ uint64_t Scaleform_AllocAddr_Alloc(uint64_t, uint64_t);
 uint8_t Scaleform_Render_D3D1x_MeshBufferSet_Alloc(uint64_t self, uint64_t size, uint64_t pbuffer, uint64_t poffset)
 {
     const uint64_t callResult1 = Scaleform_AllocAddr_Alloc((self + 0x20), ((size + 15) >> 4));
-    if (!(callResult1 != 0xffffffffffffffffULL)) {
+    if (callResult1 == 0xffffffffffffffffULL) {
         return 0;
     }
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x8);
@@ -1662,12 +1662,11 @@ void Scaleform_Render_D3D1x_MeshBufferSet_DestroyBuffer(uint64_t self, uint64_t 
     const uint64_t value6 = *reinterpret_cast<const uint64_t*>(pbuffer + 0x30);
     const uint64_t value7 = *reinterpret_cast<const uint64_t*>(self + 0x8);
     *reinterpret_cast<uint64_t*>(value7 + (value6 * 8)) = 0;
-    if (!(static_cast<uint8_t>(static_cast<uint32_t>(deleteBuffer)) == 0)) {
+    if (static_cast<uint8_t>(static_cast<uint32_t>(deleteBuffer)) != 0) {
         const uint64_t value9 = *reinterpret_cast<const uint64_t*>(pbuffer);
         delete reinterpret_cast<MeshBuffer*>(pbuffer);
         return;
     }
-    return;
 }
 }   // namespace ns_Scaleform_Render_D3D1x_MeshBufferSet_DestroyBuffer
 
@@ -3321,35 +3320,19 @@ void Scaleform_Render_D3D1x_MeshBufferImpl_Unlock_VertexBuffer(void *holder, Vir
 
 // @f4 0x142339430  Scaleform/render/d3d1x/D3D1x_MeshCache.h:133
 namespace ns_Scaleform_Render_D3D1x_MeshBuffer_LockList_UnlockAll {
-
 void Scaleform_Render_D3D1x_MeshBuffer_LockList_UnlockAll(int64_t *self,uint64_t pcontext)
-
 {
+  int64_t *value1 = (int64_t *)*self;
 
-  int64_t *value1;
-
-  value1 = (int64_t *)*self;
-
-  if (value1 != (int64_t *)0x0) {
-
+  if (value1 != nullptr) {
     do {
-
       reinterpret_cast<Scaleform::Render::D3D1x::MeshBuffer*>(value1)->Unlock(reinterpret_cast<ID3D11DeviceContext*>(pcontext));
-
       value1 = (int64_t *)value1[7];
-
-    } while (value1 != (int64_t *)0x0);
-
+    } while (value1 != nullptr);
     *self = 0;
-
     return;
-
   }
-
   *self = 0;
-
-  return;
-
 }
 }   // namespace ns_Scaleform_Render_D3D1x_MeshBuffer_LockList_UnlockAll
 

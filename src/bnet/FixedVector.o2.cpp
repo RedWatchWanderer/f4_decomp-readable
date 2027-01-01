@@ -3734,7 +3734,6 @@ void bnet_impl_FixedVector_resize_uchar_8096(DynArray_1426b7360* array, uint64_t
         return;
     }
     array->m18 = count;
-    return;
 }
 }   // namespace ns_bnet_impl_FixedVector_resize_uchar_8096
 

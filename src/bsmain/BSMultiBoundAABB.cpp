@@ -147,7 +147,6 @@ void BSMultiBoundShape_LinkObject();
 void BSMultiBoundAABB_LinkObject(void)
 {
     BSMultiBoundShape_LinkObject();
-    return;
 }
 
 // @f4 0x141cabac0  bsmain/BSMultiBoundAABB.cpp:103

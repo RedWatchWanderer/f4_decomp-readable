@@ -31,11 +31,9 @@ extern uint64_t Scaleform_Render_StateBag_allocData(uint64_t, uint64_t, uint64_t
 
 uint64_t * Scaleform_Render_StateBag_ctor(uint64_t *self,uint64_t *src)
 {
-  uint64_t value1;
-
   *self = 0;
   self[1] = 0;
-  value1 = *src;
+  uint64_t value1 = *src;
   if (value1 != 0) {
     if ((value1 & 1) != 0) {
       ((Callback3V)(*(uint64_t *)(*(int64_t *)(value1 & 0xfffffffffffffffe) + 8)))((uint64_t)((int64_t *)(value1 & 0xfffffffffffffffe)), (uint64_t)(src[1]), (uint64_t)(1));
@@ -1063,5 +1061,4 @@ void Scaleform_Render_StateData_InitDefaultStates_ForceLink();
 void init_Scaleform_Render_Render_States_ForceLinkClassInstance(void)
 {
     Scaleform_Render_StateData_InitDefaultStates_ForceLink();
-    return;
 }

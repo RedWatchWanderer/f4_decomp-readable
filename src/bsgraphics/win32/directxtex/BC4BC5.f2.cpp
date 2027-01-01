@@ -137,7 +137,6 @@ extern const float DirectX_OptimizeAlpha_1_pC6[6];
 extern const float DirectX_OptimizeAlpha_1_pD6[6];
 
 namespace DirectX {
-
 static const size_t NUM_PIXELS_PER_BLOCK = 16;
 
 template <bool bRange>
@@ -148,7 +147,7 @@ __forceinline int8_t FloatToSNorm(float fVal) {
     fVal = 0.0f;
   else
     fVal = (fVal > 1.0f) ? 1.0f : (fVal < -1.0f) ? -1.0f : fVal;
-  fVal = fVal * 127.0f;
+  fVal *= 127.0f;
   if (fVal >= 0)
     fVal += 0.5f;
   else
@@ -267,7 +266,6 @@ void FindEndPointsBC4S(const float theTexelsU[], int8_t &endpointU_0, int8_t &en
     endpointU_0 = iStart;
   }
 }
-
 } // namespace DirectX
 }   // namespace ns_DirectX_FindEndPointsBC4S
 

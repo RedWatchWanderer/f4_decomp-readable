@@ -837,19 +837,17 @@ struct Vol_8_uint32_t
 
 uint64_t Scaleform_Render_RenderTarget_ctor(uint8_t* self, uint64_t manager, uint32_t type, uint8_t* bufferSize)
 {
-    uint32_t t0;
-    uint32_t t1;
     *(uint32_t*)(self + 0x10) = type;
     *(uint64_t*)(self + 0x18) = manager;
     *(uint64_t*)(self) = (uint64_t)Scaleform_RefCountImplCore_vftable;
     ((Vol_8_uint32_t*)(self))->f = 1;
     *(uint64_t*)(self + 0x20) = (uint64_t)0;
     *(uint64_t*)(self) = (uint64_t)Scaleform_Render_RenderBuffer_vftable;
-    t0 = *(uint32_t*)(bufferSize + 0x4);
+    uint32_t t0 = *(uint32_t*)(bufferSize + 0x4);
     *(uint32_t*)(self + 0x28) = *(uint32_t*)(bufferSize);
     ((uint32_t*)(self + 0x2c))[0] = t0;
     *(uint64_t*)(self) = (uint64_t)Scaleform_Render_RenderTarget_vftable;
-    t1 = *(uint32_t*)(bufferSize + 0x4);
+    uint32_t t1 = *(uint32_t*)(bufferSize + 0x4);
     ((uint32_t*)(self + 0x38))[0] = *(uint32_t*)(bufferSize);
     *(uint64_t*)(self + 0x30) = (uint64_t)0;
     *(uint32_t*)(self + 0x3c) = t1;
@@ -2694,7 +2692,7 @@ void Scaleform_Render_D3D1x_ShaderManager_dtor(__int64 obj)
     __int64 ptr2 = obj + 225640;
     do {
         ptr2 += -120;
-        Scaleform_Render_D3D1x_VertexShader_Shutdown(ptr2 + -8);
+        Scaleform_Render_D3D1x_VertexShader_Shutdown(ptr2 - 8);
         ptr3 = *(__int64*)ptr2;
         if (ptr3 != 0) {
             ((VObject2*)ptr3)->Release();
@@ -2705,7 +2703,7 @@ void Scaleform_Render_D3D1x_ShaderManager_dtor(__int64 obj)
     __int64 ptr4 = obj + 164800;
     do {
         ptr4 += -128;
-        Scaleform_Render_D3D1x_FragShader_Shutdown(ptr4 + -8);
+        Scaleform_Render_D3D1x_FragShader_Shutdown(ptr4 - 8);
         ptr5 = *(__int64*)ptr4;
         if (ptr5 != 0) {
             ((VObject3*)ptr5)->Release();
@@ -4682,9 +4680,7 @@ extern void Scaleform_Render_D3D1x_ShaderManager_BeginScene(uint64_t);
 
 uint8_t Scaleform_Render_ShaderHAL_BeginScene(int64_t self)
 {
-  char beginScene;
-
-  beginScene = (char)Scaleform_Render_HAL_BeginScene();
+  char beginScene = (char)Scaleform_Render_HAL_BeginScene();
   if (beginScene == '\0') {
     return 0;
   }
@@ -5512,9 +5508,7 @@ extern void Scaleform_Render_D3D1x_ShaderManager_EndScene(uint64_t);
 
 uint8_t Scaleform_Render_ShaderHAL_EndScene(int64_t self)
 {
-  char endScene;
-
-  endScene = (char)Scaleform_Render_HAL_EndScene();
+  char endScene = (char)Scaleform_Render_HAL_EndScene();
   if (endScene == '\0') {
     return 0;
   }
@@ -7448,7 +7442,6 @@ extern void Scaleform_Render_Color_GetRGBAFloat_D3D1x_HAL(uint64_t, uint64_t, ui
 void Scaleform_Render_Color_GetRGBAFloat_D3D1x_HAL_2(uint64_t self,int64_t prgba)
 {
   Scaleform_Render_Color_GetRGBAFloat_D3D1x_HAL((uint64_t)(self), (uint64_t)(prgba), (uint64_t)(prgba + 4), (uint64_t)(prgba + 8), (uint64_t)(prgba + 0xc));
-  return;
 }
 
 // @f4 0x14214d110  Scaleform/render/Render_HAL.h:617
@@ -8552,8 +8545,6 @@ void Scaleform_Render_HAL_notifyHandlers(HAL* hal, uint32_t mode);
 
 bool Scaleform_Render_D3D1x_HAL_InitHAL(HAL* hal, const HALInitParams* params)
 {
-    ID3D11Device* device;
-    ID3D11DeviceContext* pd3dDeviceContext;
     TextureManager* textureManager;
     void* cache;
     uint32_t allocFlags;
@@ -8561,12 +8552,12 @@ bool Scaleform_Render_D3D1x_HAL_InitHAL(HAL* hal, const HALInitParams* params)
     if (!hal->vtable->unk08(hal))
         return false;
 
-    device = params->pD3DDevice;
+    ID3D11Device* device = params->pD3DDevice;
     if (!device)
         return false;
     hal->pDevice = device;
 
-    pd3dDeviceContext = params->pD3DContext;
+    ID3D11DeviceContext* pd3dDeviceContext = params->pD3DContext;
     if (!pd3dDeviceContext)
         device->vtable->GetImmediateContext(device, &pd3dDeviceContext);
     hal->pDeviceContext = pd3dDeviceContext;
@@ -9344,14 +9335,11 @@ extern void Scaleform_ArrayDataBase_ResizeNoConstruct_BlendStackEntry(uint64_t, 
 
 void Scaleform_ArrayBase_PushBack_BlendStackEntry(int64_t *self,uint64_t val)
 {
-  int64_t value1;
-
   Scaleform_ArrayDataBase_ResizeNoConstruct_BlendStackEntry((uint64_t)(self), (uint64_t)(self), (uint64_t)(self[1] + 1));
-  value1 = *self + -0x20 + self[1] * 0x20;
+  int64_t value1 = *self - 0x20 + self[1] * 0x20;
   if (value1 != 0) {
     Scaleform_Render_HAL_BlendStackEntry_ctor((uint64_t)(value1), (uint64_t)(val));
   }
-  return;
 }
 
 // @f4 0x14214e7a0  Scaleform/kernel/sf_array.h:503
@@ -9360,14 +9348,11 @@ extern void Scaleform_ArrayDataBase_ResizeNoConstruct_RenderTargetEntry(uint64_t
 
 void Scaleform_ArrayBase_PushBack_RenderTargetEntry(int64_t *self,uint64_t val)
 {
-  int64_t value1;
-
   Scaleform_ArrayDataBase_ResizeNoConstruct_RenderTargetEntry((uint64_t)(self), (uint64_t)(self), (uint64_t)(self[1] + 1));
-  value1 = *self + -0x310 + self[1] * 0x310;
+  int64_t value1 = *self - 0x310 + self[1] * 0x310;
   if (value1 != 0) {
     Scaleform_Render_HAL_RenderTargetEntry_ctor_D3D1x_HAL((uint64_t)(value1), (uint64_t)(val));
   }
-  return;
 }
 
 // @f4 0x14214e7f0  Scaleform/kernel/sf_array.h:242
@@ -9376,14 +9361,11 @@ extern void Scaleform_ArrayDataBase_ResizeNoConstruct_BlendStackEntry(uint64_t, 
 
 void Scaleform_ArrayData_PushBack_BlendStackEntry(int64_t *self,uint64_t val)
 {
-  int64_t value1;
-
   Scaleform_ArrayDataBase_ResizeNoConstruct_BlendStackEntry((uint64_t)(self), (uint64_t)(self), (uint64_t)(self[1] + 1));
-  value1 = *self + -0x20 + self[1] * 0x20;
+  int64_t value1 = *self - 0x20 + self[1] * 0x20;
   if (value1 != 0) {
     Scaleform_Render_HAL_BlendStackEntry_ctor((uint64_t)(value1), (uint64_t)(val));
   }
-  return;
 }
 
 // @f4 0x14214e840  Scaleform/kernel/sf_array.h:242
@@ -9392,14 +9374,11 @@ extern void Scaleform_ArrayDataBase_ResizeNoConstruct_RenderTargetEntry(uint64_t
 
 void Scaleform_ArrayData_PushBack_RenderTargetEntry(int64_t *self,uint64_t val)
 {
-  int64_t value1;
-
   Scaleform_ArrayDataBase_ResizeNoConstruct_RenderTargetEntry((uint64_t)(self), (uint64_t)(self), (uint64_t)(self[1] + 1));
-  value1 = *self + -0x310 + self[1] * 0x310;
+  int64_t value1 = *self - 0x310 + self[1] * 0x310;
   if (value1 != 0) {
     Scaleform_Render_HAL_RenderTargetEntry_ctor_D3D1x_HAL((uint64_t)(value1), (uint64_t)(val));
   }
-  return;
 }
 
 // @f4 0x14214f0c0  Scaleform/render/render_buffer.h:83
@@ -9481,7 +9460,6 @@ void Scaleform_ListNode_Scaleform_Render_FenceWrapper_RemoveNode(int64_t *self)
   *(int64_t *)(self[1] + 0x10) = *self;
   *self = -1;
   self[1] = -1;
-  return;
 }
 
 // @f4 0x14214f180  Scaleform/kernel/sf_list.h:49
@@ -9491,7 +9469,6 @@ void Scaleform_ListNode_Scaleform_Render_MeshCacheItem_RemoveNode(int64_t *self)
   *(int64_t *)self[1] = *self;
   *self = -1;
   self[1] = -1;
-  return;
 }
 
 // @f4 0x14214f1b0  Scaleform/render/Render_MeshCache.h:259
@@ -11583,9 +11560,7 @@ extern void Scaleform_Render_D3D1x_ShaderInterface_SetStaticShader(uint64_t, uin
 
 int64_t Scaleform_Render_StaticShaderManager_SetFill(uint64_t self,uint64_t fillType,uint64_t fillFlags,uint64_t batchType,uint64_t pvf,int64_t psi)
 {
-  uint32_t primitiveFillType;
-
-  primitiveFillType = (uint32_t)Scaleform_Render_StaticShaderManager_StaticShaderForFill_PrimitiveFillType();
+  uint32_t primitiveFillType = (uint32_t)Scaleform_Render_StaticShaderManager_StaticShaderForFill_PrimitiveFillType();
   Scaleform_Render_D3D1x_ShaderInterface_SetStaticShader((uint64_t)(psi), (uint64_t)(primitiveFillType), (uint64_t)(pvf));
   if (*(char *)(psi + 0x1140) == '\0') {
     *(uint8_t *)(psi + 0x1140) = 1;
@@ -11668,7 +11643,6 @@ void Scaleform_Render_HAL_SetStereoDisplay(int64_t self,uint32_t sDisplay)
 {
   *(uint32_t *)(*(int64_t *)(self + 0x28) + 0x284) = sDisplay;
   *(uint8_t *)(*(int64_t *)(self + 0x28) + 0x280) = 1;
-  return;
 }
 
 // @f4 0x142151ed0  Scaleform/render/Render_HAL.h:653
@@ -12622,7 +12596,6 @@ void Scaleform_Render_D3D1x_RenderSync_WaitFence(int64_t *self,uint64_t waitType
     }
     Scaleform_Render_D3D1x_FenceWrapper_WaitFence((uint64_t)(handle));
   }
-  return;
 }
 
 // @f4 0x142152850  Scaleform/render/d3d1x/d3d1x_sync.h:131
@@ -12675,7 +12648,6 @@ void Scaleform_Render_HAL_applyBlendModeEnableImpl() {
 void Scaleform_Render_D3D1x_HAL_applyRasterModeImpl(int64_t self,int mode)
 {
                      (*(ID3D11DeviceContext **)(self + 0x38690))->RSSetState((ID3D11RasterizerState *)(*(uint64_t *)(self + 0x38b50 + (int64_t)mode * 8)));
-  return;
 }
 
 // @f4 0x142152b50  Scaleform/render/Render_HAL.h:753
@@ -13038,7 +13010,6 @@ void ScaleformRenderD3D1xHAL::Scaleform_Render_D3D1x_HAL_drawIndexedInstanced(un
 void Scaleform_Render_D3D1x_HAL_drawIndexedPrimitive(int64_t self,uint64_t indexCount,uint64_t vertexCount,uint64_t meshCount, uint32_t indexPtr,uint32_t vertexOffset)
 {
                      (*(ID3D11DeviceContext **)(self + 0x38690))->DrawIndexed(indexCount, indexPtr, vertexOffset);
-  return;
 }
 
 // @f4 0x1421548e0  Scaleform/render/d3d1x/D3D1x_HAL.cpp:979
@@ -13046,7 +13017,6 @@ void Scaleform_Render_D3D1x_HAL_drawIndexedPrimitive(int64_t self,uint64_t index
 void Scaleform_Render_D3D1x_HAL_drawPrimitive(int64_t self,uint64_t indexCount)
 {
                      (*(ID3D11DeviceContext **)(self + 0x38690))->Draw(indexCount, 0);
-  return;
 }
 
 // @f4 0x142154900  Scaleform/render/d3d1x/D3D1x_HAL.cpp:1050
@@ -13566,9 +13536,7 @@ void PagedItemBuffer<VertexElement, 32>::freePages(bool keepLast)
 // @f4 0x142155300  Scaleform/render/d3d1x/D3D1x_HAL.cpp:679
 uint64_t Scaleform_Render_D3D1x_HAL_getNextConstantBuffer(int64_t self)
 {
-  uint32_t value1;
-
-  value1 = *(int *)(self + 0x38ba8) + 1U & 7;
+  uint32_t value1 = *(int *)(self + 0x38ba8) + 1U & 7;
   *(uint32_t *)(self + 0x38ba8) = value1;
   return *(uint64_t *)(self + 0x38b68 + (uint64_t)value1 * 8);
 }
@@ -13989,13 +13957,11 @@ struct PrimitiveBatch
 // src: PC_PDB_2019 0x1421558a0
 unsigned __int64 HAL::setVertexArray(PrimitiveBatch* pbatch, Object* pmeshBase)
 {
-    void* pb;
-    unsigned int offset;
     int value = pmeshBase->m68;
     Object5* value2 = pmeshBase->m60;
     ID3D11DeviceContext* value3 = this->pDeviceContext;
-    pb = pmeshBase->m58->m40;
-    offset = value;
+    void* pb = pmeshBase->m58->m40;
+    unsigned int offset = value;
     value3->IASetIndexBuffer(value2->m40, 0 + 0x39, 0);
     this->pDeviceContext->IASetVertexBuffers(0, 0 + 1, &pb, pbatch->pFormat, &offset);
     return pmeshBase->m78 >> 1;

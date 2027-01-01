@@ -1914,7 +1914,6 @@ void Scaleform_ArrayData_PushBack_HighlightDesc();
 void Scaleform_ArrayBase_PushBack_HighlightDesc(void)
 {
     Scaleform_ArrayData_PushBack_HighlightDesc();
-    return;
 }
 
 // @f4 0x1423e8850  Scaleform/kernel/sf_array.h:242
@@ -3032,9 +3031,8 @@ HighlightDesc* Scaleform_Render_Text_Highlighter_GetHighlighterPtr(Highlighter*,
 
 bool Scaleform_Render_Text_Highlighter_SetHighlighter(Highlighter* self, uint32_t id, layout::Text_HighlightInfo* info)
 {
-    HighlightDesc* highlighterPtr;
-    highlighterPtr = Scaleform_Render_Text_Highlighter_GetHighlighterPtr(self, id);
-    if (((uint64_t)highlighterPtr != (uint64_t)0)) {
+    HighlightDesc* highlighterPtr = Scaleform_Render_Text_Highlighter_GetHighlighterPtr(self, id);
+    if ((uint64_t)highlighterPtr != (uint64_t)0) {
         *(uint32_t*)(&highlighterPtr->Info) = *(uint32_t*)(info);
         *(uint32_t*)(&highlighterPtr->Info.TextColor) = *(uint32_t*)(&info->TextColor);
         *(uint32_t*)(&highlighterPtr->Info.UnderlineColor) = *(uint32_t*)(&info->UnderlineColor);
@@ -3105,7 +3103,7 @@ struct Color
 
 void HighlightInfo::SetUnderlineColor(Color* color)
 {
-	Flags = Flags | 0x20;
+	Flags |= 0x20;
 	unsigned int v0 = color->u0;
 	UnderlineColor = v0;
 }

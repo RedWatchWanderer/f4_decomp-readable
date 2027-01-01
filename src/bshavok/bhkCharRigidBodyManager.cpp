@@ -291,8 +291,7 @@ public:
 // src: PC_PDB_2019 0x141dd4290
 bool bhkCharProxyManager::UnregisterCharProxyController(bhkCharProxyController *apController) {
   unsigned int index;
-  bool success;
-  success = false;
+  bool success = false;
   if (mProxyControllerIndex.GetAndRemove(apController, index)) {
     bhkCharProxyController *plastController;
     ProxyControllersA.RemoveFast(index, plastController);

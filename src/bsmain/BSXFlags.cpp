@@ -26,7 +26,6 @@ void NiIntegerExtraData_CopyMembers();
 void BSXFlags_CopyMembers(void)
 {
     NiIntegerExtraData_CopyMembers();
-    return;
 }
 
 // @f4 0x141cadd20  bsmain/BSXFlags.cpp:84
@@ -35,7 +34,6 @@ void NiIntegerExtraData_LoadBinary();
 void BSXFlags_LoadBinary(void)
 {
     NiIntegerExtraData_LoadBinary();
-    return;
 }
 
 // @f4 0x141cadd30  bsmain/BSXFlags.cpp:93
@@ -44,7 +42,6 @@ void NiIntegerExtraData_LinkObject();
 void BSXFlags_LinkObject(void)
 {
     NiIntegerExtraData_LinkObject();
-    return;
 }
 
 // @f4 0x141cadd40  bsmain/BSXFlags.cpp:105
@@ -62,7 +59,6 @@ void NiIntegerExtraData_SaveBinary();
 void BSXFlags_SaveBinary(void)
 {
     NiIntegerExtraData_SaveBinary();
-    return;
 }
 
 // @f4 0x141cadd70  bsmain/BSXFlags.cpp:124
@@ -71,7 +67,6 @@ void NiIntegerExtraData_IsEqual();
 void BSXFlags_IsEqual(void)
 {
     NiIntegerExtraData_IsEqual();
-    return;
 }
 
 // @f4 0x141cadd80  bsmain/BSXFlags.cpp:135
@@ -121,7 +116,7 @@ Object* BSXFlags_CreateObject()
     }
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
-        BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
+        BSFixedString_QEmptyString_local_static_guard |= 1;
         BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
@@ -215,7 +210,6 @@ void BSXFlags_CreateObject();
 void CreateNS_BSXFlags_Create(void)
 {
     BSXFlags_CreateObject();
-    return;
 }
 }   // namespace ns_CreateNS_BSXFlags_Create
 

@@ -489,8 +489,8 @@ void BSInputDeviceManager_CreateInputDevices(uint64_t self)
     uint64_t loopValue2 = static_cast<uint64_t>(0);
     for (;;) {
         const uint64_t value821 = *reinterpret_cast<const uint64_t*>(self + (loopValue2 * 8) + 0x8);
-        if (!(value821 == 0)) {
-            if (!(loopValue2 != 3)) {
+        if (value821 != 0) {
+            if (loopValue2 == 3) {
                 const uint64_t value961 = *reinterpret_cast<const uint64_t*>(self + 0x20);
                 loopValue1 = value961;
                 *reinterpret_cast<uint32_t*>(loopValue1 + 0xa8) = 1;

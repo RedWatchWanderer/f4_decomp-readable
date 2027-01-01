@@ -1480,16 +1480,14 @@ void bhkThreadMemorySource::BaseRowBlockFree(bhkThreadMemorySource::Row & arRow,
     uint8_t * a2 = (uint8_t *)apPtr;
     uint16_t v1;
     uint8_t *v2;
-    uint8_t *v3;
-    uint8_t *v4;
 
-    v4 = (uint8_t *)(((int64_t)a2 - *(int64_t *)(self + 0x78) & 0xffffffffffe00000U) + *(int64_t *)(self + 0x78));
-    v3 = (uint8_t *)(v4 + ((((int64_t)a2 - (int64_t)v4) >> 0xd) + 0xff00) * 0x20);
+    uint8_t *v4 = (uint8_t *)(((int64_t)a2 - *(int64_t *)(self + 0x78) & 0xffffffffffe00000U) + *(int64_t *)(self + 0x78));
+    uint8_t *v3 = (uint8_t *)(v4 + ((((int64_t)a2 - (int64_t)v4) >> 0xd) + 0xff00) * 0x20);
     *(uint64_t *)a2 = *(uint64_t *)(v3 + 0x10);
-    *(short *)(v3 + 0x1a) = *(short *)(v3 + 0x1a) + 1;
+    ++*(short *)(v3 + 0x1a);
     *(uint8_t **)(v3 + 0x10) = a2;
-    *(int *)(a1 + 0x10) = *(int *)(a1 + 0x10) + 1;
-    *(int *)(a1 + 0x14) = *(int *)(a1 + 0x14) + -1;
+    ++*(int *)(a1 + 0x10);
+    --*(int *)(a1 + 0x14);
     if ((*(uint16_t *)(v3 + 0x1a) == *(uint16_t *)(v3 + 0x18)) && (0 < (int)(*(int *)(a1 + 0x10) - (uint32_t)*(uint16_t *)(v3 + 0x18)))) {
         v2 = *(uint8_t **)(v3 + 8);
         if (v2 == v3) {
@@ -1509,7 +1507,7 @@ void bhkThreadMemorySource::BaseRowBlockFree(bhkThreadMemorySource::Row & arRow,
         v1 = *(uint16_t *)(v3 + 0x18);
         *(uint64_t *)(v3 + 8) = 0;
         *(uint64_t *)v3 = 0;
-        *(int *)(a1 + 0x18) = *(int *)(a1 + 0x18) + -0x2000;
+        *(int *)(a1 + 0x18) -= 0x2000;
         *(uint32_t *)(a1 + 0x10) = *(int *)(a1 + 0x10) - (uint32_t)v1;
         ((bhkThreadMemorySource *)(self))->FreeBlockPage((bhkThreadMemorySource::BlockPage *)(v3), (bhkThreadMemorySource::MegaBlockPage *)(v4));
         return;
@@ -1547,7 +1545,6 @@ void bhkThreadMemorySource::BaseRowBlockFree(bhkThreadMemorySource::Row & arRow,
             *(uint8_t **)(a1 + 8) = v3;
         }
     }
-    return;
 }
 }   // namespace ns_bhkThreadMemorySource_BaseRowBlockFree
 
@@ -1794,8 +1791,6 @@ class bhkThreadMemorySource  // src: PC_PDB_2019 0x141e23e30
 // bhkThreadMemorySource::MergeBlocksAdjacentToUpwards  // src: PC_PDB_2019 0x141e23e30
 void bhkThreadMemorySource::MergeBlocksAdjacentToUpwards(HeapBlock* apBlock)
 {
-    int iMemSize;
-    unsigned __int64 uiFlags;
     const HeapBlock* pConstBlock = apBlock;
     HeapBlock* pnewLastBlock = this->pLastBlock;
     HeapBlock* piter = (HeapBlock*)((char*)&((HeapBlockFreeHead*)apBlock)->uiParentPtrAndBlackBit
@@ -1805,8 +1800,8 @@ void bhkThreadMemorySource::MergeBlocksAdjacentToUpwards(HeapBlock* apBlock)
     if (((unsigned char)(piter->uiMemSize >> 62) & 1) == 0)
         return;
 
-    iMemSize = (int)pConstBlock->uiMemSize;
-    uiFlags = pConstBlock->uiMemSize & 0x2000000000000000ULL;
+    int iMemSize = (int)pConstBlock->uiMemSize;
+    unsigned __int64 uiFlags = pConstBlock->uiMemSize & 0x2000000000000000ULL;
     unsigned __int64 uiSizeArg = (unsigned __int64)iMemSize;
     this->RemoveFreeBlock(apBlock, uiSizeArg);
 

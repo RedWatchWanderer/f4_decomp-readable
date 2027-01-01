@@ -458,15 +458,14 @@ int64_t Scaleform_HashSetBase_findIndexCore_SourceFormatHash_ResultFormat_NodeRe
 // @f4 0x14233a630  Scaleform/kernel/sf_hash.h:700
 int64_t Scaleform_HashSetBase_findIndexCore_SourceFormatHash_ResultFormat_FixedSizeHash(int64_t *self,int *key,int64_t hashValue)
 {
-  int64_t *value1;
   int64_t value2 = hashValue;
 
-  value1 = (int64_t *)(hashValue * 0x38 + 0x10 + *self);
+  int64_t *value1 = (int64_t *)(hashValue * 0x38 + 0x10 + *self);
   if ((*value1 != -2) && (value1[1] == hashValue)) {
     while( true ) {
       if ((value1[1] == hashValue) &&
-         (((*key == (int)value1[2] && (*(int64_t *)(key + 2) == value1[3])) &&
-          (key[1] == *(int *)((int64_t)value1 + 0x14))))) {
+         ((*key == (int)value1[2] && (*(int64_t *)(key + 2) == value1[3])) &&
+          (key[1] == *(int *)((int64_t)value1 + 0x14)))) {
         return value2;
       }
       value2 = *value1;
@@ -1077,17 +1076,14 @@ extern void Scaleform_Render_PagedItemBuffer_ensureCountAvailable_MultiKeyCollec
 
 int64_t Scaleform_Render_PagedItemBuffer_AddItem(PagedItemBuffer* self)
 {
-  int *value1;
-  int64_t value2;
-
   Scaleform_Render_PagedItemBuffer_ensureCountAvailable_MultiKeyCollection((uint64_t)(self), (uint64_t)(1));
-  value2 = reinterpret_cast<int64_t>(self->pLast) +
+  int64_t value2 = reinterpret_cast<int64_t>(self->pLast) +
            ((uint64_t)self->pLast->Count * 5 + 2) * 8;
   if (value2 != 0) {
     *(uint64_t *)(value2 + 0x20) = 0;
   }
-  value1 = (int *)(reinterpret_cast<int64_t>(self->pLast) + 8);
-  *value1 = *value1 + 1;
+  int *value1 = (int *)(reinterpret_cast<int64_t>(self->pLast) + 8);
+  ++*value1;
   return value2;
 }
 }   // namespace ns_Scaleform_Render_PagedItemBuffer_AddItem
@@ -2659,7 +2655,6 @@ void Scaleform_Render_D3D1x_VertexShader_Shutdown(uint64_t self)
     }
     reinterpret_cast<DispatchInterface_15*>(value1)->Release();
     *reinterpret_cast<uint64_t*>(self + 0x8) = 0;
-    return;
 }
 
 // @f4 0x14233c890  Scaleform/render/d3d1x/D3D1x_Shader.cpp:196
@@ -2763,7 +2758,7 @@ extern uint64_t Scaleform_Memory_pGlobalHeap;
 void Scaleform_Render_PagedItemBuffer_ensureCountAvailable_MultiKeyCollection(PagedItemBuffer* self, uint64_t count)
 {
     Page* value1 = self->pLast;
-    if (!(value1 != 0)) {
+    if (value1 == 0) {
         const uint64_t value2 = Scaleform_Memory_pGlobalHeap;
         const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value2);
         const uint64_t callResult1 = reinterpret_cast<MemoryHeap*>(value2)->AllocAutoHeap(reinterpret_cast<uint64_t>(self), 0x150, 0);
@@ -2787,7 +2782,6 @@ void Scaleform_Render_PagedItemBuffer_ensureCountAvailable_MultiKeyCollection(Pa
         value10->Count = 0;
         return;
     }
-    return;
 }
 }   // namespace ns_Scaleform_Render_PagedItemBuffer_ensureCountAvailable_MultiKeyCollection
 

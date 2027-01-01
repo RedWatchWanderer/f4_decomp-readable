@@ -1917,16 +1917,16 @@ struct GlyphTextureMapper {
 uint64_t Scaleform_Render_GlyphTextureMapper_dtor(const GlyphTextureMapper* typed1)
 {
     const uint64_t value91 = typed1->pFill;
-    if (!(value91 == 0)) {
+    if (value91 != 0) {
         Scaleform_RefCountNTSImpl_Release(value91);
     }
     const uint64_t value231 = typed1->pTexImg;
-    if (!(value231 == 0)) {
+    if (value231 != 0) {
         const uint64_t value321 = *reinterpret_cast<const uint64_t*>(value231);
         reinterpret_cast<RefCountVImpl*>(value231)->Release();
     }
     const uint64_t value381 = typed1->pRawImg;
-    if (!(value381 == 0)) {
+    if (value381 != 0) {
         const uint64_t value471 = *reinterpret_cast<const uint64_t*>(value381);
         reinterpret_cast<DispatchInterface_32*>(value381)->Release();
     }
@@ -4432,7 +4432,7 @@ extern "C" uint8_t Scaleform_Render_ImgBlurWrapperX_GetPixel(Scaleform_Render_Im
 
     uint32_t eax = val10 + r8d;
     eax = (eax * val08) + val0c;
-    eax = eax + edx;
+    eax += edx;
 
     return static_cast<uint8_t>(*(uint8_t*)(static_cast<uintptr_t>(base) + eax));
 }
@@ -8709,7 +8709,6 @@ void Scaleform_Render_GlyphCache_cacheFullWarning(layout::Render_GlyphCache* sel
     }
     Scaleform_Render_GlyphCache_LogWarning(self, reinterpret_cast<uintptr_t>("Warning: Increase raster glyph cache capacity - see GlyphCacheParams"));
     self->RasterCacheWarning = false;
-    return;
 }
 
 // @f4 0x142437fb0  Scaleform/render/Render_GlyphCache.cpp:2146
@@ -8754,18 +8753,15 @@ void Scaleform_Render_GlyphCache_copyImageData(uint64_t self,layout::Render_Imag
                   int dstY,uint32_t w,uint32_t h)
 
 {
-  uint32_t index;
-
-  index = 0;
+  uint32_t index = 0;
   if (h != 0) {
     do {
       memcpy_2((uint64_t)((uint64_t)(index + dstY) * pl->Pitch +
                           (uint64_t)dstX + reinterpret_cast<int64_t>(pl->pData)),(uint64_t)(data),(uint64_t)(w));
-      index = index + 1;
-      data = data + (uint64_t)pitch;
+      ++index;
+      data += (uint64_t)pitch;
     } while (index < h);
   }
-  return;
 }
 
 // @f4 0x142438e90  Scaleform/render/Render_GlyphCache.cpp:1867
@@ -9357,7 +9353,6 @@ void Scaleform_Render_GlyphCache_rasterTooBigWarning(layout::Render_GlyphCache* 
     }
     Scaleform_Render_GlyphCache_LogWarning(self, reinterpret_cast<uintptr_t>("Warning: Raster glyph is too big - increase GlyphCacheParams.MaxSlotHeight"));
     self->RasterTooBigWarning = false;
-    return;
 }
 
 // @f4 0x14243a4f0  Scaleform/render/Render_GlyphCache.cpp:1383

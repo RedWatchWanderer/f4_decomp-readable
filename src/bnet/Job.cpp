@@ -27,7 +27,6 @@ void bnet_Job_IsCompleted(__int64 a0)
 {
     (*(__int64*)((char*)((__int64)(a0))));
     ((vc0*)((__int64)(a0)))->s5();
-    return;
 }
 
 // @f4 0x1425eccf0
@@ -228,7 +227,7 @@ uint8_t bnet_Job_SetIfNoError(uint64_t arg1, uint64_t arg2)
     const bool atomicSuccess2 = reinterpret_cast<std::atomic<uint64_t>*>(arg1 + 0x8)->compare_exchange_strong(atomicValue1, arg2);
     if (!(!atomicSuccess2)) {
         const uint32_t atomicValue3 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(arg1 + 0x14)->exchange(1));
-        if (!(atomicValue3 != 0)) {
+        if (atomicValue3 == 0) {
             const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arg1);
             reinterpret_cast<DispatchInterface_1d*>(arg1)->Invoke();
             return 1;

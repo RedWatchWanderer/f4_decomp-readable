@@ -383,7 +383,7 @@ void init_BSGraphics_pAlphaTestMergeInstancedZPrePassDrawDataA()
         loopValue1 = (loopValue1 - 1);
         *reinterpret_cast<uint64_t*>(loopValue2 - 0x8) = static_cast<uint64_t>(0);
         *reinterpret_cast<uint64_t*>(loopValue2) = static_cast<uint64_t>(0);
-        loopValue2 = loopValue2 + 0x38;
+        loopValue2 += 0x38;
     } while (static_cast<int32_t>(loopValue1) >= 0);
 }
 
@@ -403,7 +403,7 @@ void init_BSGraphics_pFPAlphaTestZPrePassDrawDataA()
         loopValue1 = (loopValue1 - 1);
         *reinterpret_cast<uint64_t*>(loopValue2 - 0x8) = static_cast<uint64_t>(0);
         *reinterpret_cast<uint64_t*>(loopValue2) = static_cast<uint64_t>(0);
-        loopValue2 = loopValue2 + 0x48;
+        loopValue2 += 0x48;
     } while (static_cast<int32_t>(loopValue1) >= 0);
 }
 

@@ -22,8 +22,7 @@ extern "C" int __cdecl atexit(void (*)());
 
 bool UserEvents_FlagToString(int aeFlag, void* arsString)
 {
-    int initState;
-    initState = S1_UserEventDefines;
+    int initState = S1_UserEventDefines;
     if ((initState & 1) == 0)
     {
         S1_UserEventDefines = initState | 1;

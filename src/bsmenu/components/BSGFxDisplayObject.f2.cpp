@@ -88,10 +88,9 @@ void BSGFxDisplayObjectScopedUpdate::SetYScale(float yscale)
 {
     uint8_t *self = (uint8_t *)this;
     if (fabs(yscale - (float)*(double *)(self + 0x30)) > 0.0001f) {
-        *(uint16_t *)(self + 0x1c4) = *(uint16_t *)(self + 0x1c4) | 0x10;
+        *(uint16_t *)(self + 0x1c4) |= 0x10;
         *(double *)(self + 0x110) = (double)yscale;
     }
-    return;
 }
 }   // namespace ns_BSGFxDisplayObjectScopedUpdate_SetYScale
 
@@ -263,18 +262,16 @@ public:
 void BSGFxDisplayObjectScopedUpdate::ScaleToWidth(float aWidth)
 {
     uint8_t *self = (uint8_t *)this;
-    float v1;
 
-    v1 = (aWidth / *(float *)(*(int64_t *)self + 0x48)) * 100.0f;
+    float v1 = (aWidth / *(float *)(*(int64_t *)self + 0x48)) * 100.0f;
     if (fabs(v1 - (float)*(double *)(self + 0x28)) > 0.0001f) {
-        *(uint16_t *)(self + 0x1c4) = *(uint16_t *)(self + 0x1c4) | 8;
+        *(uint16_t *)(self + 0x1c4) |= 8;
         *(double *)(self + 0x108) = (double)v1;
     }
     if (fabs(v1 - (float)*(double *)(self + 0x30)) > 0.0001f) {
-        *(uint16_t *)(self + 0x1c4) = *(uint16_t *)(self + 0x1c4) | 0x10;
+        *(uint16_t *)(self + 0x1c4) |= 0x10;
         *(double *)(self + 0x110) = (double)v1;
     }
-    return;
 }
 }   // namespace ns_BSGFxDisplayObjectScopedUpdate_ScaleToWidth
 
@@ -290,18 +287,16 @@ public:
 void BSGFxDisplayObjectScopedUpdate::ScaleToHeight(float aHeight)
 {
     uint8_t *self = (uint8_t *)this;
-    float v1;
 
-    v1 = (aHeight / *(float *)(*(int64_t *)self + 0x4c)) * 100.0f;
+    float v1 = (aHeight / *(float *)(*(int64_t *)self + 0x4c)) * 100.0f;
     if (fabs(v1 - (float)*(double *)(self + 0x28)) > 0.0001f) {
-        *(uint16_t *)(self + 0x1c4) = *(uint16_t *)(self + 0x1c4) | 8;
+        *(uint16_t *)(self + 0x1c4) |= 8;
         *(double *)(self + 0x108) = (double)v1;
     }
     if (fabs(v1 - (float)*(double *)(self + 0x30)) > 0.0001f) {
-        *(uint16_t *)(self + 0x1c4) = *(uint16_t *)(self + 0x1c4) | 0x10;
+        *(uint16_t *)(self + 0x1c4) |= 0x10;
         *(double *)(self + 0x110) = (double)v1;
     }
-    return;
 }
 }   // namespace ns_BSGFxDisplayObjectScopedUpdate_ScaleToHeight
 

@@ -1126,9 +1126,8 @@ uint32_t BShkbUtils_RetrieveBindingFromContainer(void* arContainer, Object* arpA
         {
             arpAnimBinding->m0 = result2->m30->m0;
         }
-        ret_p2 = (((result2->m38))); goto exit_p2;
+        ret_p2 = (result2->m38); goto exit_p2;
     }
-
 }
     ret_p2 = 0;
     exit_p2:
@@ -6421,7 +6420,7 @@ uint64_t BSTObjectArena_Reserve_BSResourceAssetLoader();
 uint64_t BSTObjectArena_Allocate_BSResourceAssetLoader()
 {
     const uint64_t callResult1 = BSTObjectArena_Reserve_BSResourceAssetLoader();
-    if (!(callResult1 == 0)) {
+    if (callResult1 != 0) {
         *reinterpret_cast<uint64_t*>(callResult1 + 0x8) = 0;
         return callResult1;
     }

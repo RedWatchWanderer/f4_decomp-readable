@@ -380,7 +380,6 @@ void NiObjectNET_PostLinkObject();
 void BSMasterParticleSystem_PostLinkObject(void)
 {
     NiObjectNET_PostLinkObject();
-    return;
 }
 
 // @f4 0x141cfa3e0  bsmain/BSMasterParticleSystem.cpp:61
@@ -506,7 +505,7 @@ void BSMasterParticleSystem::ClearAllEmitterObj()
                     }
                 }
                 cur = (Object3*)((uint8_t*)cur + 0x8);
-                cur2 = cur2 - 1;
+                --cur2;
             } while ((cur2) != 0);
             value8 = cur;
         }
@@ -1061,7 +1060,6 @@ void BSMasterParticleSystem_CreateObject();
 void CreateNS_BSMasterParticleSystem_Create(void)
 {
     BSMasterParticleSystem_CreateObject();
-    return;
 }
 
 // @f4 0x141cfab20  bscore/bstarrayalg.inl:49

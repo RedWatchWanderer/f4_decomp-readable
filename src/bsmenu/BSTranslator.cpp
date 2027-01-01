@@ -252,7 +252,7 @@ uint64_t BSFixedStringWCS_ctor_2(uint64_t, uint64_t);
 
 void BSTScatterTableKernel_ConstructEntry_BSFixedStringWCS(uint64_t apEntry, uint64_t apNext, uint64_t aKey, uint64_t aValue)
 {
-    if (!(apEntry == 0)) {
+    if (apEntry != 0) {
         BSFixedStringWCS_ctor_2(apEntry, aKey);
         BSFixedStringWCS_ctor_2(apEntry + 0x8, aValue);
         *reinterpret_cast<uint64_t*>(apEntry + 0x10) = apNext;

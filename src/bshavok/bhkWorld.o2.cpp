@@ -933,7 +933,7 @@ void atexit_TheadLocalColObjDeferredReleaseA()
                                 }
                             }
                             cur3 = (Object2*)((uint8_t*)cur3 + 0x8);
-                            cur4 = cur4 - 1;
+                            --cur4;
                         } while ((cur4) != 0);
                         value10 = cur3;
                     }
@@ -943,7 +943,7 @@ void atexit_TheadLocalColObjDeferredReleaseA()
                 }
                 BSTArrayBase_dtor((uint8_t*)cur2 + 0x10);
                 BSTArrayHeapAllocator_dtor(cur2);
-                cur = cur - 1;
+                --cur;
                 cur2 = (Object*)((uint8_t*)cur2 + 0x18);
             } while ((cur) != 0);
             value12 = cur2;

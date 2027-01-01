@@ -552,7 +552,6 @@ void AllocateSufficient_NiPoint3_BSScrapArrayAllocator(uint64_t arArray, uint64_
     localState1.value2 = arArray;
     localState1.value1 = reinterpret_cast<uintptr_t>(BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable);
     BSTArrayBase_SetAllocSize((arArray + 0x18), reinterpret_cast<uintptr_t>(&localState1), value2, (value1 + static_cast<uint32_t>(auiNumToAdd)), 12);
-    return;
 }
 }   // namespace ns_AllocateSufficient_NiPoint3_BSScrapArrayAllocator
 

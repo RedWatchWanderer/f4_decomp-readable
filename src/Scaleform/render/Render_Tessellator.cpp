@@ -14,84 +14,44 @@
 
 // @f4 0x14236eef0  Scaleform/render/Render_Tessellator.cpp:1061
 int64_t * Scaleform_Render_TessBaseLineIterator_ctor_PendingEndType(int64_t *self,int64_t e,int64_t bl,int64_t scanLeft)
-
 {
-
-  uint32_t value1;
-
   *self = e;
-
   *(uint32_t *)(self + 1) = *(uint32_t *)(bl + 0x10);
-
   *(uint32_t *)((int64_t)self + 0xc) = *(uint32_t *)(bl + 0x14);
-
-  value1 = *(uint32_t *)(bl + 0xc);
-
+  uint32_t value1 = *(uint32_t *)(bl + 0xc);
   self[3] = scanLeft;
-
   *(uint32_t *)(self + 2) = value1;
-
   *(uint32_t *)(self + 4) = *(uint32_t *)(bl + 8);
-
   *(uint32_t *)((int64_t)self + 0x24) =
-
        *(uint32_t *)
-
         (*(int64_t *)
-
           (*(int64_t *)(e + 0x20) + (uint64_t)(*(uint32_t *)(bl + 0x10) >> 4) * 8) +
-
         (uint64_t)(*(uint32_t *)(bl + 0x10) & 0xf) * 0x10);
-
   value1 = *(uint32_t *)(bl + 4);
-
   *(uint8_t *)((int64_t)self + 0x2c) = 1;
-
   *(uint32_t *)(self + 5) = value1;
-
   return self;
-
 }
 
 // @f4 0x14236ef60  Scaleform/render/Render_Tessellator.cpp:1061
 int64_t * Scaleform_Render_TessBaseLineIterator_ctor_ScanChainType(int64_t *self,int64_t e,int64_t bl,int64_t scanLeft)
-
 {
-
-  uint32_t value1;
-
   *self = e;
-
   *(uint32_t *)(self + 1) = *(uint32_t *)(bl + 0x10);
-
   *(uint32_t *)((int64_t)self + 0xc) = *(uint32_t *)(bl + 0x14);
-
-  value1 = *(uint32_t *)(bl + 0xc);
-
+  uint32_t value1 = *(uint32_t *)(bl + 0xc);
   self[3] = scanLeft;
-
   *(uint32_t *)(self + 2) = value1;
-
   *(uint32_t *)(self + 4) = *(uint32_t *)(bl + 8);
-
   *(uint32_t *)((int64_t)self + 0x24) =
-
        *(uint32_t *)
-
         (*(int64_t *)
-
           (*(int64_t *)(e + 0x20) + (uint64_t)(*(uint32_t *)(bl + 0x10) >> 4) * 8) + 0x10 +
-
         (uint64_t)(*(uint32_t *)(bl + 0x10) & 0xf) * 0x18);
-
   value1 = *(uint32_t *)(bl + 4);
-
   *(uint8_t *)((int64_t)self + 0x2c) = 1;
-
   *(uint32_t *)(self + 5) = value1;
-
   return self;
-
 }
 
 // @f4 0x14236f050  Scaleform/kernel/sf_alg.h:446
@@ -200,7 +160,6 @@ void Scaleform_Render_Math2D_LinePointDistance_TessVertex(TessVertex* v1, TessVe
     const float value5 = v1->x;
     const float value6 = v1->y;
     Scaleform_Render_Math2D_LinePointDistance_float(value5, value6, value4, value3, value2, value1);
-    return;
 }
 }   // namespace ns_Scaleform_Render_Math2D_LinePointDistance_TessVertex
 
@@ -1619,7 +1578,7 @@ Scaleform_Render_ArrayJagged_ArrayType* Scaleform_Render_ArrayJagged::Scaleform_
             Scaleform_Render_ArrayJagged_ArrayType* grown = static_cast<Scaleform_Render_ArrayJagged_ArrayType*>(Scaleform_Render_LinearHeap_Alloc(pHeap, MaxArrays * 64));
             memcpy(grown, Arrays, NumArrays * 32);
             Arrays = grown;
-            MaxArrays = MaxArrays * 2;
+            MaxArrays *= 2;
         } else {
             MaxArrays = 16;
             Arrays = static_cast<Scaleform_Render_ArrayJagged_ArrayType*>(Scaleform_Render_LinearHeap_Alloc(pHeap, 0x200));
@@ -6058,7 +6017,7 @@ void Scaleform_Render_ArrayPaged_allocPage_MonoVertexType_2(Scaleform_Render_Arr
             void* grown = Scaleform_Render_LinearHeap_Alloc(self->pHeap, self->MaxPages * 16);
             memcpy(grown, self->Pages, self->NumPages * 8);
             self->Pages = (void**)grown;
-            self->MaxPages = self->MaxPages * 2;
+            self->MaxPages *= 2;
         } else {
             self->MaxPages = 2;
             self->Pages = (void**)Scaleform_Render_LinearHeap_Alloc(self->pHeap, 16);
@@ -6301,7 +6260,7 @@ void Scaleform_Render_ArrayPaged::Scaleform_Render_ArrayPaged_allocPage_Tessella
             void** grown = static_cast<void**>(Scaleform_Render_LinearHeap_Alloc(pHeap, MaxPages * 16));
             memcpy(grown, Pages, NumPages * 8);
             Pages = grown;
-            MaxPages = MaxPages * 2;
+            MaxPages *= 2;
         } else {
             MaxPages = 16;
             Pages = static_cast<void**>(Scaleform_Render_LinearHeap_Alloc(pHeap, 0x80));
@@ -6581,7 +6540,7 @@ void Scaleform_Render_ArrayPaged::Scaleform_Render_ArrayPaged_allocPage_StrokerE
             void** newBlocks = (void**)Scaleform_Render_LinearHeap_Alloc(pHeap, MaxPages * 16);
             memcpy(newBlocks, Pages, NumPages * 8);
             Pages = newBlocks;
-            MaxPages = MaxPages * 2;
+            MaxPages *= 2;
         } else {
             MaxPages = 16;
             Pages = (void**)Scaleform_Render_LinearHeap_Alloc(pHeap, 0x80);
@@ -13942,18 +13901,18 @@ void Tessellator::processStrokerEdges()
 void Scaleform_Render_Tessellator_removeLastMonoVertex(uint64_t self, uint64_t m)
 {
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(m + 0x8);
-    if (!(value1 == 0xffffffffu)) {
+    if (value1 != 0xffffffffu) {
         const uint32_t value2 = *reinterpret_cast<const uint32_t*>(self + 0x2f8);
-        if (!(value1 != (value2 - 1))) {
+        if (value1 == (value2 - 1)) {
             const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x2f8);
-            if (!(value3 == 0)) {
+            if (value3 != 0) {
                 *reinterpret_cast<uint64_t*>(self + 0x2f8) = (value3 - 1);
                 const uint32_t value5 = *reinterpret_cast<const uint32_t*>(m + 0xc);
                 const uint32_t value6 = *reinterpret_cast<const uint32_t*>(m + 0x10);
                 *reinterpret_cast<uint32_t*>(m + 0x10) = 0xffffffffu;
                 *reinterpret_cast<uint32_t*>(m + 0x8) = value5;
                 *reinterpret_cast<uint32_t*>(m + 0xc) = value6;
-                if (!(value5 != 0xffffffffu)) {
+                if (value5 == 0xffffffffu) {
                     *reinterpret_cast<uint64_t*>(m) = 0;
                     return;
                 }
@@ -13967,7 +13926,7 @@ void Scaleform_Render_Tessellator_removeLastMonoVertex(uint64_t self, uint64_t m
             *reinterpret_cast<uint32_t*>(m + 0x10) = 0xffffffffu;
             *reinterpret_cast<uint32_t*>(m + 0x8) = value4;
             *reinterpret_cast<uint32_t*>(m + 0xc) = value5;
-            if (!(value4 != 0xffffffffu)) {
+            if (value4 == 0xffffffffu) {
                 *reinterpret_cast<uint64_t*>(m) = 0;
                 return;
             }
@@ -13981,7 +13940,7 @@ void Scaleform_Render_Tessellator_removeLastMonoVertex(uint64_t self, uint64_t m
         *reinterpret_cast<uint32_t*>(m + 0x10) = 0xffffffffu;
         *reinterpret_cast<uint32_t*>(m + 0x8) = value3;
         *reinterpret_cast<uint32_t*>(m + 0xc) = value4;
-        if (!(value3 != 0xffffffffu)) {
+        if (value3 == 0xffffffffu) {
             *reinterpret_cast<uint64_t*>(m) = 0;
             return;
         }
@@ -13990,7 +13949,6 @@ void Scaleform_Render_Tessellator_removeLastMonoVertex(uint64_t self, uint64_t m
         *reinterpret_cast<uint64_t*>(value9 + ((static_cast<uint64_t>((static_cast<uint32_t>(static_cast<uint64_t>(value3)) & 15)) + static_cast<uint64_t>((static_cast<uint32_t>(static_cast<uint64_t>(value3)) & 15))) * 8) + 0x8) = 0;
         return;
     }
-    return;
 }
 
 // @f4 0x142380ff0  Scaleform/render/Render_Tessellator.cpp:994
@@ -14038,7 +13996,6 @@ void Scaleform_Render_Tessellator_replaceMonotone_PendingEndType(uint64_t self,P
     }
     destination4->style = style;
   }
-  return;
 }
 }   // namespace ns_Scaleform_Render_Tessellator_replaceMonotone_PendingEndType
 

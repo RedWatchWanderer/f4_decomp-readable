@@ -87,9 +87,6 @@ struct XAUDIO2FX_REVERB_PARAMETERS {
 
 void ReverbConvertI3DL2ToNative(const XAUDIO2FX_REVERB_I3DL2_PARAMETERS* pI3DL2, XAUDIO2FX_REVERB_PARAMETERS* pNative)
 {
-	float reflectionsDelay;
-	float reverbDelay;
-
 	pNative->RearDelay = 5;
 	pNative->PositionLeft = 6;
 	pNative->PositionRight = 6;
@@ -118,14 +115,14 @@ void ReverbConvertI3DL2ToNative(const XAUDIO2FX_REVERB_I3DL2_PARAMETERS* pI3DL2,
 		pNative->DecayTime = pI3DL2->DecayTime;
 	}
 
-	reflectionsDelay = pI3DL2->ReflectionsDelay * 1000.0f;
+	float reflectionsDelay = pI3DL2->ReflectionsDelay * 1000.0f;
 	if (reflectionsDelay >= 300.0f)
 		reflectionsDelay = 299.0f;
 	else if (reflectionsDelay <= 1.0f)
 		reflectionsDelay = 1.0f;
 	pNative->ReflectionsDelay = (unsigned int)reflectionsDelay;
 
-	reverbDelay = pI3DL2->ReverbDelay * 1000.0f;
+	float reverbDelay = pI3DL2->ReverbDelay * 1000.0f;
 	if (reverbDelay >= 85.0f)
 		reverbDelay = 84.0f;
 	pNative->ReverbDelay = (unsigned char)reverbDelay;

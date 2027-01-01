@@ -33,7 +33,6 @@ extern void (*imp_AcquireSRWLockShared)(void);
 void bnet_impl_WinSRWMutex_lock_shared(void)
 {
     imp_AcquireSRWLockShared();
-    return;
 }
 }   // namespace ns_bnet_impl_WinSRWMutex_lock_shared
 
@@ -63,7 +62,6 @@ extern void (*imp_ReleaseSRWLockExclusive)(void);
 void bnet_impl_WinSRWMutex_unlock(void)
 {
     imp_ReleaseSRWLockExclusive();
-    return;
 }
 }   // namespace ns_bnet_impl_WinSRWMutex_unlock
 
@@ -74,6 +72,5 @@ extern void (*imp_ReleaseSRWLockShared)(void);
 void bnet_impl_WinSRWMutex_unlock_shared(void)
 {
     imp_ReleaseSRWLockShared();
-    return;
 }
 }   // namespace ns_bnet_impl_WinSRWMutex_unlock_shared

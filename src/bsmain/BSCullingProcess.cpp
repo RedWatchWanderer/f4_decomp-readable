@@ -1296,7 +1296,6 @@ void CullingJob_InitSDM();
 void BSCullingGroup_InitSDM(void)
 {
     CullingJob_InitSDM();
-    return;
 }
 
 // @f4 0x141ccda70  bsmain/BSCullingProcess.cpp:1644
@@ -1306,7 +1305,6 @@ void CullingJob_KillSDM();
 void BSCullingGroup_KillSDM(void)
 {
     CullingJob_KillSDM();
-    return;
 }
 }   // namespace ns_BSCullingGroup_KillSDM
 
@@ -2271,7 +2269,7 @@ uint64_t BSCullingGroup_AddP1(uint64_t, uint64_t, uint64_t, uint8_t, uint8_t, ui
 uint8_t BSCullingProcess_lambda_b7c0f22d_operator_call(uint64_t self, uint64_t arData)
 {
     const uint8_t value1 = *reinterpret_cast<const uint8_t*>(arData + 0x18);
-    if (!((value1 & 1) != 0)) {
+    if ((value1 & 1) == 0) {
         const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arData + 0x18);
         const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x8);
         const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self);
@@ -2344,17 +2342,17 @@ extern uint64_t BSTSingletonSDMBase_pinstanceS_CullerArenaScrapHeap;
 void CullingJob_KillSDM()
 {
     const uint64_t value41 = BSTSingletonSDMBase_pinstanceS_BatchCull;
-    if (!(value41 == 0)) {
+    if (value41 != 0) {
         CullingJob_BatchCull_dtor(value41);
         BSTSingletonSDMBase_pinstanceS_BatchCull = 0;
     }
     const uint64_t value321 = BSTSingletonSDMBase_pinstanceS_SubGroupScrapHeap;
-    if (!(value321 == 0)) {
+    if (value321 != 0) {
         ScrapHeap_dtor((value321 + 8));
         BSTSingletonSDMBase_pinstanceS_SubGroupScrapHeap = 0;
     }
     const uint64_t value641 = BSTSingletonSDMBase_pinstanceS_CullerArenaScrapHeap;
-    if (!(value641 == 0)) {
+    if (value641 != 0) {
         ScrapHeap_dtor((value641 + 8));
         BSTSingletonSDMBase_pinstanceS_CullerArenaScrapHeap = 0;
     }
@@ -3768,11 +3766,11 @@ void CullingJob_BatchCull_AddGroupToBatch(int64_t self, uint64_t apGroup, bool a
         *(pu4 + 2) = apCustomPlanes;
         pl2 = (int64_t *)pu4[3];
         if (pl2 != apAccumulator) {
-            if (apAccumulator != (int64_t *)0) {
+            if (apAccumulator != nullptr) {
                 _InterlockedIncrement((long *)((uint8_t *)apAccumulator + 8));
             }
             pu4[3] = (uint64_t)apAccumulator;
-            if (pl2 != (int64_t *)0) {
+            if (pl2 != nullptr) {
                 long refCount = _InterlockedDecrement((long *)((uint8_t *)pl2 + 8));
                 if (refCount == 0) {
                     (**(code_t **)(*pl2 + 8))();
@@ -6176,7 +6174,7 @@ uint64_t BSTObjectArena_BSCuller_CullingJob_SubGroupAlloc_1_RemoveHeadPage(BSTOb
     Page* value131 = self->pHead;
     Page* pnext = value131->pNext;
     Page* value231 = self->pCurr;
-    if (!(value131 != value231)) {
+    if (value131 == value231) {
         self->ppTail = reinterpret_cast<Page**>(self);
         self->pCurrAddPos = nullptr;
         self->pCurrHeadPos = nullptr;
@@ -6184,7 +6182,7 @@ uint64_t BSTObjectArena_BSCuller_CullingJob_SubGroupAlloc_1_RemoveHeadPage(BSTOb
     } else {
         self->pCurrHeadPos = reinterpret_cast<char*>(pnext);
     }
-    if (!(static_cast<uint8_t>(abFreeMemory) == 0)) {
+    if (static_cast<uint8_t>(abFreeMemory) != 0) {
         const uint64_t value601 = BSTSingletonSDMBase_pinstanceS_SubGroupScrapHeap;
         const uint64_t callResult671 = CullingJob_SubGroupScrapHeap_Deallocate(value601, value131);
         self->pHead = pnext;

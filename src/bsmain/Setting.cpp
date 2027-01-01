@@ -161,10 +161,9 @@ __forceinline void Help_2()
 
 void SettingHandlerMap_UninstallSettingHandler(Setting* __restrict pSetting, void (__cdecl* apFn)(const Setting&))
 {
-    int64_t key;
     MatchFunctor functor;
 
-    key = (uint64_t)pSetting;
+    int64_t key = (uint64_t)pSetting;
 
     if ((int32_t)((S4_Setting & 1)) == 0)
     {

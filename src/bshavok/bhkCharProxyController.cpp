@@ -1749,7 +1749,6 @@ void bhkNPCollisionObject_GetBody();
 void bhkCharProxyController_GetBodyImpl(void)
 {
     bhkNPCollisionObject_GetBody();
-    return;
 }
 
 // @f4 0x141dc54c0  bshavok/bhkCharProxyController.cpp:1037
@@ -1777,7 +1776,7 @@ unsigned char bhkCharProxyController_SetShapeImpl(bhkCharProxyController* apThis
 	if (pcp)
 	{
 	bool bshapeChange = apShape != pcp->u20;
-	if ((bshapeChange))
+	if (bshapeChange)
 	{
 	hknpCharacterProxy_setShape(pcp);
 	}
@@ -1805,13 +1804,13 @@ void bhkCharProxyController_SetWorldImpl(uint64_t self, uint64_t apNewWorld)
     if (callResult391 == apNewWorld) {
         return;
     } else {
-        if (!(callResult391 == 0)) {
+        if (callResult391 != 0) {
             const uint64_t value551 = *reinterpret_cast<const uint64_t*>(self + 0x470);
             hknpBSCharacterProxy_clearOverlappingTriggers(value551);
             const uint64_t value671 = *reinterpret_cast<const uint64_t*>(self);
             (*reinterpret_cast<const MemberCallback_49*>(value671 + 0x178))(self);
         }
-        if (!(apNewWorld == 0)) {
+        if (apNewWorld != 0) {
             const uint64_t value841 = *reinterpret_cast<const uint64_t*>(self);
             (*reinterpret_cast<const MemberCallback_5d*>(value841 + 0x170))(self, apNewWorld);
         }
@@ -1834,16 +1833,16 @@ uint64_t bhkCharProxyController_GetWorldImpl(uint64_t self)
     const uint64_t value61 = *reinterpret_cast<const uint64_t*>(self);
     (*reinterpret_cast<const MemberCallback_11*>(value61 + 0x208))(self, reinterpret_cast<uintptr_t>(&outputValue1));
     const uint32_t value231 = outputValue1;
-    if (!(value231 == 0x7fffffff)) {
+    if (value231 != 0x7fffffff) {
         const uint64_t value331 = *reinterpret_cast<const uint64_t*>(self);
         const uint64_t callResult391 = (*reinterpret_cast<const MemberCallback_27*>(value331 + 0x210))(self);
         const uint32_t value451 = *reinterpret_cast<const uint32_t*>(callResult391 + 0x6c);
-        if (!((value451 + 1) != 0)) {
+        if ((value451 + 1) == 0) {
             const uint64_t callResult551 = bhkNPCollisionObject_IsPendingAddToWorld(self, (value451 + 1));
-            if (!(static_cast<uint8_t>(callResult551) == 0)) {
+            if (static_cast<uint8_t>(callResult551) != 0) {
                 const uint64_t value641 = *reinterpret_cast<const uint64_t*>(self + 0x470);
                 const uint64_t value711 = *reinterpret_cast<const uint64_t*>(value641 + 0x38);
-                if (!(value711 == 0)) {
+                if (value711 != 0) {
                     const uint64_t value801 = *reinterpret_cast<const uint64_t*>(value711 + 0x6d0);
                     return value801;
                 } else {
@@ -1855,7 +1854,7 @@ uint64_t bhkCharProxyController_GetWorldImpl(uint64_t self)
         } else {
             const uint64_t value641 = *reinterpret_cast<const uint64_t*>(self + 0x470);
             const uint64_t value711 = *reinterpret_cast<const uint64_t*>(value641 + 0x38);
-            if (!(value711 == 0)) {
+            if (value711 != 0) {
                 const uint64_t value801 = *reinterpret_cast<const uint64_t*>(value711 + 0x6d0);
                 return value801;
             } else {
@@ -2400,7 +2399,7 @@ void bhkCharacterProxy_CheckSupport(void*, void*, void*);
 
 void bhkCharProxyController_CheckSupportImpl(bhkCharProxyController* apThis)
 {
-	apThis->Context_m_numUpdatesInCurrentState = apThis->Context_m_numUpdatesInCurrentState & 0xfffffbff;
+	apThis->Context_m_numUpdatesInCurrentState &= 0xfffffbff;
 	bhkCharacterProxy_CheckSupport(&apThis->CachedPredictedPosition, bhkCharacterController_DownVecSC, &apThis->k270);
 }
 }   // namespace ns_bhkCharProxyController_CheckSupportImpl
@@ -2412,7 +2411,6 @@ void bhkCharacterController_SetTransform();
 void bhkCharProxyController_RotateImpl(void)
 {
     bhkCharacterController_SetTransform();
-    return;
 }
 }   // namespace ns_bhkCharProxyController_RotateImpl
 
@@ -2916,7 +2914,7 @@ uint64_t * bhkCharacterProxy_ctor(uint64_t *self)
   *self = (uint64_t)bhkCharacterProxy_vftable;
   self[2] = 0;
   bhkCharacterPointCollector_ctor((uint64_t)(self + 4),(uint64_t)(0x7fffffff),(uint64_t)(0),(uint64_t)(0));
-  bhkCharacterProxy_iCount = bhkCharacterProxy_iCount + 1;
+  ++bhkCharacterProxy_iCount;
   return self;
 }
 
@@ -3437,15 +3435,13 @@ void bhkCharProxyManager_DeferredHkObjectInteractionsCmd_ctor(uint8_t*, uint8_t*
 uint32_t BSTArray_Add_DeferredHkObjectInteractionsCmd(BSTArray* self, uint8_t* aValue)
 {
     uint64_t l18[2];
-    uint32_t t0;
-    uint32_t iindex;
-    t0 = self->iAllocSize;
+    uint32_t t0 = self->iAllocSize;
     *(uint64_t*)((uint8_t*)l18 + 0x8) = (uint64_t)self;
     *(uint64_t*)(l18) = (uint64_t)BSTAlignedHeapArrayAllocator_AllocatorFunctor_vftable;
-    iindex = BSTArrayBase_AddUninitialized((uint8_t*)((uint64_t)self + (uint64_t)0x10), ((uint8_t*)l18), t0, 0x18);
+    uint32_t iindex = BSTArrayBase_AddUninitialized((uint8_t*)((uint64_t)self + (uint64_t)0x10), ((uint8_t*)l18), t0, 0x18);
     *(uint64_t*)(l18) = (uint64_t)BSTArrayBase_IAllocatorFunctor_vftable;
-    if ((iindex != 0xffffffffu)) {
-        if (((reinterpret_cast<uint64_t>(self->pBuffer) + (((uint64_t)iindex + ((uint64_t)iindex * (uint64_t)2)) * (uint64_t)8)) != (uint64_t)0)) {
+    if (iindex != 0xffffffffu) {
+        if ((reinterpret_cast<uint64_t>(self->pBuffer) + (((uint64_t)iindex + ((uint64_t)iindex * (uint64_t)2)) * (uint64_t)8)) != (uint64_t)0) {
             bhkCharProxyManager_DeferredHkObjectInteractionsCmd_ctor((uint8_t*)(reinterpret_cast<uint64_t>(self->pBuffer) + (((uint64_t)iindex + ((uint64_t)iindex * (uint64_t)2)) * (uint64_t)8)), aValue);
         }
     }
@@ -3866,7 +3862,6 @@ void BSTSmallArrayHeapAllocatorCore_Deallocate();
 void BSTSmallArrayHeapAllocator_160_Deallocate(void)
 {
     BSTSmallArrayHeapAllocatorCore_Deallocate();
-    return;
 }
 }   // namespace ns_BSTSmallArrayHeapAllocator_160_Deallocate
 
@@ -4730,7 +4725,6 @@ void hknpBSCharacterProxy_removeWorldSubscriptions(int64_t self)
   if ((*(int64_t *)&((fields::hknpBSCharacterProxy *)self)->m_world != 0) && (*(char *)&((fields::hknpBSCharacterProxy *)self)->m_subscribedToWorld != '\0')) {
     *(uint8_t *)&((fields::hknpBSCharacterProxy *)self)->m_subscribedToWorld = 0;
   }
-  return;
 }
 }   // namespace ns_hknpBSCharacterProxy_removeWorldSubscriptions
 
@@ -5370,14 +5364,11 @@ extern void hknpCharacterProxyInternals_updatePhantom(uint64_t);
 
 void hknpBSCharacterProxy_syncBodyTransform(int64_t self)
 {
-  uint64_t internals;
-
   if (*(int64_t *)&((fields::hknpBSCharacterProxy *)self)->m_world == 0) {
     return;
   }
-  internals = hknpCharacterProxy_getInternals();
+  uint64_t internals = hknpCharacterProxy_getInternals();
   hknpCharacterProxyInternals_updatePhantom((uint64_t)(internals));
-  return;
 }
 
 // @f4 0x141dc9270  Havok/physics/physics/extensions/charactercontrol/proxy/hknpCharacterProxyListener.h:110

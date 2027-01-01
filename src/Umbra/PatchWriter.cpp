@@ -11,15 +11,13 @@ void Umbra_PatchWriter_dtor(uint64_t *argument1)
 {
   uint8_t buffer48 [32];
   uint32_t buffer28 [4];
-  uint64_t frame18;
 
-  frame18 = security_cookie ^ (uint64_t)buffer48;
+  uint64_t frame18 = security_cookie ^ (uint64_t)buffer48;
   if (*(char *)(argument1 + 2) == '\0') {
     *(uint8_t *)(argument1 + 2) = 1;
     buffer28[0] = 0xfffffffe;
     ((Callback3V)(*(uint64_t *)(*(int64_t *)*argument1 + 8)))((uint64_t)((int64_t *)*argument1), (uint64_t)(buffer28), (uint64_t)(0xc));
   }
-  return;
 }
 }   // namespace ns_Umbra_PatchWriter_dtor
 
@@ -30,15 +28,13 @@ extern uint64_t security_cookie;
 
 bool Umbra_PatchWriter_finish(uint64_t *argument1)
 {
-  int value1;
   uint8_t buffer48 [32];
   uint32_t buffer28 [4];
-  uint64_t frame18;
 
-  frame18 = security_cookie ^ (uint64_t)buffer48;
+  uint64_t frame18 = security_cookie ^ (uint64_t)buffer48;
   *(uint8_t *)(argument1 + 2) = 1;
   buffer28[0] = 0xfffffffe;
-  value1 = (int32_t)(((Callback3R)(*(uint64_t *)(*(int64_t *)*argument1 + 8)))((uint64_t)((int64_t *)*argument1), (uint64_t)(buffer28), (uint64_t)(0xc)));
+  int value1 = (int32_t)(((Callback3R)(*(uint64_t *)(*(int64_t *)*argument1 + 8)))((uint64_t)((int64_t *)*argument1), (uint64_t)(buffer28), (uint64_t)(0xc)));
   return value1 == 0xc;
 }
 }   // namespace ns_Umbra_PatchWriter_finish

@@ -1081,7 +1081,7 @@ uint64_t BSFixedStringCS_ctor_2(uint64_t, uint64_t);
 
 void BSTScatterTableKernel_ConstructEntry_BSFixedStringCS_uint(uint64_t apEntry, uint64_t apNext, uint64_t aKey, uint64_t aValue)
 {
-    if (!(apEntry == 0)) {
+    if (apEntry != 0) {
         BSFixedStringCS_ctor_2(apEntry, aKey);
         const uint32_t value371 = *reinterpret_cast<const uint32_t*>(aValue);
         *reinterpret_cast<uint64_t*>(apEntry + 0x10) = apNext;

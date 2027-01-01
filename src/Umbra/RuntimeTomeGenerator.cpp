@@ -2914,7 +2914,7 @@ Umbra::ImpTile* Umbra::RuntimeTomeGenerator::generateEmptyTile(DataPtr& tileOffs
 	*(unsigned int*)(writePtr + 32) = 0xffffffff;
 	builder.sections[builder.sectionIndex - 1].cursor = builder.sections[builder.sectionIndex].cursor;
 	unsigned int span = builder.sections[builder.sectionIndex].cursor - builder.sections[builder.sectionIndex].start;
-	builder.sectionIndex = builder.sectionIndex - 1;
+	--builder.sectionIndex;
 	tile->packed2c = (span << 8) | 3;
 	this->builder.flag8c = false;
 	return tile;

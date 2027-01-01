@@ -982,7 +982,6 @@ void BSIMusicType_Finish(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
     ((vc0*)((__int64)(self)))->DoFinish();
-    return;
 }
 
 // @f4 0x1424881e0  bscore/BSTArray.inl:481

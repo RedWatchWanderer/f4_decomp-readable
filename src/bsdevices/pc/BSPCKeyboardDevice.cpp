@@ -18,7 +18,6 @@ void BSPCKeyboardDevice_Initialize(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
     ((vc0*)((__int64)(self)))->ClearInputState();
-    return;
 }
 
 // @f4 0x141b2f010  bsdevices/pc/BSPCKeyboardDevice.cpp:28

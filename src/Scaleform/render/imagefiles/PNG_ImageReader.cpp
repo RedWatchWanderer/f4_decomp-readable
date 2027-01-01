@@ -190,7 +190,7 @@ uint64_t Scaleform_Render_PNG_MemoryBufferImage_dtor(uint64_t self)
 {
     const uint64_t value61 = *reinterpret_cast<const uint64_t*>(self + 0x50);
     const uint32_t atomicValue171 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>((value61 & 0xfffffffffffffffcULL) + 0x8)->fetch_sub(1) - 1);
-    if (!(atomicValue171 != 0)) {
+    if (atomicValue171 == 0) {
         const uint64_t value231 = Scaleform_Memory_pGlobalHeap;
         const uint64_t value301 = *reinterpret_cast<const uint64_t*>(value231);
         reinterpret_cast<MemoryHeap*>(value231)->Free((value61 & 0xfffffffffffffffcULL));
@@ -341,7 +341,6 @@ struct LibPNGInput
 
 class MemoryHeap
 {
-
 public:
 	virtual void V0();
 	virtual void CreateArena();
@@ -377,7 +376,7 @@ LibPNGInput* Scaleform_Render_PNG_LibPNGInput_scalar_deleting_dtor(LibPNGInput* 
 	Scaleform_RefCountImpl_Release(u1982);
 	}
 	apThis->p0 = Scaleform_Render_PNG_Input_vftable;
-	if (((unsigned char)((unsigned int)auiArg1) & 1))
+	if ((unsigned char)((unsigned int)auiArg1) & 1)
 	{
 	Scaleform_Memory_pGlobalHeap->Free(apThis);
 	}

@@ -3620,8 +3620,8 @@ uint64_t SynchronizedClipNameVisitor_Visit(int64_t self,uint8_t *apNode)
     if ((((*(uint32_t *)(self + 0x10) & 1) == 0) || (*(int64_t *)(self + 8) == 0)) || (v8 = *(int64_t *)(*(int64_t *)(self + 8) + 0x80), v8 == 0)) {
         BShkbUtils_GraphTraverser_ctor(traverser,*(uint32_t *)(self + 0x10),apNode);
         v6 = ((uint8_t *)(((BShkbUtils::GraphTraverser *)(traverser))->Next()));
-        while (v6 != (uint8_t *)0x0) {
-            if ((v6[0x43] == (uint8_t)0x13) && ((char *)(*(uint64_t *)(v6 + 0x38) & 0xfffffffffffffffe) != (char *)0x0)) {
+        while (v6 != nullptr) {
+            if ((v6[0x43] == (uint8_t)0x13) && ((char *)(*(uint64_t *)(v6 + 0x38) & 0xfffffffffffffffe) != nullptr)) {
                 v5 = (uint8_t *) BSFixedString_ctor_char(home_8, (char *)(*(uint64_t *)(v6 + 0x38) & 0xfffffffffffffffe));
                 BSTScatterTableBase_SetAtImpl_BSFixedString_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator((uint8_t *)(*(int64_t *)(self + 0x18) + 8),v5,v5);
                 BSFixedString_dtor(home_8);
@@ -3639,13 +3639,13 @@ uint64_t SynchronizedClipNameVisitor_Visit(int64_t self,uint8_t *apNode)
             v8 = 0;
             do {
                 v3 = *(int64_t **)(v8 + *v2);
-                if (((v3 != (int64_t *)0x0) && (v4 = *v3, v4 != 0)) && ((*(char *)(v4 + 0x43) == '\x13' && (v7 = (char *)(*(uint64_t *)(v4 + 0x38) & 0xfffffffffffffffe), v7 != (char *)0x0)))) {
+                if (((v3 != nullptr) && (v4 = *v3, v4 != 0)) && (*(char *)(v4 + 0x43) == '\x13' && (v7 = (char *)(*(uint64_t *)(v4 + 0x38) & 0xfffffffffffffffe), v7 != nullptr))) {
                     v5 = (uint8_t *)BSFixedString_ctor_char(home_8,v7);
                     BSTScatterTableBase_SetAtImpl_BSFixedString_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator((uint8_t *)(*(int64_t *)(self + 0x18) + 8),v5,v5);
                     BSFixedString_dtor(home_8);
                 }
-                v8 = v8 + 8;
-                v9 = v9 - 1;
+                v8 += 8;
+                --v9;
             } while (v9 != 0);
         }
     }
@@ -5222,7 +5222,6 @@ void hkbBehaviorGraph_publicUpdateActiveNodes(uint64_t self, uint64_t arContext)
     }
     hkbBehaviorGraph_updateActiveNodes(self, arContext, 0);
     hkbBehaviorGraph_updateSyncOnActiveNodes(self, arContext);
-    return;
 }
 
 // @f4 0x14164a600  Havok/common/base/container/queue/hkqueue.inl:84

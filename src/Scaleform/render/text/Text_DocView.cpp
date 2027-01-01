@@ -165,7 +165,6 @@ extern void Scaleform_Alg_LowerBoundSliced_DocView(uint64_t, uint64_t, uint64_t,
 void Scaleform_Alg_LowerBound_DocView(int64_t arr,uint64_t val,uint64_t less)
 {
   Scaleform_Alg_LowerBoundSliced_DocView((uint64_t)(arr), (uint64_t)(0), (uint64_t)(*(uint64_t *)(arr + 8)), (uint64_t)(val), (uint64_t)(less));
-  return;
 }
 
 // @f4 0x142281630  Scaleform/kernel/sf_alg.h:515
@@ -834,8 +833,8 @@ void* Scaleform_Render_Text_GFxLineCursor_ctor_DocView(GFxLineCursor* apArg1, vo
     (&apArg1->RLCharIter_PlaceHolder_pFormat)[0] = 0;
     (&apArg1->RLCharIter_PlaceHolder_Index)[0] = 0;
     (&apArg1->RLCharIter_PlaceHolder_Character)[0] = 0;
-    *(unsigned short*)(((((uint8_t*)apArg1))) + 0x151) = 0;
-    *(void**)((((uint8_t*)apArg1)) + 0x158) = 0;
+    *(unsigned short*)(((uint8_t*)apArg1) + 0x151) = 0;
+    *(void**)(((uint8_t*)apArg1) + 0x158) = 0;
     apArg1->RightToLeft = 0;
     return apArg1;
 }
@@ -1728,19 +1727,17 @@ extern void Scaleform_Render_Text_TextFormat_dtor(uint64_t);
 void Scaleform_Render_Text_RightToLeftIterator_dtor(RightToLeftIterator* self)
 {
   int *value1;
-  layout::Text_TextFormat* value2;
 
-  value2 = self->PlaceHolder.pFormat.pObject;
+  layout::Text_TextFormat* value2 = self->PlaceHolder.pFormat.pObject;
   if (value2 != 0) {
     value1 = (int *)(reinterpret_cast<int64_t>(value2) + 8);
-    *value1 = *value1 + -1;
+    --*value1;
     if (*value1 == 0) {
       Scaleform_Render_Text_TextFormat_dtor((uint64_t)(value2));
                      ((Scaleform::MemoryHeap *)Scaleform_Memory_pGlobalHeap)->Free((void *)value2);
       return;
     }
   }
-  return;
 }
 }   // namespace ns_Scaleform_Render_Text_RightToLeftIterator_dtor
 
@@ -1771,8 +1768,7 @@ extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_NewOverrideBase_74_operator_new(void* sz, void* adr)
 {
-    int tmp;
-    tmp = 0x4a;
+    int tmp = 0x4a;
     Scaleform_Memory_pGlobalHeap->AllocAutoHeap(adr, sz, &tmp);
 }
 }   // namespace ns_Scaleform_NewOverrideBase_74_operator_new
@@ -3893,7 +3889,6 @@ void DocView::Close() {
 namespace ns_Scaleform_Render_Text_DocView_ContainsNonLeftAlignment {
 // src: PC_PDB_2019 0x142284980
 // Walks the document's lines and reports the first one that is not left-aligned.
-
 namespace Scaleform
 {
 	namespace Render
@@ -3904,7 +3899,6 @@ namespace Scaleform
 			{
 			public:
 				bool IsNonLeftAligned() const { return (PresentMask & 0x600) != 0; }
-
 				unsigned char m_unk0[0x22];     // 0x0
 				unsigned short PresentMask;       // 0x22
 			};
@@ -3923,14 +3917,12 @@ namespace Scaleform
 				{
 				public:
 					Line* GetLine(unsigned int i) const { return (i < m_uiLineCount) ? Paragraphs_Data_Data[i] : 0; }
-
 					unsigned char m_unk0[0x18];     // 0x0
 					Line** Paragraphs_Data_Data;                // 0x18
 					unsigned int m_uiLineCount;     // 0x20
 				};
 
 				bool ContainsNonLeftAlignment() const;
-
 			private:
 				unsigned char m_unk0[0x10];     // 0x0
 				DocumentText* pDocument;        // 0x10
@@ -3940,17 +3932,13 @@ namespace Scaleform
 			{
 				unsigned int uiCount = pDocument->m_uiLineCount;
 				unsigned int i = 0;
-
 				while (i < uiCount)
 				{
 					Line* pLine = pDocument->GetLine(i);
-
 					if (pLine->pFormat->IsNonLeftAligned())
 						return true;
-
 					i++;
 				}
-
 				return false;
 			}
 		}
@@ -3970,10 +3958,10 @@ struct Scaleform_Render_Rect_float
 
 Scaleform_Render_Rect_float* Scaleform_Render_Rect_float_Contract(Scaleform_Render_Rect_float* rect, float val)
 {
-    rect->left = rect->left + val;
-    rect->right = rect->right - val;
-    rect->top = rect->top + val;
-    rect->bottom = rect->bottom - val;
+    rect->left += val;
+    rect->right -= val;
+    rect->top += val;
+    rect->bottom -= val;
     return rect;
 }
 }   // namespace ns_Scaleform_Render_Rect_float_Contract_Text_DocView
@@ -5964,10 +5952,9 @@ void Scaleform_Render_Text_DocView_GetMaxHScroll(layout::Text_DocView* self)
 {
   if ((self->RTFlags & 3) != 0) {
     Scaleform_Render_Text_DocView_Format();
-    self->RTFlags = self->RTFlags & 0xfc;
+    self->RTFlags &= 0xfc;
   }
   Scaleform_Render_Text_DocView_GetMaxHScrollValue((uint64_t)(self));
-  return;
 }
 
 // @f4 0x142289f00  Scaleform/render/text/Text_DocView.cpp:2767
@@ -7583,13 +7570,11 @@ extern void Scaleform_Render_Text_DocView_Format(void);
 
 float Scaleform_Render_Text_DocView_GetTextHeight(layout::Text_DocView* self)
 {
-  float value1;
-
   if ((self->RTFlags & 3) != 0) {
     Scaleform_Render_Text_DocView_Format();
-    self->RTFlags = self->RTFlags & 0xfc;
+    self->RTFlags &= 0xfc;
   }
-  value1 = 0.0;
+  float value1 = 0.0;
   if (self->TextHeight != 0) {
     value1 = (float)self->TextHeight;
   }
@@ -7601,13 +7586,11 @@ extern void Scaleform_Render_Text_DocView_Format(void);
 
 float Scaleform_Render_Text_DocView_GetTextWidth(layout::Text_DocView* self)
 {
-  float value1;
-
   if ((self->RTFlags & 3) != 0) {
     Scaleform_Render_Text_DocView_Format();
-    self->RTFlags = self->RTFlags & 0xfc;
+    self->RTFlags &= 0xfc;
   }
-  value1 = 0.0;
+  float value1 = 0.0;
   if (self->TextWidth != 0) {
     value1 = (float)self->TextWidth;
   }
@@ -12416,10 +12399,9 @@ extern void Scaleform_Render_Text_StyledText_SetTextFormat(uint64_t);
 
 void Scaleform_Render_Text_DocView_SetTextFormat(int64_t *self)
 {
-  *(uint8_t *)((int64_t)self + 0x14b) = *(uint8_t *)((int64_t)self + 0x14b) & 0xef;
+  *(uint8_t *)((int64_t)self + 0x14b) &= 0xef;
   Scaleform_Render_Text_StyledText_SetTextFormat((uint64_t)(self[2]));
                      ((Scaleform::Render::Text::DocView *)self)->OnDocumentChanged(1);
-  return;
 }
 
 // @f4 0x14228dcf0  Scaleform/render/text/Text_DocView.cpp:2691

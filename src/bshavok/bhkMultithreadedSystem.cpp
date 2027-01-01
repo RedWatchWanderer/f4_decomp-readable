@@ -225,7 +225,6 @@ struct Result0
 
 class hkMemoryAllocator
 {
-
 public:
 	virtual void V0();
 	virtual void blockAlloc();
@@ -239,11 +238,10 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 bhkThreadPool* bhkThreadPool_scalar_deleting_dtor(bhkThreadPool* apThis, unsigned char auiArg1)
 {
 	apThis->pVtable = hkBaseObject_vftable;
-	if (((unsigned char)auiArg1 & 1))
+	if ((unsigned char)auiArg1 & 1)
 	{
 	unsigned short v0 = apThis->ua;
-	unsigned int v1;
-	v1 = 0x38;
+	unsigned int v1 = 0x38;
 	if ((unsigned short)v0 != 0xffff)
 	{
 	v1 = (unsigned short)v0;
@@ -268,7 +266,6 @@ struct Result1
 
 class hkMemoryAllocator
 {
-
 public:
 	virtual void V0();
 	virtual void blockAlloc();
@@ -282,7 +279,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 unsigned __int64 hkJobQueue_scalar_deleting_dtor(unsigned __int64 auiArg0, unsigned int auiArg1)
 {
 	hkJobQueue_dtor();
-	if (((unsigned char)((unsigned int)auiArg1) & 1))
+	if ((unsigned char)((unsigned int)auiArg1) & 1)
 	{
 	if (auiArg0)
 	{

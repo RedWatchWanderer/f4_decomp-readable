@@ -684,7 +684,6 @@ void MoviePlayer_ClearPreloaded(uint64_t self)
     delete reinterpret_cast<DispatchInterface_1a*>(value1);
     *reinterpret_cast<uint64_t*>(self + 0x28) = 0;
     *reinterpret_cast<uint8_t*>(self + 0x30) = 0;
-    return;
 }
 
 // @f4 0x142484260  bsmovie/MoviePlayer.cpp:520

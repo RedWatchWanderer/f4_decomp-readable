@@ -640,10 +640,9 @@ void BSNavmesh::AddCoverToEdge(unsigned short ausTriIndex, int aiEdgeIndex, unsi
     if (ausTriIndex < 0x4000)
     {
         pair1.usedgeKey = ausTriIndex;
-        unsigned int index;
         pair1.usedgeKey <<= 2;
-        index = ausTriIndex;
-        Object2* __restrict triangle = (Object2*)((((bool*)Triangles_pBuffer)) + ((unsigned __int64)index * 3) * 8);
+        unsigned int index = ausTriIndex;
+        Object2* __restrict triangle = (Object2*)(((bool*)Triangles_pBuffer) + ((unsigned __int64)index * 3) * 8);
         (&triangle->m10)[0] = ((&triangle->m10)[0]) | NAVMESH_COVER_EDGE_HAS_COVER_MASK_BSNavmesh[(unsigned __int64)(__int64)aiEdgeIndex];
         pair1.usedgeKey |= (unsigned short)aiEdgeIndex;
         BSTScatterTableBase* __restrict map;
@@ -3632,7 +3631,6 @@ void BSNavmesh_GetOverlappedTriangleList_Priv_BSTArrayHeapAllocator();
 void BSNavmesh_GetOverlappedTriangleList(void)
 {
     BSNavmesh_GetOverlappedTriangleList_Priv_BSTArrayHeapAllocator();
-    return;
 }
 
 // @f4 0x1424b6420  bspathfinding/BSNavmesh.cpp:3407
@@ -5186,7 +5184,6 @@ void BSNavmesh_ClearPortalSwapsForTriangleRange(uint64_t self, uint16_t aStartin
     localState1.value1 = aStartingTriIndex;
     localState1.value2 = static_cast<uint16_t>(aEndingTriIndex);
     BSTScatterTableBase_ConditionalRemoveImpl_lambda_76483e8c((self + 0x1a0), reinterpret_cast<uintptr_t>(&localState1), aEndingTriIndex, arg4);
-    return;
 }
 
 // @f4 0x1424b8b90  bspathfinding/BSNavmesh.cpp:4565
@@ -5676,11 +5673,10 @@ void BSPathingNumericIDVisitorHelper_ArrayFixupNumericID_BSNavmeshEdgeExtraInfo(
     index = 0;
     do {
       BSNavmeshEdgeExtraInfo_FixupNumericID((uint64_t)(reinterpret_cast<int64_t>(arInOutArray->pBuffer) + index),(uint64_t)(arVisitor));
-      index = index + 0xc;
-      value2 = value2 - 1;
+      index += 0xc;
+      --value2;
     } while (value2 != 0);
   }
-  return;
 }
 }   // namespace ns_BSPathingNumericIDVisitorHelper_ArrayFixupNumericID_BSNavmeshEdgeExtraInfo
 
@@ -5701,11 +5697,10 @@ void BSPathingNumericIDVisitorHelper_ArrayFixupNumericID_BSNavmeshTriangleDoorPo
     index = 0;
     do {
       BSNavmeshTriangleDoorPortal_FixupNumericID((uint64_t)(reinterpret_cast<int64_t>(arInOutArray->pBuffer) + index),(uint64_t)(arVisitor));
-      index = index + 0x10;
-      value2 = value2 - 1;
+      index += 0x10;
+      --value2;
     } while (value2 != 0);
   }
-  return;
 }
 }   // namespace ns_BSPathingNumericIDVisitorHelper_ArrayFixupNumericID_BSNavmeshTriangleDoorPortal
 
@@ -10857,7 +10852,6 @@ void BSTBTreePolicy_QContainsKeyImpl_ushort();
 void BSTScrapSet_unsigned_short_GetIsElement(void)
 {
     BSTBTreePolicy_QContainsKeyImpl_ushort();
-    return;
 }
 }   // namespace ns_BSTScrapSet_unsigned_short_GetIsElement
 
@@ -11320,17 +11314,11 @@ template void BSTArray<NiPointer<BSNavmeshObstacleUndoData>, BSTArrayHeapAllocat
 void BSTBTreePolicy_MoveToNode_ushort_BSTScrapSet(int64_t apDestNode,uint32_t auiDestIndex,int64_t apSourceNode,uint64_t auiSourceIndex,uint32_t auiCount)
 
 {
-
   if (auiCount != 0) {
-
     memcpy_s((void*)(apDestNode + (uint64_t)auiDestIndex * 2), (size_t)((uint64_t)auiCount * 2), (const void*)(apSourceNode + (auiSourceIndex & 0xffffffff) * 2), (size_t)((uint64_t)auiCount * 2));
 
     memcpy_s((void*)(apDestNode + ((uint64_t)auiDestIndex + 4) * 8), (size_t)((uint64_t)auiCount * 8), (const void*)(apSourceNode + ((auiSourceIndex & 0xffffffff) + 4) * 8), (size_t)((uint64_t)auiCount * 8));
-
   }
-
-  return;
-
 }
 
 // @f4 0x1424c0190  bscore/bstbtree.h:1100
@@ -11395,7 +11383,6 @@ void BSTBTreePolicy_QContainsKeyImpl_ushort();
 void BSTHashMapBase_QContainsKey_ushort(void)
 {
     BSTBTreePolicy_QContainsKeyImpl_ushort();
-    return;
 }
 }   // namespace ns_BSTHashMapBase_QContainsKey_ushort_BSTScrapSet
 
@@ -12784,7 +12771,6 @@ int BSTBTreePolicy_SetAtImpl_ushort_BSTScrapSet(BSTBTreePolicy* apArg1, void* ar
     char tmp;
     BSTBTreePolicy_PreviousValueInvokedDetect tmp2;
     BSTBTreePolicy_EntryAccum tmp3;
-    int tmp4;
     if (apArg1->pRoot == 0)
     {
         Object3* value4;
@@ -12807,7 +12793,7 @@ int BSTBTreePolicy_SetAtImpl_ushort_BSTScrapSet(BSTBTreePolicy* apArg1, void* ar
     void* value5 = apArg1->pRoot;
     tmp2.rHandler = &tmp;
     tmp3.pNode = 0;
-    tmp4 = 0;
+    int tmp4 = 0;
     tmp2.uiUniqueKey = 1;
     unsigned char result2 = BSTBTreePolicy_InsertEntry_ushort_PreviousValueInvokedDetect(apArg1, value5, &tmp4, &tmp3, arKey, arValue, &tmp2, 0);
     if (tmp4 != 0)

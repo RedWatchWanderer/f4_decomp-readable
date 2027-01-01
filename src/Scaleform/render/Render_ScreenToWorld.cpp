@@ -344,5 +344,4 @@ void Scaleform_Render_ScreenToWorld_VectorMult(uint64_t self, uint64_t po, uint6
     const float value18 = *reinterpret_cast<const float*>(pa + 0x38);
     const float value19 = *reinterpret_cast<const float*>(pa + 0x3c);
     *reinterpret_cast<float*>(po + 0xc) = ((((x * value16) + (y * value17)) + (z * value18)) + (w * value19));
-    return;
 }

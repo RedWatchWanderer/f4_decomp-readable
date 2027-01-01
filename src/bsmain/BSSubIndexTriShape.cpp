@@ -32,14 +32,14 @@ void BSSubIndexTriShape_CopyMembers(uint64_t self, uint64_t pkDest)
     const uint64_t value211 = *reinterpret_cast<const uint64_t*>(self + 0x170);
     const uint64_t callResult281 = NiObject_Clone(value211);
     const uint64_t value331 = *reinterpret_cast<const uint64_t*>(pkDest + 0x170);
-    if (!(value331 == callResult281)) {
-        if (!(callResult281 == 0)) {
+    if (value331 != callResult281) {
+        if (callResult281 != 0) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult281)->value);
         }
         *reinterpret_cast<uint64_t*>(pkDest + 0x170) = callResult281;
-        if (!(value331 == 0)) {
+        if (value331 != 0) {
             const uint32_t atomicValue661 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value331)->value));
-            if (!(atomicValue661 != 0)) {
+            if (atomicValue661 == 0) {
                 const uint64_t value721 = *reinterpret_cast<const uint64_t*>(value331);
                 reinterpret_cast<DispatchInterface_4b*>(value331)->DeleteThis();
                 return;
@@ -196,7 +196,6 @@ void BSTriShape_RegisterStreamables();
 void BSSubIndexTriShape_RegisterStreamables(void)
 {
     BSTriShape_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141cd4e00  bsmain/BSSubIndexTriShape.cpp:162
@@ -262,7 +261,6 @@ void BSTriShape_IsEqual();
 void BSSubIndexTriShape_IsEqual(void)
 {
     BSTriShape_IsEqual();
-    return;
 }
 
 // @f4 0x141cd4e50  bsmain/BSSubIndexTriShape.cpp:128
@@ -660,7 +658,6 @@ void BSSubIndexTriShape_CreateObject();
 void CreateNS_BSSubIndexTriShape_Create(void)
 {
     BSSubIndexTriShape_CreateObject();
-    return;
 }
 
 // @f4 0x141cd54e0  gamebryo/corelibs/nimain/NiObjectNET.h:107

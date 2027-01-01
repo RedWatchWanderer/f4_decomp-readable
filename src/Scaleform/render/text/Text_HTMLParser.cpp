@@ -81,7 +81,7 @@ extern "C" void* Scaleform_Alg_LowerBoundSliced_SGMLElementDesc(Cls* arr, void* 
             void* elem = reinterpret_cast<void*>(reinterpret_cast<intptr_t>(arr->data) + (reinterpret_cast<intptr_t>(mid) << 4));
             if (compare(elem, val) != 0) {
                 start = reinterpret_cast<void*>(reinterpret_cast<intptr_t>(mid) + 1);
-                count = count + (-1 - half);
+                count += (-1 - half);
             } else {
                 count = half;
             }
@@ -2212,7 +2212,7 @@ bool Reader_Scaleform_Render_Text_SGMLParser_wchar_t_ParseEndElement::Scaleform_
             }
             if (c->pNextChar < c->pEnd) {
                 c->CurChar = *c->pNextChar;
-                c->pNextChar = c->pNextChar + 1;
+                ++c->pNextChar;
             }
             return true;
         }
@@ -3119,7 +3119,6 @@ void Scaleform_ArrayDataBase_ResizeNoConstruct_HTMLImageTagInfo(uint64_t self, u
         return;
     }
     *reinterpret_cast<uint64_t*>(self + 0x8) = newSize;
-    return;
 }
 
 // @f4 0x1423e5300  Scaleform/kernel/SF_Std.h:397

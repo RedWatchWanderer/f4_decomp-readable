@@ -391,7 +391,6 @@ void NiStream_Load_uint64();
 void BSStream_Load_uint64(void)
 {
     NiStream_Load_uint64();
-    return;
 }
 
 // @f4 0x141ce01b0  bsmain/BSStream.cpp:62
@@ -400,7 +399,6 @@ void NiStream_Save_uint64();
 void BSStream_Save_uint64(void)
 {
     NiStream_Save_uint64();
-    return;
 }
 
 // @f4 0x141ce01c0  bsmain/BSStream.cpp:64
@@ -409,7 +407,6 @@ void NiStream_Load_NiBinaryStream();
 void BSStream_Load_NiBinaryStream(void)
 {
     NiStream_Load_NiBinaryStream();
-    return;
 }
 
 // @f4 0x141ce01d0  bsmain/BSStream.cpp:65
@@ -419,7 +416,6 @@ void NiStream_Save_NiBinaryStream();
 void BSStream_Save_NiBinaryStream(void)
 {
     NiStream_Save_NiBinaryStream();
-    return;
 }
 }   // namespace ns_BSStream_Save_NiBinaryStream
 
@@ -2081,12 +2077,11 @@ uint64_t BSTScatterTableKernel_ConditionalRemoveAt_char(uint64_t, uint64_t, uint
 uint64_t BSTScatterTableBase_RemoveAtImpl_char(uint64_t self, uint64_t aKey, uint64_t aValue)
 {
     uint32_t outputValue1;
-    uint64_t outputValue2;
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(aKey);
     BSCRC32_GenerateCRC_char_ForceCaseMode(reinterpret_cast<uintptr_t>(&outputValue1), value1, BSCRC32::FORCE_CASE_NONE, 0);
     const uint32_t value3 = outputValue1;
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self + 0x20);
-    outputValue2 = aValue;
+    uint64_t outputValue2 = aValue;
     const uint64_t callResult2 = BSTScatterTableKernel_ConditionalRemoveAt_char(self, value4, value3, aKey, reinterpret_cast<uintptr_t>(&outputValue2));
     return callResult2;
 }

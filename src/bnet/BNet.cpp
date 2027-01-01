@@ -77,10 +77,9 @@ extern "C" void bnet_BNet_InitializeCryptLibrary()
         void* p0;
         void* p8;
     } local;
-    uint32_t count;
     local.p0 = &bnet_impl_Memory_Allocate;
     local.p8 = &bnet_impl_Memory_Deallocate;
-    count = 8;
+    uint32_t count = 8;
     CryptLibrary_CryptLibrary_Initialize(&local, &count, &bnet_BNet_Log_address);
 }
 }   // namespace ns_bnet_BNet_InitializeCryptLibrary

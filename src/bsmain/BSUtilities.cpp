@@ -459,7 +459,6 @@ void DirectX_PackedVector_XMConvertFloatToHalf();
 void BSUtilities_ConvertFloatToHalf(void)
 {
     DirectX_PackedVector_XMConvertFloatToHalf();
-    return;
 }
 
 // @f4 0x141c94520  bsmain/BSUtilities.cpp:700
@@ -468,7 +467,6 @@ void DirectX_PackedVector_XMConvertHalfToFloat();
 void BSUtilities_ConvertHalfToFloat(void)
 {
     DirectX_PackedVector_XMConvertHalfToFloat();
-    return;
 }
 
 // @f4 0x141c94530  bsmain/BSUtilities.cpp:923

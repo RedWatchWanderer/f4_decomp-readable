@@ -646,7 +646,7 @@ bool BSNavmesh::FindRandomPointAroundRadius(const NiPoint3 &aStartLocation, floa
         float fOffsetX = BSRandom_Float(-aRadius, aRadius);
         float fOffsetY = sqrtf(aRadius * aRadius - fOffsetX * fOffsetX);
         if (BSRandom_UnsignedInt() < 0x7FFFFFFF)
-            fOffsetY = fOffsetY * -1.0f;
+            fOffsetY *= -1.0f;
         testpoint.x = fOffsetX;
         testpoint.y = fOffsetY;
         arLocation.x = testpoint.x + aStartLocation.x;
@@ -659,9 +659,9 @@ bool BSNavmesh::FindRandomPointAroundRadius(const NiPoint3 &aStartLocation, floa
             return bFound;
         break;
     }
-    testpoint.x = testpoint.x + aStartLocation.x;
-    testpoint.y = testpoint.y + aStartLocation.y;
-    testpoint.z = testpoint.z + aStartLocation.z;
+    testpoint.x += aStartLocation.x;
+    testpoint.y += aStartLocation.y;
+    testpoint.z += aStartLocation.z;
     *apRet1 = *BSNavmesh_MoveAwayFromEdge(this, arLocation, testpoint, 64.0f);
     return true;
 }

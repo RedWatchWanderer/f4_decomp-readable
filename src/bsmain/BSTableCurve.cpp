@@ -54,9 +54,7 @@ void MemoryManager_Deallocate(uint64_t, uint64_t, uint64_t);
 void BSTableCurve_dtor(BSTableCurve* self)
 
 {
-  int64_t value1;
-
-  value1 = reinterpret_cast<uint64_t>(self->pfTableA);
+  int64_t value1 = reinterpret_cast<uint64_t>(self->pfTableA);
   *reinterpret_cast<uint64_t*>(self) = (uint64_t)BSTableCurve_vftable;
   if (value1 != 0) {
     if (MemoryManager_Instance_uiinitFence != 2) {
@@ -68,7 +66,6 @@ void BSTableCurve_dtor(BSTableCurve* self)
   self->uiTableSize = 0;
   *reinterpret_cast<uint64_t*>(self) = (uint64_t)NiRefObject_vftable;
   _InterlockedDecrement((long *)(&NiRefObject_ms_uiObjects));
-  return;
 }
 }   // namespace ns_BSTableCurve_dtor
 

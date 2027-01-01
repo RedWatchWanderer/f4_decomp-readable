@@ -77,7 +77,6 @@ void NiPSysModifier_LinkObject();
 void BSPSysStripUpdateModifier_LinkObject(void)
 {
     NiPSysModifier_LinkObject();
-    return;
 }
 
 // @f4 0x141cfd6d0  bsmain/BSPSysStripUpdateModifier.cpp:121
@@ -86,7 +85,6 @@ void NiPSysModifier_RegisterStreamables();
 void BSPSysStripUpdateModifier_RegisterStreamables(void)
 {
     NiPSysModifier_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141cfd6e0  bsmain/BSPSysStripUpdateModifier.cpp:126
@@ -277,7 +275,6 @@ void BSPSysStripUpdateModifier_CreateObject();
 void CreateNS_BSPSysStripUpdateModifier_Create(void)
 {
     BSPSysStripUpdateModifier_CreateObject();
-    return;
 }
 
 // @f4 0x141cfd9b0

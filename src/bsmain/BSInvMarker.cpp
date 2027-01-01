@@ -270,7 +270,6 @@ void NiExtraData_LinkObject();
 void BSInvMarker_LinkObject(void)
 {
     NiExtraData_LinkObject();
-    return;
 }
 
 // @f4 0x141cfca20  bsmain/BSInvMarker.cpp:100
@@ -279,7 +278,6 @@ void NiExtraData_RegisterStreamables();
 void BSInvMarker_RegisterStreamables(void)
 {
     NiExtraData_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141cfca30  bsmain/BSInvMarker.cpp:109
@@ -312,7 +310,6 @@ void NiExtraData_IsEqual();
 void BSInvMarker_IsEqual(void)
 {
     NiExtraData_IsEqual();
-    return;
 }
 
 // @f4 0x141cfca80  bsmain/BSInvMarker.cpp:134
@@ -415,7 +412,6 @@ void BSInvMarker_CreateObject();
 void CreateNS_BSInvMarker_Create(void)
 {
     BSInvMarker_CreateObject();
-    return;
 }
 }   // namespace ns_CreateNS_BSInvMarker_Create
 

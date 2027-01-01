@@ -93,13 +93,10 @@ struct Node {
 
 uint64_t Umbra_IndexList_getSize(Node* __restrict node)
 {
-    int32_t* nextPtr;
-    int32_t value;
-    int32_t* valuePtr;
     Node* q = !node ? node : (Node*)(((uintptr_t)node + 7) & ~(uintptr_t)7);
-    valuePtr = &q->value;
-    value = *valuePtr;
-    nextPtr = (int32_t*)((((uint8_t*)q)) + 0xc);
+    int32_t* valuePtr = &q->value;
+    int32_t value = *valuePtr;
+    int32_t* nextPtr = (int32_t*)(((uint8_t*)q) + 0xc);
     if (*nextPtr <= value) {
         valuePtr = nextPtr;
     }

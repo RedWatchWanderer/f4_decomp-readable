@@ -111,17 +111,14 @@ void* hknpBSWorld_getActionManager(void*);
 void hknpSafeEaseConstraintsAction::onConstraintDestroyedSignal(hknpWorld* apArg2, int aConstraintId)
 {
     __int64 tmp;
-    __int64 value;
     void* value2;
-    int cur;
     Object2* cur2;
-    __int64 cur3;
     void* result;
     void* result2;
     void* result3;
-    value = (__int64)m_constraintIds_m_size;
-    cur = 0;
-    cur3 = cur;
+    __int64 value = (__int64)m_constraintIds_m_size;
+    int cur = 0;
+    __int64 cur3 = cur;
     if (value > 0)
     {
         value2 = m_constraintIds_m_data;
@@ -138,9 +135,9 @@ void hknpSafeEaseConstraintsAction::onConstraintDestroyedSignal(hknpWorld* apArg
                 }
                 return;
             }
-            cur = cur + 1;
+            ++cur;
             cur2 = (Object2*)((uint8_t*)cur2 + 0x4);
-            cur3 = cur3 + 1;
+            ++cur3;
         } while (cur3 < value);
         return;
     }

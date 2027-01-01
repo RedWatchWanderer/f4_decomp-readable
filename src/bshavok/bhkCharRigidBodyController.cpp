@@ -1497,7 +1497,6 @@ void bhkNPCollisionObject_GetBody();
 void bhkCharRigidBodyController_GetBodyImpl(void)
 {
     bhkNPCollisionObject_GetBody();
-    return;
 }
 
 // @f4 0x141dcae00  bshavok/bhkCharRigidBodyController.cpp:342
@@ -1789,16 +1788,16 @@ uint64_t bhkCharRigidBodyController_GetWorldImpl(uint64_t self)
     const uint64_t value61 = *reinterpret_cast<const uint64_t*>(self);
     (*reinterpret_cast<const MemberCallback_11*>(value61 + 0x208))(self, reinterpret_cast<uintptr_t>(&outputValue1));
     const uint32_t value231 = outputValue1;
-    if (!(value231 == 0x7fffffff)) {
+    if (value231 != 0x7fffffff) {
         const uint64_t value331 = *reinterpret_cast<const uint64_t*>(self);
         const uint64_t callResult391 = (*reinterpret_cast<const MemberCallback_27*>(value331 + 0x210))(self);
         const uint32_t value451 = *reinterpret_cast<const uint32_t*>(callResult391 + 0x6c);
-        if (!((value451 + 1) != 0)) {
+        if ((value451 + 1) == 0) {
             const uint64_t callResult551 = bhkNPCollisionObject_IsPendingAddToWorld(self, (value451 + 1));
-            if (!(static_cast<uint8_t>(callResult551) == 0)) {
+            if (static_cast<uint8_t>(callResult551) != 0) {
                 const uint64_t value641 = *reinterpret_cast<const uint64_t*>(self + 0x470);
                 const uint64_t value711 = *reinterpret_cast<const uint64_t*>(value641 + 0x20);
-                if (!(value711 == 0)) {
+                if (value711 != 0) {
                     const uint64_t value801 = *reinterpret_cast<const uint64_t*>(value711 + 0x6d0);
                     return value801;
                 } else {
@@ -1810,7 +1809,7 @@ uint64_t bhkCharRigidBodyController_GetWorldImpl(uint64_t self)
         } else {
             const uint64_t value641 = *reinterpret_cast<const uint64_t*>(self + 0x470);
             const uint64_t value711 = *reinterpret_cast<const uint64_t*>(value641 + 0x20);
-            if (!(value711 == 0)) {
+            if (value711 != 0) {
                 const uint64_t value801 = *reinterpret_cast<const uint64_t*>(value711 + 0x6d0);
                 return value801;
             } else {
@@ -4297,12 +4296,11 @@ void*bhkCharacterRigidBody::GethkLinearVelocity() const
         hknpThreadSafetyCheck_acquireReadAccess(&spCharRigidObject->m20->m690);
         Object4* value4 = (Object4*)((uint8_t*)value3->m20 + (((__int64)(t3)) * 144));
         hknpThreadSafetyCheck_releaseReadAccess(&value3->m690);
-        Object5* value7;
         Object3* value6 = (&value->m20)[0];
         auto t2 = (&value4->m68)[0];
         hknpThreadSafetyCheck_acquireReadAccess(&value->m20->m690);
         auto t1 = (char*)value6->me0;
-        value7 = (Object5*)((t1) + (((__int64)t2) << 7));
+        Object5* value7 = (Object5*)((t1) + (((__int64)t2) << 7));
         hknpThreadSafetyCheck_releaseReadAccess(&value6->m690);
         return &value7->m40;
     }

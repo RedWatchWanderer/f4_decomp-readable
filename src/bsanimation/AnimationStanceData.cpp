@@ -964,12 +964,10 @@ struct EntryOwner
 unsigned char BSTScatterTableBase_BSFixedString_IBSTCreator_ptr_IAnimationStanceData_SetAtImpl_NoOpPreviousValueFunctor(EntryOwner* self, BSFixedString* item, void* arg3, void* arg4)
 {
     unsigned int slot;
-    unsigned int index;
-    unsigned char bresult;
 
     BSCRC32_GenerateCRC_uint64(&slot, item->pData, 0);
-    index = slot;
-    bresult = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationStanceData(self, self->pTable, index, item, arg3, arg4);
+    unsigned int index = slot;
+    unsigned char bresult = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationStanceData(self, self->pTable, index, item, arg3, arg4);
     while (bresult == 0)
     {
         BSTScatterTableBase_Rehash_IAnimationStanceData_4(self);
@@ -1388,7 +1386,7 @@ uint64_t AnimationStanceData_NiPoint3_dtor(uint64_t self)
     BSTArrayBase_dtor(self + 0x38);
     BSTArrayHeapAllocator_dtor(self + 0x28);
     const uint64_t value521 = *reinterpret_cast<const uint64_t*>(self + 0x10);
-    if (!(value521 == 0)) {
+    if (value521 != 0) {
         BSTArrayHeapAllocator_Deallocate(self + 0x10);
         *reinterpret_cast<uint32_t*>(self + 0x20) = 0;
     }
@@ -2276,7 +2274,6 @@ void AnimationStanceData_NiPoint3_AddNodeLocationData(int64_t self,uint64_t auiS
     niPoint = BSTArray_Add_AnimationStanceNodeLocationData_NiPoint3((uint64_t)((int64_t *)(self + 0x10)), (uint64_t)(auiStanceKey), (uint64_t)(buffer38));
   }
   AnimationStanceNodeLocationData_NiPoint3_Init((uint64_t)(*(int64_t *)(self + 0x10) + 4 + (uint64_t)niPoint * 0x28), (uint64_t)(aTransformDataArray));
-  return;
 }
 
 // @f4 0x1416b08e0  bscore/BSTArray.inl:731

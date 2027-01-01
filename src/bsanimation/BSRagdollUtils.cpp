@@ -959,7 +959,6 @@ void BSTScatterTableHeapAllocator_Allocate_short(uint64_t self,uint32_t auiCount
     MemoryManager_UpdateInitState((uint64_t)(MemoryManager_Instance_cbuffer), (uint64_t)(&MemoryManager_Instance_uiinitFence));
   }
   MemoryManager_Allocate((uint64_t)(MemoryManager_Instance_cbuffer), (uint64_t)((uint64_t)auiCount << 4), (uint64_t)(0), (uint64_t)(0));
-  return;
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_short
 
@@ -1085,7 +1084,7 @@ void BSTScatterTableKernel_InitializeTable_short(BSTScatterTableKernel* apArg1, 
         do
         {
             cur2->m0 = 0;
-            uisize = uisize - 1;
+            --uisize;
             cur2 = (Object3*)((uint8_t*)cur2 + 0x10);
         } while ((uisize) != 0);
     }

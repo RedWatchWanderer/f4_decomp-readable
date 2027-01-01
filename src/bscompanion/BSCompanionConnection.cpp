@@ -707,9 +707,8 @@ void BSCompanionConnection::SyncSendMessage(void* apMessage, uint64_t aSize, uin
     AutoScrapBuffer temporaryHeader;
     MemoryManager_AutoScrapBuffer_ctor_uint64(&temporaryHeader, 5, 8);
     ItemBuffer* __restrict buffer = temporaryHeader.pPtr;
-    uint32_t packed;
     buffer->unk04 = flag;
-    packed = (uint32_t)aSize;
+    uint32_t packed = (uint32_t)aSize;
     memcpy_s(buffer, 5, &packed, 4);
     SendCore(buffer, 5);
     if (aSize != 0 && apMessage != 0)

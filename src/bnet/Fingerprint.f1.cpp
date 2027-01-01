@@ -76,16 +76,13 @@ extern void bnet_impl_FixedWString_49_1_1_bnet_impl_StdAllocator_wchar_t_Set_uin
 
 void bnet_Fingerprint_closeSha(int64_t argument1)
 {
-  int64_t value1;
   uint8_t buffer68 [32];
   uint8_t buffer48 [48];
-  uint64_t frame18;
 
-  frame18 = security_cookie ^ (uint64_t)buffer68;
+  uint64_t frame18 = security_cookie ^ (uint64_t)buffer68;
   CryptLibrary_Hasher_160_EndDataAndGetHashString((uint64_t)(argument1), (uint64_t)(buffer48), (uint64_t)(0x29));
-  value1 = bnet_impl_StringUtil_CodePointLength_char((uint64_t)(buffer48));
+  int64_t value1 = bnet_impl_StringUtil_CodePointLength_char((uint64_t)(buffer48));
   bnet_impl_FixedWString_49_1_1_bnet_impl_StdAllocator_wchar_t_Set_uint64((uint64_t)(argument1 + 0x20), (uint64_t)(buffer48), (uint64_t)(value1 + 1));
-  return;
 }
 
 // @f4 0x142649010

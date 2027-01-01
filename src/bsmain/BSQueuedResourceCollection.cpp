@@ -99,7 +99,6 @@ void QueuedFile_Requeue();
 void BSQueuedResourceCollectionBase_Requeue(void)
 {
     QueuedFile_Requeue();
-    return;
 }
 
 // @f4 0x141ca8970  bsmain/BSQueuedResourceCollection.cpp:31
@@ -189,9 +188,9 @@ void BSQueuedResourceCollectionBase_DoOnChildrenFinished(uint64_t self)
         if (!(!atomicSuccess3)) {
             _mm_mfence();
             const uint32_t value5 = *reinterpret_cast<const uint32_t*>(self + 0x78);
-            if (!(value5 != 0)) {
+            if (value5 == 0) {
                 *reinterpret_cast<uint32_t*>(self + 0x34) = 5;
-                if (!(eoldState != BS_TASK_STATE_QUEUED)) {
+                if (eoldState == BS_TASK_STATE_QUEUED) {
                     const uint64_t value7 = pIOManager;
                     IOManager_RemoveTask(value7, self, 3);
                     return;
@@ -203,7 +202,6 @@ void BSQueuedResourceCollectionBase_DoOnChildrenFinished(uint64_t self)
         }
         return;
     }
-    return;
 }
 
 // @f4 0x141ca8a50  bsmain/BSQueuedResourceCollection.cpp:148
@@ -407,7 +405,6 @@ void BSQueuedResourceCollectionBase_DoOnTaskFinished(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
     ((vc0*)((__int64)(self)))->DoOnCollectionFinished();
-    return;
 }
 
 // @f4 0x141ca8b90  bsmain/BSQueuedResourceCollection.cpp:197

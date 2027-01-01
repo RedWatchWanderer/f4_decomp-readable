@@ -67,12 +67,12 @@ struct Vol_48_uint8_t
 
 void DynamicNavmesh_Shutdown(uint8_t* self)
 {
-    if ((*(uint64_t *)&((fields::DynamicNavmesh *)self)->pBuildThread != (uint64_t)0)) {
-        if (((uint8_t)((Vol_48_uint8_t*)((uint8_t*)(uint8_t*)*(uint64_t *)&((fields::DynamicNavmesh *)self)->pBuildThread))->f != (uint8_t)0x0)) {
+    if (*(uint64_t *)&((fields::DynamicNavmesh *)self)->pBuildThread != (uint64_t)0) {
+        if ((uint8_t)((Vol_48_uint8_t*)((uint8_t*)(uint8_t*)*(uint64_t *)&((fields::DynamicNavmesh *)self)->pBuildThread))->f != (uint8_t)0x0) {
             DynamicNavmesh_BuildThread_Shutdown((uint8_t*)*(uint64_t *)&((fields::DynamicNavmesh *)self)->pBuildThread);
             BSThread_Close((uint8_t*)*(uint64_t *)&((fields::DynamicNavmesh *)self)->pBuildThread);
         }
-        if ((*(uint64_t *)&((fields::DynamicNavmesh *)self)->pBuildThread != (uint64_t)0)) {
+        if (*(uint64_t *)&((fields::DynamicNavmesh *)self)->pBuildThread != (uint64_t)0) {
             delete (BSThread *)(*(uint64_t *)&((fields::DynamicNavmesh *)self)->pBuildThread);
         }
         *(uint64_t *)&((fields::DynamicNavmesh *)self)->pBuildThread = (uint64_t)0;
@@ -2986,7 +2986,7 @@ void BSTArray_Clear_InjectedNavmeshRecord(BSTArray_DynamicNavmesh_BuildThread_In
                     }
                 }
                 cur = (Object3*)((uint8_t*)cur + 0x20);
-                cur2 = cur2 - 1;
+                --cur2;
             } while ((cur2) != 0);
             value7 = cur;
         }

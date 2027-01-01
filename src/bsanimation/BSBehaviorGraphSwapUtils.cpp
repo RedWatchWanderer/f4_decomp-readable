@@ -46,7 +46,6 @@ void BSBehaviorGraphSwapUtils_KillSDM()
     hkbGenerator_dtor(value1 + 0x150);
     hkbStateMachine_dtor(value1 + 0x8);
     BSTSingletonSDMBase_pinstanceS_StateMachineDefaultConstruction = 0;
-    return;
 }
 }   // namespace ns_BSBehaviorGraphSwapUtils_KillSDM
 
@@ -541,7 +540,7 @@ void BehaviorGraphSwapInstanceInitializationFunctor_operator_call(BehaviorGraphS
 void BehaviorGraphSwapSetupFunctor_operator_call(uint64_t arg1, uint64_t arg2, uint64_t arg3)
 {
     const uint8_t value1 = *reinterpret_cast<const uint8_t*>(arg3 + 0x43);
-    if (!(value1 != 0x16)) {
+    if (value1 == 0x16) {
         const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
         *reinterpret_cast<uint64_t*>(arg3 + 0x90) = value2;
         *reinterpret_cast<uint8_t*>(arg1 + 0x10) = 1;
@@ -758,7 +757,6 @@ void BSTSingletonSDM_KillSDM_StateMachineDefaultConstruction()
     hkbGenerator_dtor(value1 + 0x150);
     hkbStateMachine_dtor(value1 + 0x8);
     BSTSingletonSDMBase_pinstanceS_StateMachineDefaultConstruction = 0;
-    return;
 }
 }   // namespace ns_BSTSingletonSDM_KillSDM_StateMachineDefaultConstruction
 
@@ -778,7 +776,6 @@ void BSTSingletonSDMBase_KillSDM_StateMachineDefaultConstruction()
     hkbGenerator_dtor(value1 + 0x150);
     hkbStateMachine_dtor(value1 + 0x8);
     BSTSingletonSDMBase_pinstanceS_StateMachineDefaultConstruction = 0;
-    return;
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_StateMachineDefaultConstruction
 

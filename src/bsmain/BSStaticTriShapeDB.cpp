@@ -4941,7 +4941,7 @@ void BSTBTreePolicy_dtor_BSSHA1(BSTBTreePolicy* thisPtr)
             BSTBTreePolicy_ClearNode_BSSHA1_BSStaticTriShapeDB(thisPtr, child, &out, true);
         }
         BSTObjectArenaHeapAlloc_Deallocate(thisPtr, root);
-        thisPtr->uiAllocatedSize = thisPtr->uiAllocatedSize - 0x14;
+        thisPtr->uiAllocatedSize -= 0x14;
     }
     (&thisPtr->pRoot)[0] = 0;
     Node* avail = thisPtr->pAvailNodes;
@@ -8701,17 +8701,11 @@ namespace ns_BSTBTreePolicy_MoveToNode_BSSHA1 {
 void BSTBTreePolicy_MoveToNode_BSSHA1(int64_t apDestNode,uint32_t auiDestIndex,int64_t apSourceNode,uint64_t auiSourceIndex,uint32_t auiCount)
 
 {
-
   if (auiCount != 0) {
-
     memcpy_s((void*)(apDestNode + (uint64_t)auiDestIndex * 0x28), (size_t)((uint64_t)auiCount * 0x28), (const void*)(apSourceNode + (auiSourceIndex & 0xffffffff) * 0x28), (size_t)((uint64_t)auiCount * 0x28));
 
     memcpy_s((void*)(apDestNode + ((uint64_t)auiDestIndex + 0x65) * 8), (size_t)((uint64_t)auiCount * 8), (const void*)(apSourceNode + ((auiSourceIndex & 0xffffffff) + 0x65) * 8), (size_t)((uint64_t)auiCount * 8));
-
   }
-
-  return;
-
 }
 }   // namespace ns_BSTBTreePolicy_MoveToNode_BSSHA1
 
@@ -8752,9 +8746,8 @@ uint64_t BSBTreeFile_MemoryPager_AllocatePage(uint64_t, uint64_t);
 
 uint64_t BSBTreeFile_BPTree_NewPage_BSStaticTriShapeDB(uint64_t self, uint64_t arResult)
 {
-    uint64_t outputValue1;
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self);
-    outputValue1 = 0;
+    uint64_t outputValue1 = 0;
     const uint64_t callResult1 = BSBTreeFile_MemoryPager_AllocatePage(value1, reinterpret_cast<uintptr_t>(&outputValue1));
     const uint64_t value4 = outputValue1;
     *reinterpret_cast<uint64_t*>(arResult) = value4;
@@ -10491,27 +10484,15 @@ bool BSTBTreePolicy_SetAtImpl_BSSHA1_Value_BSStaticTriShapeDB_BSStaticTriShapeDB
 // @f4 0x141c8d010  bscore/bstbtree.h:188
 namespace ns_BSTBTreePolicy_Node_SetFromAccum_BSSHA1 {
 void BSTBTreePolicy_Node_SetFromAccum_BSSHA1(int64_t self,uint32_t auiIndex,int64_t arAccum)
-
 {
-
-  int64_t value1;
-
-  value1 = self + (uint64_t)auiIndex * 0x28;
+  int64_t value1 = self + (uint64_t)auiIndex * 0x28;
 
   if (value1 != 0) {
-
     memcpy_s((void*)(value1), (size_t)(0x14), (const void*)(arAccum), (size_t)(0x14));
-
     *(uint64_t *)(value1 + 0x18) = *(uint64_t *)(arAccum + 0x18);
-
     *(uint32_t *)(value1 + 0x20) = *(uint32_t *)(arAccum + 0x20);
-
   }
-
   *(uint64_t *)(self + 800 + (uint64_t)(auiIndex + 1) * 8) = *(uint64_t *)(arAccum + 0x28);
-
-  return;
-
 }
 }   // namespace ns_BSTBTreePolicy_Node_SetFromAccum_BSSHA1
 

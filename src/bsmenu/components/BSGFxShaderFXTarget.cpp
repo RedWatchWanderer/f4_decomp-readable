@@ -230,17 +230,16 @@ uint64_t BSGFxShaderFXTarget_ApplyBackgroundColorFromType();
 
 void BSGFxShaderFXTarget_SetBackgroundEnabled(uint64_t self, uint64_t aEnabled)
 {
-    if (!(static_cast<uint8_t>(aEnabled) == 0)) {
+    if (static_cast<uint8_t>(aEnabled) != 0) {
         *reinterpret_cast<uint32_t*>(self + 0x8c) = (*reinterpret_cast<const uint32_t*>(self + 0x8c) | 1);
         const uint32_t value2 = *reinterpret_cast<const uint32_t*>(self + 0xac);
-        if (!(value2 == 4)) {
+        if (value2 != 4) {
             BSGFxShaderFXTarget_ApplyBackgroundColorFromType();
             return;
         }
         return;
     }
     *reinterpret_cast<uint32_t*>(self + 0x8c) = (*reinterpret_cast<const uint32_t*>(self + 0x8c) & 0xfffffffeu);
-    return;
 }
 }   // namespace ns_BSGFxShaderFXTarget_SetBackgroundEnabled
 

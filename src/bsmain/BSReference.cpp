@@ -84,11 +84,11 @@ uint64_t NiObject_IsEqual();
 bool BSReference_IsEqual(BSReference* self, uint64_t apObject)
 {
     const uint64_t callResult1 = NiObject_IsEqual();
-    if (!(static_cast<uint8_t>(callResult1) == 0)) {
+    if (static_cast<uint8_t>(callResult1) != 0) {
         const uint64_t value2 = reinterpret_cast<uint64_t>(self->pName);
-        if (!(value2 == 0)) {
+        if (value2 != 0) {
             const uint64_t value3 = *reinterpret_cast<const uint64_t*>(apObject + 0x10);
-            if (!(value3 == 0)) {
+            if (value3 != 0) {
                 const uint32_t callResult2 = static_cast<uint32_t>(_stricmp(reinterpret_cast<const char*>(value2), reinterpret_cast<const char*>(value3)));
                 return callResult2 == 0;
             }
@@ -248,7 +248,6 @@ void NiObject_RegisterStreamables();
 void BSNodeReferences_RegisterStreamables(void)
 {
     NiObject_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141cfb9f0  bsmain/BSReference.cpp:220
@@ -473,7 +472,6 @@ void BSReference_CreateObject();
 void CreateNS_BSReference_Create(void)
 {
     BSReference_CreateObject();
-    return;
 }
 
 // @f4 0x141cfbc40  bsmain/BSReference.cpp:154
@@ -483,7 +481,6 @@ void BSNodeReferences_CreateObject();
 void CreateNS_BSNodeReferences_Create(void)
 {
     BSNodeReferences_CreateObject();
-    return;
 }
 
 // @f4 0x141cfbc50  bsmain/BSReference.h:54

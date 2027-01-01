@@ -65,21 +65,21 @@ extern uint64_t (*bnet_impl_detail_ToValue_ctor_helper)(uint64_t);
 void bnet_BeamUserData_dtor(uint64_t arg1)
 {
     const uint64_t value131 = *reinterpret_cast<const uint64_t*>(arg1 + 0x4c0);
-    if (!(value131 == 0)) {
+    if (value131 != 0) {
         bnet_impl_detail_ToValue_ctor_helper(value131);
         *reinterpret_cast<uint64_t*>(arg1 + 0x4c0) = static_cast<uint64_t>(0);
         *reinterpret_cast<uint64_t*>(arg1 + 0x4c8) = static_cast<uint64_t>(0);
         *reinterpret_cast<uint64_t*>(arg1 + 0x4d0) = static_cast<uint64_t>(0);
     }
     const uint64_t value541 = *reinterpret_cast<const uint64_t*>(arg1 + 0x478);
-    if (!(value541 == 0)) {
+    if (value541 != 0) {
         bnet_impl_detail_ToValue_ctor_helper(value541);
         *reinterpret_cast<uint64_t*>(arg1 + 0x478) = static_cast<uint64_t>(0);
         *reinterpret_cast<uint64_t*>(arg1 + 0x480) = static_cast<uint64_t>(0);
         *reinterpret_cast<uint64_t*>(arg1 + 0x488) = static_cast<uint64_t>(0);
     }
     const uint64_t value931 = *reinterpret_cast<const uint64_t*>(arg1);
-    if (!(value931 == 0)) {
+    if (value931 != 0) {
         bnet_impl_detail_ToValue_ctor_helper(value931);
         *reinterpret_cast<uint64_t*>(arg1) = static_cast<uint64_t>(0);
         *reinterpret_cast<uint64_t*>(arg1 + 0x8) = static_cast<uint64_t>(0);

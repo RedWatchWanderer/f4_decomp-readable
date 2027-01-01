@@ -1872,25 +1872,23 @@ extern void BSFixedString_dtor(uint64_t);
 
 void BSTArray_BSTTuple_BSFixedString_BSFixedString_BSScrapArrayAllocator_dtor(BSTArray* self)
 {
-  int64_t value1;
   uint64_t value2;
 
-  value1 = reinterpret_cast<int64_t>(self->pBuffer);
+  int64_t value1 = reinterpret_cast<int64_t>(self->pBuffer);
   if (value1 != 0) {
     if (self->iSize != 0) {
       value2 = (uint64_t)self->iSize;
       do {
         BSFixedString_dtor((uint64_t)(value1 + 8));
         BSFixedString_dtor((uint64_t)(value1));
-        value1 = value1 + 0x10;
-        value2 = value2 - 1;
+        value1 += 0x10;
+        --value2;
       } while (value2 != 0);
     }
     BSScrapArrayAllocator_Deallocate((uint64_t)(self));
     self->iSize = 0;
   }
   BSTArrayBase_dtor((uint64_t)(reinterpret_cast<int64_t>(self) + 0x18));
-  return;
 }
 }   // namespace ns_BSTArray_BSTTuple_BSFixedString_BSFixedString_BSScrapArrayAllocator_dtor
 
@@ -1988,24 +1986,23 @@ void BSTArrayHeapAllocator_dtor(uint64_t);
 void BSTArray_dtor_BSAnimationGraphManager(BSTArray_BSAnimationGraphManager_DependentManagerSmartPtr* self)
 {
   int * __restrict pi1;
-  uint64_t *pu3;
   uint64_t *pu2;
   uint64_t u4;
 
-  pu3 = (uint64_t *)self->pBuffer;
-  if (pu3 != (uint64_t *)0x0) {
+  uint64_t *pu3 = (uint64_t *)self->pBuffer;
+  if (pu3 != nullptr) {
     if (self->iSize != 0) {
       u4 = (uint64_t)self->iSize;
       do {
-        *pu3 = *pu3 & 0xfffffffffffffffe;
+        *pu3 &= 0xfffffffffffffffe;
         pu2 = (uint64_t *)*pu3;
         if (*pu3 != 0) {
           pi1 = (int *)(pu2 + 1); if (_InterlockedDecrement((long *)pi1) == 0) {
             (**(code_t **)*pu2)(pu2,1);
           }
         }
-        u4 = u4 - 1;
-        pu3 = pu3 + 1;
+        --u4;
+        ++pu3;
       } while (u4);
     }
     BSTArrayHeapAllocator_Deallocate((uint64_t)(self));
@@ -2013,7 +2010,6 @@ void BSTArray_dtor_BSAnimationGraphManager(BSTArray_BSAnimationGraphManager_Depe
   }
   BSTArrayBase_dtor((uint64_t)(reinterpret_cast<uint64_t*>(self) + 2));
   BSTArrayHeapAllocator_dtor((uint64_t)(self));
-  return;
 }
 }   // namespace ns_BSTArray_dtor_BSAnimationGraphManager
 
@@ -2542,18 +2538,17 @@ void BSScrapArrayAllocator_Deallocate(uint64_t);
 void BSTArray_Clear_BSTTuple_BSFixedString(BSTArray* self,char abFreeMemory)
 
 {
-  int64_t value1;
   uint64_t value2;
 
-  value1 = reinterpret_cast<int64_t>(self->pBuffer);
+  int64_t value1 = reinterpret_cast<int64_t>(self->pBuffer);
   if (value1 != 0) {
     if (self->iSize != 0) {
       value2 = (uint64_t)self->iSize;
       do {
         BSFixedString_dtor((uint64_t)(value1 + 8));
         BSFixedString_dtor((uint64_t)(value1));
-        value1 = value1 + 0x10;
-        value2 = value2 - 1;
+        value1 += 0x10;
+        --value2;
       } while (value2 != 0);
     }
     if (abFreeMemory != '\0') {
@@ -2561,7 +2556,6 @@ void BSTArray_Clear_BSTTuple_BSFixedString(BSTArray* self,char abFreeMemory)
     }
     self->iSize = 0;
   }
-  return;
 }
 }   // namespace ns_BSTArray_Clear_BSTTuple_BSFixedString
 
@@ -2788,7 +2782,6 @@ void BShkbAnimationGraph_DeactivateImpl();
 void BShkbAnimationGraph_Deactivate(void)
 {
     BShkbAnimationGraph_DeactivateImpl();
-    return;
 }
 
 // @f4 0x14160ceb0  bscore/bststatichashmap.h:59

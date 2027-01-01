@@ -233,13 +233,9 @@ extern "C" void BSGraphics_Renderer_DecRef_TextureStreamData(void* self, volatil
 uint8_t BSGraphics_Renderer_IsFormatSRGB(uint32_t auiFormat)
 
 {
-
-  bool bresult;
-
-  bresult = false;
+  bool bresult = false;
 
   switch(auiFormat) {
-
   case 0x1d:
 
   case 0x48:
@@ -255,11 +251,9 @@ uint8_t BSGraphics_Renderer_IsFormatSRGB(uint32_t auiFormat)
   case 99:
 
     bresult = true;
-
   }
 
   return bresult;
-
 }
 
 // @f4 0x142af6f30  bsgraphics/BSGraphicsRenderer_Common.cpp:25

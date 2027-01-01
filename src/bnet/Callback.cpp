@@ -1691,8 +1691,7 @@ void bnet_Callback_SetData_UgcContent_25(ExchangeState* state, ExchangeOther* ot
 {
     state->flag10 = 1;
 
-    void* temp20;
-    temp20 = (&other->deleter08)[0];
+    void* temp20 = (&other->deleter08)[0];
     void* __restrict old20 = (&state->value20)[0];
     (&state->value20)[0] = temp20;
     (&other->deleter08)[0] = old20;
@@ -1701,8 +1700,7 @@ void bnet_Callback_SetData_UgcContent_25(ExchangeState* state, ExchangeOther* ot
     old18 = (&state->value18)[0];
     auto t1 = other->value00;
     (&state->value18)[0] = (t1);
-    void* deleter;
-    deleter = (&other->deleter08)[0];
+    void* deleter = (&other->deleter08)[0];
     (&other->value00)[0] = old18;
 
     if (deleter)
@@ -5602,8 +5600,7 @@ void bnet_Callback_SetData_CdpAuthenticationResult(ExchangeState* state, Exchang
 {
     state->flag10 = 1;
 
-    void* temp20;
-    temp20 = (&other->deleter08)[0];
+    void* temp20 = (&other->deleter08)[0];
     void* __restrict old20 = (&state->value20)[0];
     (&state->value20)[0] = temp20;
     (&other->deleter08)[0] = old20;
@@ -5612,8 +5609,7 @@ void bnet_Callback_SetData_CdpAuthenticationResult(ExchangeState* state, Exchang
     old18 = (&state->value18)[0];
     auto t1 = other->value00;
     (&state->value18)[0] = (t1);
-    void* deleter;
-    deleter = (&other->deleter08)[0];
+    void* deleter = (&other->deleter08)[0];
     (&other->value00)[0] = old18;
 
     if (deleter)

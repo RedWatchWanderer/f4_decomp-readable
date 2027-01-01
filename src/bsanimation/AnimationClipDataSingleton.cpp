@@ -239,7 +239,7 @@ void AnimationClipDataSingleton_GetClipInformation(void* apArg1, void* arIdentif
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
-        BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
+        BSFixedString_QEmptyString_local_static_guard |= 1;
         BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "", arClipNameC, arAnimClipData);
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
@@ -908,7 +908,6 @@ void BoundAnimationData_AttachToSingleton(BoundAnimationData* self)
     }
     AnimationClipDataSingleton_AddAnimationOffsetData(value2, reinterpret_cast<uint64_t>(self) + 0x28, reinterpret_cast<uint64_t>(self));
     self->bBindingsAddedToSingleton = 1;
-    return;
 }
 }   // namespace ns_BoundAnimationData_AttachToSingleton
 
@@ -5744,9 +5743,9 @@ uint64_t SubgraphAndOffsetDBData_dtor(SubgraphAndOffsetDBData* self)
 {
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(SubgraphAndOffsetDBData_vftable);
     const uint64_t value191 = BSTSingletonSDMBase_pinstanceS_AnimationClipDataSingleton;
-    if (!(value191 == 0)) {
+    if (value191 != 0) {
         const uint64_t value311 = self->IdentifierForData.ulIdentifier;
-        if (!(value311 == 0)) {
+        if (value311 != 0) {
             AnimationClipDataSingleton_RemoveSubgraphAndOffsetData(value191, reinterpret_cast<uint64_t>(&self->IdentifierForData));
         }
     }
@@ -7012,50 +7011,28 @@ template void BSTArray<BSTTuple<float,NiQuaternion>, BSScrapArrayAllocator>::Cle
 // @f4 0x141618120  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_AnimBoundDataTemp_BSScrapArrayAllocator_Clear {
 struct BSTArray { char pad00[0x8]; void* pBuffer; char pad10[0x8]; unsigned int iSize; };   // the members used here
-
 void AnimBoundDataTemp_dtor(uint64_t);
 void BSScrapArrayAllocator_Deallocate(uint64_t);
 
 void BSTArray_AnimBoundDataTemp_BSScrapArrayAllocator_Clear(BSTArray* self,char abFreeMemory)
-
 {
-
-  int64_t value1;
-
   uint64_t value2;
-
-  value1 = reinterpret_cast<int64_t>(self->pBuffer);
+  int64_t value1 = reinterpret_cast<int64_t>(self->pBuffer);
 
   if (value1 != 0) {
-
     if (self->iSize != 0) {
-
       value2 = (uint64_t)self->iSize;
-
       do {
-
         AnimBoundDataTemp_dtor((uint64_t)(value1));
-
-        value1 = value1 + 0x70;
-
-        value2 = value2 - 1;
-
+        value1 += 0x70;
+        --value2;
       } while (value2 != 0);
-
     }
-
     if (abFreeMemory != '\0') {
-
       BSScrapArrayAllocator_Deallocate((uint64_t)(self));
-
     }
-
     self->iSize = 0;
-
   }
-
-  return;
-
 }
 }   // namespace ns_BSTArray_AnimBoundDataTemp_BSScrapArrayAllocator_Clear
 
@@ -7154,7 +7131,7 @@ uint64_t BSFixedString_ctor_2(uint64_t, uint64_t);
 
 void BSTScatterTableKernel_ConstructEntry_BSFixedString_BSTScatterTableHeapAllocator(uint64_t apEntry, uint64_t apNext, uint64_t aKey, uint64_t aValue)
 {
-    if (!(apEntry == 0)) {
+    if (apEntry != 0) {
         BSFixedString_ctor_2(apEntry, aKey);
         BSFixedString_ctor_2(apEntry + 0x8, aValue);
         *reinterpret_cast<uint64_t*>(apEntry + 0x10) = apNext;
@@ -8229,9 +8206,6 @@ void BSResourceNiBinaryStream_dtor(uint8_t *);
 
 bool SubgraphAndOffsetDBData_LoadImpl(uint8_t *self,char *apAssetName, uint8_t *arpStream)
 {
-    bool v1;
-    uint64_t strtoui;
-    char *v3;
     uint64_t identifier;
     uint64_t s3a8;
     uint8_t subgraphDataFile[56];
@@ -8240,24 +8214,24 @@ bool SubgraphAndOffsetDBData_LoadImpl(uint8_t *self,char *apAssetName, uint8_t *
     struct { uint8_t f0[264]; uint64_t f1; uint32_t f2; } unusedExt;
 
     unusedPath.f1 = 0;
-    identifierFilename.f1 = (char *)0x0;
+    identifierFilename.f1 = nullptr;
     unusedPath.f2 = 0;
     identifierFilename.f2 = 0;
     unusedExt.f1 = 0;
     unusedExt.f2 = 0;
     FilePathUtilities_SplitPath(apAssetName,unusedPath.f0,identifierFilename.f0);
-    v3 = "";
-    if (identifierFilename.f1 != (char *)0x0) {
+    char *v3 = "";
+    if (identifierFilename.f1 != nullptr) {
         v3 = identifierFilename.f1;
     }
     FilePathUtilities_SplitExt(v3,identifierFilename.f0,unusedExt.f0);
     v3 = "";
-    if (identifierFilename.f1 != (char *)0x0) {
+    if (identifierFilename.f1 != nullptr) {
         v3 = identifierFilename.f1;
     }
-    strtoui = _strtoui64(v3,(char **)0x0,10);
+    uint64_t strtoui = _strtoui64(v3,(char **)0x0,10);
     SubgraphIdentifier_ctor_uint64((uint8_t *)&identifier,strtoui);
-    v1 = ((AnimationClipDataSingleton *)(BSTSingletonSDMBase_pinstanceS_AnimationClipDataSingleton))->ContainsSubgraphAndOffsetData(*(SubgraphIdentifier const *)((uint8_t *)&identifier));
+    bool v1 = ((AnimationClipDataSingleton *)(BSTSingletonSDMBase_pinstanceS_AnimationClipDataSingleton))->ContainsSubgraphAndOffsetData(*(SubgraphIdentifier const *)((uint8_t *)&identifier));
     if (!v1) {
         *(uint64_t *)&((fields::SubgraphAndOffsetDBData *)self)->IdentifierForData_ulIdentifier = identifier;
         BSResourceNiBinaryStream_ctor_BSTSmartPointer(subgraphDataFile,arpStream,true,false);

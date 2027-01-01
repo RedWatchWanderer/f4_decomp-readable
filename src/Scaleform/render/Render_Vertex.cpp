@@ -132,7 +132,7 @@ void Scaleform_Render_ConvertIndices(unsigned short* pdest, unsigned short* psou
 {
     if ((Scaleform_SIMD_SSE_InstructionSet_SupportsIntegerIntrinsics_local_static_guard & 1) == 0)
     {
-        Scaleform_SIMD_SSE_InstructionSet_SupportsIntegerIntrinsics_local_static_guard = Scaleform_SIMD_SSE_InstructionSet_SupportsIntegerIntrinsics_local_static_guard | 1;
+        Scaleform_SIMD_SSE_InstructionSet_SupportsIntegerIntrinsics_local_static_guard |= 1;
         Scaleform_SIMD_SSE_InstructionSet_SupportsIntegerIntrinsics_HasSSE2 = 1;
     }
 

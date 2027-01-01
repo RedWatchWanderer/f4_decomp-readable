@@ -1133,7 +1133,6 @@ void NiObject_PostLinkObject();
 void BSProceduralLightningController_PostLinkObject(void)
 {
     NiObject_PostLinkObject();
-    return;
 }
 }   // namespace ns_BSProceduralLightningController_PostLinkObject
 
@@ -1414,9 +1413,8 @@ uint64_t BSTEventSource_BSProceduralGeomEvent_Notify(uint64_t, uint64_t);
 
 void BSProceduralLightningController_SendGeomEvent(uint64_t self)
 {
-    uint64_t geomEvent;
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0xa0);
-    geomEvent = value1;
+    uint64_t geomEvent = value1;
     BSTEventSource_BSProceduralGeomEvent_Notify((self + 0x48), reinterpret_cast<uintptr_t>(&geomEvent));
 }
 }   // namespace ns_BSProceduralLightningController_SendGeomEvent
@@ -1595,7 +1593,6 @@ void BSProceduralLightningController_CreateObject();
 void CreateNS_BSProceduralLightningController_Create(void)
 {
     BSProceduralLightningController_CreateObject();
-    return;
 }
 
 // @f4 0x141cf6680  bsmain/BSQueuedResourceCollection.h:216

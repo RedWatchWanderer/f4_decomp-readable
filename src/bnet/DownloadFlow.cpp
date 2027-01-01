@@ -26,7 +26,7 @@ void bnet_DownloadFlow_Cancel(int64_t a1)
     if (w_v1.v != 0) {
         bnet_impl_Mutex_lock((uint8_t *)(w_v1.v + 0x10));
     }
-    if (*(uint64_t **)(a1 + 5000) != (uint64_t *)0x0) {
+    if (*(uint64_t **)(a1 + 5000) != nullptr) {
         **(uint64_t **)(a1 + 5000) = 0;
         *(uint64_t *)(a1 + 5000) = 0;
     }
@@ -37,7 +37,6 @@ void bnet_DownloadFlow_Cancel(int64_t a1)
         *(uint32_t *)(a1 + 0x148) = 3;
         *(uint8_t *)(a1 + 0x1017c0) = 1;
     }
-    return;
 }
 
 // @f4 0x14261c780
@@ -157,24 +156,20 @@ void Context::bnet_DownloadFlow_CompleteWithError(void* key, const Source* sourc
 // @f4 0x14261c8a0
 uint64_t bnet_DownloadFlow_CopyFromOverflow(int64_t a1,uint8_t *a2,uint64_t a3)
 {
-    uint64_t v1;
-    int64_t v2;
-    uint64_t _MaxCount;
-
-    v1 = *(int64_t *)(a1 + 0x1520) - *(int64_t *)(a1 + 0x101928);
+    uint64_t v1 = *(int64_t *)(a1 + 0x1520) - *(int64_t *)(a1 + 0x101928);
     if (v1 == 0) {
         return 0;
     }
-    _MaxCount = a3;
+    uint64_t _MaxCount = a3;
     if (a3 > v1) {
         _MaxCount = v1;
     }
-    v2 = *(int64_t *)(a1 + 0x1508);
+    int64_t v2 = *(int64_t *)(a1 + 0x1508);
     if (v2 == *(int64_t *)(a1 + 0x1510)) {
         v2 = a1 + 0x1528;
     }
     memcpy_s(a2,a3,(uint8_t *)(*(int64_t *)(a1 + 0x101928) + v2),_MaxCount);
-    *(int64_t *)(a1 + 0x101928) = *(int64_t *)(a1 + 0x101928) + _MaxCount;
+    *(int64_t *)(a1 + 0x101928) += _MaxCount;
     return _MaxCount;
 }
 
@@ -233,11 +228,11 @@ uint64_t bnet_impl_Mutex_lock(uint64_t);
 uint64_t bnet_DownloadFlow_DetachLastChunkSent(uint64_t arg1)
 {
     const uint64_t value101 = *reinterpret_cast<const uint64_t*>(arg1 + 0x101930);
-    if (!(value101 == 0)) {
+    if (value101 != 0) {
         bnet_impl_Mutex_lock(value101 + 0x10);
     }
     const uint64_t value341 = *reinterpret_cast<const uint64_t*>(arg1 + 0x1500);
-    if (!(value341 == 0)) {
+    if (value341 != 0) {
         *reinterpret_cast<uint64_t*>(value341) = static_cast<uint64_t>(0);
         *reinterpret_cast<uint64_t*>(arg1 + 0x1500) = static_cast<uint64_t>(0);
     }

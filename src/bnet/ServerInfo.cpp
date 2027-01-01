@@ -138,13 +138,11 @@ void* bnet_impl_StringUtil_CodePointLength_char(void*);
 
 void bnet_ServerInfo_SetAllServers(Object* apArg1, void* apArg2, unsigned short apArg3)
 {
-    Object2* cur;
-    __int64 cur2;
     void* result;
     void* result2;
     void* result3;
-    cur = (Object2*)&apArg1->m10;
-    cur2 = 0x14;
+    Object2* cur = (Object2*)&apArg1->m10;
+    __int64 cur2 = 0x14;
     do
     {
         ((Object2*)((uint8_t*)cur - 0x8))->m0 = 0;
@@ -165,7 +163,7 @@ void bnet_ServerInfo_SetAllServers(Object* apArg1, void* apArg2, unsigned short 
         L_86: ;
         ((Object2*)((uint8_t*)cur - 0x8))->m218 = apArg3;
         cur = (Object2*)((uint8_t*)cur + 0x230);
-        cur2 = cur2 - 1;
+        --cur2;
     } while ((cur2) != 0);
 }
 }   // namespace ns_bnet_ServerInfo_SetAllServers

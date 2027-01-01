@@ -30,7 +30,6 @@ void NiExtraData_LoadBinary();
 void BSBoneMap_LoadBinary(void)
 {
     NiExtraData_LoadBinary();
-    return;
 }
 
 // @f4 0x141cdd500  bsmain/BSBoneMap.cpp:192
@@ -39,7 +38,6 @@ void NiExtraData_LinkObject();
 void BSBoneMap_LinkObject(void)
 {
     NiExtraData_LinkObject();
-    return;
 }
 
 // @f4 0x141cdd510  bsmain/BSBoneMap.cpp:205
@@ -48,7 +46,6 @@ void NiExtraData_RegisterStreamables();
 void BSBoneMap_RegisterStreamables(void)
 {
     NiExtraData_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141cdd520  bsmain/BSBoneMap.cpp:215
@@ -57,7 +54,6 @@ void NiExtraData_SaveBinary();
 void BSBoneMap_SaveBinary(void)
 {
     NiExtraData_SaveBinary();
-    return;
 }
 
 // @f4 0x141cdd530  bsmain/BSBoneMap.cpp:257
