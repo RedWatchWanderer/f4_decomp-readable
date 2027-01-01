@@ -103155,7 +103155,7 @@
 "functions":[
 {
 "address":"0x141a75410",
-"symbol":"?initialize@hknpRagdollKeyFrameHierarchyUtility@ns_hknpRagdollKeyFrameHierarchyUtility_initialize_hknpWorld@@SAXPEBUhknpWorld@2@UhknpBodyId@2@AEAUWorkElem@12@@Z",
+"symbol":"?initialize@hknpRagdollKeyFrameHierarchyUtility@ns_hknpRagdollKeyFrameHierarchyUtility_initialize_hknpWorld@@SAXPEBVhknpWorld@2@UhknpBodyId@2@AEAUWorkElem@12@@Z",
 "size":112
 },
 {
@@ -103230,8 +103230,8 @@
 "?hknpRagdollKeyFrameHierarchyController_init@ns_hknpRagdollKeyFrameHierarchyController_ctor_hkArrayBase@@YAXPEAUhknpRagdollKeyFrameHierarchyController@1@PEAX1_N@Z":"0x141a76b90",
 "?hknpRagdollKeyFrameHierarchyController_updateControlData_hkArrayBase@ns_hknpRagdollKeyFrameHierarchyController_ctor_hkArrayBase@@YAXPEAUhknpRagdollKeyFrameHierarchyController@1@PEAX1@Z":"0x141a769b0",
 "?hknpRagdollKeyFrameHierarchyController_vftable@ns_hknpRagdollKeyFrameHierarchyController_ctor_hkArrayBase@@3QEBXEB":"0x142e00328",
-"?hknpWorld_getBodyAngularVelocity@ns_hknpRagdollKeyFrameHierarchyUtility_initialize_hknpWorld@@YAXPEBUhknpWorld@1@UhknpBodyId@1@AEAVhkVector4f@@@Z":"0x1414b3600",
-"?hknpWorld_getBodyLinearVelocity@ns_hknpRagdollKeyFrameHierarchyUtility_initialize_hknpWorld@@YAAEBVhkVector4f@@PEBUhknpWorld@1@UhknpBodyId@1@@Z":"0x1414b3570",
+"?hknpWorld_getBodyAngularVelocity@ns_hknpRagdollKeyFrameHierarchyUtility_initialize_hknpWorld@@YAXPEBVhknpWorld@1@UhknpBodyId@1@AEAVhkVector4f@@@Z":"0x1414b3600",
+"?hknpWorld_getBodyLinearVelocity@ns_hknpRagdollKeyFrameHierarchyUtility_initialize_hknpWorld@@YAAEBVhkVector4f@@PEBVhknpWorld@1@UhknpBodyId@1@@Z":"0x1414b3570",
 "?initialize@hknpRagdollKeyFrameHierarchyUtility@ns_hknpRagdollKeyFrameHierarchyController_init@@YAXAEBURagdollControl@12@PEAUWorkElem@12@@Z":"0x141a75490",
 "?initialize@hknpRagdollKeyFrameHierarchyUtility@ns_hknpRagdollKeyFrameHierarchyController_reinitialize@@YAXPEBVhknpWorld@2@UhknpBodyId@2@AEAUWorkElem@12@@Z":"0x141a75410",
 "?initialize@hknpRagdollKeyFrameHierarchyUtility@ns_hknpRagdollKeyFrameHierarchyUtility_initialize_RagdollControl@@YAXPEBVhknpWorld@2@UhknpBodyId@2@AEAUWorkElem@12@@Z":"0x141a75410",

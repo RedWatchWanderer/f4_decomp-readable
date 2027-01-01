@@ -695,12 +695,6 @@ template struct hkArray<Elem>;
 namespace ns_hkQueue_hknpRagdollUtils_ConstraintTreeNode_dtor {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 
-struct hkMemoryAllocator {
-    virtual void unk00() = 0;
-    virtual void blockAlloc() = 0;
-    virtual void blockFree(void* data, uint32_t size) = 0;
-};
-
 struct ThreadData {
     uint64_t unk00;
     uint64_t unk08;

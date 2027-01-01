@@ -643,10 +643,7 @@ template short max2<short, short>(short x, short y);
 namespace ns_hkMemoryAllocator_bufAlloc_hkaSkeletonMapperData_ChainMapping {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
-struct ChainMapping
-{
-    uint8_t unknown000[0x70];
-};
+struct ChainMapping;
 
 struct hkMemoryAllocator
 {
@@ -688,9 +685,7 @@ namespace ns_hkMemoryAllocator_bufAlloc_hkaSkeletonMapperData_SimpleMapping {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
 struct hkaSkeletonMapperData {
-    struct SimpleMapping {
-        uint8_t unknown000[1];
-    };
+    struct SimpleMapping;
 };
 
 struct hkMemoryAllocator {
