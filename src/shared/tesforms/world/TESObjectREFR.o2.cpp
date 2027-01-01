@@ -11887,7 +11887,7 @@ extern bool DoAttachedModsHavePhysicsRec(Condition* condition, uint8_t mode);
 
 uint32_t NiNode_ForEachChild_lambda_c3ffef73(const NiNode* conditions, const ConditionVisit* aFunctor) {
     uint32_t uicurChild = 0;
-    uint32_t econtinue = BSContainer::Continue;
+    BSContainer::ForEachResult econtinue = BSContainer::Continue;
     do {
         if (uicurChild >= conditions->m_kChildren_m_usSize)
             break;

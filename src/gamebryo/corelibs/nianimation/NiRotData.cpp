@@ -56,7 +56,7 @@ static inline void ReadBytes(NiStream* stream, void* buffer, uint32_t size)
 
 void NiRotData_LoadBinary(NiRotData* self, NiStream& stream)
 {
-    int eRotType;
+    NiAnimationKey::KeyType eRotType;
     uint32_t uiNumKeys;
 
     NiObject_LoadBinary(self, &stream);

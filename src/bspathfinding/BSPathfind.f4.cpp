@@ -32,6 +32,7 @@
 #include "types/BSNavmeshTriangle.h"
 #include "types/BSPathingSearchAreaRestrictions.h"
 #include "types/BSPathingRestrictions.h"
+#include "enums/BSPathing_FIND_CLOSEST_EDGES_RESULT.h"
 
 // @f4 0x14248c870  bspathfinding/BSPathfind.cpp:2378
 namespace ns_BSPathing_BuildPath {
@@ -209,9 +210,9 @@ uint32_t BSPathing::BSPathing_FindClosestEdges_BSPathfind(Unknown_Object* aLocat
 {
     ContextScope context(0x47);
     BSPathingLocation_ResolveNavMeshInfo(aLocation);
-    uint32_t result;
+    BSPathing_FIND_CLOSEST_EDGES_RESULT::FIND_CLOSEST_EDGES_RESULT result;
     if (BSPathingLocation_HasNavMeshData(aLocation) && BSPathingLocation_IsTraversable(aLocation, aucActorTraversalFlags)) {
-        result = 1;
+        result = BSPathing_FIND_CLOSEST_EDGES_RESULT::FIND_CLOSEST_EDGES_ONTRI;
     } else {
         float fMaxDist = fFindClosestEdgesRadius_uValue_str;
         BSTObjectArena navmeshes;
@@ -223,7 +224,7 @@ uint32_t BSPathing::BSPathing_FindClosestEdges_BSPathfind(Unknown_Object* aLocat
         navmeshes.pCurrHeadPos = 0;
         navmeshes.Size = 0;
         BSTSingletonExplicit_BSPathingCellManager_QinstancePtr_pInstanceS->Unk18(aLocation, fMaxDist, &navmeshes);
-        result = FindClosestEdgesInternal_BSTObjectArena(aLocation, aucActorTraversalFlags, aiMaxCount, &navmeshes, fMaxDist, aRetEdges) ? 2 : 0;
+        result = FindClosestEdgesInternal_BSTObjectArena(aLocation, aucActorTraversalFlags, aiMaxCount, &navmeshes, fMaxDist, aRetEdges) ? BSPathing_FIND_CLOSEST_EDGES_RESULT::FIND_CLOSEST_EDGES_OK : BSPathing_FIND_CLOSEST_EDGES_RESULT::FIND_CLOSEST_EDGES_NONE;
         BSTObjectArena_dtor_BSNavmesh(&navmeshes);
     }
     return result;

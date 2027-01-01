@@ -2825,7 +2825,7 @@ void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* arena, HandleStateWo
 uint32_t BSResource_EntryDB_BShkbHkxDB_DBTraits_Force(uint8_t* arena, HandleStateWord** arHandle)
 {
     HandleStateWord* pentry = *arHandle;
-    uint32_t eresult = BSResource::EC_NONE;
+    BSResource::ErrorCode eresult = BSResource::EC_NONE;
 
     uint32_t state = pentry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)

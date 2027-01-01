@@ -11386,7 +11386,7 @@ void BSResource_EntryDBBase_ForceLoadEntry_BGSCombinedCellGeometryDB(void* arena
 uint32_t BSResource_EntryDB_BGSCombinedCellGeometryDB_ModelDB_DBTraits_Force(uint8_t* arena, HandleStateWord** arHandle)
 {
     HandleStateWord* pentry = *arHandle;
-    uint32_t eresult = BSResource::EC_NONE;
+    BSResource::ErrorCode eresult = BSResource::EC_NONE;
 
     uint32_t state = pentry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
@@ -11419,7 +11419,7 @@ void BSResource_EntryDBBase_ForceLoadEntry_ModelLoader(void* arena, HandleStateW
 uint32_t BSResource_EntryDB_BSFaceGenDB_TRI_DBTraits_Force(uint8_t* arena, HandleStateWord** arHandle)
 {
     HandleStateWord* pentry = *arHandle;
-    uint32_t eresult = BSResource::EC_NONE;
+    BSResource::ErrorCode eresult = BSResource::EC_NONE;
 
     uint32_t state = pentry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)

@@ -1927,7 +1927,7 @@ struct ItemVisitor {
 
 // Applies BGSInventoryItem_FindAndWriteStackData to items passing the filter.
 uint32_t ItemVisitor::BGSInventoryList_lambda_e0581ae2_operator_call(BGSInventoryItem* arItem) {
-    uint32_t eresult = BSContainer::Continue;
+    BSContainer::ForEachResult eresult = BSContainer::Continue;
     if (!*filter || (*filter)(arItem->pObject, *data)) {
         uint32_t current = *id;
         BGSInventoryItem_FindAndWriteStackData(reinterpret_cast<void**>(arItem), a, b, 0, &current);

@@ -1409,11 +1409,11 @@ int EvaluateConditionArray(ConditionArray* conditions, ConditionEvaluation* func
     ConditionEntry* entry = !conditions->base.size ? 0 : static_cast<ConditionEntry*>(conditions->allocator.data);
     ConditionEntry* end = !conditions->base.size ? 0 : static_cast<ConditionEntry*>(conditions->allocator.data) + conditions->base.size;
     if (entry != end) {
-    int result;
+    BSContainer::ForEachResult result;
     do {
         functor->bSuccess = functor->bSuccess && GameScript_ScriptWithStage_Save(entry, functor->rkStorage);
-        result = functor->bSuccess ? 1 : 0;
-        if (result != 1)
+        result = functor->bSuccess ? BSContainer::Continue : BSContainer::Stop;
+        if (result != BSContainer::Continue)
             break;
         ++entry;
     } while (entry != end);

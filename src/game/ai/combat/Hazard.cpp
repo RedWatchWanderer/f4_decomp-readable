@@ -3217,7 +3217,7 @@ extern "C" void BSPointerHandleManagerInterface_Hazard_HandleManager_GetSmartPoi
 int RadiusCheckVisitor_operator_call(RadiusCheckVisitor* visitor, const BSPointerHandle_Hazard* ahHazard)
 {
     BSPointerHandleSmartPointer sphazard;
-    int eresult = 1;
+    BSContainer::ForEachResult eresult = BSContainer::Continue;
 
     sphazard.m_pObject = nullptr;
     BSPointerHandleManagerInterface_Hazard_HandleManager_GetSmartPointer(ahHazard, &sphazard);
@@ -3239,7 +3239,7 @@ int RadiusCheckVisitor_operator_call(RadiusCheckVisitor* visitor, const BSPointe
             if (!(distSquared >= threshold))
             {
                 visitor->bResult = true;
-                eresult = 0;
+                eresult = BSContainer::Stop;
             }
         }
 

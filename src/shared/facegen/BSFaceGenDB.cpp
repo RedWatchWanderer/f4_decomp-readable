@@ -12332,7 +12332,7 @@ void BSResource_EntryDBBase_ForceLoadEntry_CoordData(void* database, Rec* rec, O
 int BSResource_EntryDB_BSFaceGenDB_FG_DBTraits_WaitFor(Owner* self, Rec** arHandle, bool abFlush, int auiMaxPriority)
 {
     Rec* rec = *arHandle;
-    int eresult = BSResource::EC_NOT_EXIST;
+    BSResource::ErrorCode eresult = BSResource::EC_NOT_EXIST;
     if (rec != 0) {
         if (!BSResource_EntryDBBaseUtil_WaitForEntry(rec, abFlush, auiMaxPriority, self))
             BSResource_EntryDBBase_ForceLoadEntry_CoordData((char*)self + 0x100, rec, self);
@@ -12364,7 +12364,7 @@ struct Owner
 
 int BSResource_EntryDB_BSFaceGenDB_TRI_DBTraits_WaitFor(Owner* owner, RefHolder* arHandle, bool abFlush, uint32_t auiMaxPriority)
 {
-    int eresult = BSResource::EC_NOT_EXIST;
+    BSResource::ErrorCode eresult = BSResource::EC_NOT_EXIST;
     void* pentry = arHandle->ref;
     if (pentry)
     {

@@ -1862,7 +1862,7 @@ struct Param {
 
 int PassengerInteraction_lambda_e152ac11_operator_call(Context* ctx, Param* p)
 {
-    int interactionResult = 1;
+    BSContainer::ForEachResult interactionResult = BSContainer::Continue;
     if (p->pPtr) {
         if (p->pPtr->QInteractMethod() == interactionResult) {
             Obj* o = p->pPtr;
@@ -1871,7 +1871,7 @@ int PassengerInteraction_lambda_e152ac11_operator_call(Context* ctx, Param* p)
                 if (*(void**)((uint8_t*)o + 0x20) == *in->apSeatKeyword) {
                     *in->bseatAvailable = 0;
                 }
-                interactionResult = (*in->bseatAvailable != 0) ? 1 : 0;
+                interactionResult = (*in->bseatAvailable != 0) ? BSContainer::Continue : BSContainer::Stop;
             }
         }
     }

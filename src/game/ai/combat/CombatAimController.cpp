@@ -2786,7 +2786,7 @@ void CombatProjectileAimController::CalculateAimOffset(Actor *apTarget, const Ni
   if (aeLOSLocation && !hasFlag(15) &&
       (TargetLocation - AnticipatedFireLocation).lengthSquared() >
           fCombatAimProjectileAdjacentLocationDistance_uValue_str * fCombatAimProjectileAdjacentLocationDistance_uValue_str) {
-    int eadjacentLOSLocation = ACTOR_LOS_LOCATION_TORSO;
+    ACTOR_LOS_LOCATION eadjacentLOSLocation = ACTOR_LOS_LOCATION_TORSO;
     if (aeLOSLocation == ACTOR_LOS_LOCATION_TORSO)
       eadjacentLOSLocation = BSRandom_UnsignedInt() < 0x7fffffffu ? ACTOR_LOS_LOCATION_HEAD : ACTOR_LOS_LOCATION_FEET;
     NiPoint3 adjacentAttackOffset = CombatUtilities_GetTargetAttackOffset(apTarget, eadjacentLOSLocation);

@@ -12419,7 +12419,7 @@ void CombatSharedPathT_CombatPath_RetryPath(CombatSharedPathT_CombatPath* apThis
 	if (apThis->eInternalState == 7)
 	{
 	unsigned char startRetryWaitTimer = CombatPath_StartRetryWaitTimer(apThis);
-	unsigned int estate = (unsigned char)startRetryWaitTimer ? CombatPath::REQUEUING : CombatPath::FAILED;
+	CombatPath::STATE estate = (unsigned char)startRetryWaitTimer ? CombatPath::REQUEUING : CombatPath::FAILED;
 	unsigned int u142;
 	u142 = 6;
 	if ((estate) != CombatPath::FAILED)

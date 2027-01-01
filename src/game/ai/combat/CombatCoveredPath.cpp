@@ -1743,7 +1743,7 @@ void CombatCoveredPath::RetryPath()
 	if (eInternalState == CombatPath::QUEUED)
 	{
 	unsigned char startRetryWaitTimer = CombatPath_StartRetryWaitTimer(this);
-	unsigned int estate = (unsigned char)startRetryWaitTimer ? CombatPath::REQUEUING : CombatPath::FAILED;
+	CombatPath::STATE estate = (unsigned char)startRetryWaitTimer ? CombatPath::REQUEUING : CombatPath::FAILED;
 	unsigned int u142;
 	u142 = 6;
 	if ((estate) != CombatPath::FAILED)

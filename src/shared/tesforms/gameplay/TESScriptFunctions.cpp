@@ -4170,7 +4170,7 @@ bool Script::PlayGroupFunction(const SCRIPT_PARAMETER *apParameters,
                                TESObjectREFR *apContainer, Script *apScript,
                                ScriptLocals *apScriptLocals, float &afReturnValue,
                                unsigned int &auiOffset) {
-  int eAnimGroup;
+  ANIM_GROUP_ENUM eAnimGroup;
   int iFlags = 0;
   if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer,
                        apScript, apScriptLocals, &eAnimGroup, &iFlags))
@@ -8964,7 +8964,7 @@ bool Script_GetIsSexConditionFunction(ConditionCheckParams& params, void* param1
 bool Cmd_GetIsSex_Execute(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject,
     TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, uint32_t& auiOffset)
 {
-    int32_t esex;
+    SEX esex;
     if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &esex))
         return false;
     ConditionCheckParams kdata;
@@ -18771,7 +18771,7 @@ bool Cmd_IsAnimPlaying_Execute(const SCRIPT_PARAMETER* apParameters, const char*
                                TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript,
                                ScriptLocals* apScriptLocals, float& afReturnValue, uint32_t& auiOffset)
 {
-    int32_t eAnimGroup = ANIM_GROUP_NONE;
+    ANIM_GROUP_ENUM eAnimGroup = ANIM_GROUP_NONE;
     if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &eAnimGroup)) {
         return false;
     }

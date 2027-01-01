@@ -90,6 +90,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 #include "layout/OBJ_REFR.h"
 #include "layout/TESObjectREFR.h"
+#include "ACTOR_CRITICAL_STAGE.h"
 
 // @f4 0x140502f30  shared/tesforms/gameplay/TESScriptFunctions.cpp:1668
 namespace ns_Script_IsActorsAIOff {
@@ -6631,7 +6632,7 @@ bool Cmd_SetCriticalStage_Execute(const SCRIPT_PARAMETER* apParameters, const ch
                                   ScriptLocals* apScriptLocals, float& afReturnValue, uint32_t& auiOffset)
 {
     Actor* pactor = NULL;
-    uint32_t estage = ACS_NONE;
+    ACTOR_CRITICAL_STAGE estage = ACS_NONE;
     if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &estage)) {
         return false;
     }
@@ -6669,7 +6670,7 @@ bool Cmd_IsInCriticalStage_Execute(const SCRIPT_PARAMETER* apParameters, const c
                                    TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript,
                                    ScriptLocals* apScriptLocals, float& afReturnValue, uint32_t& auiOffset)
 {
-    int32_t estage = ACS_NONE;
+    ACTOR_CRITICAL_STAGE estage = ACS_NONE;
     if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &estage)) {
         return false;
     }

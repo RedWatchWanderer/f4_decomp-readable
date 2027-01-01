@@ -95,7 +95,7 @@ enum DestructionChunk {
 // src: PC_PDB_2019 0x140139650
 void BGSDestructibleObjectForm::LoadChunk(BGSDestructibleObjectForm* apDestruct, TESFile* apFile) {
     if (!apFile || !apDestruct) return;
-    int chunk = apFile->GetTESChunk();
+    CHUNK_ID chunk = apFile->GetTESChunk();
     apDestruct->CreateData();
     DestructibleObjectData* pdata = apDestruct->pData;
     switch (chunk) {

@@ -8563,7 +8563,7 @@ struct BSResource_EntryDB_BGSBtrDB_DBTraits
 
 int BSResource_EntryDB_BGSBtrDB_DBTraits_WaitFor(BSResource_EntryDB_BGSBtrDB_DBTraits* owner, BSResource_RHandleType* arHandle, bool abFlush, uint32_t auiMaxPriority)
 {
-    int eresult = BSResource::EC_NOT_EXIST;
+    BSResource::ErrorCode eresult = BSResource::EC_NOT_EXIST;
     void* pentry = arHandle->pEntry;
     if (pentry)
     {

@@ -18678,7 +18678,7 @@ void BSTArray_ForEach_lambda_2b5bf754(void*, void*);
 
 int BGSLocation::ForEachSpecialRef(FindUnloadedSpecialRefsForRefTypeVisitor* aVisitor)
 {
-    int eres;
+    BSContainer::ForEachResult eres;
     SpecialRefData tempdata;
     StackObj48 tmp3;
     eres = BSContainer::Continue;
