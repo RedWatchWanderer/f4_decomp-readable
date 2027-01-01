@@ -10435,12 +10435,10 @@ void Scaleform_ArrayData_Resize_DocView(Scaleform_ArrayData* collection, uint64_
     Scaleform_ArrayDataBase_ResizeNoConstruct_DocView(collection, collection, newSize);
     if (newSize > oldCount) {
         Element* element = collection->Data + oldCount;
-        uint64_t remaining = newSize - oldCount;
-        while (remaining != 0) {
+        for (uint64_t remaining = newSize - oldCount; remaining != 0; --remaining) {
             if (element)
                 element->unk28 = 0;
             ++element;
-            --remaining;
         }
     }
 }

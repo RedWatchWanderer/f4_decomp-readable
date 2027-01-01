@@ -114,9 +114,8 @@ namespace ns_BSCuller_SetClipPlanes {
 void BSCuller_SetClipPlanes(__m128* dst, const __m128* apPlanes) {
     // Byte distance from the advancing source pointer to the destination block.
     ptrdiff_t dstOffset = (char*)dst - (const char*)apPlanes;
-    size_t remaining = 6;
 
-    while (remaining--) {
+    for (size_t remaining = 6; remaining != 0; --remaining) {
         __m128 chunk = _mm_loadu_ps((const float*)apPlanes);
         ++apPlanes;
         *(__m128*)((char*)apPlanes + dstOffset - 16) = chunk;

@@ -1868,19 +1868,15 @@ extern "C" uint32_t Find_bool_ArrayEqualFunctor_bool_bool_BSScrapArrayAllocator_
 {
     uint32_t isize = self->count;
     uint32_t idx = 0xFFFFFFFF;
-    uint32_t i = start;
-    if (start < isize) {
-        do {
-            if (idx != 0xFFFFFFFF) {
-                break;
-            }
-            uint8_t* data = self->data;
-            uint8_t v = *value;
-            if (data[i] == v) {
-                idx = i;
-            }
-            ++i;
-        } while (i < isize);
+    for (uint32_t i = start; i < isize; ++i) {
+        if (idx != 0xFFFFFFFF) {
+            break;
+        }
+        uint8_t* data = self->data;
+        uint8_t v = *value;
+        if (data[i] == v) {
+            idx = i;
+        }
     }
     return idx;
 }

@@ -15414,15 +15414,13 @@ extern "C" void BSGraphics_Renderer_DestroyCubeMapRenderTarget(Renderer* self, u
     reinterpret_cast<void(*)(void*)>(vtbl[2])(p2548);
 
     uint8_t* slot = base + 0x2518;
-    uint64_t i = 6;
-    do {
+    for (uint64_t i = 6; i != 0; --i) {
         void* p = *reinterpret_cast<void**>(slot);
         void** vt = *reinterpret_cast<void***>(p);
         reinterpret_cast<void(*)(void*)>(vt[2])(p);
         *reinterpret_cast<void**>(slot) = nullptr;
         slot += 8;
-        --i;
-    } while (i != 0);
+    }
 
     void* p2510 = *reinterpret_cast<void**>(base + 0x2510);
     if (p2510 != nullptr) {
@@ -15819,15 +15817,14 @@ extern "C" uint8_t BSGraphics_OcclusionQueryA[];
 extern "C" void BSGraphics_ShutdownOcclusionQueries()
 {
     uint8_t* entry = BSGraphics_OcclusionQueryA;
-    uint64_t count = 0x100;
-    do {
+    for (uint64_t count = 0x100; count != 0; --count) {
         void* obj = *reinterpret_cast<void**>(entry);
         if (obj != nullptr) {
             void** vtable = *reinterpret_cast<void***>(obj);
             reinterpret_cast<void(*)(void*)>(vtable[2])(obj);
         }
         entry += 0x10;
-    } while (--count);
+    }
 }
 }   // namespace ns_BSGraphics_ShutdownOcclusionQueries
 

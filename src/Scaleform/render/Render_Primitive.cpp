@@ -968,14 +968,12 @@ Scaleform::Render::CacheablePrimitive::CacheablePrimitive(bool masksPresent)
     MaskPresent = masksPresent;
     Caching = Cache_Uncached;
 
-    __int64 count = 2;
-    while (count != 0) {
+    for (__int64 count = 2; count != 0; --count) {
         if (pres->pObject != nullptr) {
             ((void(*)(RenderTarget*))pres->pObject->vftable[2])(pres->pObject);
         }
         pres->pObject = nullptr;
         ++pres;
-        --count;
     }
 
     ((void(*)(CacheablePrimitive*, bool))core->vftable[1])(this, false);
@@ -2024,11 +2022,11 @@ void Scaleform_Render_CacheablePrimitive_dtor(CacheablePrimitive* owner)
 
     Scaleform_Ptr_Scaleform_Render_RenderTarget* resource = owner->CacheResults;
     size_t remaining = 2;
-    do
+    for (; remaining != 0; --remaining)
     {
         resource->Reset();
         ++resource;
-    } while (--remaining);
+    }
 
     owner->names.Destroy();
 
@@ -2154,15 +2152,13 @@ ComplexMesh::~ComplexMesh()
     unsigned __int64 value4 = this->GradientImages_Data_Size;
     void* value6 = (uint8_t*)this->GradientImages_Data_Data + (this->GradientImages_Data_Size - 1) * 8;
     Object4* cur = (Object4*)value6;
-    unsigned __int64 cur2 = value4;
-    while ((cur2) != 0)
+    for (unsigned __int64 cur2 = value4; (cur2) != 0; cur2 = cur2 - 1)
     {
         if (cur->m0 != 0)
         {
             cur->m0->vf2();
         }
         cur = (Object4*)((uint8_t*)cur - 0x8);
-        cur2 = cur2 - 1;
     }
     Scaleform_Memory_pGlobalHeap->Free(this->GradientImages_Data_Data);
     Scaleform_Memory_pGlobalHeap->Free(this->FillMatrixCache_Data_Data);
@@ -7286,13 +7282,11 @@ extern "C" void Scaleform_ArrayBase_Resize_ComplexMesh(Scaleform_ArrayBase* self
     if (newSize > oldSize) {
         uint8_t* p = self->Data_Data + oldSize * 0x38;
         uint64_t count = newSize - oldSize;
-        if (count != 0) {
-            do {
-                if (p != nullptr) {
-                    *reinterpret_cast<uint64_t*>(p) = 0;
-                }
-                p += 0x38;
-            } while (--count);
+        for (; count != 0; --count) {
+            if (p != nullptr) {
+                *reinterpret_cast<uint64_t*>(p) = 0;
+            }
+            p += 0x38;
         }
     }
 }
@@ -7314,13 +7308,11 @@ extern "C" void Scaleform_ArrayData_Resize_ComplexMesh(Scaleform_ArrayData* self
     if (newSize > oldSize) {
         uint8_t* p = self->Data + oldSize * 0x38;
         uint64_t count = newSize - oldSize;
-        if (count != 0) {
-            do {
-                if (p != nullptr) {
-                    *reinterpret_cast<uint64_t*>(p) = 0;
-                }
-                p += 0x38;
-            } while (--count);
+        for (; count != 0; --count) {
+            if (p != nullptr) {
+                *reinterpret_cast<uint64_t*>(p) = 0;
+            }
+            p += 0x38;
         }
     }
 }

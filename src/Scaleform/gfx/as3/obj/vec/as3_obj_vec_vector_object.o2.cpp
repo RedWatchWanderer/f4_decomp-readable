@@ -3813,12 +3813,10 @@ void VectorBase<Ptr<ASStringNode> >::Insert(unsigned __int64 pos, unsigned int a
         a.ResizeNoConstruct(a.pHeap, newSize);
         if (newSize > oldSize) {
             void** p = (void**)a.Data + oldSize;
-            unsigned __int64 count = newSize - oldSize;
-            while (count != 0) {
+            for (unsigned __int64 count = newSize - oldSize; count != 0; --count) {
                 if (p)
                     *p = 0;
                 ++p;
-                --count;
             }
         }
 
@@ -5802,13 +5800,11 @@ RefCounted** Scaleform_ArrayBase_Pop_Ptr(Scaleform_ArrayBase* array, RefCounted*
     if (newSize > oldSize)
     {
         RefCounted** slot = array->Data_Data + oldSize;
-        uint64_t remaining = newSize - oldSize;
-        while (remaining != 0)
+        for (uint64_t remaining = newSize - oldSize; remaining != 0; --remaining)
         {
             if (slot != 0)
                 *slot = 0;
             slot++;
-            remaining--;
         }
     }
 
@@ -5838,13 +5834,11 @@ void Scaleform_ArrayBase_PopBack_ASStringNode(Scaleform_ArrayBase* self, uint64_
     if (removed > oldSize)
     {
         void** slot = &self->Data_Data[oldSize];
-        uint64_t remaining = removed - oldSize;
-        while (remaining != 0)
+        for (uint64_t remaining = removed - oldSize; remaining != 0; --remaining)
         {
             if (slot)
                 *slot = 0;
             ++slot;
-            --remaining;
         }
     }
 }

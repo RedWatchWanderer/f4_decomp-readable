@@ -1561,16 +1561,14 @@ void ArrayBuildHeap_ConnectExternalPortals(ValidPortalLinkArray& arArray, unsign
 {
 	ValidPortalLink start = arArray.pBuffer[auiStart];
 	unsigned int hole = auiStart;
-	unsigned int uichildIndex = 2 * auiStart + 1;
 
-	while (uichildIndex < auiEnd) {
+	for (unsigned int uichildIndex = 2 * auiStart + 1; uichildIndex < auiEnd; uichildIndex = 2 * uichildIndex + 1) {
 		if (uichildIndex + 1 < auiEnd && arFunctor(arArray.pBuffer[uichildIndex], arArray.pBuffer[uichildIndex + 1]) < 0)
 			++uichildIndex;
 		if (arFunctor(arArray.pBuffer[uichildIndex], start) < 0)
 			break;
 		arArray.pBuffer[hole] = arArray.pBuffer[uichildIndex];
 		hole = uichildIndex;
-		uichildIndex = 2 * uichildIndex + 1;
 	}
 	arArray.pBuffer[hole] = start;
 }

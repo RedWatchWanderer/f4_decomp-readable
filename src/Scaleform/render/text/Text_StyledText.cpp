@@ -11812,20 +11812,15 @@ void Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::RangeData<Scaleform::P
     if (newSize > oldSize)
     {
         uint8_t* dest = *(uint8_t**)this + oldSize * 0x18;
-        unsigned __int64 count = newSize - oldSize;
-        if (count != 0)
+        for (unsigned __int64 count = newSize - oldSize; count != 0; --count)
         {
-            do
+            if (dest != nullptr)
             {
-                if (dest != nullptr)
-                {
-                    *(unsigned __int64*)dest = 0;
-                    *(unsigned __int64*)(dest + 8) = 0;
-                    *(unsigned __int64*)(dest + 0x10) = 0;
-                }
-                dest += 0x18;
-                --count;
-            } while (count != 0);
+                *(unsigned __int64*)dest = 0;
+                *(unsigned __int64*)(dest + 8) = 0;
+                *(unsigned __int64*)(dest + 0x10) = 0;
+            }
+            dest += 0x18;
         }
     }
 }

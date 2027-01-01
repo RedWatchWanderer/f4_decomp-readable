@@ -7043,8 +7043,7 @@ void Scaleform_ArrayData_Resize_Render_StrokeStyleType(Scaleform_ArrayData* arra
     if (newSize <= oldCount)
         return;
     StrokeStyleType* element = array->Data + oldCount;
-    uint64_t remaining = newSize - oldCount;
-    while (remaining != 0)
+    for (uint64_t remaining = newSize - oldCount; remaining != 0; --remaining)
     {
         if (element)
         {
@@ -7052,7 +7051,6 @@ void Scaleform_ArrayData_Resize_Render_StrokeStyleType(Scaleform_ArrayData* arra
             element->pDashes = 0;
         }
         ++element;
-        --remaining;
     }
 }
 }   // namespace ns_Scaleform_ArrayData_Resize_Render_StrokeStyleType

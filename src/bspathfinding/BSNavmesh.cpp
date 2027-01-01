@@ -11677,16 +11677,12 @@ extern "C" bool BSPathingStream_Trait_BSTArray_unsigned_short_BSTArrayHeapAlloca
 
     BSTArray_unsigned_short_BSTArrayHeapAllocator_SetSize(arRetVal, isize);
 
-    uint32_t i = 0;
-    if (isize > 0) {
-        do {
-            uint16_t* data = *reinterpret_cast<uint16_t**>(arRetVal);
-            void** vt = self->vtable;
-            typedef void (*FUN_VTABLE_FUNC2)(void*, uint16_t*);
-            FUN_VTABLE_FUNC2 func2 = reinterpret_cast<FUN_VTABLE_FUNC2>(vt[6]);
-            func2(self, data + i);
-            ++i;
-        } while (i < isize);
+    for (uint32_t i = 0; i < isize; ++i) {
+        uint16_t* data = *reinterpret_cast<uint16_t**>(arRetVal);
+        void** vt = self->vtable;
+        typedef void (*FUN_VTABLE_FUNC2)(void*, uint16_t*);
+        FUN_VTABLE_FUNC2 func2 = reinterpret_cast<FUN_VTABLE_FUNC2>(vt[6]);
+        func2(self, data + i);
     }
     return true;
 }
@@ -11807,13 +11803,9 @@ extern "C" bool BSPathingStream_Trait_Read_BSNavmeshTriangleDoorPortal(BSPathing
     void (*fn)(BSPathingStreamRead*, uint32_t*) = reinterpret_cast<void (*)(BSPathingStreamRead*, uint32_t*)>(self->vtable[4]);
     fn(self, &isize);
     BSTArray_BSNavmeshTriangleDoorPortal_BSTArrayHeapAllocator_SetSize(arRetVal, isize);
-    uint32_t i = 0;
-    if (isize > 0) {
-        do {
-            uint8_t* item = reinterpret_cast<uint8_t*>(arRetVal->pBuffer) + (static_cast<uint64_t>(i) << 4);
-            BSNavmeshTriangleDoorPortal_Read(item, self);
-            ++i;
-        } while (i < isize);
+    for (uint32_t i = 0; i < isize; ++i) {
+        uint8_t* item = reinterpret_cast<uint8_t*>(arRetVal->pBuffer) + (static_cast<uint64_t>(i) << 4);
+        BSNavmeshTriangleDoorPortal_Read(item, self);
     }
     return true;
 }
@@ -11927,13 +11919,9 @@ extern "C" bool BSPathingStream_Trait_Read_BSNavmeshCoverEdge(BSPathingStreamRea
     uint32_t isize;
     reinterpret_cast< ::BSPathingStreamRead*>(self)->DoRead(isize);
     BSTArray_BSNavmeshCoverEdge_BSTArrayHeapAllocator_SetSize(arRetVal, isize);
-    uint32_t i = 0;
-    if (isize > 0) {
-        do {
-            void** data = reinterpret_cast<void**>(arRetVal->pBuffer);
-            BSNavmeshCoverEdge_Read(data + i, self);
-            ++i;
-        } while (i < isize);
+    for (uint32_t i = 0; i < isize; ++i) {
+        void** data = reinterpret_cast<void**>(arRetVal->pBuffer);
+        BSNavmeshCoverEdge_Read(data + i, self);
     }
     return true;
 }

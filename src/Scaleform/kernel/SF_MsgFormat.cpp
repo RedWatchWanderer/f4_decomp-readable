@@ -4716,10 +4716,8 @@ void LongFormatter::Convert() {
         PrefixChar = ' ';
     if (Value < 0) {
         if (PrefixChar == '0') {
-            length = GetLength();
-            while (length < Width - (ShowSign || BlankPrefix ? 1u : 0u)) {
+            for (length = GetLength(); length < Width - (ShowSign || BlankPrefix ? 1u : 0u); ++length) {
                 *--ValueStr = PrefixChar;
-                ++length;
             }
         }
         AppendSignCharLeft(Value < 0);

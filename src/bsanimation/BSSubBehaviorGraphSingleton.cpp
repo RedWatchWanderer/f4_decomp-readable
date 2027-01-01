@@ -1221,14 +1221,12 @@ extern "C" uint32_t Find_hkStringPtr(BSTArray_BSFixedString* arArray, uint64_t* 
 {
     uint32_t isize = arArray->iSize;
     uint32_t iretIndex = 0xFFFFFFFF;
-    uint32_t i = aiStartIndex;
-    while (i < isize && iretIndex == 0xFFFFFFFF) {
+    for (uint32_t i = aiStartIndex; i < isize && iretIndex == 0xFFFFFFFF; ++i) {
         void** data = arArray->pBuffer;
         uint64_t k = *arValue & 0xFFFFFFFFFFFFFFFEULL;
         if (operator_eq_BSFixedString_char(&data[i], k)) {
             iretIndex = i;
         }
-        ++i;
     }
     return iretIndex;
 }

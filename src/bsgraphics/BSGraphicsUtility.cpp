@@ -1450,21 +1450,16 @@ void ConvertBSDynamicTriShapeToBSTriShape(NiNode* node)
 uint32_t BSGraphics_Utility_ConvertLineConnectivityListToIndexList(uint32_t auiVertexCount, const uint8_t* apInConnectivityList, uint16_t* apOutIndexList)
 {
     uint32_t uinumindices = 0;
-    uint32_t i = 0;
 
-    if (auiVertexCount != 0)
+    for (uint32_t i = 0; i < auiVertexCount; ++i)
     {
-        do
+        if (*apInConnectivityList != 0)
         {
-            if (*apInConnectivityList != 0)
-            {
-                apOutIndexList[uinumindices] = (uint16_t)i;
-                apOutIndexList[uinumindices + 1] = (uint16_t)(i + 1);
-                uinumindices += 2;
-            }
-            ++i;
-            ++apInConnectivityList;
-        } while (i < auiVertexCount);
+            apOutIndexList[uinumindices] = (uint16_t)i;
+            apOutIndexList[uinumindices + 1] = (uint16_t)(i + 1);
+            uinumindices += 2;
+        }
+        ++apInConnectivityList;
     }
 
     return uinumindices;

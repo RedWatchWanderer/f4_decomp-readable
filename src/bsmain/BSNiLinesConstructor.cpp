@@ -228,28 +228,23 @@ void BSNiLinesConstructor::AddLines(BSScrapArray<NiPoint3> const& arVertexArray,
     if (total > 0xffff)
         Flush();
 
-    uint32_t i = 0;
-    if (i < arVertexArray.count)
+    for (uint32_t i = 0; i < arVertexArray.count; ++i)
     {
-        do
-        {
-            NiPoint3 const& srcVertex = arVertexArray.data[i];
-            NiPoint3& dstVertex = pVertexArray[uiVertexCount];
-            dstVertex.x = srcVertex.x;
-            dstVertex.y = srcVertex.y;
-            dstVertex.z = srcVertex.z;
+        NiPoint3 const& srcVertex = arVertexArray.data[i];
+        NiPoint3& dstVertex = pVertexArray[uiVertexCount];
+        dstVertex.x = srcVertex.x;
+        dstVertex.y = srcVertex.y;
+        dstVertex.z = srcVertex.z;
 
-            NiColorA* srcColor = arColorArray.data;
-            NiColorA* dstColor = pColorArray;
-            uint64_t colorIndex = i;
-            uint64_t dstColorIndex = uiVertexCount;
-            dstColor[dstColorIndex] = srcColor[colorIndex];
+        NiColorA* srcColor = arColorArray.data;
+        NiColorA* dstColor = pColorArray;
+        uint64_t colorIndex = i;
+        uint64_t dstColorIndex = uiVertexCount;
+        dstColor[dstColorIndex] = srcColor[colorIndex];
 
-            uint8_t flag = arBoolArray.data[i];
-            pBoolArray[uiVertexCount] = flag;
-            ++i;
-            ++uiVertexCount;
-        } while (i < arVertexArray.count);
+        uint8_t flag = arBoolArray.data[i];
+        pBoolArray[uiVertexCount] = flag;
+        ++uiVertexCount;
     }
 }
 }   // namespace ns_BSNiLinesConstructor_AddLines_BSScrapArray
@@ -468,19 +463,14 @@ void BSNiLinesConstructor::Flush()
         void* normals = ScrapHeap_Allocate(pscrapheap, ((unsigned __int64)(unsigned int)uiVertexCount) << 4, 8);
         void* indices = ScrapHeap_Allocate(pscrapheap, ((unsigned __int64)(unsigned int)(uiVertexCount * 2 - 2)) + ((unsigned __int64)(unsigned int)(uiVertexCount * 2 - 2)), 8);
         int uinumindices = 0;
-        int i = 0;
-        if (uiVertexCount > 0)
+        for (int i = 0; ((unsigned int)i) < uiVertexCount; ++i)
         {
-            do
+            if (((unsigned char*)pBoolArray)[(unsigned int)i] != 0)
             {
-                if (((unsigned char*)pBoolArray)[(unsigned int)i] != 0)
-                {
-                    ((unsigned short*)indices)[(unsigned int)uinumindices] = i;
-                    ((unsigned short*)indices)[(unsigned int)(uinumindices + 1)] = i + 1;
-                    uinumindices += 2;
-                }
-                i++;
-            } while (((unsigned int)i) < uiVertexCount);
+                ((unsigned short*)indices)[(unsigned int)uinumindices] = i;
+                ((unsigned short*)indices)[(unsigned int)(uinumindices + 1)] = i + 1;
+                uinumindices += 2;
+            }
         }
         memcpy(vertices, pVertexArray, (((unsigned __int64)(unsigned int)uiVertexCount) * 3) << 2);
         memcpy(normals, pColorArray, ((unsigned __int64)(unsigned int)uiVertexCount) << 4);
