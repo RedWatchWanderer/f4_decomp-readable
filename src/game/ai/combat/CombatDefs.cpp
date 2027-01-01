@@ -106,9 +106,9 @@ void CombatRange::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer)
 
 // @f4 0x1408aaae0  game/ai/combat/CombatDefs.cpp:60
 
-void BGSLoadGameBuffer_LoadDataEndian(void* stream, void* data, uint32_t size, uint32_t count);  // writes the data
+void BGSLoadGameBuffer_LoadDataEndian(void* stream, void* data, uint32_t size, uint32_t count);  // loads the data
 
-// src: PDB 1.10.155 (name) (one instance of a save template). Writes both 4-byte values to the stream.
+// src: PDB 1.10.155 (name) (one instance of a load template). Loads both 4-byte values from the save buffer.
 void CombatRange::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
 {
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &fMinRange, 4, 4);

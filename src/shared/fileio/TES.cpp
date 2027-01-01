@@ -2258,8 +2258,8 @@ void TES_ResumeMasterFileLoads()
 
 // @f4 0x1400f9360  shared/fileio/TES.cpp:10504
 namespace ns_TES_LoadAllGrass {
-// The grid the scan walks: it holds the centre cell (unk48 column, unk4C row),
-// a lookup table at unk18 and an optional secondary grid at unkD8.
+// The grid the scan walks: it holds the centre cell (iCurrentGridX column, iCurrentGridY row),
+// a lookup table in pGridCellA and an optional world space in pWorldSpace.
 class GridCellArray;
 class TESWorldSpace;
 struct TES
@@ -2334,8 +2334,8 @@ void TES::LoadAllGrass()
 
 // @f4 0x1400f9460  shared/fileio/TES.cpp:10526
 namespace ns_TES_RemoveAllGrass {
-// The grid the scan walks: it holds the centre cell (unk48 column, unk4C row),
-// a lookup table at unk18 and an optional secondary grid at unkD8.
+// The grid the scan walks: it holds the centre cell (iCurrentGridX column, iCurrentGridY row),
+// a lookup table in pGridCellA and an optional world space in pWorldSpace.
 class GridCellArray;
 class TESWorldSpace;
 struct TES

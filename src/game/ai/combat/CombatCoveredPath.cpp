@@ -2111,8 +2111,8 @@ void CombatCoveredPathParameters::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer)
 // @f4 0x1408ad6a0  game/ai/combat/CombatCoveredPath.cpp:785
 namespace ns_CombatCoveredPathParameters_LoadGame {
 class BGSLoadGameBuffer;
-// CombatCoveredPathParameters_LoadGame: writes the four 32-bit components of a value to a byte stream,
-// advancing the stream's write position after each component.
+// CombatCoveredPathParameters_LoadGame: loads the four 32-bit components of a value from the save game,
+// one call for each component.
 void BGSLoadGameBuffer_LoadDataEndian(void* dest, const void* src, uint32_t size, uint32_t count);
 
 void CombatCoveredPathParameters_LoadGame(const uint32_t* src, BGSLoadGameBuffer* apLoadGameBuffer)

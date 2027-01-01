@@ -2881,7 +2881,7 @@ struct NiControllerSequence {
     void AttachInterpolators(char flag);
 };
 
-// Stand-in for the object reached through Entry::field10; only slot 0x1e0 is known.
+// Stand-in for the object reached through InterpArrayItem::m_pkBlendInterp; only slot 0x1e0 is known.
 struct NiBlendInterpolator {
     virtual void vm00();
     virtual void vm01();
