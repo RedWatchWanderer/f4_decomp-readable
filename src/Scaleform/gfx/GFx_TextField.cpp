@@ -951,21 +951,7 @@ namespace Scaleform
 {
     typedef unsigned __int64 UPInt;
 
-    class MemoryHeap
-    {
-    public:
-        virtual void vf00();
-        virtual void vf08();
-        virtual void vf10();
-        virtual void vf18();
-        virtual void vf20();
-        virtual void vf28();
-        virtual void vf30();
-        virtual void vf38();
-        virtual void vf40();
-        virtual void vf48();
-        virtual void* Alloc(UPInt size, unsigned flags);
-    };
+    class MemoryHeap;
 }
 
 // Scaleform::Memory::pGlobalHeap
@@ -1290,21 +1276,7 @@ namespace Scaleform
 {
     typedef unsigned __int64 UPInt;
 
-    class MemoryHeap
-    {
-    public:
-        virtual void vf00();
-        virtual void vf08();
-        virtual void vf10();
-        virtual void vf18();
-        virtual void vf20();
-        virtual void vf28();
-        virtual void vf30();
-        virtual void vf38();
-        virtual void vf40();
-        virtual void vf48();
-        virtual void* Alloc(UPInt size, unsigned flags);
-    };
+    class MemoryHeap;
 }
 
 // Scaleform::Memory::pGlobalHeap
@@ -8921,9 +8893,7 @@ namespace Scaleform
 namespace GFx
 {
 
-class MovieImpl
-{
-};
+class MovieImpl;
 
 // The object that owns the movie; only the movie pointer this unit reaches is described.
 class MovieContext
@@ -10239,26 +10209,7 @@ struct AllocInfo
     unsigned StatId;
 };
 
-// Only the slots this function calls are named.
-class MemoryHeap
-{
-public:
-    virtual void Virtual00();
-    virtual void Virtual01();
-    virtual void Virtual02();
-    virtual void Virtual03();
-    virtual void Virtual04();
-    virtual void Virtual05();
-    virtual void Virtual06();
-    virtual void Virtual07();
-    virtual void Virtual08();
-    virtual void Virtual09();
-    virtual void* Alloc(UPInt size, const AllocInfo* info);
-    virtual void* Realloc(void* oldPtr, UPInt newSize);
-    virtual void Free(void* ptr);
-    virtual void Virtual13();
-    virtual void* AllocAutoHeap(const void* thisPtr, UPInt size, const AllocInfo* info);
-};
+class MemoryHeap;
 
 }
 
@@ -12130,12 +12081,9 @@ struct ListNode
 };
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
 }
 namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -12408,9 +12356,6 @@ using Render::PixelsToTwips;
 }}
 namespace Scaleform { namespace Render {
 class Image;
-class ImageBase : public RefCountBaseV<Image, Stat_Image_Mem>
-{
-};
 }}
 namespace Scaleform { namespace GFx {
 class ResourceId
@@ -12461,22 +12406,13 @@ namespace Scaleform { namespace Render {
 class MeshProvider
 {
 };
-class MeshProvider_RCImpl : public RefCountBase<MeshProvider_RCImpl, Stat_Default_Mem>,
-    public MeshProvider
-{
-};
 }}
 namespace Scaleform {
 namespace GFx {
-class Value : public ListNode<Value>
-{
-};
 }}
 namespace Scaleform {
 namespace GFx {
-class ASMovieRootBase : public RefCountBase<ASMovieRootBase, StatMV_Other_Mem>
-{
-};
+class ASMovieRootBase;
 }}
 namespace Scaleform { namespace GFx {
 namespace NumberUtil {
@@ -12517,9 +12453,6 @@ namespace NumberUtil {
 }}
 namespace Scaleform {
 namespace GFx {
-class AvmDisplayObjBase
-{
-};
 class DisplayObjectBase : public RefCountBaseWeakSupport<DisplayObjectBase, StatMV_MovieClip_Mem>,
                           public LogBase<DisplayObjectBase>
 {
@@ -12529,9 +12462,7 @@ public:
     {
         int     X, Y;
     };
-    struct IndirectTransformDataType : public NewOverrideBase<StatMV_MovieClip_Mem>
-    {
-    };
+    struct IndirectTransformDataType;
     struct PerspectiveDataType : public NewOverrideBase<StatMV_MovieClip_Mem>
     {
     };

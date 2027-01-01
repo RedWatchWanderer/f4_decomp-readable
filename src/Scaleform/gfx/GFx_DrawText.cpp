@@ -1277,10 +1277,7 @@ struct TextParams
     uint8_t data[1];
 };
 
-struct TreeContainer
-{
-    uint8_t data[1];
-};
+struct TreeContainer;
 
 struct DrawTextImpl
 {

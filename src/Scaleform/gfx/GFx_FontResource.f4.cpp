@@ -33,25 +33,7 @@ class SysAllocPaged;
 struct HeapDesc;
 class LimitHandler;
 
-class MemoryHeap
-{
-public:
-    virtual ~MemoryHeap();
-    virtual void CreateArena(UPInt arena, SysAllocPaged* sysAlloc) = 0;
-    virtual void DestroyArena(UPInt arena) = 0;
-    virtual bool ArenaIsEmpty(UPInt arena) = 0;
-    virtual MemoryHeap* CreateHeap(const char* name, const HeapDesc& desc) = 0;
-    virtual void SetLimitHandler(LimitHandler* handler) = 0;
-    virtual void SetLimit(UPInt newLimit) = 0;
-    virtual void AddRef() = 0;
-    virtual void Release() = 0;
-    virtual void* Alloc(UPInt size, const AllocInfo* info = 0) = 0;
-    virtual void* Alloc(UPInt size, UPInt align, const AllocInfo* info = 0) = 0;
-    virtual void* Realloc(void* oldPtr, UPInt newSize) = 0;
-    virtual void Free(void* ptr) = 0;
-    virtual void* AllocAutoHeap(const void* thisPtr, UPInt size, const AllocInfo* info = 0) = 0;
-    virtual void* AllocAutoHeap(const void* thisPtr, UPInt size, UPInt align, const AllocInfo* info = 0) = 0;
-};
+class MemoryHeap;
 
 }
 
@@ -293,41 +275,6 @@ private:
 
 namespace Scaleform
 {
-    class String
-    {
-    public:
-        enum FlagConstants
-        {
-            HeapTypeMask = 3
-        };
-
-        struct DataDesc
-        {
-            void Release()
-            {
-                if (_InterlockedDecrement((long*)&RefCount) == 0)
-                    Scaleform_Memory_pGlobalHeap->Free(this);
-            }
-
-            UPInt Size;
-            volatile int RefCount;
-            char Data[1];
-        };
-
-        ~String() { GetData()->Release(); }
-
-        DataDesc* GetData() const { return reinterpret_cast<DataDesc*>(HeapTypeBits & ~UPInt(HeapTypeMask)); }
-
-        union
-        {
-            DataDesc* pData;
-            UPInt HeapTypeBits;
-        };
-    };
-
-    class StringLH : public String
-    {
-    };
 
     namespace GFx
     {
@@ -479,25 +426,7 @@ class SysAllocPaged;
 struct HeapDesc;
 class LimitHandler;
 
-class MemoryHeap
-{
-public:
-    virtual ~MemoryHeap();
-    virtual void CreateArena(UPInt arena, SysAllocPaged* sysAlloc) = 0;
-    virtual void DestroyArena(UPInt arena) = 0;
-    virtual bool ArenaIsEmpty(UPInt arena) = 0;
-    virtual MemoryHeap* CreateHeap(const char* name, const HeapDesc& desc) = 0;
-    virtual void SetLimitHandler(LimitHandler* handler) = 0;
-    virtual void SetLimit(UPInt newLimit) = 0;
-    virtual void AddRef() = 0;
-    virtual void Release() = 0;
-    virtual void* Alloc(UPInt size, const AllocInfo* info = 0) = 0;
-    virtual void* Alloc(UPInt size, UPInt align, const AllocInfo* info = 0) = 0;
-    virtual void* Realloc(void* oldPtr, UPInt newSize) = 0;
-    virtual void Free(void* ptr) = 0;
-    virtual void* AllocAutoHeap(const void* thisPtr, UPInt size, const AllocInfo* info = 0) = 0;
-    virtual void* AllocAutoHeap(const void* thisPtr, UPInt size, UPInt align, const AllocInfo* info = 0) = 0;
-};
+class MemoryHeap;
 
 }
 
@@ -732,41 +661,6 @@ private:
 
 namespace Scaleform
 {
-    class String
-    {
-    public:
-        enum FlagConstants
-        {
-            HeapTypeMask = 3
-        };
-
-        struct DataDesc
-        {
-            void Release()
-            {
-                if (_InterlockedDecrement((long*)&RefCount) == 0)
-                    Scaleform_Memory_pGlobalHeap->Free(this);
-            }
-
-            UPInt Size;
-            volatile int RefCount;
-            char Data[1];
-        };
-
-        ~String() { GetData()->Release(); }
-
-        DataDesc* GetData() const { return reinterpret_cast<DataDesc*>(HeapTypeBits & ~UPInt(HeapTypeMask)); }
-
-        union
-        {
-            DataDesc* pData;
-            UPInt HeapTypeBits;
-        };
-    };
-
-    class StringLH : public String
-    {
-    };
 
     namespace GFx
     {
@@ -1383,29 +1277,17 @@ struct ListNode
 };
 }
 namespace Scaleform {
-class SysAllocBase
-{
-};
-class SysAlloc : public SysAllocBase
-{
-};
 template<class A, class B>
 class SysAllocBase_SingletonSupport : public B
 {
 };
 }
 namespace Scaleform {
-struct AllocInfo
-{
-};
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
 }
 namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -1720,9 +1602,6 @@ class HashLH
 }
 namespace Scaleform { namespace GFx {
 class   ASStringManager;
-struct ASStringNode
-{
-};
 }}
 namespace Scaleform { namespace Render {
 template <class T>
@@ -1795,20 +1674,8 @@ namespace Scaleform { namespace Render {
     typedef Matrix3x4<float> Matrix3F;
 }}
 namespace Scaleform { namespace Render {
-class Cxform
-{
-};
 }}
 namespace Scaleform {
-class   AcquireInterface
-{
-};
-class   Waitable : public RefCountBase<Waitable, Stat_Default_Mem>
-{
-};
-class Event : public Waitable, public AcquireInterface
-{
-};
 }
 namespace Scaleform {
 namespace GFx {
@@ -1922,9 +1789,6 @@ class Image : public ImageBase
 };
 }}
 namespace Scaleform { namespace Render {
-class GradientRecord
-{
-};
 }}
 namespace Scaleform { namespace Render {
 class TreeCacheNode;
@@ -1942,9 +1806,6 @@ namespace Scaleform { namespace Render { namespace ContextImpl {
 class EntryData;
 class EntryChange;
 class Entry
-{
-};
-class EntryData
 {
 };
 class Context
@@ -1981,20 +1842,8 @@ class State : public StateData
 };
 }}
 namespace Scaleform { namespace Render {
-class ShapeDataInterface : public RefCountBase<ShapeDataInterface, StatRender_TreeCache_Mem>
-{
-};
 }}
 namespace Scaleform { namespace Render {
-class TreeNode : public Context::Entry
-{
-};
-class TreeNodeArray
-{
-};
-class TreeContainer : public TreeNode
-{
-};
 }}
 namespace Scaleform { namespace Render {
 enum RenderBufferType
@@ -2009,34 +1858,14 @@ enum RenderBufferType
 };
 }}
 namespace Scaleform { namespace Render {
-class Filter : public RefCountBase<Filter, Stat_Default_Mem>
-{
-};
 }}
 namespace Scaleform { namespace Render {
-class MeshProvider
-{
-};
 }}
 namespace Scaleform { namespace GFx {
 class ResourceId
 {
 };
-class FileTypeConstants
-{
-};
-class ResourceKey
-{
-};
-class ResourceLibBase : public RefCountBase<ResourceLibBase, Stat_Default_Mem>
-{
-};
-class Resource : public NewOverrideBase<Stat_Default_Mem>
-{
-};
-class ResourceLib : public RefCountBase<ResourceLib, Stat_Default_Mem>
-{
-};
+class Resource;
 }}
 namespace Scaleform {
 namespace GFx {
@@ -2087,12 +1916,6 @@ public:
         State_AS3Support
     };
 };
-class FileOpenerBase : public State
-{
-};
-class URLBuilder : public State
-{
-};
 class FontPackParams : public State
 {
 public:
@@ -2102,9 +1925,6 @@ public:
         int     PadPixels;
         int     TextureWidth, TextureHeight;
     };
-};
-class StateBag : public FileTypeConstants
-{
 };
 }}
 namespace Scaleform { namespace GFx {
@@ -2127,9 +1947,6 @@ protected:
 };
 template<class C>
 class ResourcePtr : public ResourceHandle
-{
-};
-struct ResourceBindData
 {
 };
 }}
@@ -2175,12 +1992,6 @@ class StackMemPool : AFP
 };
 }
 namespace Scaleform {
-class FmtResource
-{
-};
-class Formatter : public FmtResource
-{
-};
 }
 namespace Scaleform { namespace GFx {
 TextureGlyphData::TextureGlyphData(const TextureGlyphData& orig)
@@ -2875,12 +2686,7 @@ UPInt Format(const StringDataPtr& sink, const char* fmt, ...);
 class String
 {
 public:
-    struct DataDesc
-    {
-        UPInt          Size;
-        volatile SInt32 RefCount;   // volatile copied from Kernel/SF_String.h:82
-        char           Data[1];
-    };
+    struct DataDesc;
     union {
         DataDesc* pData;
         UPInt     HeapTypeBits;

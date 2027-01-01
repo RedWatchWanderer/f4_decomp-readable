@@ -1004,12 +1004,6 @@ public:
     static void Free(void* p) { Scaleform_Memory_pGlobalHeap->Free(p); }
 };
 
-class RefCountNTSImpl
-{
-public:
-    void Release() const;
-};
-
 template <class C>
 class Ptr
 {
@@ -1326,7 +1320,7 @@ public:
     static MemoryHeap *Scaleform_Memory_pGlobalHeap;
     static void         __stdcall Free(void *p)                    { return Scaleform_Memory_pGlobalHeap->Free(p); }
 };
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -1341,12 +1335,6 @@ class RefCountImplCore
 {
 };
 class RefCountNTSImplCore
-{
-};
-class RefCountImpl : public RefCountImplCore
-{
-};
-class RefCountVImpl : public RefCountImplCore
 {
 };
 class RefCountNTSImpl : public RefCountNTSImplCore
@@ -1635,26 +1623,14 @@ struct ListNode
 };
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
 }
 namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 }
 namespace Scaleform {
 class   WeakPtrProxy;
-class RefCountImplCore
-{
-};
 class RefCountNTSImplCore
-{
-};
-class RefCountImpl : public RefCountImplCore
-{
-};
-class RefCountVImpl : public RefCountImplCore
 {
 };
 class RefCountNTSImpl : public RefCountNTSImplCore

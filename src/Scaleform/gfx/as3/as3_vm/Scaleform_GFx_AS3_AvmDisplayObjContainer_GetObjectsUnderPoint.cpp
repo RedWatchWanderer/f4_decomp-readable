@@ -93,12 +93,6 @@ template<class T>
 struct ListNode
 {
 };
-class SysAllocPaged
-{
-};
-struct AllocInfo
-{
-};
 class MemoryHeap : public ListNode<MemoryHeap>
 {
 public:
@@ -441,9 +435,7 @@ public:
 typedef Matrix2x4<float> Matrix2F;
 }}
 namespace Scaleform {
-class String
-{
-};
+class String;
 }
 namespace Scaleform { namespace GFx {
 template<class Derived>
@@ -463,9 +455,7 @@ class CharacterHandle;
 class DisplayObject;
 class DisplayObjContainer;
 class InteractiveObject;
-class EventId
-{
-};
+class EventId;
 class AvmInteractiveObjBase;
 class AvmSpriteBase;
 class AvmButtonBase;
@@ -492,15 +482,9 @@ class DisplayObjectBase : public RefCountBaseWeakSupport<DisplayObjectBase, Stat
                           public LogBase<DisplayObjectBase>
 {
 public:
-    struct GeomDataType : public NewOverrideBase<StatMV_MovieClip_Mem>
-    {
-    };
-    struct IndirectTransformDataType : public NewOverrideBase<StatMV_MovieClip_Mem>
-    {
-    };
-    struct PerspectiveDataType : public NewOverrideBase<StatMV_MovieClip_Mem>
-    {
-    };
+    struct GeomDataType;
+    struct IndirectTransformDataType;
+    struct PerspectiveDataType;
     enum HitTestMask
     {
         HitTest_TestShape       = 1,
@@ -653,9 +637,7 @@ protected:
         DisplayObject*              pMaskCharacter;
         DisplayObject*              pMaskOwner;
     };
-    struct ScrollRectInfo : public NewOverrideBase<StatMV_MovieClip_Mem>
-    {
-    };
+    struct ScrollRectInfo;
     ScrollRectInfo*                 pScrollRect;
     UInt16                          Flags;
 };

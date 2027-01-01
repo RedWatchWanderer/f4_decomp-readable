@@ -136,17 +136,12 @@ struct ListNode
 };
 }
 namespace Scaleform {
-struct AllocInfo
-{
-};
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
+class MemoryHeap;
 }
 namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -298,9 +293,7 @@ namespace Scaleform {
 class String
 {
 protected:
-    struct DataDesc
-    {
-    };
+    struct DataDesc;
     union {
         DataDesc* pData;
         UPInt     HeapTypeBits;
@@ -366,9 +359,7 @@ namespace Scaleform { namespace Render {
 class TextureManager;
 }}
 namespace Scaleform {
-class Log : public RefCountBase<Log, Stat_Default_Mem>
-{
-};
+class Log;
 }
 namespace Scaleform { namespace Render {
 enum ImageTarget
@@ -467,9 +458,7 @@ enum ImageFormat
     Image_Conv_A8           = Image_A8 | ImageFormat_Convertible,
 };
 class Image;
-class ImageUpdateSync
-{
-};
+class ImageUpdateSync;
 class ImageBase : public RefCountBaseV<Image, Stat_Image_Mem>
 {
 };
@@ -542,12 +531,6 @@ public:
         File_MultiFormat = 65534,
         File_Original  = 65535
     };
-};
-struct ResourceFileInfo : public RefCountBaseNTS<ResourceFileInfo, Stat_Default_Mem>
-{
-};
-class ResourceLibBase : public RefCountBase<ResourceLibBase, Stat_Default_Mem>
-{
 };
 class Resource : public NewOverrideBase<Stat_Default_Mem>
 {
@@ -1174,9 +1157,6 @@ enum TagType
 };
 }}
 namespace Scaleform {
-struct AtomicOpsRawBase
-{
-};
 }
 namespace Scaleform {
 enum StatBasicValues
@@ -1216,12 +1196,10 @@ struct ListNode
 };
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
+class MemoryHeap;
 }
 namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -1371,9 +1349,7 @@ namespace Scaleform {
 class String
 {
 protected:
-    struct DataDesc
-    {
-    };
+    struct DataDesc;
     union {
         DataDesc* pData;
         UPInt     HeapTypeBits;
@@ -1445,9 +1421,7 @@ namespace Scaleform { namespace Render {
 class TextureManager;
 }}
 namespace Scaleform {
-class Log : public RefCountBase<Log, Stat_Default_Mem>
-{
-};
+class Log;
 }
 namespace Scaleform { namespace Render {
 enum ImageTarget
@@ -1546,9 +1520,7 @@ enum ImageFormat
     Image_Conv_A8           = Image_A8 | ImageFormat_Convertible,
 };
 class Image;
-class ImageUpdateSync
-{
-};
+class ImageUpdateSync;
 class ImageBase : public RefCountBaseV<Image, Stat_Image_Mem>
 {
 };
@@ -1633,9 +1605,6 @@ public:
         File_MultiFormat = 65534,
         File_Original  = 65535
     };
-};
-class ResourceLibBase : public RefCountBase<ResourceLibBase, Stat_Default_Mem>
-{
 };
 class Resource : public NewOverrideBase<Stat_Default_Mem>
 {
@@ -2172,9 +2141,6 @@ namespace Scaleform {
 struct AtomicOpsRawBase
 {
 };
-struct AtomicOpsRaw_4ByteImpl : public AtomicOpsRawBase
-{
-};
 template<class O>
 struct AtomicOpsRaw_DefImpl : public O
 {
@@ -2272,7 +2238,7 @@ class Memory
 public:
     static void* __stdcall AllocInHeap(MemoryHeap* heap, UPInt size)                                       { return heap->Alloc(size); }
 };
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -2405,9 +2371,7 @@ namespace Scaleform {
 class String
 {
 protected:
-    struct DataDesc
-    {
-    };
+    struct DataDesc;
     union {
         DataDesc* pData;
         UPInt     HeapTypeBits;
@@ -2470,9 +2434,7 @@ enum GStatRenderer
 };
 }
 namespace Scaleform {
-class Log : public RefCountBase<Log, Stat_Default_Mem>
-{
-};
+class Log;
 }
 namespace Scaleform { namespace Render {
 class Image;
@@ -3039,14 +3001,6 @@ namespace Scaleform
         volatile int RefCount;
     };
 
-    class RefCountVImpl : public RefCountImplCore
-    {
-    public:
-        RefCountVImpl() {}
-        void AddRef();
-        void Release();
-    };
-
     template <class C>
     class Ptr
     {
@@ -3121,13 +3075,7 @@ namespace Scaleform
             Tag_End
         };
 
-        struct TagInfo
-        {
-            TagType TagType;
-            int TagOffset;
-            int TagLength;
-            int TagDataOffset;
-        };
+        struct TagInfo;
 
         template <class Derived>
         class LogBase
@@ -3808,13 +3756,7 @@ namespace Scaleform
 		{
 		};
 
-		struct TagInfo
-		{
-			TagType TagType;
-			int TagOffset;
-			int TagLength;
-			int TagDataOffset;
-		};
+		struct TagInfo;
 
 		void GFx_SpriteLoader(LoadProcess* p, const TagInfo& tagInfo);
 	}
@@ -3950,13 +3892,7 @@ public:
     void LogParse(const char* pfmt, ...) const;
 };
 
-struct TagInfo
-{
-    int TagType;
-    int TagOffset;
-    int TagLength;
-    int TagDataOffset;
-};
+struct TagInfo;
 
 class LoadProcess : public LoaderTask, public LogBase<LoadProcess>
 {
@@ -4142,7 +4078,7 @@ public:
     static MemoryHeap*  __stdcall GetGlobalHeap()                 ;
     static void         __stdcall Free(void *p)                    { return Scaleform_Memory_pGlobalHeap->Free(p); }
 };
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -4371,15 +4307,10 @@ enum GStatRenderer
 };
 }
 namespace Scaleform {
-class Log : public RefCountBase<Log, Stat_Default_Mem>
-{
-};
+class Log;
 }
 namespace Scaleform { namespace Render {
 class Image;
-class ImageBase : public RefCountBaseV<Image, Stat_Image_Mem>
-{
-};
 }}
 namespace Scaleform { namespace GFx {
 class ResourceId
@@ -5072,7 +5003,7 @@ public:
     static MemoryHeap *Scaleform_Memory_pGlobalHeap;
     static void         __stdcall Free(void *p)                    { return Scaleform_Memory_pGlobalHeap->Free(p); }
 };
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -6461,14 +6392,7 @@ struct LoadProcess
     unsigned int GetTotalFrames() const { return pLoadData.pObject->Header.FrameCount; }
 };
 
-// src: PDB 1.10.155 Scaleform::GFx::TagInfo
-struct TagInfo
-{
-    int TagType;        // 0x00
-    int TagOffset;      // 0x04
-    int TagLength;      // 0x08
-    int TagDataOffset;  // 0x0C
-};
+struct TagInfo;
 
 }  // namespace GFx
 }  // namespace Scaleform
@@ -6590,9 +6514,6 @@ namespace Scaleform {
 struct AtomicOpsRawBase
 {
 };
-struct AtomicOpsRaw_4ByteImpl : public AtomicOpsRawBase
-{
-};
 template<class O>
 struct AtomicOpsRaw_DefImpl : public O
 {
@@ -6690,7 +6611,7 @@ class Memory
 public:
     static void* __stdcall AllocInHeap(MemoryHeap* heap, UPInt size)                                       { return heap->Alloc(size); }
 };
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -6711,9 +6632,6 @@ class RefCountNTSImplCore
 {
 };
 class RefCountImpl : public RefCountImplCore
-{
-};
-class RefCountVImpl : public RefCountImplCore
 {
 };
 class RefCountNTSImpl : public RefCountNTSImplCore
@@ -6814,9 +6732,7 @@ namespace Scaleform {
 class String
 {
 protected:
-    struct DataDesc
-    {
-    };
+    struct DataDesc;
     union {
         DataDesc* pData;
         UPInt     HeapTypeBits;

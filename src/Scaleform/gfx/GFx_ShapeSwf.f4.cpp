@@ -225,12 +225,9 @@ struct ListNode
 };
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
 }
 namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -259,9 +256,6 @@ class RefCountVImpl : public RefCountImplCore
 public:
     virtual void      AddRef();
     virtual void      Release();
-};
-class RefCountNTSImpl : public RefCountNTSImplCore
-{
 };
 template<class Base, int StatType>
 class RefCountBaseStatImpl : public Base
@@ -426,9 +420,7 @@ namespace Scaleform { namespace GFx {
 class ResourceKey
 {
 };
-class ResourceLibBase : public RefCountBase<ResourceLibBase, Stat_Default_Mem>
-{
-};
+class ResourceLibBase;
 class Resource : public NewOverrideBase<Stat_Default_Mem>
 {
 private:
@@ -470,9 +462,6 @@ namespace GFx {
 class CharacterDef : public Resource
 {
 };
-class TimelineDef : public CharacterDef
-{
-};
 }}
 namespace Scaleform {
 enum LogMessageType
@@ -495,9 +484,6 @@ enum LogChannel
     LogChannel_Memory   = 0x7000,
     LogChannel_Performance  = 0x8000,
     LogChannel_Mask     = 0xF000,
-};
-class LogMessageId
-{
 };
 }
 namespace Scaleform {

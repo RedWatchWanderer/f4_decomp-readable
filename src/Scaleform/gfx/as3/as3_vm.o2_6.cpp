@@ -175,11 +175,7 @@ namespace Scaleform
 namespace GFx
 {
 
-class ASString
-{
-public:
-    void* pNode;
-};
+class ASString;
 
 class DisplayObject
 {
@@ -675,16 +671,7 @@ protected:
     unsigned char unknown018[0x10];
 };
 
-// src: PDB 1.10.155 (class, member pASMovieRoot, GetStringManager); the members before it are one gap
-class MovieImpl
-{
-public:
-    ASStringManager* GetStringManager() { return pASMovieRoot->GetStringManager(); }
-
-private:
-    unsigned char unknown000[0x18];
-    ASMovieRootBase* pASMovieRoot;
-};
+class MovieImpl;
 
 class InteractiveObject;
 class AvmDisplayObjBase;
@@ -707,21 +694,6 @@ public:
 enum FocusMovedType
 {
     GFx_FocusMovedByKeyboard = 2
-};
-
-// src: PDB 1.10.155 (struct, members PrevKeyCode, KeyCode, KeyboardIndex, KeysState, ManualFocus,
-// InclFocusEnabled and Initialized); the members before them are one gap
-struct ProcessFocusKeyInfo
-{
-    unsigned char unknown000[0x30];
-    unsigned long PrevKeyCode;
-    unsigned long KeyCode;
-    unsigned char KeyboardIndex;
-    unsigned char KeysState;
-    bool ManualFocus;
-    bool InclFocusEnabled;
-    bool Initialized;
-    unsigned char unknown03d[3];
 };
 
 // src: PDB 1.10.155 (class, enumerators IdCode, members Id, WcharCode, KeyCode, TouchID, RollOverCnt,
@@ -991,17 +963,7 @@ public:
     virtual bool OnUnloading(bool) = 0;
 };
 
-// src: PDB 1.10.155 (class, base, virtual slots ActsAsButton to IsTabable); the slots this function does not
-// call are named by their vtable offsets
-class AvmInteractiveObjBase : public AvmDisplayObjBase
-{
-public:
-    virtual void unknown060();
-    virtual void unknown068();
-    virtual void unknown070();
-    virtual void unknown078();
-    virtual void OnFocus(InteractiveObject::FocusEventType, InteractiveObject*, unsigned int, FocusMovedType) = 0;
-};
+class AvmInteractiveObjBase;
 
 namespace AS3
 {
@@ -2845,12 +2807,7 @@ namespace Scaleform {
 namespace GFx {
 namespace AS3 {
 
-class Class {
-public:
-    unsigned char pad[0x40];
-    void* ParentClass;
-    void* pPrototype;
-};
+class Class;
 
 class Value {
 public:
@@ -3076,18 +3033,7 @@ namespace GFx {
 namespace AS3 {
 namespace Instances {
 
-// Object is the reference-counted AS3 object the Value is made to reference.
-class Object {
-public:
-    unsigned long long unk00;
-    unsigned long long unk08;
-    unsigned long long unk10;
-    unsigned long long unk18;
-    unsigned long long unk20;
-    unsigned long long pTraits;
-    unsigned long long DynAttrs;
-    unsigned long long pUserDataHolder;
-};
+class Object;
 
 } // namespace Instances
 
@@ -4717,26 +4663,7 @@ struct AllocInfo
     unsigned StatId;
 };
 
-// Only the slots this function calls are named.
-class MemoryHeap
-{
-public:
-    virtual void Virtual00();
-    virtual void Virtual01();
-    virtual void Virtual02();
-    virtual void Virtual03();
-    virtual void Virtual04();
-    virtual void Virtual05();
-    virtual void Virtual06();
-    virtual void Virtual07();
-    virtual void Virtual08();
-    virtual void Virtual09();
-    virtual void* Alloc(UPInt size, const AllocInfo* info);
-    virtual void* Realloc(void* oldPtr, UPInt newSize);
-    virtual void Free(void* ptr);
-    virtual void Virtual13();
-    virtual void* AllocAutoHeap(const void* thisPtr, UPInt size, const AllocInfo* info);
-};
+class MemoryHeap;
 
 }
 
@@ -7964,24 +7891,6 @@ namespace Scaleform
         inline T Min(T a, T b) { return (a < b) ? a : b; }
     }
 
-    class StringDataPtr
-    {
-    public:
-        StringDataPtr(const char* pstr, UPInt sz) : pStr(pstr), Size(sz) {}
-
-        const char* ToCStr() const { return pStr; }
-        UPInt GetSize() const { return Size; }
-        SPInt FindLastChar(char c, UPInt initialPos = ~UPInt(0)) const;
-        StringDataPtr GetTrimLeft(UPInt size) const
-        {
-            const UPInt lsize = Alg::Min(Size, size);
-            return StringDataPtr(pStr + lsize, Size - lsize);
-        }
-
-        const char* pStr;
-        UPInt Size;
-    };
-
     class MemoryHeap
     {
     public:
@@ -8369,15 +8278,7 @@ namespace Scaleform
                 }
             }
 
-            class StringManager
-            {
-            public:
-                ASString CreateConstString(const char* pstr) { return pStringManager->CreateConstString(pstr); }
-                ASString CreateString(const char* pstr, UPInt length) { return pStringManager->CreateString(pstr, length); }
-
-                ASStringNode* Builtins[65];
-                ASStringManager* pStringManager;
-            };
+            class StringManager;
 
             struct TypeInfo
             {
@@ -12415,7 +12316,6 @@ private:
 public:
     uint32_t RefCount;   // 20
 };
-class Object : public RefCountBaseGC<328> {};
 template <class T> class Pickable { public: Pickable(T* p) : pV(p) {} T* GetPtr() const { return pV; } T* pV; };
 template <class T>
 class SPtr {
@@ -13178,12 +13078,6 @@ public:
     static void operator delete(void* ptr) { Memory::Free(ptr); }
 };
 
-// src: PDB 1.10.155 (struct, member Capacity)
-struct ArrayDefaultPolicy
-{
-    size_t Capacity;
-};
-
 // src: PDB 1.10.155 (struct template)
 template <class ElemT, int Tag>
 struct AllocatorDH
@@ -13242,16 +13136,7 @@ namespace GFx
 {
 class ASStringManager;
 
-// src: PDB 1.10.155 (struct, members)
-struct ASStringNode
-{
-    const char* pData;
-    ASStringManager* pManager;
-    ASStringNode* pLower;
-    unsigned long RefCount;
-    unsigned long HashFlags;
-    unsigned int Size;
-};
+struct ASStringNode;
 
 namespace AS3
 {
@@ -13278,12 +13163,7 @@ class GASRefCountBase : public RefCountBaseGC<328>
 {
 };
 
-// src: PDB 1.10.155 (class, base)
-class Object : public GASRefCountBase
-{
-public:
-    unsigned char unknown028[0x20];
-};
+class Object;
 
 class Traits;
 
@@ -13291,12 +13171,7 @@ namespace Instances
 {
 namespace fl
 {
-// src: PDB 1.10.155 (class, base)
-class Namespace : public GASRefCountBase
-{
-public:
-    unsigned char unknown028[0x40];
-};
+class Namespace;
 }
 }
 
@@ -13312,18 +13187,6 @@ public:
 
     mutable int RefCount;
     GASRefCountBase* pObject;
-};
-
-// src: PDB 1.10.155 (class, member Index, the constructor from a number, Get)
-class AbsoluteIndex
-{
-public:
-    explicit AbsoluteIndex(unsigned __int64 v) : Index(v) {}
-
-    unsigned __int64 Get() const { return Index; }
-
-private:
-    unsigned __int64 Index;
 };
 
 // src: PDB 1.10.155 (class, members Flags, Bonus and value, the constructor, the destructor, the kind
@@ -14689,9 +14552,7 @@ namespace Scaleform
 			{
 				namespace fl_sensors
 				{
-					class Accelerometer
-					{
-					};
+					class Accelerometer;
 				}
 			}
 
@@ -23135,26 +22996,7 @@ struct AllocInfo
     unsigned StatId;
 };
 
-// Only the slots this function calls are named.
-class MemoryHeap
-{
-public:
-    virtual void Virtual00();
-    virtual void Virtual01();
-    virtual void Virtual02();
-    virtual void Virtual03();
-    virtual void Virtual04();
-    virtual void Virtual05();
-    virtual void Virtual06();
-    virtual void Virtual07();
-    virtual void Virtual08();
-    virtual void Virtual09();
-    virtual void* Alloc(UPInt size, const AllocInfo* info);
-    virtual void* Realloc(void* oldPtr, UPInt newSize);
-    virtual void Free(void* ptr);
-    virtual void Virtual13();
-    virtual void* AllocAutoHeap(const void* thisPtr, UPInt size, const AllocInfo* info);
-};
+class MemoryHeap;
 
 }
 
@@ -23378,26 +23220,7 @@ struct AllocInfo
     unsigned StatId;
 };
 
-// Only the slots this function calls are named.
-class MemoryHeap
-{
-public:
-    virtual void Virtual00();
-    virtual void Virtual01();
-    virtual void Virtual02();
-    virtual void Virtual03();
-    virtual void Virtual04();
-    virtual void Virtual05();
-    virtual void Virtual06();
-    virtual void Virtual07();
-    virtual void Virtual08();
-    virtual void Virtual09();
-    virtual void* Alloc(UPInt size, const AllocInfo* info);
-    virtual void* Realloc(void* oldPtr, UPInt newSize);
-    virtual void Free(void* ptr);
-    virtual void Virtual13();
-    virtual void* AllocAutoHeap(const void* thisPtr, UPInt size, const AllocInfo* info);
-};
+class MemoryHeap;
 
 }
 
@@ -23557,26 +23380,7 @@ struct AllocInfo
     unsigned StatId;
 };
 
-// Only the slots this function calls are named.
-class MemoryHeap
-{
-public:
-    virtual void Virtual00();
-    virtual void Virtual01();
-    virtual void Virtual02();
-    virtual void Virtual03();
-    virtual void Virtual04();
-    virtual void Virtual05();
-    virtual void Virtual06();
-    virtual void Virtual07();
-    virtual void Virtual08();
-    virtual void Virtual09();
-    virtual void* Alloc(UPInt size, const AllocInfo* info);
-    virtual void* Realloc(void* oldPtr, UPInt newSize);
-    virtual void Free(void* ptr);
-    virtual void Virtual13();
-    virtual void* AllocAutoHeap(const void* thisPtr, UPInt size, const AllocInfo* info);
-};
+class MemoryHeap;
 
 }
 
@@ -23847,26 +23651,7 @@ struct AllocInfo
     unsigned StatId;
 };
 
-// Only the slots this function calls are named.
-class MemoryHeap
-{
-public:
-    virtual void Virtual00();
-    virtual void Virtual01();
-    virtual void Virtual02();
-    virtual void Virtual03();
-    virtual void Virtual04();
-    virtual void Virtual05();
-    virtual void Virtual06();
-    virtual void Virtual07();
-    virtual void Virtual08();
-    virtual void Virtual09();
-    virtual void* Alloc(UPInt size, const AllocInfo* info);
-    virtual void* Realloc(void* oldPtr, UPInt newSize);
-    virtual void Free(void* ptr);
-    virtual void Virtual13();
-    virtual void* AllocAutoHeap(const void* thisPtr, UPInt size, const AllocInfo* info);
-};
+class MemoryHeap;
 
 }
 
@@ -24021,26 +23806,7 @@ struct AllocInfo
     unsigned StatId;
 };
 
-// Only the slots this function calls are named.
-class MemoryHeap
-{
-public:
-    virtual void Virtual00();
-    virtual void Virtual01();
-    virtual void Virtual02();
-    virtual void Virtual03();
-    virtual void Virtual04();
-    virtual void Virtual05();
-    virtual void Virtual06();
-    virtual void Virtual07();
-    virtual void Virtual08();
-    virtual void Virtual09();
-    virtual void* Alloc(UPInt size, const AllocInfo* info);
-    virtual void* Realloc(void* oldPtr, UPInt newSize);
-    virtual void Free(void* ptr);
-    virtual void Virtual13();
-    virtual void* AllocAutoHeap(const void* thisPtr, UPInt size, const AllocInfo* info);
-};
+class MemoryHeap;
 
 }
 
@@ -24290,26 +24056,7 @@ struct AllocInfo
     unsigned StatId;
 };
 
-// Only the slots this function calls are named.
-class MemoryHeap
-{
-public:
-    virtual void Virtual00();
-    virtual void Virtual01();
-    virtual void Virtual02();
-    virtual void Virtual03();
-    virtual void Virtual04();
-    virtual void Virtual05();
-    virtual void Virtual06();
-    virtual void Virtual07();
-    virtual void Virtual08();
-    virtual void Virtual09();
-    virtual void* Alloc(UPInt size, const AllocInfo* info);
-    virtual void* Realloc(void* oldPtr, UPInt newSize);
-    virtual void Free(void* ptr);
-    virtual void Virtual13();
-    virtual void* AllocAutoHeap(const void* thisPtr, UPInt size, const AllocInfo* info);
-};
+class MemoryHeap;
 
 }
 
@@ -24459,26 +24206,7 @@ struct AllocInfo
     unsigned StatId;
 };
 
-// Only the slots this function calls are named.
-class MemoryHeap
-{
-public:
-    virtual void Virtual00();
-    virtual void Virtual01();
-    virtual void Virtual02();
-    virtual void Virtual03();
-    virtual void Virtual04();
-    virtual void Virtual05();
-    virtual void Virtual06();
-    virtual void Virtual07();
-    virtual void Virtual08();
-    virtual void Virtual09();
-    virtual void* Alloc(UPInt size, const AllocInfo* info);
-    virtual void* Realloc(void* oldPtr, UPInt newSize);
-    virtual void Free(void* ptr);
-    virtual void Virtual13();
-    virtual void* AllocAutoHeap(const void* thisPtr, UPInt size, const AllocInfo* info);
-};
+class MemoryHeap;
 
 }
 
@@ -24690,12 +24418,6 @@ public:
     static void* AllocInHeap(MemoryHeap* heap, UPInt size, const AllocInfo& info) { return heap->Alloc(size, &info); }
     static void* Realloc(void* p, UPInt newSize) { return Scaleform_Memory_pGlobalHeap->Realloc(p, newSize); }
     static void Free(void* p) { Scaleform_Memory_pGlobalHeap->Free(p); }
-};
-
-class RefCountNTSImpl
-{
-public:
-    void Release() const;
 };
 
 template <class C>

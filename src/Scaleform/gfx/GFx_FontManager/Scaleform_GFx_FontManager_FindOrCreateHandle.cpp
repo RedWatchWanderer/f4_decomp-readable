@@ -143,7 +143,7 @@ public:
     static void* __stdcall Alloc(UPInt size)                                       { return pGlobalHeap->Alloc(size); }
     static void         __stdcall Free(void *p)                    { return pGlobalHeap->Free(p); }
 };
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -642,9 +642,6 @@ class HashLH
 };
 }
 namespace Scaleform { namespace GFx {
-struct ASStringNodeHolder
-{
-};
 }}
 namespace Scaleform { namespace Render {
 template <class T>

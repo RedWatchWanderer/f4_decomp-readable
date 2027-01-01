@@ -1812,16 +1812,6 @@ public:
     static void Free(void* p) { Scaleform_Memory_pGlobalHeap->Free(p); }
 };
 
-class RefCountNTSImpl
-{
-public:
-    virtual ~RefCountNTSImpl();
-    void AddRef() const { ++RefCount; }
-    void Release() const;
-
-    mutable int RefCount;
-};
-
 template <class C>
 class Ptr
 {
@@ -2558,9 +2548,6 @@ namespace Scaleform {
 struct AtomicOpsRawBase
 {
 };
-struct AtomicOpsRaw_4ByteImpl : public AtomicOpsRawBase
-{
-};
 template<class O>
 struct AtomicOpsRaw_DefImpl : public O
 {
@@ -2613,12 +2600,10 @@ struct ListNode
 };
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
+class MemoryHeap;
 }
 namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -2758,9 +2743,6 @@ class Log : public RefCountBase<Log, Stat_Default_Mem>
 };
 }
 namespace Scaleform {
-class String
-{
-};
 }
 namespace Scaleform {
 template<class C, class HashF = FixedSizeHash<C>,
@@ -2849,28 +2831,14 @@ enum GStatRenderer
 };
 }
 namespace Scaleform { namespace GFx {
-class ResourceId
-{
-};
-class Resource : public NewOverrideBase<Stat_Default_Mem>
-{
-};
+class ResourceId;
 }}
 namespace Scaleform { namespace Render { namespace Text {
-class WordWrapHelper
-{
-};
 }}}
 namespace Scaleform { namespace Render {
 class Image;
-class ImageBase : public RefCountBaseV<Image, Stat_Image_Mem>
-{
-};
 }}
 namespace Scaleform { namespace Render {
-struct ShapePosInfo
-{
-};
 enum ShapePathType
 {
     Shape_NewPath  = 1,
@@ -2885,14 +2853,8 @@ enum PathEdgeType
     Edge_EndPath = 0,
     Edge_MaxCoord = 6
 };
-class ShapeDataInterface : public RefCountBase<ShapeDataInterface, StatRender_TreeCache_Mem>
-{
-};
 }}
 namespace Scaleform { namespace Render {
-class Font : public RefCountBase<Font, StatRender_Font_Mem>
-{
-};
 }}
 namespace Scaleform {
 namespace GFx {
@@ -2911,9 +2873,6 @@ public:
 };
 }}
 namespace Scaleform { namespace Render {
-struct TextureGlyph : public RefCountBase<TextureGlyph, Stat_Default_Mem>
-{
-};
 }}
 namespace Scaleform {
 template<class T>
@@ -2960,9 +2919,7 @@ class ArrayPagedLH_POD :
 }
 namespace Scaleform {
 namespace GFx {
-class FontResource : public Resource
-{
-};
+class FontResource;
 }}
 namespace Scaleform { namespace Render {
 class RectPacker
@@ -3011,9 +2968,6 @@ private:
 };
 }}
 namespace Scaleform { namespace Render {
-class TessBase
-{
-};
 }}
 namespace Scaleform { namespace GFx {
 using namespace Render;

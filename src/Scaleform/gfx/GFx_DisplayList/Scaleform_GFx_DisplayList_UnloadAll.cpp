@@ -52,12 +52,9 @@ struct ListNode
 };
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
 }
 namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -77,9 +74,6 @@ public:
      virtual ~RefCountNTSImplCore();
 };
 class RefCountImpl : public RefCountImplCore
-{
-};
-class RefCountVImpl : public RefCountImplCore
 {
 };
 class RefCountNTSImpl : public RefCountNTSImplCore
@@ -355,9 +349,6 @@ namespace Scaleform { namespace Render {
 typedef Matrix4x4<float>    Matrix4F;
 }}
 namespace Scaleform { namespace Render {
-class Cxform
-{
-};
 }}
 namespace Scaleform {
 namespace GFx {
@@ -368,18 +359,9 @@ using Render::Matrix3F;
 using Render::Matrix4F;
 }}
 namespace Scaleform {
-class   AcquireInterface
-{
-};
-class   Waitable : public RefCountBase<Waitable, Stat_Default_Mem>
-{
-};
 }
 namespace Scaleform { namespace GFx {
 class ResourceId
-{
-};
-class FileTypeConstants
 {
 };
 class Resource : public NewOverrideBase<Stat_Default_Mem>

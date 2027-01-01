@@ -802,9 +802,6 @@ enum TagType
 };
 }}
 namespace Scaleform {
-struct AtomicOpsRawBase
-{
-};
 }
 namespace Scaleform {
 enum StatBasicValues
@@ -844,12 +841,10 @@ struct ListNode
 };
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
+class MemoryHeap;
 }
 namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -874,9 +869,6 @@ class RefCountVImpl : public RefCountImplCore
 {
 };
 class RefCountNTSImpl : public RefCountNTSImplCore
-{
-};
-class RefCountWeakSupportImpl : public RefCountNTSImpl
 {
 };
 template<class Base, int StatType>
@@ -968,9 +960,7 @@ namespace Scaleform {
 class String
 {
 protected:
-    struct DataDesc
-    {
-    };
+    struct DataDesc;
     union {
         DataDesc* pData;
         UPInt     HeapTypeBits;
@@ -1039,9 +1029,7 @@ template<class T, class Allocator> class ArrayUnsafeBase
 };
 }
 namespace Scaleform {
-class Log : public RefCountBase<Log, Stat_Default_Mem>
-{
-};
+class Log;
 }
 namespace Scaleform { namespace Render {
 class Image;
@@ -1095,9 +1083,6 @@ public:
         File_MultiFormat = 65534,
         File_Original  = 65535
     };
-};
-class ResourceLibBase : public RefCountBase<ResourceLibBase, Stat_Default_Mem>
-{
 };
 class Resource : public NewOverrideBase<Stat_Default_Mem>
 {
@@ -2231,12 +2216,7 @@ struct GlobalAlloc {
 };
 extern "C" GlobalAlloc* Scaleform_Memory_pGlobalHeap;
 
-struct TagInfo {
-    unsigned int TagType;
-    int TagOffset;
-    int TagLength;
-    int TagDataOffset;
-};
+struct TagInfo;
 
 void GFx_MetadataLoader(LoadProcess* p, TagInfo const& tagInfo) {
     Stream* stream = p->pAltStream ? p->pAltStream : &p->ProcessInfo;
@@ -2325,14 +2305,7 @@ public:
     Stream* pAltStream;                  // 0x418
 };
 
-// src: PC_PDB_2019 Scaleform::GFx::TagInfo
-struct TagInfo
-{
-    int TagType;
-    int TagOffset;
-    int TagLength;
-    int TagDataOffset;
-};
+struct TagInfo;
 
 // src: PC_PDB_2019 0x142131b70
 void GFx_FileAttributesLoader(LoadProcess* p, const TagInfo& tagInfo)
@@ -4456,10 +4429,6 @@ namespace Scaleform
             DataDesc* pData;
             size_t HeapTypeBits;
         };
-    };
-
-    class StringLH : public String
-    {
     };
 
     namespace GFx
@@ -6954,26 +6923,7 @@ struct AllocInfo
     unsigned StatId;
 };
 
-// Only the slots this function calls are named.
-class MemoryHeap
-{
-public:
-    virtual void Virtual00();
-    virtual void Virtual01();
-    virtual void Virtual02();
-    virtual void Virtual03();
-    virtual void Virtual04();
-    virtual void Virtual05();
-    virtual void Virtual06();
-    virtual void Virtual07();
-    virtual void Virtual08();
-    virtual void Virtual09();
-    virtual void* Alloc(UPInt size, const AllocInfo* info);
-    virtual void* Realloc(void* oldPtr, UPInt newSize);
-    virtual void Free(void* ptr);
-    virtual void Virtual13();
-    virtual void* AllocAutoHeap(const void* thisPtr, UPInt size, const AllocInfo* info);
-};
+class MemoryHeap;
 
 }
 

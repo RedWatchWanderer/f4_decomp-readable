@@ -183,9 +183,6 @@ typedef long                SInt32;
 typedef unsigned long       UInt32;
 }
 namespace Scaleform {
-struct AtomicOpsRawBase
-{
-};
 template<class T>
 class AtomicValueBase
 {
@@ -281,7 +278,7 @@ public:
     static MemoryHeap *Scaleform_Memory_pGlobalHeap;
     static void* __stdcall Alloc(UPInt size)                                       { return Scaleform_Memory_pGlobalHeap->Alloc(size); }
 };
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -311,9 +308,6 @@ class RefCountVImpl : public RefCountImplCore
 public:
     virtual void      AddRef();
     virtual void      Release();
-};
-class RefCountNTSImpl : public RefCountNTSImplCore
-{
 };
 template<class Base, int StatType>
 class RefCountBaseStatImpl : public Base

@@ -15891,7 +15891,7 @@
 },
 {
 "address":"0x1420726c0",
-"symbol":"??6Scaleform@ns_Scaleform_operator_shl_uint@@YAAEAUStringBuffer@01@AEAU201@I@Z",
+"symbol":"??6Scaleform@ns_Scaleform_operator_shl_uint@@YAAEAVStringBuffer@01@AEAV201@I@Z",
 "size":133
 },
 {
@@ -16092,7 +16092,7 @@
 "?Scaleform_MsgFormat_dtor@ns_Scaleform_Format_unsigned_long@@YAXPEAVMsgFormat@2Scaleform@1@@Z":"0x1421b6130",
 "?Scaleform_Render_Matrix2x4_float_EncloseTransform@ns_Scaleform_GFx_AS3_ShapeObject_GetRectBounds@@YAPEAXPEAX00@Z":"0x1421ad710",
 "?Scaleform_SFsprintf@ns_Scaleform_GFx_AS3_MovieRoot_ProcessLoadVarsMT@@YAXPEAXHPEBD0@Z":"0x1420cd730",
-"?Scaleform_StringBuffer_AppendString_char@Scaleform@ns_Scaleform_operator_shl_uint@@YAXPEAUStringBuffer@12@PEBD_K@Z":"0x142124340",
+"?Scaleform_StringBuffer_AppendString_char@Scaleform@ns_Scaleform_operator_shl_uint@@YAXPEAVStringBuffer@12@PEBD_K@Z":"0x142124340",
 "?Scaleform_StringBuffer_AppendString_char@ns_Scaleform_operator_shl_long@@YAXPEAX00@Z":"0x142124340",
 "?Scaleform_String_InitStruct_vftable@Scaleform@ns_Scaleform_operator_shl_uint@@3QBDB":"0x142eaf310",
 "?Scaleform_String_InitStruct_vftable@ns_Scaleform_operator_shl_int64@@3PEBXEB":"0x142eaf310",
@@ -27389,7 +27389,7 @@
 },
 {
 "address":"0x1420a3420",
-"symbol":"?Scaleform_GFx_AS3_VMAppDomain_GetClassTrait_ASString@AS3@GFx@Scaleform@ns_Scaleform_GFx_AS3_VMAppDomain_GetClassTrait_ASString@@YAPEAPEAUTraits@ClassTraits@1234@PEAUVMAppDomain@1234@AEBUASString@234@AEBUNamespace@fl@Instances@1234@@Z",
+"symbol":"?Scaleform_GFx_AS3_VMAppDomain_GetClassTrait_ASString@AS3@GFx@Scaleform@ns_Scaleform_GFx_AS3_VMAppDomain_GetClassTrait_ASString@@YAPEAPEAUTraits@ClassTraits@1234@PEAUVMAppDomain@1234@AEBVASString@234@AEBUNamespace@fl@Instances@1234@@Z",
 "size":74
 },
 {
@@ -28172,7 +28172,7 @@
 "?Scaleform_GFx_AS3_MovieRoot_ExecuteActionQueues@ns_Scaleform_GFx_AS3_MovieRoot_DoActions@@YAXPEAUMovieRoot@1@@Z":"0x142093e80",
 "?Scaleform_GFx_AS3_MovieRoot_ExecuteActionQueues@ns_Scaleform_GFx_AS3_MovieRoot_DoActions@@YAXPEAUObject@1@@Z":"0x142093e80",
 "?Scaleform_GFx_AS3_MultinameHash_Get_ASString@AS3@GFx@Scaleform@ns_Scaleform_GFx_AS3_FindClassTraits_VMAppDomain@@YAPEAPEAVTraits@ClassTraits@1234@PEAUMultinameCache@1234@AEBVASString@234@AEBVNamespace@fl@Instances@1234@@Z":"0x1420a02b0",
-"?Scaleform_GFx_AS3_MultinameHash_Get_ASString@AS3@GFx@Scaleform@ns_Scaleform_GFx_AS3_VMAppDomain_GetClassTrait_ASString@@YAPEAPEAUTraits@ClassTraits@1234@PEAUMultinameHashGetFn@1234@AEBUASString@234@AEBUNamespace@fl@Instances@1234@@Z":"0x1420a02b0",
+"?Scaleform_GFx_AS3_MultinameHash_Get_ASString@AS3@GFx@Scaleform@ns_Scaleform_GFx_AS3_VMAppDomain_GetClassTrait_ASString@@YAPEAPEAUTraits@ClassTraits@1234@PEAUMultinameHashGetFn@1234@AEBVASString@234@AEBUNamespace@fl@Instances@1234@@Z":"0x1420a02b0",
 "?Scaleform_GFx_AS3_MultinameHash_Get_Multiname@@YAPEAPEAEPEAE0@Z":"0x1420a03e0",
 "?Scaleform_GFx_AS3_MultinameHash_Get_Multiname@ns_Scaleform_GFx_AS3_VMAppDomain_GetClassTrait_Multiname@@YAPEAPEAEPEAE0@Z":"0x1420a03e0",
 "?Scaleform_GFx_AS3_Object_DeleteDynamicSlotValuePair@ns_Scaleform_GFx_AS3_Object_DeleteProperty@@YAXPEAUObject@1@PEAEPEAXE@Z":"0x14208b580",

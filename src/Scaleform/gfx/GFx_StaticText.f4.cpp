@@ -444,12 +444,9 @@ struct ListNode
 };
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
 }
 namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -472,9 +469,6 @@ class RefCountImpl : public RefCountImplCore
 {
 public:
      void    Release();
-};
-class RefCountVImpl : public RefCountImplCore
-{
 };
 class RefCountNTSImpl : public RefCountNTSImplCore
 {
@@ -843,15 +837,9 @@ class DisplayObjectBase : public RefCountBaseWeakSupport<DisplayObjectBase, Stat
 {
 public:
     typedef Matrix2F                    Matrix;
-    struct GeomDataType : public NewOverrideBase<StatMV_MovieClip_Mem>
-    {
-    };
-    struct IndirectTransformDataType : public NewOverrideBase<StatMV_MovieClip_Mem>
-    {
-    };
-    struct PerspectiveDataType : public NewOverrideBase<StatMV_MovieClip_Mem>
-    {
-    };
+    struct GeomDataType;
+    struct IndirectTransformDataType;
+    struct PerspectiveDataType;
 protected:
     virtual Ptr<Render::TreeNode>   CreateRenderNode(Render::Context& context) const =0;
 public:
@@ -886,9 +874,7 @@ protected:
         DisplayObject*              pMaskCharacter;
         DisplayObject*              pMaskOwner;
     };
-    struct ScrollRectInfo : public NewOverrideBase<StatMV_MovieClip_Mem>
-    {
-    };
+    struct ScrollRectInfo;
     ScrollRectInfo*                 pScrollRect;
     UInt16                          Flags;
 };

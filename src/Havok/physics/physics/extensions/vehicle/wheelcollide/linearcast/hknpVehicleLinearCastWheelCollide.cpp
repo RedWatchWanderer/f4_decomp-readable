@@ -992,19 +992,6 @@ struct hknpBody {
   unsigned char m_qualityAndMotionProperties[22];
   hkUlong m_userData;
 };
-struct hknpMotion {
-  void getPointVelocity(const hkVector4f &, hkVector4f &) const;
-  hkVector4f m_centerOfMassAndMassFactor;
-  hkQuaternionf m_orientation;
-  hkUint16 m_inverseInertia[4];
-  hknpBodyId m_firstAttachedBodyId;
-  unsigned m_solverId;
-  hkUint16 m_linearVelocityCage[3], m_integrationFactor, m_motionPropertiesId;
-  hkUint16 m_maxLinearAccelerationDistancePerStep, m_maxRotationToPreventTunneling;
-  unsigned char m_cellIndex, m_spaceSplitterWeight;
-  hkVector4f m_linearVelocity, m_angularVelocity, m_previousStepLinearVelocity,
-      m_previousStepAngularVelocity;
-};
 struct hknpMaterialLibrary {
   char m_signals[40];
   hkArray<hknpMaterial> m_entries;

@@ -615,7 +615,7 @@ typedef struct {
 
 namespace Render {
 class Palette;
-class ImageData {};
+class ImageData;
 }
 
 namespace GFx {

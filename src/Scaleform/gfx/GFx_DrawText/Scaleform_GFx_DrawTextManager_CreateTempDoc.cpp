@@ -100,7 +100,7 @@ class Memory
 public:
     static void* __stdcall AllocInHeap(MemoryHeap* heap, UPInt size)                                       { return heap->Alloc(size); }
 };
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -126,9 +126,6 @@ class RefCountImpl : public RefCountImplCore
 {
 public:
      void    Release();
-};
-class RefCountVImpl : public RefCountImplCore
-{
 };
 class RefCountNTSImpl : public RefCountNTSImplCore
 {
@@ -248,12 +245,6 @@ class ArrayLH : public ArrayBase<ArrayData<T, AllocatorLH<T, SID>, SizePolicy> >
 };
 }
 namespace Scaleform {
-class   AcquireInterface
-{
-};
-class   Waitable : public RefCountBase<Waitable, Stat_Default_Mem>
-{
-};
 }
 namespace Scaleform {
 class String

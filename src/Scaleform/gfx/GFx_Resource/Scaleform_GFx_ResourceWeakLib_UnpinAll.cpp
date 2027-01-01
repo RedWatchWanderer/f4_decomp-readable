@@ -142,7 +142,7 @@ public:
     static MemoryHeap *Scaleform_Memory_pGlobalHeap;
     static void         __stdcall Free(void *p)                    { return Scaleform_Memory_pGlobalHeap->Free(p); }
 };
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -327,12 +327,6 @@ class HashSetUncached : public HashSet<C, HashF, AltHashF, Allocator, HashsetEnt
 };
 }
 namespace Scaleform {
-class   AcquireInterface
-{
-};
-class   Waitable : public RefCountBase<Waitable, Stat_Default_Mem>
-{
-};
 }
 namespace Scaleform { namespace GFx {
 class Resource;

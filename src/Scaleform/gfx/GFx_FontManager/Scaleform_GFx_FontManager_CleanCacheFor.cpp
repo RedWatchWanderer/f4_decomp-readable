@@ -12,9 +12,6 @@ typedef long                SInt32;
 }
 inline void*   operator new        (Scaleform::UPInt n, void *ptr)   ;
 namespace Scaleform {
-struct AtomicOpsRawBase
-{
-};
 }
 namespace Scaleform {
 enum StatBasicValues
@@ -54,12 +51,9 @@ struct ListNode
 };
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
 }
 namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -164,9 +158,6 @@ class RefCountNTSImplCore
 class RefCountImpl : public RefCountImplCore
 {
 };
-class RefCountVImpl : public RefCountImplCore
-{
-};
 class RefCountNTSImpl : public RefCountNTSImplCore
 {
 };
@@ -211,9 +202,6 @@ protected:
     };
 };
 class StringLH : public String
-{
-};
-class StringBuffer
 {
 };
 }
@@ -397,9 +385,6 @@ class Hash
 };
 }
 namespace Scaleform { namespace GFx {
-struct ASStringNodeHolder
-{
-};
 }}
 namespace Scaleform { namespace Render {
 template <typename T>
@@ -483,9 +468,6 @@ public:
 };
 }}}
 namespace Scaleform { namespace Render {
-class Viewport
-{
-};
 }}
 namespace Scaleform { namespace Render {
 class TreeNode : public Context::Entry

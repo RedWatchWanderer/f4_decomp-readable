@@ -466,9 +466,7 @@ public:
     virtual int Tell() = 0;
 };
 
-class Log : public RefCountVImpl
-{
-};
+class Log;
 
 class MemoryHeap;
 

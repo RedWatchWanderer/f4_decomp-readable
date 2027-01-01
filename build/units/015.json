@@ -24203,7 +24203,7 @@
 },
 {
 "address":"0x1421f6530",
-"symbol":"?Scaleform_GFx_MovieDefImpl_BindTaskData_AddResourceImportMovie@ns_Scaleform_GFx_MovieDefImpl_BindTaskData_AddResourceImportMovie@@YAXPEAUBindTaskData@GFx@Scaleform@1@PEAUMovieDefImpl@341@@Z",
+"symbol":"?Scaleform_GFx_MovieDefImpl_BindTaskData_AddResourceImportMovie@ns_Scaleform_GFx_MovieDefImpl_BindTaskData_AddResourceImportMovie@@YAXPEAUBindTaskData@GFx@Scaleform@1@PEAVMovieDefImpl@341@@Z",
 "size":125
 },
 {
@@ -24668,7 +24668,7 @@
 },
 {
 "address":"0x1421f9e70",
-"symbol":"?GetFontData@LoadTaskData@ns_Scaleform_GFx_MovieDataDef_LoadTaskData_GetFontData@@QEAAPEAUFont@Render@Scaleform@2@PEIBUResourceId@GFx@52@@Z",
+"symbol":"?GetFontData@LoadTaskData@ns_Scaleform_GFx_MovieDataDef_LoadTaskData_GetFontData@@QEAAPEAVFont@Render@Scaleform@2@PEIBUResourceId@GFx@52@@Z",
 "size":39
 },
 {

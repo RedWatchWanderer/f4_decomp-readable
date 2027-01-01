@@ -1216,10 +1216,6 @@ namespace Scaleform
         };
     };
 
-    class StringLH : public String
-    {
-    };
-
     template <class C, class U, class HashF>
     struct HashNode
     {

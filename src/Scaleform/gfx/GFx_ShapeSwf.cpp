@@ -1075,11 +1075,7 @@ struct ShapeMeshProvider {
     MeshProvider_RCImpl   provider;       // 0x10
 };
 
-struct ShapeDataInterface {
-    virtual void Unk00() {}
-    virtual void Unk01() {}
-    virtual void Release() {}
-};
+struct ShapeDataInterface;
 
 struct MemoryHeap {
     virtual void Unk00() {}
@@ -1662,10 +1658,7 @@ struct StrokeStyleType {
 }
 }
 
-struct ConstShapeWithStyles {
-  uint64_t groups;
-  uint32_t styleCount;
-};
+struct ConstShapeWithStyles;
 
 // Returns the stroke style at the given index through the caller's destination.
 Scaleform::Render::StrokeStyleType& Scaleform_GFx_ConstShapeWithStyles_GetStrokeStyle(const ConstShapeWithStyles* self,
@@ -2817,17 +2810,12 @@ struct ListNode
 };
 }
 namespace Scaleform {
-struct AllocInfo
-{
-};
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
+class MemoryHeap;
 }
 namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -2849,9 +2837,6 @@ class RefCountImpl : public RefCountImplCore
 {
 };
 class RefCountVImpl : public RefCountImplCore
-{
-};
-class RefCountNTSImpl : public RefCountNTSImplCore
 {
 };
 template<class Base, int StatType>
@@ -2919,9 +2904,6 @@ namespace Scaleform { namespace Render {
 class Color
 {
 public:
-    struct Rgb32
-    {
-    };
     inline UInt32          ToColor32       () const                 ;
 };
 }}
@@ -3033,9 +3015,7 @@ namespace Scaleform {
 class String
 {
 protected:
-    struct DataDesc
-    {
-    };
+    struct DataDesc;
     union {
         DataDesc* pData;
         UPInt     HeapTypeBits;
@@ -3123,9 +3103,6 @@ enum GStatRenderer
 };
 }
 namespace Scaleform { namespace GFx {
-class ResourceId
-{
-};
 class FileTypeConstants
 {
 public:
@@ -3158,9 +3135,6 @@ public:
         File_MultiFormat = 65534,
         File_Original  = 65535
     };
-};
-class ResourceLibBase : public RefCountBase<ResourceLibBase, Stat_Default_Mem>
-{
 };
 class Resource : public NewOverrideBase<Stat_Default_Mem>
 {

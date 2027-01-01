@@ -46,7 +46,7 @@ namespace Scaleform {
 		static void Free(void* p) { Memory::Free(p); }
 	};
 
-	namespace Render { namespace HAL { struct MaskStackEntry { char data[32]; }; } }
+	namespace Render { namespace HAL {  } }
 
 	template <class T, int Stat>
 	struct AllocatorLH : AllocatorBaseLH<Stat> {

@@ -25,9 +25,6 @@ namespace Scaleform {
 struct AtomicOpsRawBase
 {
 };
-struct AtomicOpsRaw_4ByteImpl : public AtomicOpsRawBase
-{
-};
 template<class O>
 struct AtomicOpsRaw_DefImpl : public O
 {
@@ -137,7 +134,7 @@ public:
     static void* __stdcall Alloc(UPInt size, const AllocInfo& info)                ;
     static void         __stdcall Free(void *p)                    { return Scaleform_Memory_pGlobalHeap->Free(p); }
 };
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -452,9 +449,6 @@ class Log : public RefCountBase<Log, Stat_Default_Mem>
 };
 }
 namespace Scaleform {
-class String
-{
-};
 }
 namespace Scaleform {
 template<class C, class HashF = FixedSizeHash<C>,
@@ -611,9 +605,7 @@ public:
 class ResourceKey
 {
 };
-class ResourceLibBase : public RefCountBase<ResourceLibBase, Stat_Default_Mem>
-{
-};
+class ResourceLibBase;
 class Resource : public NewOverrideBase<Stat_Default_Mem>
 {
 private:
@@ -633,9 +625,6 @@ public:
 };
 }}
 namespace Scaleform { namespace Render { namespace Text {
-class WordWrapHelper
-{
-};
 }}}
 namespace Scaleform {
 template<class T, class Allocator> class ArrayUnsafeBase

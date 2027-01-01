@@ -4277,10 +4277,7 @@ public:
 };
 
 namespace ClassTraits {
-class Traits {
-public:
-    bool IsOfType(const Traits&) const;
-};
+class Traits;
 }
 
 class VMAppDomain;
@@ -4355,10 +4352,7 @@ public:
     ClassTraits::Traits* pTraits; // src: PDB 1.10.155
 };
 
-class Traits {
-public:
-    Class& GetClass();
-};
+class Traits;
 
 class Value {
 public:
@@ -7523,14 +7517,7 @@ int64_t Scaleform_GFx_AS3_SocketBuffer_LSeek(int64_t *self)
 namespace ns_Scaleform_GFx_AS3_LessThan {
 namespace Scaleform { namespace GFx { namespace AS3 {
 
-class Value
-{
-public:
-    unsigned long Flags;
-    char unk04[4];
-    void* Bonus;
-    void* value;
-};
+class Value;
 
 class CheckResult
 {
@@ -7560,14 +7547,7 @@ CheckResult LessThan(bool& result, const Value& l, const Value& r)
 namespace ns_Scaleform_GFx_AS3_LessThanOrEqual {
 namespace Scaleform { namespace GFx { namespace AS3 {
 
-class Value
-{
-public:
-    unsigned long Flags;
-    char unk04[4];
-    void* Bonus;
-    void* value;
-};
+class Value;
 
 class CheckResult
 {
@@ -8476,13 +8456,13 @@ private:
 
 namespace GFx
 {
-class ASString {};
+class ASString;
 
 namespace AS3
 {
-class VM {};
-class NamespaceInstanceFactory {};
-class Value {};
+class VM;
+class NamespaceInstanceFactory;
+class Value;
 
 namespace Abc
 {
@@ -11950,10 +11930,7 @@ struct WeakProxy {
   unsigned RefCount;
   void release();
 };
-struct ASStringNode {
-  char links[24];
-  unsigned count;
-};
+struct ASStringNode;
 extern void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void *);
 struct GCObject {
   void release() {
@@ -13032,21 +13009,6 @@ enum FocusMovedType
     GFx_FocusMovedByKeyboard = 2
 };
 
-// src: PDB 1.10.155 (struct, members PrevKeyCode, KeyCode, KeyboardIndex, KeysState, ManualFocus,
-// InclFocusEnabled and Initialized); the members before them are one gap
-struct ProcessFocusKeyInfo
-{
-    unsigned char unknown000[0x30];
-    unsigned long PrevKeyCode;
-    unsigned long KeyCode;
-    unsigned char KeyboardIndex;
-    unsigned char KeysState;
-    bool ManualFocus;
-    bool InclFocusEnabled;
-    bool Initialized;
-    unsigned char unknown03d[3];
-};
-
 // src: PDB 1.10.155 (class, enumerators IdCode, members Id, WcharCode, KeyCode, TouchID, RollOverCnt,
 // ControllerIndex, KeysState and MouseWheelDelta, the constructors and the assignment)
 class EventId
@@ -13575,12 +13537,6 @@ class Object : public AS3::Object
 {
 };
 
-// src: PDB 1.10.155 (class, base); the members are one gap
-class Namespace : public AS3::GASRefCountBase
-{
-public:
-    unsigned char unknown028[0x40];
-};
 }
 
 namespace fl_display

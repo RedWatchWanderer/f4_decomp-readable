@@ -123,7 +123,7 @@ private:
 };
 }
 namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -147,9 +147,6 @@ public:
      virtual ~RefCountNTSImplCore();
 };
 class RefCountImpl : public RefCountImplCore
-{
-};
-class RefCountVImpl : public RefCountImplCore
 {
 };
 class RefCountNTSImpl : public RefCountNTSImplCore
@@ -235,9 +232,6 @@ class ArrayLH : public ArrayBase<ArrayData<T, AllocatorLH<T, SID>, SizePolicy> >
 };
 }
 namespace Scaleform {
-class String
-{
-};
 }
 namespace Scaleform { namespace GFx {
 class InteractiveObject;
@@ -481,12 +475,6 @@ class Log : public RefCountBase<Log, Stat_Default_Mem>
 };
 }
 namespace Scaleform {
-class   AcquireInterface
-{
-};
-class   Waitable : public RefCountBase<Waitable, Stat_Default_Mem>
-{
-};
 }
 namespace Scaleform { namespace Render {
 enum BlendMode
@@ -669,9 +657,7 @@ protected:
         VTC_OrphanedBit     = 0x20,
         VTC_TypeMask        = VTC_ConvertBit | 0x0F,
     };
-    class ObjectInterface : public NewOverrideBase<StatMV_Other_Mem>
-    {
-    };
+    class ObjectInterface;
 };
 typedef Render::DisplayHandle<Render::TreeRoot> MovieDisplayHandle;
 class Movie : public RefCountBase<Movie, StatMV_Other_Mem>, public StateBag
@@ -686,9 +672,7 @@ public:
         SM_NoBorder
     };
 };
-class ExternalLibPtr
-{
-};
+class ExternalLibPtr;
 }}
 namespace Scaleform {
 namespace GFx {
@@ -704,9 +688,6 @@ public:
 }}
 namespace Scaleform {
 namespace GFx {
-class AvmDisplayObjBase
-{
-};
 class DisplayObjectBase : public RefCountBaseWeakSupport<DisplayObjectBase, StatMV_MovieClip_Mem>,
                           public LogBase<DisplayObjectBase>
 {
@@ -807,16 +788,10 @@ class InteractiveObject : public DisplayObject
 public:
     void                    DoMouseDrag(unsigned mouseIndex);
 };
-class AvmInteractiveObjBase : public AvmDisplayObjBase
-{
-};
 }}
 namespace Scaleform {
 namespace Render {
 namespace Text {
-class FontHandle : public RefCountBase<FontHandle, StatRender_Text_Mem>
-{
-};
 }}}
 namespace Scaleform { namespace GFx {
 class FontManagerStates : public RefCountBaseNTS<FontManagerStates, StatMV_Other_Mem>, public StateBag

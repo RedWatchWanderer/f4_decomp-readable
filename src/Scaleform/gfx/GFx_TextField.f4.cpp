@@ -322,12 +322,9 @@ struct ListNode
 };
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
 }
 namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -346,9 +343,6 @@ public:
      virtual ~RefCountNTSImplCore();
 };
 class RefCountImpl : public RefCountImplCore
-{
-};
-class RefCountVImpl : public RefCountImplCore
 {
 };
 class RefCountNTSImpl : public RefCountNTSImplCore
@@ -432,9 +426,6 @@ namespace Scaleform {
 class String
 {
 protected:
-    struct DataDesc
-    {
-    };
     struct NoConstructor { };
     String(const NoConstructor&) { }
 public:
@@ -696,18 +687,9 @@ public:
 };
 }
 namespace Scaleform { namespace GFx {
-class FileTypeConstants
-{
-};
-class Resource : public NewOverrideBase<Stat_Default_Mem>
-{
-};
 }}
 namespace Scaleform {
 namespace GFx {
-class StateBag : public FileTypeConstants
-{
-};
 }}
 namespace Scaleform { namespace GFx {
 template<class Derived>
@@ -733,41 +715,16 @@ public:
 };
 }}}
 namespace Scaleform { namespace Render {
-class Viewport
-{
-};
 }}
 namespace Scaleform { namespace Render {
-class TreeNode : public Context::Entry
-{
-};
-class TreeContainer : public TreeNode
-{
-};
 }}
 namespace Scaleform {
 namespace GFx {
-class Movie : public RefCountBase<Movie, StatMV_Other_Mem>, public StateBag
-{
-};
 }}
 namespace Scaleform {
 namespace GFx {
-class AvmDisplayObjBase
-{
-};
-class DisplayObjectBase : public RefCountBaseWeakSupport<DisplayObjectBase, StatMV_MovieClip_Mem>,
-                          public LogBase<DisplayObjectBase>
-{
-};
-class DisplayObject : public DisplayObjectBase
-{
-};
 }}
 namespace Scaleform { namespace GFx {
-class InteractiveObject : public DisplayObject
-{
-};
 }}
 namespace Scaleform {
 namespace Render {
@@ -783,13 +740,6 @@ using namespace Render::Text;
 }}}
 namespace Scaleform {
 namespace GFx {
-class TextField : public InteractiveObject
-{
-private:
-    StringHashLH<Ptr<Text::ImageDesc> >* pImageDescAssoc;
-public:
-    void                    AddIdImageDescAssoc(const char* idStr, Text::ImageDesc* pdesc);
-};
 }}
 namespace Scaleform {
 namespace GFx {
@@ -2501,7 +2451,7 @@ public:
     void Release();
 };
 
-class FontResource : public Resource {};
+class FontResource;
 
 struct ResourceBindData {
     Ptr<Resource> pResource;

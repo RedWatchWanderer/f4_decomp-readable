@@ -5977,7 +5977,7 @@ namespace ns_Scaleform_Hash_Add_Function {
 // Scaleform::Hash<...>::Add(const C& key, const U& value), key size 4
 // src: PC_PDB_2019 0x142079e60
 struct Key { char bytes[4]; };
-struct Value { void* pObject; };
+struct Value;
 
 // HashNode<C, U, HashF>::NodeRef
 struct Scaleform_HashNode_NodeRef
@@ -6058,7 +6058,7 @@ namespace ns_Scaleform_Hash_Add_GASRefCountBase {
 // Scaleform::Hash<...>::Add(const C& key, const U& value), key size 8
 // src: PC_PDB_2019 0x142079ee0
 struct Key { char bytes[8]; };
-struct Value { void* p; };
+struct Value;
 
 // HashNode<C, U, HashF>::NodeRef
 struct Scaleform_HashNode_NodeRef
@@ -6132,7 +6132,7 @@ namespace ns_Scaleform_Hash_Add_AbcMultinameHash {
 // Scaleform::Hash<...>::Add(const C& key, const U& value), key size 16
 // src: PC_PDB_2019 0x142079f60
 struct Key { char bytes[16]; };
-struct Value { void* pObject; };
+struct Value;
 
 // HashNode<C, U, HashF>::NodeRef
 struct Scaleform_HashNode_NodeRef
@@ -6313,7 +6313,7 @@ namespace ns_Scaleform_Hash_Add_Abc {
 // Scaleform::Hash<...>::Add(const C& key, const U& value), key size 4
 // src: PC_PDB_2019 0x14207a0a0
 struct Key { char Ind[4]; };
-struct Value { void* pObject; };
+struct Value;
 
 // HashNode<C, U, HashF>::NodeRef
 struct Scaleform_HashNode_NodeRef
@@ -8226,12 +8226,7 @@ public:
 
 namespace AS3 {
 
-class Value
-{
-public:
-    unsigned long Flags;
-    char pad[0x1c];
-};
+class Value;
 
 class ASMovieRootBase
 {
@@ -10194,25 +10189,7 @@ class SysAllocPaged;
 struct HeapDesc;
 class LimitHandler;
 
-class MemoryHeap
-{
-public:
-    virtual ~MemoryHeap();
-    virtual void CreateArena(UPInt arena, SysAllocPaged* sysAlloc) = 0;
-    virtual void DestroyArena(UPInt arena) = 0;
-    virtual bool ArenaIsEmpty(UPInt arena) = 0;
-    virtual MemoryHeap* CreateHeap(const char* name, const HeapDesc& desc) = 0;
-    virtual void SetLimitHandler(LimitHandler* handler) = 0;
-    virtual void SetLimit(UPInt newLimit) = 0;
-    virtual void AddRef() = 0;
-    virtual void Release() = 0;
-    virtual void* Alloc(UPInt size, const AllocInfo* info = 0) = 0;
-    virtual void* Alloc(UPInt size, UPInt align, const AllocInfo* info = 0) = 0;
-    virtual void* Realloc(void* oldPtr, UPInt newSize) = 0;
-    virtual void Free(void* ptr) = 0;
-    virtual void* AllocAutoHeap(const void* thisPtr, UPInt size, const AllocInfo* info = 0) = 0;
-    virtual void* AllocAutoHeap(const void* thisPtr, UPInt size, UPInt align, const AllocInfo* info = 0) = 0;
-};
+class MemoryHeap;
 }
 
 extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;   // Memory::pGlobalHeap
@@ -10546,13 +10523,6 @@ namespace Scaleform
             unsigned int Size;
         };
 
-        class ASString
-        {
-        public:
-            ~ASString() { pNode->Release(); }
-
-            ASStringNode* pNode;
-        };
     }
 }
 
@@ -11721,18 +11691,7 @@ public:
 
 namespace GFx {
 
-class EventId {
-public:
-    unsigned long Id;
-    unsigned long WcharCode;
-    unsigned long KeyCode;
-    unsigned char AsciiCode;
-    unsigned char pad0d[3];
-    unsigned char RollOverCnt;
-    char ControllerIndex;
-    unsigned char KeysState;
-    char MouseWheelDelta;
-};
+class EventId;
 
 class DisplayObject;
 
@@ -17782,10 +17741,7 @@ struct Value
     }
 };
 
-struct GlobalObject
-{
-    void** vtable;
-};
+struct GlobalObject;
 extern GlobalObject* Scaleform_Memory_pGlobalHeap;
 
 extern "C" void Scaleform_GFx_AS3_Value_ReleaseInternal(Value& value);
@@ -19092,11 +19048,7 @@ public:
 
 namespace InstanceTraits {
 
-class Traits
-{
-public:
-    unsigned char pad[208];
-};
+class Traits;
 
 } // namespace InstanceTraits
 
@@ -19588,11 +19540,7 @@ namespace ns_Scaleform_GFx_AS3_MovieRoot_CreateEventObject {
 namespace Scaleform {
 namespace GFx {
 
-class ASString
-{
-public:
-    void* pNode;
-};
+class ASString;
 
 namespace AS3 {
 

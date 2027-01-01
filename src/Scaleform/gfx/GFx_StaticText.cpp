@@ -1676,12 +1676,9 @@ struct ListNode
 };
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
 }
 namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -1698,13 +1695,7 @@ class RefCountNTSImplCore
 class RefCountImpl : public RefCountImplCore
 {
 };
-class RefCountVImpl : public RefCountImplCore
-{
-};
 class RefCountNTSImpl : public RefCountNTSImplCore
-{
-};
-class RefCountWeakSupportImpl : public RefCountNTSImpl
 {
 };
 template<class Base, int StatType>
@@ -1900,9 +1891,6 @@ class Hash
 };
 }
 namespace Scaleform { namespace GFx {
-struct ASStringNodeHolder
-{
-};
 }}
 namespace Scaleform {
 enum GStatRenderer
@@ -1931,9 +1919,6 @@ class Resource : public NewOverrideBase<Stat_Default_Mem>
 }}
 namespace Scaleform {
 namespace GFx {
-class CharacterDef : public Resource
-{
-};
 }}
 namespace Scaleform { namespace Render {
 namespace ContextImpl {
@@ -2181,7 +2166,7 @@ void* Scaleform_GFx_StaticTextCharacter_HighlightDesc_GetManager(void* object)
 
 // @f4 0x1422ff9c0  Scaleform/gfx/GFx_StaticText.cpp:433
 namespace ns_Scaleform_GFx_StaticTextCharacter_GetMatrix {
-struct StaticTextCharacter { char m_pad[1]; };
+struct StaticTextCharacter;
 StaticTextCharacter* Scaleform_GFx_StaticTextCharacter_GetMatrix(StaticTextCharacter* self) { return (StaticTextCharacter*)((char*)self + 0xa0); }
 }   // namespace ns_Scaleform_GFx_StaticTextCharacter_GetMatrix
 

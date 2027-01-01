@@ -733,15 +733,7 @@ class InteractiveObject;
 class KeyboardState : public RefCountBase
 {
 public:
-    class IListener
-    {
-    public:
-        virtual ~IListener();
-
-        virtual void OnKeyDown(InteractiveObject* movie, const EventId& eventId, int keyMask) = 0;
-        virtual void OnKeyUp(InteractiveObject* movie, const EventId& eventId, int keyMask) = 0;
-        virtual void Update(const EventId& eventId) = 0;
-    };
+    class IListener;
 
     // Ring buffer of the key strokes that the movie has not consumed yet.
     struct KeyQueue
@@ -1005,9 +997,7 @@ namespace ns_Scaleform_GFx_KeyboardState_UpdateListeners {
 
 namespace Scaleform { namespace GFx {
 
-class EventId
-{
-};
+class EventId;
 
 class ListenerNode
 {

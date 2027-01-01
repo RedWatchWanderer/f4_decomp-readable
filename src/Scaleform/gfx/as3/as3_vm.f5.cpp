@@ -2257,13 +2257,7 @@ namespace Scaleform
                 };
             }
 
-            class StringManager
-            {
-            public:
-                const ASString& GetBuiltin(int ind) const { return reinterpret_cast<const ASString&>(Builtins[ind]); }
-
-                ASStringNode* Builtins[65];
-            };
+            class StringManager;
 
             enum BuiltinType
             {
@@ -2321,23 +2315,12 @@ namespace Scaleform
 
             namespace InstanceTraits
             {
-                class Traits : public AS3::Traits
-                {
-                };
+                class Traits;
             }
 
             namespace ClassTraits
             {
-                // stand-in: only the instance traits pointer is reached here
-                class Traits
-                {
-                public:
-                    InstanceTraits::Traits& GetInstanceTraits() const { return *ITraits; }
-                    bool HasInstanceTraits() const { return ITraits != NULL; }
-
-                    void* unk00[25];
-                    InstanceTraits::Traits* ITraits;
-                };
+                class Traits;
             }
 
             namespace Classes
@@ -5413,14 +5396,6 @@ public:
     int GetRefCount() const { return RefCount; }
 };
 
-// src: Kernel/SF_RefCount.h:143
-class RefCountImpl : public RefCountImplCore
-{
-public:
-    void AddRef();
-    void Release();
-};
-
 // src: Kernel/SF_RefCount.h:103
 class RefCountNTSImplCore
 {
@@ -7283,13 +7258,7 @@ struct TypeInfo
     const TypeInfo** Implements;
 };
 
-struct ThunkInfo
-{
-    void* Method;
-    const TypeInfo** ArgType;
-    const char* Name;
-    const char* NamespaceName;
-};
+struct ThunkInfo;
 
 // src: Scaleform GFx 4.3.28, Src/GFx/AS3/AS3_Object.h:406 (BuiltinTraitsType;
 //      Traits_QName is 12 in this build as proved by retail listing +0x0197)

@@ -198,9 +198,6 @@ typedef unsigned short      UInt16;
 typedef unsigned long       UInt32;
 }
 namespace Scaleform {
-struct AtomicOpsRawBase
-{
-};
 template<class T>
 class AtomicValueBase
 {
@@ -247,12 +244,9 @@ template<class T, class Accessor> class List2
 };
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
 }
 namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -271,9 +265,6 @@ public:
      virtual ~RefCountNTSImplCore();
 };
 class RefCountImpl : public RefCountImplCore
-{
-};
-class RefCountVImpl : public RefCountImplCore
 {
 };
 class RefCountNTSImpl : public RefCountNTSImplCore
@@ -315,9 +306,7 @@ class Rect : public RectData<T>
 };
 }}
 namespace Scaleform { namespace Render {
-class Viewport
-{
-};
+class Viewport;
 }}
 namespace Scaleform {
 template<int SID = Stat_Default_Mem>
@@ -399,9 +388,6 @@ class ContextData_ImplMixin : public B
 };
 }}}
 namespace Scaleform { namespace Render {
-class Color
-{
-};
 }}
 namespace Scaleform { namespace Render {
 template <typename T>
@@ -524,9 +510,6 @@ class TreeNode : public Context::Entry
 {
 public:
     void            SetMatrix(const Matrix2F& m);
-};
-class TreeNodeArray
-{
 };
 class TreeContainer : public TreeNode
 {

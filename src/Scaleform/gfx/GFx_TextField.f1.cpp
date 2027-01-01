@@ -964,9 +964,6 @@ enum StatMovieView
 };
 }}
 namespace Scaleform {
-struct AtomicOpsRawBase
-{
-};
 }
 namespace Scaleform {
 template<class T>
@@ -988,9 +985,6 @@ private:
 };
 }
 namespace Scaleform {
-class SysAllocBase
-{
-};
 }
 namespace Scaleform {
 class MemoryHeap : public ListNode<MemoryHeap>
@@ -998,7 +992,7 @@ class MemoryHeap : public ListNode<MemoryHeap>
 };
 }
 namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -1162,9 +1156,6 @@ class Hash
 };
 }
 namespace Scaleform { namespace GFx {
-struct ASStringNodeHolder
-{
-};
 }}
 namespace Scaleform { namespace Render {
 template <class T>
@@ -1346,9 +1337,6 @@ class Matrix4x4 : public Matrix4x4Data<T>
 typedef Matrix4x4<float>    Matrix4F;
 }}
 namespace Scaleform { namespace Render {
-class Cxform
-{
-};
 }}
 namespace Scaleform {
 namespace GFx {
@@ -1389,9 +1377,6 @@ enum ImageStorage
 };
 class Image;
 class ImageBase : public RefCountBaseV<Image, Stat_Image_Mem>
-{
-};
-class Image : public ImageBase
 {
 };
 }}
@@ -2430,12 +2415,9 @@ struct ListNode
 };
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
 }
 namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -2455,9 +2437,6 @@ public:
      virtual ~RefCountNTSImplCore();
 };
 class RefCountImpl : public RefCountImplCore
-{
-};
-class RefCountVImpl : public RefCountImplCore
 {
 };
 class RefCountNTSImpl : public RefCountNTSImplCore
@@ -2725,9 +2704,6 @@ namespace Scaleform { namespace GFx {
 class ResourceId
 {
 };
-class FileTypeConstants
-{
-};
 class Resource : public NewOverrideBase<Stat_Default_Mem>
 {
 };
@@ -2768,19 +2744,10 @@ namespace Scaleform { namespace Render {
 class TreeNode : public Context::Entry
 {
 };
-class TreeContainer : public TreeNode
-{
-};
 }}
 namespace Scaleform { namespace Render {
-class Filter : public RefCountBase<Filter, Stat_Default_Mem>
-{
-};
 }}
 namespace Scaleform { namespace Render {
-class MeshProvider
-{
-};
 }}
 namespace Scaleform {
 namespace GFx {
@@ -2788,9 +2755,6 @@ class ASMovieRootBase;
 }}
 namespace Scaleform {
 namespace GFx {
-class AvmDisplayObjBase
-{
-};
 class DisplayObjectBase : public RefCountBaseWeakSupport<DisplayObjectBase, StatMV_MovieClip_Mem>,
                           public LogBase<DisplayObjectBase>
 {
@@ -2806,9 +2770,7 @@ public:
         Double  ZScale;
         Double  XRotation, YRotation;
     };
-    struct IndirectTransformDataType : public NewOverrideBase<StatMV_MovieClip_Mem>
-    {
-    };
+    struct IndirectTransformDataType;
     struct PerspectiveDataType : public NewOverrideBase<StatMV_MovieClip_Mem>
     {
     };

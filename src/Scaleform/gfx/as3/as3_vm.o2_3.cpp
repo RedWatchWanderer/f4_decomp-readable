@@ -288,11 +288,7 @@ bool Scaleform_GFx_AS3_MovieRoot_CreateObjectValue(void* self, Value* pval, Valu
 
 namespace AS3
 {
-class MovieRoot
-{
-public:
-	bool CreateObjectValue(Value* pval, Value::ObjectInterface* piface, void* pdata, bool isdobj);
-};
+class MovieRoot;
 }
 
 // src: PC_PDB_2019 0x14208aba0
@@ -1327,15 +1323,6 @@ namespace Scaleform
         C* pObject;
     };
 
-    class RefCountNTSImpl
-    {
-    public:
-        virtual ~RefCountNTSImpl();
-        void Release() const;
-
-        mutable int RefCount;
-    };
-
     void Scaleform_RefCountImpl_Release(void* object);
 
     namespace Render
@@ -2304,13 +2291,6 @@ namespace Scaleform
             unsigned int Size;
         };
 
-        class ASString
-        {
-        public:
-            ~ASString() { pNode->Release(); }
-
-            ASStringNode* pNode;
-        };
     }
 }
 namespace Scaleform
@@ -7591,21 +7571,7 @@ namespace Scaleform
             {
             }
 
-            // src: PDB 1.10.155 (class, base, member pTraits, GetTraits, GetSlotValueUnsafe); the members after it are gaps
-            class Object : public GASRefCountBase
-            {
-            public:
-                Traits& GetTraits() const { return *pTraits; }
-
-                CheckResult GetSlotValueUnsafe(SlotIndex ind, Value& value)
-                {
-                    return GetTraits().GetSlotValueUnsafe(value, AbsoluteIndex(ind, GetTraits()), this);
-                }
-
-
-                SPtr<Traits> pTraits;
-                unsigned char unknown030[0x10];
-            };
+            class Object;
 
             // src: PC_PDB_2019 0x14209c580 (function name, parameter names)
             // @f4-second-body 0x14209c580
@@ -7945,21 +7911,7 @@ namespace Scaleform
             {
             }
 
-            // src: PDB 1.10.155 (class, base, member pTraits, GetTraits, GetSlotValueUnsafe); the members after it are gaps
-            class Object : public GASRefCountBase
-            {
-            public:
-                Traits& GetTraits() const { return *pTraits; }
-
-                CheckResult GetSlotValueUnsafe(SlotIndex ind, Value& value)
-                {
-                    return GetTraits().GetSlotValueUnsafe(value, AbsoluteIndex(ind, GetTraits()), this);
-                }
-
-
-                SPtr<Traits> pTraits;
-                unsigned char unknown030[0x10];
-            };
+            class Object;
 
             // src: PC_PDB_2019 0x14209c580 (function name, parameter names)
             // @f4-second-body 0x14209c580
@@ -9880,18 +9832,7 @@ namespace Scaleform
             {
             }
 
-            // src: PDB 1.10.155 (class, base, member pTraits, GetTraits, GetSlotValueUnsafe); the members after it are gaps
-            class Object : public GASRefCountBase
-            {
-            public:
-                Traits& GetTraits() const { return *pTraits; }
-
-                CheckResult GetSlotValueUnsafe(SlotIndex ind, Value& value);
-
-
-                SPtr<Traits> pTraits;
-                unsigned char unknown030[0x10];
-            };
+            class Object;
 
             // src: PC_PDB_2019 0x14209d960 (function name, parameter names)
             // written after the Scaleform GFx 4.3 source
@@ -15810,13 +15751,6 @@ public:
 
 namespace GFx { namespace AS3 {
 
-class CheckResult {
-public:
-    bool ok;
-    CheckResult(bool v = false) : ok(v) {}
-    operator bool() const { return ok; }
-};
-
 class VMAppDomain;
 
 class RefCount {
@@ -17709,10 +17643,7 @@ void* VM::GetClassString()
 // @f4 0x1420a3420  Scaleform/gfx/as3/as3_vm.cpp:1812
 namespace ns_Scaleform_GFx_AS3_VMAppDomain_GetClassTrait_ASString {
 namespace Scaleform { namespace GFx {
-struct ASString
-{
-    unsigned char pNode[8];
-};
+class ASString;
 namespace AS3 {
 namespace ClassTraits { struct Traits; }
 namespace Instances { namespace fl { struct Namespace; } }
@@ -17942,7 +17873,7 @@ struct SPtr {
     operator T*() const { return Ptr; }
 };
 
-struct VM {};
+class VM;
 
 struct XMLSupport {
     virtual ~XMLSupport() {}
@@ -21018,9 +20949,7 @@ class ObjectInterface;
 namespace AS3
 {
 
-class Value
-{
-};
+class Value;
 
 namespace Impl
 {
@@ -21753,9 +21682,7 @@ namespace ns_Scaleform_GFx_AS3_Stage_GetFrameLabel {
 namespace Scaleform
 {
 
-class String
-{
-};
+class String;
 
 // A reference-counted pointer; only the wrapped pointer is read here.
 template <typename T>
@@ -22077,13 +22004,9 @@ public:
     VTable& GetVT() const;
 };
 
-struct ThunkInfo {
-    char unused[0x48];
-};
+struct ThunkInfo;
 
-struct VMAppDomain {
-    char unused[8];
-};
+class VMAppDomain;
 
 class Value {
 public:
@@ -22400,28 +22323,6 @@ namespace Scaleform
         bool AlignLeft : 1;
         bool SharpSign : 1;
         char* ValueStr;
-    };
-
-    class LongFormatter : public Formatter, public String::InitStruct, public NumericBase
-    {
-    public:
-        LongFormatter(unsigned long val);
-        LongFormatter(long val);
-
-        virtual void Convert();
-        UPInt Scaleform_LongFormatter_GetSize() const;
-
-        void SetBase(unsigned base) { Base = base; }
-        void SetBigLetters(bool v) { BigLetters = v; }
-        // returns the formatted text; the out-of-line helper has no symbol-map name
-        StringDataPtr Scaleform_LongFormatter_GetResult() const;
-        const char* ToCStr() const { return ValueStr; }
-
-        unsigned int Base : 5;
-        const bool SignedValue : 1;
-        bool IsLongLong : 1;
-        const __int64 Value;
-        char Buff[29];
     };
 
     namespace GFx
@@ -22866,9 +22767,7 @@ namespace AS3 {
 namespace Instances {
 namespace fl {
 
-class GlobalObjectScript {
-    unsigned char storage[72];
-};
+class GlobalObjectScript;
 
 } // namespace fl
 } // namespace Instances
@@ -23090,12 +22989,7 @@ namespace Instances
 {
 namespace fl
 {
-// src: PDB 1.10.155 (class, base)
-class Namespace : public GASRefCountBase
-{
-public:
-    unsigned char unknown028[0x40];
-};
+class Namespace;
 }
 }
 

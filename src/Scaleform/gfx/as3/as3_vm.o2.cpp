@@ -411,28 +411,6 @@ namespace Scaleform
         char* ValueStr;
     };
 
-    class LongFormatter : public Formatter, public String::InitStruct, public NumericBase
-    {
-    public:
-        LongFormatter(unsigned long val);
-        LongFormatter(long val);
-
-        virtual void Convert();
-        UPInt Scaleform_LongFormatter_GetSize() const;
-
-        void SetBase(unsigned base) { Base = base; }
-        void SetBigLetters(bool v) { BigLetters = v; }
-        // returns the formatted text; the out-of-line helper has no symbol-map name
-        StringDataPtr Scaleform_LongFormatter_GetResult() const;
-        const char* ToCStr() const { return ValueStr; }
-
-        unsigned int Base : 5;
-        const bool SignedValue : 1;
-        bool IsLongLong : 1;
-        const __int64 Value;
-        char Buff[29];
-    };
-
     namespace GFx
     {
         class ASStringManager;
@@ -1657,7 +1635,7 @@ public:
 namespace GFx {
 namespace AS3 {
 
-class VM {};
+class VM;
 namespace Instances { namespace fl { class Namespace; } }
 
 extern void* Scaleform_GFx_AS3_InstanceTraits_Traits_vftable[];
@@ -1735,10 +1713,10 @@ void Scaleform_RefCountImpl_Release(void*);  // Scaleform::RefCountVImpl::Releas
 
 namespace Scaleform { namespace GFx {
 
-class FunctionHandler {};
+class FunctionHandler;
 
 namespace AS3 { namespace InstanceTraits {
-class Traits {};
+class Traits;
 }}
 
 namespace AS3 {
@@ -4590,10 +4568,7 @@ void Scaleform_ArrayLH_dtor_Value_331(ArrayLH_Value* apThis)
 
 // @f4 0x1420683b0
 namespace ns_Scaleform_ArrayPagedCC_Scaleform_GFx_AS3_CallFrame_6_64_329_dtor {
-struct Object {
-    uint8_t pad0[0x28];
-    uintptr_t vtable;
-};
+struct Object;
 
 void Scaleform_GFx_AS3_CallFrame_dtor(Object* obj);
 void Scaleform_ArrayPagedBase_ClearAndRelease_AS3(Object* obj);
@@ -8797,10 +8772,7 @@ extern "C" void Scaleform_GFx_AS3_FrameCounter_dtor(void* self)
 
 // @f4 0x14206c170
 namespace ns_Scaleform_GFx_ImageResource_ImageDelegate_dtor {
-struct Image // src: reasoned
-{
-    void* vtable;
-};
+struct Image;
 
 struct ImageDelegate // src: PDB 1.10.155
 {
@@ -10062,10 +10034,7 @@ void Scaleform_GFx_AS3_MovieRoot_dtor(MovieRoot* apArg1)
 
 // @f4 0x14206cd90
 namespace ns_Scaleform_GFx_AS3_NamespaceSet_dtor {
-struct NamespaceSet {
-    uint8_t pad0[0x28];
-    uintptr_t vtable;
-};
+struct NamespaceSet;
 
 void Scaleform_ArrayDataBase_dtor_Namespace(NamespaceSet* obj);
 void Scaleform_GFx_AS3_GASRefCountBase_dtor(NamespaceSet* obj);
@@ -10963,11 +10932,7 @@ struct Value
     void* field18;
 };
 
-struct ReadArgsObjectValue
-{
-    uint8_t pad0[0x160];
-    Value value;
-};
+struct ReadArgsObjectValue;
 
 struct WeakProxy
 {
