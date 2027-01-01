@@ -10091,7 +10091,7 @@ struct UnkOwner
 };
 
 void BSCRC32_GenerateCRC_2(uint32_t* a_hash, uint32_t a_key, uint32_t a_seed);
-bool BSTScatterTableKernel_ConditionalRemoveAt_AlwaysMatchFunctor(UnkMap* a_map, void* a_entries, uint32_t a_hash, const uint32_t* a_key, bool* a_result);
+bool BSTScatterTableKernel_ConditionalRemoveAt_AlwaysMatchFunctor_2(UnkMap* a_map, void* a_entries, uint32_t a_hash, const uint32_t* a_key, bool* a_result);
 
 bool BSTHashMapBase_Remove_RefrAudioUtils(UnkOwner* a_this, const uint32_t* aKey)
 {
@@ -10099,18 +10099,18 @@ bool BSTHashMapBase_Remove_RefrAudioUtils(UnkOwner* a_this, const uint32_t* aKey
     bool result;
     uint32_t hash;
     BSCRC32_GenerateCRC_2(&hash, *aKey, 0);
-    return BSTScatterTableKernel_ConditionalRemoveAt_AlwaysMatchFunctor(map, map->entries, hash, aKey, &result);
+    return BSTScatterTableKernel_ConditionalRemoveAt_AlwaysMatchFunctor_2(map, map->entries, hash, aKey, &result);
 }
 }   // namespace ns_BSTHashMapBase_Remove_RefrAudioUtils
 
 // @f4 0x14042de80  bscore/BSTScatterTable.h:691
 namespace ns_BSTScatterTableKernel_Remove_RefrAudioUtils {
-uintptr_t BSTScatterTableKernel_ConditionalRemoveAt_AlwaysMatchFunctor(void* self, void* a, void* b, void* c, void* scratch);
+uintptr_t BSTScatterTableKernel_ConditionalRemoveAt_AlwaysMatchFunctor_2(void* self, void* a, void* b, void* c, void* scratch);
 
 uintptr_t BSTScatterTableKernel_Remove_RefrAudioUtils(void* self, void* apTable, void* auiHashValue, void* aKey)
 {
     uintptr_t functor[1];
-    return BSTScatterTableKernel_ConditionalRemoveAt_AlwaysMatchFunctor(self, apTable, auiHashValue, aKey, functor);
+    return BSTScatterTableKernel_ConditionalRemoveAt_AlwaysMatchFunctor_2(self, apTable, auiHashValue, aKey, functor);
 }
 }   // namespace ns_BSTScatterTableKernel_Remove_RefrAudioUtils
 
@@ -10523,14 +10523,14 @@ struct BSTScatterTableBase
 };
 
 void BSCRC32_GenerateCRC_2(uint32_t* out, uint32_t key, uint32_t seed);
-void* BSTScatterTableKernel_ConditionalRemoveAt_AlwaysMatchFunctor(BSTScatterTableBase* map, void* entries, uint32_t hash, const uint32_t* key, bool* found);
+void* BSTScatterTableKernel_ConditionalRemoveAt_AlwaysMatchFunctor_2(BSTScatterTableBase* map, void* entries, uint32_t hash, const uint32_t* key, bool* found);
 
 void* BSTScatterTableBase_RemoveImpl_RefrAudioUtils(BSTScatterTableBase* map, const uint32_t* aKey)
 {
     uint32_t hash;
     BSCRC32_GenerateCRC_2(&hash, *aKey, 0);
     bool found;
-    return BSTScatterTableKernel_ConditionalRemoveAt_AlwaysMatchFunctor(map, map->pTable, hash, aKey, &found);
+    return BSTScatterTableKernel_ConditionalRemoveAt_AlwaysMatchFunctor_2(map, map->pTable, hash, aKey, &found);
 }
 }   // namespace ns_BSTScatterTableBase_RemoveImpl_RefrAudioUtils
 

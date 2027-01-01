@@ -7364,7 +7364,7 @@ struct HandleMap
 void BSTScatterTableKernel_DestructEntry_TESObjectREFR(HandleMapEntry* entry);
 
 // description (ours): (removes the entry with the given key from a chained hash map)
-bool BSTScatterTableKernel_ConditionalRemoveAt_AlwaysMatchFunctor(HandleMap* map, HandleMapEntry* entries, uint32_t hash, const uint32_t* key)
+bool BSTScatterTableKernel_ConditionalRemoveAt_AlwaysMatchFunctor_2(HandleMap* map, HandleMapEntry* entries, uint32_t hash, const uint32_t* key)
 {
     bool removed = false;
     if (entries) {

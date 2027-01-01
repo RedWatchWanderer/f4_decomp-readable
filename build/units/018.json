@@ -166545,7 +166545,7 @@
 },
 {
 "address":"0x14041a410",
-"symbol":"?BSTScatterTableKernel_ConditionalRemoveAt_AlwaysMatchFunctor@@YA_NPEAUHandleMap@@PEAUHandleMapEntry@@IPEBI@Z",
+"symbol":"?BSTScatterTableKernel_ConditionalRemoveAt_AlwaysMatchFunctor_2@@YA_NPEAUHandleMap@@PEAUHandleMapEntry@@IPEBI@Z",
 "size":225
 },
 {
@@ -171011,9 +171011,9 @@
 "?BSTScatterTableBase_Rehash_ushort_bool@ns_CollectUsedUniqueIDsVisitor_operator_call_ExtraDataList@@YAXPEAUBSTScatterTableBase@1@@Z":"0x14042db50",
 "?BSTScatterTableEntry_operator_assign_RefrAudioUtils@ns_BSTScatterTableBase_RemoveAtImpl_RefrAudioUtils@@YAXPEAUHashEntry@1@0@Z":"0x1404272c0",
 "?BSTScatterTableEntry_operator_assign_RefrAudioUtils@ns_BSTScatterTableBase_RemoveAtImpl_RefrAudioUtils@@YAXPEAUHashEntry@@0@Z":"0x1404272c0",
-"?BSTScatterTableKernel_ConditionalRemoveAt_AlwaysMatchFunctor@ns_BSTHashMapBase_Remove_RefrAudioUtils@@YA_NPEAUUnkMap@1@PEAXIPEBIPEA_N@Z":"0x14041a410",
-"?BSTScatterTableKernel_ConditionalRemoveAt_AlwaysMatchFunctor@ns_BSTScatterTableBase_RemoveImpl_RefrAudioUtils@@YAPEAXPEAUBSTScatterTableBase@1@PEAXIPEBIPEA_N@Z":"0x14041a410",
-"?BSTScatterTableKernel_ConditionalRemoveAt_AlwaysMatchFunctor@ns_BSTScatterTableKernel_Remove_RefrAudioUtils@@YA_KPEAX0000@Z":"0x14041a410",
+"?BSTScatterTableKernel_ConditionalRemoveAt_AlwaysMatchFunctor_2@ns_BSTHashMapBase_Remove_RefrAudioUtils@@YA_NPEAUUnkMap@1@PEAXIPEBIPEA_N@Z":"0x14041a410",
+"?BSTScatterTableKernel_ConditionalRemoveAt_AlwaysMatchFunctor_2@ns_BSTScatterTableBase_RemoveImpl_RefrAudioUtils@@YAPEAXPEAUBSTScatterTableBase@1@PEAXIPEBIPEA_N@Z":"0x14041a410",
+"?BSTScatterTableKernel_ConditionalRemoveAt_AlwaysMatchFunctor_2@ns_BSTScatterTableKernel_Remove_RefrAudioUtils@@YA_KPEAX0000@Z":"0x14041a410",
 "?BSTScatterTableKernel_DestructEntry_TESObjectREFR@ns_BSTScatterTableBase_RemoveAtImpl_RefrAudioUtils@@YAXPEAUHashEntry@1@@Z":"0x14042a920",
 "?BSTScatterTableKernel_DestructEntry_TESObjectREFR@ns_BSTScatterTableBase_RemoveAtImpl_RefrAudioUtils@@YAXPEAUHashEntry@@@Z":"0x14042a920",
 "?BSTScatterTableKernel_GetNewEntry_RefrAudioUtils@ns_BSTScatterTableKernel_SetAt_TESObjectREFR_2@@YAPEAUScatterEntry@1@PEAUScatterTable@1@PEAU21@@Z":"0x14042b400",
