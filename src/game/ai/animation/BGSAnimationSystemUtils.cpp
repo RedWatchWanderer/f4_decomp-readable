@@ -333,104 +333,14 @@ public:
 
 extern "C" void BSTObjectArenaScrapAllocBase_ctor(void* arena) throw();
 extern "C" void BSTObjectArenaScrapAlloc_Deallocate(void* arena, void* page) throw();
-extern "C" void BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_dtor(void* arena) throw();
-
-class BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32 {
-public:
-    void* pScrapHeap;
-    ArenaPage* pHead;
-    ArenaPage** ppTail;
-    ArenaPage* pCurr;
-    ArenaPage* pAvail;
-    char* pCurrAddPos;
-    char* pCurrHeadPos;
-    unsigned int Size;
-
-    BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32() {
-        BSTObjectArenaScrapAllocBase_ctor(this);
-        ppTail = &pHead;
-        pHead = 0;
-        pCurr = 0;
-        pAvail = 0;
-        pCurrAddPos = 0;
-        pCurrHeadPos = 0;
-        Size = 0;
-    }
-
-    __forceinline void Clear(bool freeMemory) {
-        if (Size != 0) {
-            ArenaPage** head = &pHead;
-            do {
-                reinterpret_cast<BSFixedString*>(pCurrHeadPos)->~BSFixedString();
-                pCurrHeadPos += sizeof(BSFixedString);
-                ArenaPage** next = &pHead->next;
-                if (pCurrHeadPos >= reinterpret_cast<char*>(next)) {
-                    ArenaPage* nextPage = *next;
-                    if (*head == pCurr) {
-                        pCurrAddPos = 0;
-                        pCurrHeadPos = 0;
-                        ppTail = head;
-                        pCurr = 0;
-                    } else {
-                        pCurrHeadPos = reinterpret_cast<char*>(nextPage);
-                    }
-                    if (!freeMemory) {
-                        *next = pAvail;
-                        pAvail = *head;
-                    } else {
-                        BSTObjectArenaScrapAlloc_Deallocate(this, *head);
-                    }
-                    *head = nextPage;
-                }
-                --Size;
-            } while (Size != 0);
-        }
-
-        while (pHead != 0) {
-            ArenaPage* page = pHead;
-            ArenaPage* next = page->next;
-            if (page == pCurr) {
-                pCurrAddPos = 0;
-                pCurrHeadPos = 0;
-                ppTail = &pHead;
-                pCurr = 0;
-            } else {
-                pCurrHeadPos = reinterpret_cast<char*>(next);
-            }
-            if (!freeMemory) {
-                page->next = pAvail;
-                pAvail = page;
-            } else {
-                BSTObjectArenaScrapAlloc_Deallocate(this, page);
-            }
-            pHead = next;
-        }
-
-        pCurr = 0;
-        pCurrAddPos = 0;
-        pCurrHeadPos = 0;
-        ppTail = &pHead;
-        if (freeMemory) {
-            while (pAvail != 0) {
-                ArenaPage* next = pAvail->next;
-                BSTObjectArenaScrapAlloc_Deallocate(this, pAvail);
-                pAvail = next;
-            }
-        }
-    }
-
-    ~BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32() throw() {
-        BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_dtor(this);
-    }
-};
 
 static_assert(sizeof(BSFixedString) == 8, "BSFixedString layout");
 static_assert(sizeof(ArenaPage) == 0x108, "arena page layout");
-static_assert(sizeof(BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32) == 0x40, "arena layout");
+static_assert(sizeof(BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 32>) == 0x40, "arena layout");
 
 struct LoadActiveIdlesCapture {
     BSFixedString* projectName;
-    BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32* loadedDynamicIdleA;
+    BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 32>* loadedDynamicIdleA;
 };
 
 struct HkbGraphVisitor {
@@ -438,13 +348,13 @@ struct HkbGraphVisitor {
 };
 
 extern "C" bool ExtraDataList_GetSavedDynamicIdles(ExtraDataList* list, const BSFixedString* projectName,
-                               BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32* arena);
+                               BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 32>* arena);
 extern "C" bool AnimationFileManagerSingleton_ClearAllLoadedIdlesForGraphManager(void* singleton, const BSAnimationGraphManager* manager);
 extern "C" void IAnimationGraphManagerHolder_RevertAnimationGraphManager(IAnimationGraphManagerHolder* holder, bool force);
 extern "C" void BSAnimationGraphManager_ForEachAnimationGraph_lambda_c2acaa92(const BSAnimationGraphManager* manager,
                                const HkbGraphVisitor* visitor);
 extern "C" void ExtraDataList_SetSavedDynamicIdles(ExtraDataList* list, const BSFixedString* projectName,
-                               const BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32* arena);
+                               const BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 32>* arena);
 extern "C" void BSFixedString_ctor_char(BSFixedString* destination, const char* text);
 extern "C" int atexit_atonexit(void (*destructor)());
 extern "C" void atexit_BSFixedString_QEmptyString_empty();
@@ -457,7 +367,7 @@ namespace BGSAnimationSystemUtils {
 // src: PC_PDB_2019 0x140f90ab0
 void ApplyActiveDynamicIdlesForLoadedActor(Actor& arActor,
                                            const BSAnimationGraphManager& arAnimationGraphManagerC) {
-    BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32 loadedDynamicIdleA;
+    BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 32> loadedDynamicIdleA;
     BSFixedString projectName;
     if (ExtraDataList_GetSavedDynamicIdles(arActor.spExtraList, &projectName, &loadedDynamicIdleA)) {
         if (AnimationFileManagerSingleton_ClearAllLoadedIdlesForGraphManager(BSTSingletonSDMBase_pinstanceS_AnimationFileManagerSingleton, &arAnimationGraphManagerC)) {

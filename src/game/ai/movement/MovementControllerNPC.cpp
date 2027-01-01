@@ -399,49 +399,6 @@ struct IdleResultMovementData {
 };
 class ScrapHeap;
 extern void *ScrapHeap_Allocate(ScrapHeap *, size_t, size_t) throw();
-struct BSTObjectArenaScrapAllocBase {
-  ScrapHeap *heap;
-  BSTObjectArenaScrapAllocBase() throw();
-};
-struct BSTObjectArena : BSTObjectArenaScrapAllocBase {
-  struct Page {
-    IdleResultMovementData cBuffer[32];
-    Page *pNext;
-  };
-  Page *pHead;
-  Page **ppTail;
-  Page *pCurr;
-  Page *pAvail;
-  IdleResultMovementData *pCurrAddPos;
-  IdleResultMovementData *pCurrHeadPos;
-  unsigned Size;
-  void BSTObjectArena_dtor_IdleResultMovementData() throw();
-  BSTObjectArena() throw()
-      : pHead(0), ppTail(&pHead), pCurr(0), pAvail(0), pCurrAddPos(0), pCurrHeadPos(0),
-        Size(0) {}
-  ~BSTObjectArena() throw() { BSTObjectArena_dtor_IdleResultMovementData(); }
-  __forceinline void Add(const IdleResultMovementData &data) throw() {
-    if (!pCurr || pCurrAddPos == pCurr->cBuffer + 32) {
-      Page *page = pAvail;
-      if (page)
-        pAvail = page->pNext;
-      else
-        page = static_cast<Page *>(
-            ScrapHeap_Allocate(heap, sizeof(page->cBuffer) + sizeof(Page *), 16));
-      if (page) {
-        page->pNext = 0;
-        *ppTail = page;
-        ppTail = &page->pNext;
-        pCurr = page;
-      } else
-        pCurr = 0;
-      pCurrAddPos = reinterpret_cast<IdleResultMovementData *>(pCurr);
-      pCurrHeadPos = pCurrHeadPos ? pCurrHeadPos : pCurrAddPos;
-    }
-    ++Size;
-    new (pCurrAddPos++) IdleResultMovementData(data);
-  }
-};
 class BSScrapArrayAllocator {
 public:
   ScrapHeap *pScrapHeap;
@@ -501,13 +458,13 @@ struct InteractionData {
 } // namespace InteractionUtils
 struct ISelectIdleFilter {
   virtual ~ISelectIdleFilter();
-  virtual const IdleResultMovementData *Select(const BSTObjectArena &) = 0;
+  virtual const IdleResultMovementData *Select(const BSTObjectArena<IdleResultMovementData, BSTObjectArenaScrapAlignAlloc<16>, 32> &) = 0;
   virtual bool RequireTweenability() const = 0;
   bool Tweenable() const throw() {
     bool value = RequireTweenability();
     return value;
   }
-  const IdleResultMovementData *Choose(const BSTObjectArena &arena) throw() {
+  const IdleResultMovementData *Choose(const BSTObjectArena<IdleResultMovementData, BSTObjectArenaScrapAlignAlloc<16>, 32> &arena) throw() {
     const IdleResultMovementData *value = Select(arena);
     return value;
   }
@@ -563,7 +520,7 @@ bool MovementControllerNPC::SelectIdle(
     if (Actor_GetProcessLevel(pActor) == PROCESS_TYPE_HIGH) {
       AIProcess_SetDesiredPathingData(pprocess, arMovementDataC);
       if (MovementControllerNPC_GetActionForPathingIdleType(this, arMovementDataC.eType)) {
-        BSTObjectArena resultDataA;
+        BSTObjectArena<IdleResultMovementData, BSTObjectArenaScrapAlignAlloc<16>, 32> resultDataA;
         BSScrapArray<InteractionUtils::InteractionData> possibleIdleA(32);
         const unsigned noAction = 0x18a;
         int type = arMovementDataC.eType;
@@ -597,7 +554,7 @@ bool MovementControllerNPC::SelectIdle(
               resultDataA.Add(idleResultData);
           } while (++i < possibleIdleA.size);
         }
-        bret = resultDataA.Size != 0;
+        bret = resultDataA.QSize() != 0;
         if (bret) {
           const IdleResultMovementData *item = arFilter.Choose(resultDataA);
           bret = item != 0;
