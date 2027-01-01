@@ -1,4 +1,37 @@
-# Fallout 4 decompilation
+# Fallout 4 decompilation: the readable copy
+
+This is **RedWatchWanderer's working copy** of the Fallout 4 decompilation, published so that others can see what has been done. It is **not the official
+version**: that is [momusdigital/f4_decomp](https://github.com/momusdigital/f4_decomp), and its maintainers have not reviewed what is added here.
+
+**The goal:** source that reads more like the original, while every function still compiles to the same machine code as the game.
+
+**What it is built on.** The work of everyone who matched the game (see [CREDITS.md](CREDITS.md)), and
+[pull request 62](https://github.com/momusdigital/f4_decomp/pull/62) by Yeet-Masta: original names for functions and files, and shared types. Their commits are in the
+history under their own names.
+
+**What is added here**
+
+- Original names for many local variables and parameters.
+- Original names for class members, in place of raw offsets such as `*(int*)(p + 0x40)`.
+- Named enumerators in place of bare numbers.
+- Virtual functions called by name, in place of calls through a table.
+- Text and number constants written out, in place of compiler labels.
+- Exception handling written the way the game has it, for 21 more functions.
+- The first original small functions called again, in place of their written-out code (`NiPoint3::Dot`).
+
+**Where the names come from.** The debug symbols of the game's 1.10.155 build, and for most of the local variables those of a beta build. The symbol files are not
+here. Most names were placed by programs that line the builds up. Matching machine code does not prove a name, so **some names can be wrong**.
+
+**How it was checked.** All 269,826 functions matched in the last full comparison. One file was changed after that, and was compared on its own. Much of this work was done with AI tools
+(Claude, with reviews by other models).
+
+**What is still rough.** Most files still have their own copies of the types they use, and many functions still use raw offsets.
+
+The rest of this page comes from the main project.
+
+---
+
+## The project
 
 The decompilation of Fallout 4 for PC (version 1.10.163): C++ source code rebuilt function by function from the game's executable. Built with the
 compilers the game was built with, every function listed in `build/units/` compiles to the same machine code as the original.
